@@ -7,7 +7,7 @@ pdf_files:
   - name: "Fiche activité PDF"
     url: "/assets/pdf/journéedessciences1.pdf"
   - name: "Fiche code + correction"
-    url: "/assets/pdf/journéedessciences2.pdf"
+    url: "/assets/pdf/journéedessciences2.pdf"
 layout: single
 ---
 

@@ -5,9 +5,9 @@ image: /assets/images/journeedessciences.png
 genially_url: "https://view.genially.com/68cacfab3dcf2f00bdad7d01/interactive-content-journee-des-sciences-college-marguerite-duras"
 pdf_files:
   - name: "Fiche activité PDF"
-    url: "assets/pdf/journéedessciences1.pdf"
+    url: "/assets/pdf/journéedessciences1.pdf"
   - name: "Fiche code + correction"
-    url: "assets/pdf/journéedessciences2.pdf"
+    url: "/assets/pdf/journéedessciences2.pdf"
 layout: single
 ---
 

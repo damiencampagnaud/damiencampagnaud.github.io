@@ -5,9 +5,9 @@ image: /assets/images/enquetepoliciere.png
 genially_url: "https://view.genially.com/68cacfd3b01fff97f1e13b52/interactive-content-enquete-policiere-ndegree12692700"
 pdf_files:
   - name: "Livret d'enquête"
-    url: "/assets/pdf/enquetepoliciere.pdf"
+    url: "/assets/pdf/livretdenquete.pdf"
   - name: "Fiche d'aide aux professeurs"
-    url: "/assets/pdf/enquetepoliciere2.pdf"
+    url: "/assets/pdf/ficheprofesseurenquete.pdf"
 layout: single
 ---
 

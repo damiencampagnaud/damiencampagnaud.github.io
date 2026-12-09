@@ -14,6 +14,6 @@ L’élève est plongé dans l’univers de Pokémon. Il y découvre les similit
 
 **Durée :** 1h
 
-**Pré-requis :** notion d'espèce
+**Prérequis :** notion d'espèce
 
 ---

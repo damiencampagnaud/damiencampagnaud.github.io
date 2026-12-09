@@ -12,10 +12,10 @@ pdf_files:
 
 ## **Description**
 
-Une enquête policière à réaliser en groupe. Les élèves devront élucider le meurtre du chef de projet d'une entreprise en réalisant des expériences et en analysant les éléments mis à leurs disposition.
+Une enquête policière à réaliser en groupe. Les élèves devront élucider le meurtre du chef de projet d'une entreprise en réalisant des expériences et en analysant les éléments mis à leur disposition.
 
 **Durée :** 2h à 4h
 
-**Pré-requis :** WIP
+**Prérequis :** WIP
 
 ---

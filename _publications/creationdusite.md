@@ -10,7 +10,7 @@ Le site ouvre ses portes !
 
 Bienvenue sur mon site personnel qui servira surtout d'accès rapide à mes Genially pour mes élèves avec une simple recherche Google.
 
-Pour les enseignants, des ressources (fiches d'activités, aides à la résolution des Genially, etc) sont aussi présents !
+Pour les enseignants, des ressources (fiches d'activités, aides à la résolution des Genially, etc.) sont aussi présentes !
 
 Bonne navigation !
 

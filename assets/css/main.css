@@ -150,6 +150,11 @@ h1, h2, h3 {
     font-size: 2rem;
   }
 
+  /* marges latérales réduites : sinon ~80 px perdus de chaque côté */
+  .main-content {
+    padding: 10px 15px 40px;
+  }
+
   .cayman-buttons {
     display: flex;
     justify-content: center;
@@ -367,6 +372,10 @@ h1, h2, h3 {
 }
 
 @media (max-width: 768px) {
+  .home-wrapper {
+    padding: 0 0 40px;
+  }
+
   .home-genially-grid,
   .home-publication-grid {
     display: flex;
@@ -520,6 +529,10 @@ h1, h2, h3 {
 @media (max-width: 768px) {
   .search-box {
     width: 90%;
+  }
+
+  .niveau-content {
+    padding: 20px 0;
   }
 
   .genially-card {

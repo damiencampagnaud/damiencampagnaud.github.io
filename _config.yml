@@ -1,10 +1,14 @@
 title: Damien CAMPAGNAUD
 description: Créations Genially et ressources en SVT
 url: "https://damiencampagnaud.github.io"
+lang: fr
 theme: jekyll-theme-cayman
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+
+# Niveaux affichés (dans cet ordre) sur la page Ressources
+niveaux: ["6ème", "5ème", "4ème", "3ème"]
 
 collections:
   genially:
@@ -12,4 +16,10 @@ collections:
     permalink: /genially/:name/
   publications:
     output: true
-    permalink: /publications/:path/
+    permalink: /publications/:name/
+
+defaults:
+  - scope: { type: genially }
+    values: { layout: item }
+  - scope: { type: publications }
+    values: { layout: item }

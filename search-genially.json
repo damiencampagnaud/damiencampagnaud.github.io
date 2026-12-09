@@ -9,7 +9,6 @@ layout: null
   "niveau": {{ item.niveau | jsonify }},
   "image": {{ item.image | jsonify }},
   "genially_url": {{ item.genially_url | jsonify }},
-  "pdf_url": {{ item.pdf_url | jsonify }},
   "content": {{ item.content | strip_html | jsonify }},
   "url": {{ item.url | jsonify }}
 }{% unless forloop.last %},{% endunless %}

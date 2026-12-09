@@ -1,0 +1,15 @@
+{%- comment -%}
+  Barre de recherche (lunr). Paramètres :
+  include.index       : URL du JSON à indexer
+  include.card        : sélecteur CSS des cartes à afficher en résultat
+  include.placeholder : texte du champ
+  include.hide        : "true" pour masquer les cartes d'origine pendant la recherche
+{%- endcomment -%}
+<section class="search-section"
+         data-search-index="{{ include.index | relative_url }}"
+         data-search-card="{{ include.card }}"
+         data-search-hide="{{ include.hide | default: 'false' }}">
+  <input type="text" class="search-box" placeholder="{{ include.placeholder }}" aria-label="{{ include.placeholder }}">
+  <div class="search-results"></div>
+</section>
+<script src="https://unpkg.com/lunr@2.3.9/lunr.min.js" defer></script>

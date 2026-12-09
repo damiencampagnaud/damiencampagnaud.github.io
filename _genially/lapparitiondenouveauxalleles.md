@@ -6,15 +6,14 @@ genially_url: "https://view.genially.com/68cacf94811209038a85c67a/interactive-co
 pdf_files:
   - name: "Fiche activité PDF"
     url: "/assets/pdf/lapparitiondenouveauxalleles.pdf"
-layout: single
 ---
 
-## <strong>Description</strong>
+## **Description**
 
 L'élève parcours une petite histoire qui retrace le commencement de l'animé populaire My Hero Academia. Il abordera les notions de mutations, de tableaux de croisements et, comme son nom l'indique, de l'apparition de nouveaux allèles dans une population.
 
-<strong>Durée :</strong> 1h
+**Durée :** 1h
 
-<strong>Pré-requis :</strong> notion de caractère, phénotype, chromosome, gène, génotype, allèle, gamètes, gonades
+**Pré-requis :** notion de caractère, phénotype, chromosome, gène, génotype, allèle, gamètes, gonades
 
 ---

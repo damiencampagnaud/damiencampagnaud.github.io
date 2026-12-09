@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{%- comment -%} Page individuelle d'un Genially ou d'une publication. {%- endcomment -%}
+<article class="item-page">
+  <img class="item-image" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+  <div class="publication-detail">
+    {{ content }}
+    {% include item-buttons.html item=page %}
+  </div>
+</article>

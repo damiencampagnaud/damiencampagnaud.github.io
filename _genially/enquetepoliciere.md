@@ -8,15 +8,14 @@ pdf_files:
     url: "/assets/pdf/livretdenquete.pdf"
   - name: "Fiche d'aide aux professeurs"
     url: "/assets/pdf/ficheprofesseurenquete.pdf"
-layout: single
 ---
 
-## <strong>Description</strong>
+## **Description**
 
 Une enquête policière à réaliser en groupe. Les élèves devront élucider le meurtre du chef de projet d'une entreprise en réalisant des expériences et en analysant les éléments mis à leurs disposition.
 
-<strong>Durée :</strong> 2h à 4h
+**Durée :** 2h à 4h
 
-<strong>Pré-requis :</strong> WIP
+**Pré-requis :** WIP
 
 ---

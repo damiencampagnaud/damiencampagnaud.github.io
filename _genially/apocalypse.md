@@ -8,15 +8,14 @@ pdf_files:
     url: "/assets/pdf/apocalypse.pdf"
   - name: "Fiche activité PDF N°2"
     url: "/assets/pdf/apocalypse2.pdf"
-layout: single
 ---
 
-## <strong>Description</strong>
+## **Description**
 
 L'élève se retrouve plongé dans une apocalypse de zombies et doit en trouver la cause. Il abordera les notions de patient zéro, d'agents pathogène, bactérie, virus, microbiote, contamination, infection et mode de transmission. Une bonne première séance d'introduction et/ou de rappels des années précédentes !
 
-<strong>Durée :</strong> 1h
+**Durée :** 1h
 
-<strong>Pré-requis :</strong> 12 ans (attention, présence d'un screamer!)
+**Pré-requis :** 12 ans (attention, présence d'un screamer!)
 
 ---

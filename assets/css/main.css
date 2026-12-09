@@ -1,0 +1,718 @@
+/* =====================================================
+   Feuille de style unique du site
+   (chargée après le CSS du thème Cayman)
+
+   1. Base
+   2. En-tête, navigation, pied de page
+   3. Composants partagés (recherche, boutons, overlay)
+   4. Accueil
+   5. Ressources (cartes Genially)
+   6. Publications
+   7. Contact
+   8. Pages individuelles (Genially / publication)
+   ===================================================== */
+
+
+/* =====================================================
+   1. BASE
+   ===================================================== */
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: #2c3e50;
+  background-color: #f9fafc;
+  text-align: center;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 40px 60px;
+}
+
+
+/* =====================================================
+   2. EN-TÊTE, NAVIGATION, PIED DE PAGE
+   ===================================================== */
+
+.page-header {
+  display: none !important; /* en-tête Cayman remplacé par .custom-header */
+}
+
+.custom-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  background: url('/assets/images/banniere-minecraft.jpg') center/cover no-repeat;
+  color: white;
+  text-align: center;
+}
+
+.custom-header::before { /* voile sombre sur la bannière */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.custom-header h1 {
+  font-size: 3rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.custom-header p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.site-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 0 auto 0.8rem;
+}
+
+.site-logo:hover {
+  transform: scale(1.05);
+}
+
+/* Boutons de navigation */
+.cayman-buttons {
+  margin-top: 1rem;
+}
+
+.cayman-buttons .btn {
+  display: inline-block;
+  margin: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #155799;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.cayman-buttons .btn:hover {
+  background-color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Pied de page */
+.site-footer {
+  margin-top: 60px;
+  padding: 30px 20px;
+  background-image: linear-gradient(120deg, #155799, #159957);
+  color: white;
+  text-align: center;
+}
+
+.site-footer a {
+  color: white;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .custom-header {
+    min-height: 220px;
+    padding: 30px 20px 40px;
+  }
+
+  .custom-header h1 {
+    font-size: 2rem;
+  }
+
+  /* marges latérales réduites : sinon ~80 px perdus de chaque côté */
+  .main-content {
+    padding: 10px 15px 40px;
+  }
+
+  .cayman-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .cayman-buttons .btn {
+    flex: none;
+  }
+}
+
+
+/* =====================================================
+   3. COMPOSANTS PARTAGÉS
+   ===================================================== */
+
+/* ---------- Recherche ---------- */
+.search-section {
+  margin-bottom: 40px;
+  padding: 40px 20px;
+  background: white;
+  text-align: center;
+}
+
+.search-box {
+  width: 60%;
+  max-width: 500px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.search-results {
+  margin-top: 30px;
+}
+
+/* ---------- Boutons des cartes ---------- */
+.button-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.button-wrapper a.card-btn {
+  all: unset; /* neutralise les styles de lien de Cayman */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: #159957;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.button-wrapper a.card-btn.secondary {
+  background: #3b82f6;
+}
+
+.button-wrapper a.card-btn:hover {
+  opacity: 0.9;
+}
+
+/* ---------- Titre + sous-titre affichés au survol d'une image ---------- */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0);
+  color: white;
+  text-align: center;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.card-overlay h3 {
+  margin: 0 0 5px;
+  font-weight: bold;
+  color: white;
+}
+
+.card-overlay span {
+  font-weight: normal;
+  font-size: 14px;
+}
+
+.card-overlay p {
+  margin-top: 5px;
+  color: white;
+}
+
+
+/* =====================================================
+   4. ACCUEIL
+   ===================================================== */
+
+.home-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px 40px;
+}
+
+/* Bandeaux blancs "Publication à la une" / "Accès rapide" */
+.genially-section {
+  width: 100%;
+  margin-top: -20px;
+  padding: 40px 20px;
+  background: white;
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.genially-section:first-of-type {
+  margin-top: 10px;
+}
+
+.genially-section h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #000;
+}
+
+/* Grille des Genially */
+.home-genially-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.home-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-card img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.home-card::after { /* voile sombre au survol */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.3s ease;
+}
+
+.home-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.home-card-overlay h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.home-card-overlay p {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: white;
+  opacity: 0.9;
+}
+
+.home-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
+}
+
+.home-card:hover img {
+  transform: scale(1.05);
+}
+
+.home-card:hover::after {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.home-card:hover .home-card-overlay {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .home-wrapper {
+    padding: 0 0 40px;
+  }
+
+  .home-genially-grid,
+  .home-publication-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
+
+  /* sélecteurs à 2 classes : battent ".main-content :first-child" de Cayman */
+  .home-genially-grid .home-card {
+    width: 95%;
+    margin: 15px auto;
+  }
+
+  .home-card img {
+    height: 220px;
+  }
+
+  .home-publication-grid .publication-card.home-publication-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 95%;
+    margin: 15px auto;
+  }
+
+  .home-publication-card .publication-card-front img {
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  .home-publication-card .publication-detail {
+    padding: 20px;
+    box-sizing: border-box;
+  }
+}
+
+
+/* =====================================================
+   5. RESSOURCES (cartes Genially par niveau)
+   ===================================================== */
+
+.niveau-wrapper {
+  margin-top: 20px;
+}
+
+.niveau-block {
+  margin-bottom: 30px;
+}
+
+.niveau-header {
+  margin-bottom: 15px;
+  padding: 18px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  cursor: pointer;
+}
+
+.niveau-header h2 {
+  margin: 0;
+  font-weight: 800;
+  color: #000;
+}
+
+.niveau-content {
+  display: none;
+  margin-bottom: 40px;
+  padding: 40px;
+  background: #f9fafc;
+}
+
+.niveau-content.open {
+  display: block;
+}
+
+.genially-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.genially-card {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 350px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.genially-card.expanded {
+  flex: 1 1 100%;
+  max-width: 100%;
+}
+
+.genially-card-front {
+  position: relative;
+  cursor: pointer;
+}
+
+.genially-card-front img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.genially-card-front:hover img {
+  transform: scale(1.03);
+}
+
+.genially-card .card-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+.genially-card .card-overlay h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.genially-card-front:hover .card-overlay {
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 1;
+}
+
+.genially-detail {
+  display: none;
+  width: 100%;
+  margin-top: 15px;
+  padding: 30px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.genially-card.expanded .genially-detail {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .search-box {
+    width: 90%;
+  }
+
+  .niveau-content {
+    padding: 20px 0;
+  }
+
+  .genially-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+
+/* =====================================================
+   6. PUBLICATIONS (page Publications + "à la une")
+   ===================================================== */
+
+.year-toggle {
+  margin: 40px 0 20px;
+  padding: 18px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  color: black;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.year-toggle:hover {
+  background: #f5f5f5;
+}
+
+.year-content {
+  display: none;
+}
+
+.year-block.expanded .year-content {
+  display: block;
+}
+
+/* Carte : image à gauche, détail à droite */
+.publication-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  margin-bottom: 40px;
+  transition: 0.3s;
+}
+
+.publication-card-front {
+  position: relative;
+  width: 40%;
+  min-width: 280px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.publication-card-front img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.publication-card-front:hover .card-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 1;
+}
+
+.publication-detail {
+  width: 60%;
+  padding: 30px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+/* Carte repliée : bannière seule */
+.publication-card.collapsed {
+  display: block;
+}
+
+.publication-card.collapsed .publication-card-front {
+  width: 100%;
+  height: 250px;
+}
+
+.publication-card.collapsed .publication-card-front img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.publication-card.collapsed .publication-detail {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .publication-card {
+    display: block;
+  }
+
+  .publication-card-front,
+  .publication-detail {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================
+   7. CONTACT
+   ===================================================== */
+
+.main-content .contact-container { /* bat ".main-content :first-child" de Cayman */
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.contact-logo {
+  width: 180px;
+  height: auto;
+  margin-bottom: 40px;
+}
+
+.contact-text {
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+}
+
+.email-link {
+  display: block;
+  width: 100%;
+  margin: 15px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #1e73be;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.email-link:hover {
+  opacity: 0.8;
+}
+
+.copy-message {
+  display: none;
+  margin-top: 5px;
+  font-size: 0.9rem;
+  color: green;
+}
+
+.copy-message.visible {
+  display: block;
+}
+
+
+/* =====================================================
+   8. PAGES INDIVIDUELLES (Genially / publication)
+   ===================================================== */
+
+.item-page {
+  max-width: 900px;
+  margin: 40px auto 0;
+}
+
+.item-image {
+  display: block;
+  width: 100%;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.item-page .publication-detail {
+  width: auto;
+}

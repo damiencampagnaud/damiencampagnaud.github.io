@@ -1,0 +1,18 @@
+{%- comment -%}
+  Carte Genially de la page Ressources : image cliquable + détail.
+  Paramètre : include.item
+{%- endcomment -%}
+{%- assign item = include.item -%}
+<div class="genially-card" data-url="{{ item.url }}">
+  <div class="genially-card-front" data-toggle="card">
+    <img src="{{ item.image | relative_url }}" alt="{{ item.title }}">
+    <div class="card-overlay">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.niveau }}</p>
+    </div>
+  </div>
+  <div class="genially-detail">
+    {{ item.content }}
+    {% include item-buttons.html item=item %}
+  </div>
+</div>

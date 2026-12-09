@@ -1,0 +1,18 @@
+{%- comment -%}
+  Carte de publication : image cliquable + détail.
+  Paramètres : include.item, include.class (classes CSS supplémentaires)
+{%- endcomment -%}
+{%- assign item = include.item -%}
+<div class="publication-card {{ include.class }}" data-url="{{ item.url }}">
+  <div class="publication-card-front" data-toggle="card">
+    <img src="{{ item.image | relative_url }}" alt="{{ item.title }}">
+    <div class="card-overlay">
+      <h3>{{ item.title }}</h3>
+      <span>{{ item.date | date: "%d/%m/%Y" }}</span>
+    </div>
+  </div>
+  <div class="publication-detail">
+    {{ item.content }}
+    {% include item-buttons.html item=item %}
+  </div>
+</div>

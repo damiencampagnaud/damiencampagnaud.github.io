@@ -1,12 +1,8 @@
 ---
-layout: single
 title: "Exploding Planet"
-permalink: /publications/explodingplanet/
 year: "2025/2026"
 date: "2026-02-25"
 image: "/assets/images/explodingplanet.png"
-content: |
-  Les éco-délégués de l'atelier D.D. vous présentent le jeu éco-responsable : **Exploding Planet !**
 links:
   - url: "https://drive.google.com/file/d/1Jypd-i13dIgcg1vsUndmy7ANt3Xlkqyx/view"
     name: "🃏 Cartes du jeu à imprimer"
@@ -16,7 +12,7 @@ links:
     secondary: true
 ---
 
-## <strong>Exploding Planet - 25/02/2026</strong>
+## **Exploding Planet - 25/02/2026**
 
 Les éco-délégués du collège Marguerite Duras ont créé à l’aide de mon aide ainsi que de Mme Chouteau et Mme El Hariri, un jeu de société éco-responsable nommé "Exploding Planet" basé sur les 17 objectifs du développement durable.
 

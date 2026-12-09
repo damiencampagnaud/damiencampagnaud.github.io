@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://damiencampagnaud.github.io/sitemap.xml

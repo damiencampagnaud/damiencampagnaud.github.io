@@ -58,7 +58,7 @@ permalink: /contact/
     monsieurcampagnaud@gmail.com
   </a>
 
-  <a class="email-link" onclick="copyEmail('damien.campagnaud@ac-versailles.fr')">
+  <a class="email-link" onclick="copyEmail('damien.campagnaud@ac-bordeaux.fr')">
     damien.campagnaud@ac-bordeaux.fr
   </a>
 

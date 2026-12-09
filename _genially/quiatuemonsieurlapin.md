@@ -14,6 +14,6 @@ Une enquête pseudo-policière sur le meurtre d'un lapin en peluche qui permet �
 
 **Durée :** 1h
 
-**Pré-requis :** notion de caractère, phénotype, chromosome
+**Prérequis :** notion de caractère, phénotype, chromosome
 
 ---

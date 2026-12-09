@@ -16,6 +16,6 @@ Ce Genially est destiné aux élèves de CM1-CM2. Lors de la Journée des Scienc
 
 **Durée :** 2-3h
 
-**Pré-requis :** Aucun.
+**Prérequis :** Aucun.
 
 ---

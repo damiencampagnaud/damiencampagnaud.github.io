@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le voyage des continents</title>
+<meta name="claude:search" content="Activité interactive de SVT en français : un voyage de 500 millions d'années sur des cartes anciennes. On avance d'une période à l'autre, on ouvre les gisements pour découvrir 54 espèces fossiles, on résout des énigmes et on fait de petits quiz. Ressemble à un Genially ou à un jeu d'évasion sur la dérive des continents.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="accueil">
+  <div class="hero" aria-hidden="true"><img id="heroA" src="cartes/220.webp" alt=""><img id="heroB" src="cartes/220.webp" alt=""></div>
+  <div class="intro">
+    <h1>Le voyage des continents</h1>
+    <p>Remonte 500 millions d'années, suis les continents et rencontre les espèces qui peuplaient chaque époque.</p>
+    <div class="actions">
+      <button class="btn fort" id="demarrer">Démarrer</button>
+      <button class="btn clair" data-texte="explications">Explications</button>
+      <button class="btn clair" data-texte="aide">Aide</button>
+      <button class="btn clair" data-texte="sources">Sources</button>
+    </div>
+    <button class="lien" id="effacer" hidden>Tout recommencer à zéro</button>
+  </div>
+</main>
+
+<main id="jeu" hidden>
+  <header class="bandeau">
+    <div><p id="ere"></p><h1 id="periode"></h1></div>
+    <p id="date" aria-live="polite"></p>
+    <nav>
+      <button class="btn mini" id="carnet">Carnet <span id="compte"></span></button>
+      <button class="btn mini" data-texte="aide">Aide</button>
+      <button class="btn mini" id="retour">Accueil</button>
+    </nav>
+  </header>
+
+  <section id="frise" aria-label="Frise chronologique à l'échelle"></section>
+
+  <section id="scene">
+    <div class="coin hg"><p id="monde"></p><button class="btn blanc" id="quiz">Petit quiz</button></div>
+    <div class="coin hd">
+      <button class="btn blanc" id="present" aria-pressed="false">Et aujourd'hui ?</button>
+      <button class="btn blanc" id="contours" aria-pressed="false">Contours actuels</button>
+    </div>
+    <div id="carte">
+      <div class="globe"><img id="c1" alt=""><img id="c2" alt=""></div>
+      <canvas id="trait" width="1200" height="600"></canvas>
+      <svg id="fils" viewBox="0 0 1200 600" aria-hidden="true"></svg>
+      <div id="points"></div>
+      <p id="note" role="status"></p>
+    </div>
+    <div class="coin bg"><button class="nav" id="recule"></button></div>
+    <div class="coin bd"><button class="nav avant" id="avance"></button></div>
+  </section>
+  <section id="liste" aria-label="Gisements de cette période"></section>
+</main>
+
+<dialog id="dlg"><button id="fermer" aria-label="Fermer">×</button><div id="corps"></div></dialog>
+
+<script src="contenu.js"></script>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

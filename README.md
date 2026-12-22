@@ -25,3 +25,14 @@ Créations Genially et ressources en SVT — site Jekyll (thème Cayman) publié
 | `assets/css/main.css` | Tout le CSS du site |
 | `assets/js/main.js` | Dépliage des cartes, recherche, copie des e-mails |
 | `search-*.json` | Index de recherche générés par Jekyll |
+
+## Le voyage des continents (activité interactive)
+
+Dossier `voyage-des-continents/`, page autonome sans dépendance, servie telle quelle par Jekyll
+à l'adresse `/voyage-des-continents/`.
+
+- **Modifier les textes, les quiz ou les énigmes** : `contenu.js` uniquement.
+- **Mode enseignant** (toutes les étapes ouvertes, énigmes facultatives) : ajouter `#prof` à la fin de l'adresse.
+- **Ajouter une image manquante** : déposer `especes/<nom>-f.webp` (fossile) ou `-r.webp` (reconstitution),
+  puis remplacer `sansF: true` / `sansR: true` par le crédit `cf: "…"` / `cr: "…"` dans `contenu.js`.
+- `geo.js` est généré (positions des gisements et contours, modèle de plaques PALEOMAP).

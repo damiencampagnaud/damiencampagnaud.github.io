@@ -1,12 +1,12 @@
 {%- comment -%}
-  Boutons d'un Genially (genially_url + pdf_files) ou d'une publication (links).
+  Boutons d'un Genially (genially_url + pdf_files, texte du bouton modifiable avec « bouton ») ou d'une publication (links).
   Paramètre : include.item
 {%- endcomment -%}
 {%- assign item = include.item -%}
 {%- if item.genially_url or item.pdf_files or item.links -%}
 <div class="button-wrapper">
   {%- if item.genially_url %}
-  <a href="{{ item.genially_url }}" target="_blank" rel="noopener" class="card-btn">🎮 Ouvrir le Genially</a>
+  <a href="{{ item.genially_url }}" target="_blank" rel="noopener" class="card-btn">{{ item.bouton | default: "🎮 Ouvrir le Genially" }}</a>
   {%- endif %}
   {%- for pdf in item.pdf_files %}
   <a href="{{ pdf.url | relative_url }}" target="_blank" rel="noopener" class="card-btn secondary">📄 {{ pdf.name }}</a>

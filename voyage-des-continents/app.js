@@ -5,6 +5,7 @@ const $ = id => document.getElementById(id);
 const CLE = "voyage-continents-1", DEBUT = 541, calme = matchMedia("(prefers-reduced-motion:reduce)");
 const per = id => PERIODES.find(p => p.id === id);
 const etapeDe = g => ETAPES.find(e => e.gisements.includes(g));
+const LIEU = {}; for (const g in GISEMENTS) GISEMENTS[g].especes.forEach(x => { LIEU[x] = g; });   // espèce -> gisement
 const fichier = age => "cartes/" + String(age).replace(".", "_") + ".webp";
 const dodo = ms => new Promise(r => setTimeout(r, ms));
 const melange = t => { const a = t.map((x, i) => i); do for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } while (a.length > 2 && a.every((x, i) => x === i)); return a; };
@@ -43,7 +44,7 @@ document.querySelectorAll("[data-texte]").forEach(b => b.onclick = () => {
   const k = b.dataset.texte; let h = `<h2>${TITRES[k]}</h2>` + TEXTES[k];
   if (k === "sources") h += "<h3>Images des espèces (Wikimedia Commons)</h3><ul>" + Object.entries(ESPECES).map(([, e]) =>
     `<li><strong>${e.nom}</strong> : ${[e.sansF ? "" : "fossile, " + e.cf, e.sansR ? "" : "reconstitution, " + e.cr].filter(Boolean).join(" ; ")}</li>`).join("") +
-    "</ul><h3>Illustrations des milieux (Wikimedia Commons)</h3><ul>" + ETAPES.filter(e => e.credit).map(e => `<li><strong>${e.nom}</strong> : ${e.credit}</li>`).join("") + "</ul>";
+    "</ul><h3>Illustrations des milieux (Wikimedia Commons)</h3><ul>" + ETAPES.filter(e => e.ecosysteme && e.ecosysteme.credit).map(e => `<li><strong>${e.nom}</strong> : ${e.ecosysteme.credit}</li>`).join("") + "</ul>";
   fenetre(h, true);
 });
 function accueil() {
@@ -51,29 +52,28 @@ function accueil() {
   const commence = etat.max > 0 || etat.vus.length > 0;
   $("demarrer").textContent = commence ? "Reprendre le voyage" : "Démarrer";
   $("effacer").hidden = !commence;
+  if (!calme.matches) $("hero").play().catch(() => {});
 }
-$("demarrer").onclick = () => { $("accueil").hidden = true; $("jeu").hidden = false; ETAPES[etat.i] || (etat.i = 0); arrive(etat.i); CARTES.forEach(a => { new Image().src = fichier(a); }); };
+$("demarrer").onclick = () => { $("accueil").hidden = true; $("jeu").hidden = false; ETAPES[etat.i] || (etat.i = 0); arrive(etat.i); $("hero").pause(); $("filmR").preload = "auto"; ETAPES.forEach(e => { new Image().src = fichier(e.carte); }); };
 $("effacer").onclick = () => {
   fenetre(`<h2>Tout effacer ?</h2><p>Le carnet, les lettres et la progression seront perdus sur cet ordinateur.</p><div class="pied"><button class="btn" id="oui">Effacer et recommencer</button><button class="btn blanc" id="non">Garder</button></div>`, true);
   $("non").onclick = () => dlg.close();
   $("oui").onclick = () => { etat = neuf(); garde(); dlg.close(); accueil(); };
 };
 $("retour").onclick = accueil;
-{ const H = [220, 150, 105, 65, 20, 0, 500, 370, 300]; let n = 0, dessus = false;
-  $("heroB").style.opacity = 0;
-  setInterval(() => { if ($("accueil").hidden || calme.matches || document.hidden) return;
-    n = (n + 1) % H.length; dessus = !dessus; const im = new Image();
-    im.onload = () => { $(dessus ? "heroB" : "heroA").src = im.src; $("heroB").style.opacity = dessus ? 1 : 0; }; im.src = fichier(H[n]);
-  }, 4200); }
+$("hero").defaultPlaybackRate = $("hero").playbackRate = .6;
+if (!calme.matches) $("hero").play().catch(() => {});
 
 /* ---------- Frise à l'échelle ---------- */
 const pct = a => (DEBUT - a) / DEBUT * 100;
-{ let h = `<div class="terre" title="Toute l'histoire de la Terre : 4,6 milliards d'années"><span>Précambrien : 4 milliards d'années, des êtres vivants surtout microscopiques</span><span></span></div>
+const TERRE = 4600;
+{ let h = `<div class="terre" title="Toute l'histoire de la Terre : 4,6 milliards d'années"><span class="pc">Précambrien</span><span class="h24" id="h24"></span><i id="ici"></i></div>
   <svg class="zoom" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M88.275 0H100V10H0Z" fill="#D9822B" opacity=".3"/></svg><div class="eres">`;
   h += ERES.map(e => `<span style="left:${pct(e.de)}%;width:${pct(e.a) - pct(e.de)}%">${e.nom}</span>`).join("") + `<span class="q">Quaternaire</span></div><div class="bandes">`;
   h += PERIODES.map(p => { const l = pct(p.a) - pct(p.de); return `<button data-p="${p.id}" title="${p.nom}, −${String(p.de).replace(".", ",")} à ${p.a ? "−" + String(p.a).replace(".", ",") + " Ma" : "aujourd'hui"}" aria-label="${p.nom}" style="left:${pct(p.de)}%;width:${l}%;background:${p.couleur}${p.clair ? ";color:#fff" : ""}">${l < 2 ? "" : l < 4 ? "Néog." : p.nom}</button>`; }).join("");
+  h += CRISES.map(c => `<b class="crise" style="left:${pct(c.date)}%" title="${c.nom}"></b>`).join("");
   h += `<div id="curseur"></div></div><div class="reperes">` + [500, 450, 400, 350, 300, 250, 200, 150, 100, 50].map(a => `<i class="${a === 450 ? "g " : ""}${a % 100 ? "imp" : ""}" style="left:${pct(a)}%">−${a}${a === 500 ? "<small> Ma</small>" : ""}</i>`).join("");
-  h += CRISES.map(a => `<b style="left:${pct(a)}%" title="Grande extinction, il y a environ ${Math.round(a)} Ma">✕</b>`).join("") + `<span class="leg">✕ extinction</span></div>`;
+  h += `<span class="leg"><b></b> extinction</span></div>`;
   $("frise").innerHTML = h; }
 document.querySelectorAll(".bandes button").forEach(b => b.onclick = () => {
   const i = ETAPES.findIndex((e, k) => e.periode === b.dataset.p && ouvert(k));
@@ -81,7 +81,7 @@ document.querySelectorAll(".bandes button").forEach(b => b.onclick = () => {
 });
 
 /* ---------- Carte ---------- */
-let enRoute = false, auPresent = false, traits = false, jeton = 0;
+let enRoute = false, auPresent = false, traits = false;
 const ctx = $("trait").getContext("2d");
 function dessine(c, age) {                          // contours actuels à un âge donné
   c.clearRect(0, 0, 1200, 600);
@@ -97,34 +97,67 @@ function dessine(c, age) {                          // contours actuels à un â
   c.lineJoin = "round"; c.strokeStyle = "#0008"; c.lineWidth = 4; c.stroke(); c.strokeStyle = "#FFF3C9"; c.lineWidth = 1.7; c.stroke();
 }
 const majTraits = () => { const a = auPresent ? 0 : ETAPES[etat.i].carte; traits && a <= 300 ? dessine(ctx, a) : ctx.clearRect(0, 0, 1200, 600); };
-const curseur = a => { $("curseur").style.left = pct(Math.min(a, 540)) + "%"; };
+/* Toute l'histoire de la Terre ramenée à une journée de 24 heures */
+const heure = a => { if (a === 0) return "minuit pile"; const s = Math.floor(86400 * (1 - a / TERRE)), d = n => String(n).padStart(2, "0");
+  return `${s / 3600 | 0} h ${d((s % 3600) / 60 | 0)}` + (a < 5 ? ` min ${d(s % 60)} s` : ""); };
+function curseur(a) {
+  $("curseur").style.left = pct(Math.min(a, 540)) + "%"; $("ici").style.left = (TERRE - a) / TERRE * 100 + "%";
+  const t = `Si l'histoire de la Terre durait 24\u00a0h, il serait <b>${heure(a).replace(/ /g, "\u00a0")}</b>`;
+  if ($("h24").dataset.t !== t) { $("h24").dataset.t = t; $("h24").innerHTML = t; }
+}
+
 const charge = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
 
-async function defile(ages, avecDate) {             // enchaîne les cartes avec un vrai mouvement des contours
-  const A = $("c1"), B = $("c2"), moi = ++jeton;
-  $("carte").classList.add("voyage");
-  for (let n = 1; n < ages.length; n++) {
-    const de = ages[n - 1], a = ages[n]; await charge(fichier(a)); if (moi !== jeton) return false;
-    B.style.opacity = 0; B.src = fichier(a);
-    const duree = calme.matches ? 0 : Math.min(900, 3600 / (ages.length - 1)), t0 = performance.now();
-    if (duree) await new Promise(fin => { const pas = t => {
-      if (moi !== jeton) return fin();
-      const u = Math.min(1, Math.max(0, (t - t0) / duree)), v = de + (a - de) * u;
-      B.style.opacity = u * u * (3 - 2 * u);
-      Math.max(de, a) <= 300 ? dessine(ctx, v) : ctx.clearRect(0, 0, 1200, 600);
-      if (avecDate) { $("date").textContent = dateTxt(v < 1 ? a : v); curseur(v); }
-      u < 1 ? requestAnimationFrame(pas) : fin(); }; requestAnimationFrame(pas); });
-    if (moi !== jeton) return false;
-    A.src = fichier(a); B.style.opacity = 0;
-  }
-  $("carte").classList.remove("voyage"); return true;
+/* ---------- Films : le voyage complet, dans les deux sens ----------
+   Chaque film passe par toutes les étapes ; on n'en joue que le morceau utile.
+   Si la vidéo n'est pas prête ou refusée, on revient à un simple fondu. */
+const TRAJET = [], DEPART = [0];
+for (let i = 1; i < ETAPES.length; i++) {
+  const m = CARTES.slice(CARTES.indexOf(ETAPES[i - 1].carte), CARTES.indexOf(ETAPES[i].carte) + 1);
+  TRAJET.push({ ages: m, d: ETAPES[i].carte === 0 ? 1.2 : [0, 2.2, 2.8, 3.4][m.length - 1] }); DEPART.push(DEPART[i - 1] + TRAJET[i - 1].d);
 }
-function chemin(de, a) { const i = CARTES.indexOf(de), j = CARTES.indexOf(a); return i <= j ? CARTES.slice(i, j + 1) : CARTES.slice(j, i + 1).reverse(); }
+const DUREE = DEPART[ETAPES.length - 1];
+function ageDuFilm(t) {
+  let k = 0; while (k < TRAJET.length - 1 && t >= DEPART[k + 1]) k++;
+  const { ages, d } = TRAJET[k], p = Math.min(1, Math.max(0, (t - DEPART[k]) / d)), n = ages.length - 1, h = (.45 * p + .55 * p * p * (3 - 2 * p)) * n, m = Math.min(n - 1, h | 0);
+  return ages[m] + (ages[m + 1] - ages[m]) * (h - m);
+}
+function suit(v) {
+  $("date").textContent = dateTxt(v); curseur(v);
+  const p = PERIODES.find(p => v > p.a) || PERIODES[PERIODES.length - 1];                    // la période affichée suit la date
+  if (!auPresent && !$("carte").classList.contains("suivi") && $("periode").textContent !== p.nom) {
+    $("periode").textContent = p.nom; $("ere").textContent = p.ere; teinte({ periode: p.id });
+    document.querySelectorAll(".bandes button").forEach(b => b.classList.toggle("ici", b.dataset.p === p.id)); }
+  traits && v <= 300 ? dessine(ctx, v) : ctx.clearRect(0, 0, 1200, 600);
+}
+const cale = (v, t) => new Promise(r => {            // place le film au bon instant
+  if (v.error || v.networkState === 3) return r(false);
+  const ok = () => { v.removeEventListener("seeked", ok); r(true); };
+  const va = () => { if (Math.abs(v.currentTime - t) < .01 && v.readyState >= 2) return r(true); v.addEventListener("seeked", ok); v.currentTime = t; };
+  if (v.readyState >= 1) va(); else { v.addEventListener("loadedmetadata", va, { once: true }); v.preload = "auto"; v.load(); }
+});
+async function deplace(i, j, max, pendant) {         // de l'étape i à l'étape j, en max secondes au plus
+  const avant = j > i, v = $(avant ? "filmA" : "filmR"), t0 = avant ? DEPART[i] : DUREE - DEPART[i], t1 = avant ? DEPART[j] : DUREE - DEPART[j];
+  const but = fichier(ETAPES[j].carte), pret = charge(but), vite = Math.min(16, Math.max(1, (t1 - t0) / max));
+  let joue = !calme.matches && i !== j && await Promise.race([cale(v, t0), dodo(3000).then(() => false)]);
+  if (joue) { v.playbackRate = vite; joue = await v.play().then(() => true, () => false); }
+  $("carte").classList.add("voyage"); pendant && pendant(joue ? (t1 - t0) / vite : calme.matches ? 0 : .9);
+  if (joue) { v.classList.add("on");
+    await new Promise(fin => { let vu = -1, quand = 0; const pas = h => { const t = v.currentTime;
+      if (t !== vu) { vu = t; quand = h; }
+      if (t >= t1 - .03 || v.ended || h - quand > 3000) return fin();
+      suit(ageDuFilm(avant ? t : DUREE - t)); requestAnimationFrame(pas); }; requestAnimationFrame(pas); });
+    v.pause(); await pret; $("c1").src = but; await $("c1").decode().catch(() => {}); v.classList.remove("on");
+  } else { await pret; const B = $("c2"); B.src = but; await B.decode().catch(() => {});
+    if (!calme.matches) { B.style.transition = "opacity .8s"; B.style.opacity = 1; await dodo(850); }
+    $("c1").src = but; await $("c1").decode().catch(() => {}); B.style.transition = ""; B.style.opacity = 0; }
+  $("carte").classList.remove("voyage");
+}
 
 async function voyage(i) {
   if (enRoute) return; enRoute = true; dlg.open && dlg.close();
-  const de = auPresent ? 0 : ETAPES[etat.i].carte; auPresent = false; $("note").textContent = ""; bloque(true);
-  await defile(chemin(de, ETAPES[i].carte), true);
+  const de = auPresent ? ETAPES.length - 1 : etat.i; auPresent = false; $("note").textContent = ""; bloque(true);
+  await deplace(de, i, 6);
   enRoute = false; arrive(i);
 }
 const bloque = b => ["recule", "avance", "present", "contours", "quiz"].forEach(x => { $(x).disabled = b; });
@@ -155,34 +188,44 @@ function majInfos() {
   const e = ETAPES[etat.i], n = Object.keys(ESPECES).length;
   $("compte").textContent = `${etat.vus.length}/${n}`;
   $("quiz").textContent = etat.quiz.includes(e.id) ? "Petit quiz ✓" : "Petit quiz";
-  document.querySelectorAll(".site").forEach(b => b.classList.toggle("vu", etat.sites.includes(b.dataset.g)));
+  document.querySelectorAll(".site").forEach(b => b.classList.toggle("vu", etat.vus.includes(b.dataset.x) || etat.sites.includes(b.dataset.x)));
 }
-function place(g) { const s = GEO.sites[g], q = auPresent ? s.a : s.p, b = GISEMENTS[g].bulle, x = b[0] + q[0] - s.p[0], y = b[1] + q[1] - s.p[1];
-  return { q, b: [Math.min(1150, Math.max(50, x)), Math.min(560, Math.max(45, y))] }; }
-function fils() { const e = ETAPES[etat.i];
-  $("fils").innerHTML = e.gisements.map(g => { const { q, b } = place(g); return `<line x1="${b[0]}" y1="${b[1]}" x2="${q[0]}" y2="${q[1]}"/><circle cx="${q[0]}" cy="${q[1]}" r="8"/>`; }).join(""); }
+/* Une vignette par espèce, plus une vignette verte « Écosystème » (identifiant @étape) */
+const lieuDe = (e, x) => x[0] === "@" ? e.ecosysteme.lieu : LIEU[x];
+const vignettes = e => [...e.gisements.flatMap(g => GISEMENTS[g].especes), "@" + e.id];
+function place(x) {
+  const e = ETAPES[etat.i], g = lieuDe(e, x), B = GEO.bulles[x], b = auPresent ? B.slice(2) : B.slice(0, 2);
+  if (!g) return { b };
+  const s = GEO.sites[g], q = auPresent ? s.a : s.p, d = Math.hypot(b[0] - q[0], b[1] - q[1]) || 1;
+  const r = vignettes(e).filter(y => lieuDe(e, y) === g).length > 1 ? 15 : 0;      // plusieurs fossiles au même endroit : points voisins
+  return { b, q: [q[0] + (b[0] - q[0]) / d * r, q[1] + (b[1] - q[1]) / d * r] };
+}
+function fils() { const P = vignettes(ETAPES[etat.i]).map(x => [x, place(x)]).filter(([, p]) => p.q);
+  $("fils").innerHTML = P.map(([, { q, b }]) => `<line x1="${b[0]}" y1="${b[1]}" x2="${q[0]}" y2="${q[1]}"/>`).join("") + P.map(([x, { q }]) => `<circle cx="${q[0]}" cy="${q[1]}" r="8"${x[0] === "@" ? ' class="eco"' : ""}/>`).join(""); }
 function marqueurs() {
   const e = ETAPES[etat.i], z = $("points");
   if (e.final) {
-    $("fils").innerHTML = "";
-    z.innerHTML = Object.keys(GISEMENTS).map(g => { const s = GEO.sites[g].a, p = per(etapeDe(g).periode), t = `${GISEMENTS[g].nom}, ${GISEMENTS[g].pays} (${p.nom})`; return `<button class="point" data-g="${g}" title="${t}" aria-label="${t}" style="left:${s[0] / 12}%;top:${s[1] / 6}%;background:${p.couleur}"></button>`; }).join("");
-    $("liste").innerHTML = "";
+    $("fils").innerHTML = ""; $("liste").innerHTML = "";
+    z.innerHTML = Object.keys(GEO.fin).map(x => { const s = GEO.fin[x], g = LIEU[x], p = per(etapeDe(g).periode), t = `${ESPECES[x].nom}, ${GISEMENTS[g].pays} (${p.nom})`; return `<button class="point" data-x="${x}" title="${t}" aria-label="${t}" style="left:${s[0] / 12}%;top:${s[1] / 6}%;background:${p.couleur}"></button>`; }).join("");
   } else {
-    z.innerHTML = e.gisements.map(g => { const { b } = place(g); return `<button class="site" data-g="${g}" style="left:${b[0] / 12}%;top:${b[1] / 6}%"><img src="${vignette(GISEMENTS[g].especes[0])}" alt=""><span>${GISEMENTS[g].nom}</span></button>`; }).join("");
-    $("liste").innerHTML = e.gisements.map(g => `<button class="btn blanc" data-g="${g}">${GISEMENTS[g].nom}</button>`).join("");
+    const V = vignettes(e), nom = x => x[0] === "@" ? "Écosystème" : ESPECES[x].nom;
+    z.innerHTML = V.map(x => { const { b } = place(x), eco = x[0] === "@", im = eco ? e.ecosysteme.image : vignette(x);
+      return `<button class="site${eco ? " eco" : ""}" data-x="${x}" style="left:${b[0] / 12}%;top:${b[1] / 6}%">${im ? `<img src="${im}" alt="">` : `<i aria-hidden="true"></i>`}<span>${nom(x)}</span></button>`; }).join("");
+    $("liste").innerHTML = V.map(x => `<button class="btn blanc" data-x="${x}">${nom(x)}</button>`).join("");
     fils();
   }
-  document.querySelectorAll("#points [data-g],#liste [data-g]").forEach(b => b.onclick = () => site(b.dataset.g));
+  document.querySelectorAll("#points [data-x],#liste [data-x]").forEach(b => b.onclick = () => b.dataset.x[0] === "@" ? ecosysteme(e) : espece(b.dataset.x));
 }
 $("contours").onclick = () => { traits = !traits; $("contours").setAttribute("aria-pressed", traits); majTraits(); };
 $("present").onclick = async () => {
   if (enRoute) return; enRoute = true; bloque(true);
   const e = ETAPES[etat.i], vers = !auPresent;
   $("fils").style.opacity = 0; $("note").textContent = "";
-  const fini = defile(vers ? [e.carte, 0] : [0, e.carte], false);
-  $("carte").classList.remove("voyage"); auPresent = vers;
-  document.querySelectorAll(".site").forEach(b => { const q = place(b.dataset.g).b; b.style.left = q[0] / 12 + "%"; b.style.top = q[1] / 6 + "%"; });
-  await fini; await dodo(calme.matches ? 0 : 150);
+  const fin = ETAPES.length - 1; auPresent = vers;
+  await deplace(vers ? etat.i : fin, vers ? fin : etat.i, 4.5, d => {
+    $("points").style.setProperty("--d", d + "s"); $("carte").classList.add("suivi");     // les vignettes suivent les continents
+    document.querySelectorAll(".site").forEach(b => { const q = place(b.dataset.x).b; b.style.left = q[0] / 12 + "%"; b.style.top = q[1] / 6 + "%"; }); });
+  await dodo(calme.matches ? 0 : 150); $("carte").classList.remove("suivi");
   enRoute = false; bloque(false); $("contours").disabled = !vers && e.carte > 300;
   fils(); $("fils").style.opacity = ""; majTraits();
   $("present").setAttribute("aria-pressed", vers); $("present").textContent = vers ? "Retour à " + dateTxt(e.carte) : "Et aujourd'hui ?";
@@ -192,7 +235,7 @@ $("present").onclick = async () => {
 $("recule").onclick = () => voyage(etat.i - 1);
 $("avance").onclick = () => { const e = ETAPES[etat.i]; if (e.final) return final(); prof() || etat.enigmes.includes(e.id) ? voyage(etat.i + 1) : enigme(e); };
 
-/* ---------- Fiche d'un gisement ---------- */
+/* ---------- Fiches : espèce et écosystème ---------- */
 function echelle(e) {
   if (e.max == null) return `<p>${e.taille[0].toUpperCase() + e.taille.slice(1)}</p>`;
   const W = 200, H = 200, sol = 170, c = getComputedStyle(document.documentElement).getPropertyValue("--p");
@@ -204,19 +247,22 @@ function echelle(e) {
   const x = 12 + lh + 10, ep = vert ? Math.min(60, l * .6) : Math.min(34, Math.max(8, l * .22));
   return `<svg viewBox="0 0 200 200" role="img" aria-label="${e.taille}, comparé à un humain de 1,75 m"><path d="M4 ${sol}h192" stroke="#9C9484" stroke-width="2"/><g fill="#5F6B73"><circle cx="${12 + lh / 2}" cy="${sol - h * .91}" r="${h * .09}"/><rect x="12" y="${sol - h * .8}" width="${lh}" height="${h * .8}" rx="${lh * .3}"/></g><rect x="${x}" y="${vert ? sol - l : sol - ep}" width="${vert ? ep : l}" height="${vert ? l : ep}" rx="${Math.min(8, ep / 3)}" fill="${c}" stroke="#1B2620" stroke-width="1.5"/><text x="100" y="190" text-anchor="middle" font-size="14">gris : humain de 1,75 m</text></svg>`;
 }
-function site(g, esp) {
-  const G = GISEMENTS[g], s = GEO.sites[g], e = etapeDe(g), p = per(e.periode), r = document.documentElement.style;
-  r.setProperty("--p", p.couleur); r.setProperty("--pt", p.clair ? "#fff" : "#1B2620");
-  ajoute("sites", g);
-  fenetre(`<h2>${G.nom}</h2><div class="lieu${e.milieu ? "" : " seul"}"><div><p>${G.milieu}</p><div class="ou"><p>Aujourd'hui<b>${G.pays}</b>${latTxt(Math.round(s.lat))}</p><p>Sur la carte, ${dateTxt(e.carte)}<b>${latTxt(s.latp)}</b></p></div></div>
-    ${e.milieu ? `<figure><img src="milieux/${e.milieu}.webp" alt="Illustration d'un paysage de la période"><figcaption>${e.credit}</figcaption></figure>` : ""}</div>
-    <div class="onglets" role="tablist">${G.especes.map(x => `<button role="tab" data-e="${x}"><img src="${vignette(x)}" alt="">${ESPECES[x].nom}</button>`).join("")}</div><div class="fiche" id="fiche" role="tabpanel"></div>`);
-  const montre = x => { const E = ESPECES[x]; ajoute("vus", x);
-    corps.querySelectorAll("[data-e]").forEach(b => b.setAttribute("aria-selected", b.dataset.e === x));
-    const im = (k, nom, cr, abs) => `<figure><div class="cadre">${abs ? `<p>${k === "f" ? "Photo du fossile" : "Dessin de l'animal"} bientôt disponible</p>` : `<img src="especes/${x}-${k}.webp" alt="${nom}, ${E.nom}">`}</div><figcaption><strong>${nom}</strong>${abs ? "" : "<br>" + cr}</figcaption></figure>`;
-    $("fiche").innerHTML = `<header><h3>${E.nom}</h3><em>${E.sci}</em><span class="age">${E.age}</span></header><div class="trio">${im("f", "Fossile", E.cf, E.sansF)}${im("r", "Reconstitution", E.cr, E.sansR)}<figure><div class="cadre">${echelle(E)}</div><figcaption><strong>${E.max == null ? "Taille" : E.taille}</strong></figcaption></figure></div><p class="txt">${E.txt}</p>`; };
-  corps.querySelectorAll("[data-e]").forEach(b => b.onclick = () => montre(b.dataset.e));
-  montre(esp || G.especes[0]);
+const teinte = e => { const p = per(e.periode), r = document.documentElement.style; r.setProperty("--p", p.couleur); r.setProperty("--pt", p.clair ? "#fff" : "#1B2620"); };
+function espece(x) {
+  const E = ESPECES[x], g = LIEU[x], G = GISEMENTS[g], s = GEO.sites[g], e = etapeDe(g); teinte(e); ajoute("vus", x);
+  const im = (k, nom, cr, abs) => `<figure><div class="cadre">${abs ? `<p>${k === "f" ? "Photo du fossile" : "Dessin de l'animal"} bientôt disponible</p>` : `<img src="especes/${x}-${k}.webp" alt="${nom}, ${E.nom}">`}</div><figcaption><strong>${nom}</strong>${abs ? "" : "<br>" + cr}</figcaption></figure>`;
+  fenetre(`<div class="fiche"><header><h2>${E.nom}</h2><em>${E.sci}</em><span class="age">${E.age}</span></header><div class="trio">${im("f", "Fossile", E.cf, E.sansF)}${im("r", "Reconstitution", E.cr, E.sansR)}<figure><div class="cadre">${echelle(E)}</div><figcaption><strong>${E.max == null ? "Taille" : E.taille}</strong></figcaption></figure></div><p class="txt">${E.txt}</p></div>
+    <div class="lieu"><div><h3>Son milieu de vie</h3><p>${G.milieu}</p></div><div><h3>Où l'a-t-on trouvé ?</h3><p>${G.nom}</p><div class="ou"><p>Aujourd'hui<b>${G.pays}</b>${latTxt(Math.round(s.lat))}</p><p>Sur la carte, ${dateTxt(e.carte)}<b>${latTxt(s.latp)}</b></p></div></div></div>
+    <div class="pied"><button class="btn blanc" id="versEco">Voir l'écosystème de l'époque</button></div>`);
+  $("versEco").onclick = () => ecosysteme(e, x);
+}
+function ecosysteme(e, retour) {
+  const C = e.ecosysteme; teinte(e); ajoute("sites", "@" + e.id);
+  fenetre(`<h2>${e.nom}${e.precision ? ", " + e.precision : ""} : le monde ${dateTxt(e.carte).replace("−", "il y a ")}</h2>
+    <figure class="paysage">${C.image ? `<img src="${C.image}" alt="Paysage reconstitué : ${e.nom}">` : `<p>Image de cet écosystème bientôt disponible</p>`}<figcaption>${C.credit}</figcaption></figure>
+    <div class="contexte"><div><h3>Climat</h3><p>${C.climat}</p></div><div><h3>Dans l'eau</h3><p>${C.mer}</p></div><div><h3>Sur terre</h3><p>${C.terre}</p></div></div>
+    ${retour ? `<div class="pied"><button class="btn blanc" id="rev">Revenir à ${ESPECES[retour].nom}</button></div>` : ""}`);
+  if (retour) $("rev").onclick = () => espece(retour);
 }
 dlg.addEventListener("close", () => { if (enRoute || $("jeu").hidden) return; const p = per(ETAPES[etat.i].periode), r = document.documentElement.style; r.setProperty("--p", p.couleur); r.setProperty("--pt", p.clair ? "#fff" : "#1B2620"); });
 
@@ -224,9 +270,9 @@ dlg.addEventListener("close", () => { if (enRoute || $("jeu").hidden) return; co
 const lettresHtml = () => `<div class="lettres">${Object.entries(ENIGMES).map(([k, e]) => etat.enigmes.includes(k) ? `<span>${e.lettre}</span>` : `<span class="vide" aria-label="lettre à gagner"></span>`).join("")}</div>`;
 $("carnet").onclick = () => {
   fenetre(`<h2>Mon carnet de voyage</h2><h3>Lettres gagnées</h3>${lettresHtml()}<p>À la fin du voyage, remets-les dans l'ordre pour trouver le mot mystère.</p>` + ETAPES.filter(e => !e.final).map(e => {
-    const l = e.gisements.flatMap(g => GISEMENTS[g].especes.map(x => [g, x]));
-    return `<h3>${e.nom}${e.precision ? ", " + e.precision : ""} : ${l.filter(([, x]) => etat.vus.includes(x)).length} sur ${l.length}</h3><div class="album">${l.map(([g, x]) => etat.vus.includes(x) ? `<button data-g="${g}" data-x="${x}"><img src="${vignette(x)}" alt="">${ESPECES[x].nom}</button>` : `<button disabled>À découvrir</button>`).join("")}</div>`; }).join(""));
-  corps.querySelectorAll("[data-x]").forEach(b => b.onclick = () => site(b.dataset.g, b.dataset.x));
+    const l = e.gisements.flatMap(g => GISEMENTS[g].especes);
+    return `<h3>${e.nom}${e.precision ? ", " + e.precision : ""} : ${l.filter(x => etat.vus.includes(x)).length} sur ${l.length}</h3><div class="album">${l.map(x => etat.vus.includes(x) ? `<button data-x="${x}"><img src="${vignette(x)}" alt="">${ESPECES[x].nom}</button>` : `<button disabled>À découvrir</button>`).join("")}</div>`; }).join(""));
+  corps.querySelectorAll("[data-x]").forEach(b => b.onclick = () => espece(b.dataset.x));
 };
 
 /* ---------- Petit quiz : sans note, essais illimités ---------- */

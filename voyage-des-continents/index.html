@@ -10,7 +10,7 @@
 <body>
 
 <main id="accueil">
-  <div class="hero" aria-hidden="true"><img id="heroA" src="cartes/220.webp" alt=""><img id="heroB" src="cartes/220.webp" alt=""></div>
+  <div class="hero" aria-hidden="true"><video id="hero" poster="cartes/220.webp" muted loop playsinline preload="auto"><source src="films/avance.webm" type="video/webm"><source src="films/avance.mp4" type="video/mp4"></video></div>
   <div class="intro">
     <h1>Le voyage des continents</h1>
     <p>Remonte 500 millions d'années, suis les continents et rencontre les espèces qui peuplaient chaque époque.</p>
@@ -44,7 +44,9 @@
       <button class="btn blanc" id="contours" aria-pressed="false">Contours actuels</button>
     </div>
     <div id="carte">
-      <div class="globe"><img id="c1" alt=""><img id="c2" alt=""></div>
+      <div class="globe"><img id="c1" alt=""><img id="c2" alt="">
+        <video id="filmA" muted playsinline preload="auto" aria-hidden="true"><source src="films/avance.webm" type="video/webm"><source src="films/avance.mp4" type="video/mp4"></video>
+        <video id="filmR" muted playsinline preload="none" aria-hidden="true"><source src="films/recule.webm" type="video/webm"><source src="films/recule.mp4" type="video/mp4"></video></div>
       <canvas id="trait" width="1200" height="600"></canvas>
       <svg id="fils" viewBox="0 0 1200 600" aria-hidden="true"></svg>
       <div id="points"></div>
@@ -53,7 +55,7 @@
     <div class="coin bg"><button class="nav" id="recule"></button></div>
     <div class="coin bd"><button class="nav avant" id="avance"></button></div>
   </section>
-  <section id="liste" aria-label="Gisements de cette période"></section>
+  <section id="liste" aria-label="Espèces de cette période"></section>
 </main>
 
 <dialog id="dlg"><button id="fermer" aria-label="Fermer">×</button><div id="corps"></div></dialog>

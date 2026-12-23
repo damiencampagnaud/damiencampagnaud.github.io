@@ -35,4 +35,8 @@ Dossier `voyage-des-continents/`, page autonome sans dépendance, servie telle q
 - **Mode enseignant** (toutes les étapes ouvertes, énigmes facultatives) : ajouter `#prof` à la fin de l'adresse.
 - **Ajouter une image manquante** : déposer `especes/<nom>-f.webp` (fossile) ou `-r.webp` (reconstitution),
   puis remplacer `sansF: true` / `sansR: true` par le crédit `cf: "…"` / `cr: "…"` dans `contenu.js`.
+- **Remplacer l'image d'un écosystème** : déposer l'image dans `milieux/` (16/9, idéalement 1600 x 900),
+  puis modifier `image` et `credit` dans le bloc `ecosysteme` de l'étape, dans `contenu.js`.
+- **Déplacer une vignette** : `GEO.bulles` à la fin de `geo.js` (position à l'époque, puis aujourd'hui, repère 1200 x 600).
+- `films/` : animation des continents dans les deux sens. Si on change l'âge d'une étape, il faut la recalculer.
 - `geo.js` est généré (positions des gisements et contours, modèle de plaques PALEOMAP).

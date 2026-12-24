@@ -13,10 +13,17 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:4px solid #ffd54a;outline-offset:3px}
 r{color:var(--rouge);font-weight:700}v{color:var(--vert);font-weight:700}.doc b,figcaption b{color:var(--bleu)}
-footer{display:flex;gap:18px;justify-content:center;height:34px;flex:none;align-items:center}
+footer{display:flex;gap:18px;justify-content:center;width:100%;padding:0 14px;height:34px;flex:none;align-items:center}
+/* le logo à gauche et un vide égal à droite : les boutons restent au milieu */
+.pied-gauche,footer::after{content:"";flex:1 1 0}
+#site{display:flex;width:max-content;align-items:center;gap:8px;height:34px;color:#d8cdd6;font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none}
+#site:hover{color:#fff;text-decoration:underline}
+#site:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}
 footer button{background:none;border:0;color:#d8cdd6;text-decoration:underline;font-size:14px;padding:6px}
-@media(max-width:720px){footer{gap:6px}footer button,#btn-liste{font-size:12px;padding:6px 4px;white-space:nowrap}}
-@media(max-width:560px){footer{flex-wrap:wrap;height:auto}}
+@media(max-width:960px){footer{gap:6px;padding:0 8px}footer::after{content:none}footer button,#btn-liste{font-size:12px;padding:6px 4px;white-space:nowrap}
+  #site{gap:6px;font-size:12px;line-height:1.1;white-space:normal}#site span{width:min-content}}
+@media(max-width:640px) and (min-width:561px){#site span{display:none}}
+@media(max-width:560px){footer{flex-wrap:wrap;height:auto}.pied-gauche{flex:0 0 100%}}
 #tourner{display:none;margin:12px;font-size:15px;text-align:center}
 @media(orientation:portrait) and (max-width:700px){#tourner{display:block}}
 

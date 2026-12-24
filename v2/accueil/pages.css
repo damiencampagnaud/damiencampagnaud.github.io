@@ -1,9 +1,20 @@
 /* PAGES INTÉRIEURES : ressources, publications, contact. À charger après accueil.css et da/strates.css. */
-.page-tete{padding:104px var(--marge) var(--e6)}
-/* La frise de l'accueil, réduite à un filet : du Cambrien à aujourd'hui, à l'échelle */
-.filet{display:flex;height:20px}
-.filet i{background-color:var(--c);box-shadow:inset -1px 0 var(--fond)}
-.filet i::before{background:var(--fond);opacity:.42}
+.page-tete{padding:120px var(--marge) var(--e5)}
+/* Le nom et le métier, à côté du logo */
+.barre{min-height:72px}
+.marque{gap:14px}
+.marque .logo{width:46px;height:46px}
+.marque span{display:grid;line-height:1.2}
+.marque small{font-size:var(--t1);font-weight:400;color:var(--doux)}
+/* La ligne : un brin d'ADN qui devient un tracé de séisme, de la vie à la Terre.
+   Sur l'accueil elle se trace une fois, comme un sismographe. Avec .fine (autres pages), elle est plus petite et fixe. */
+.ligne{--h:96px;position:relative;height:var(--h);animation:trace 2s cubic-bezier(.4,0,.3,1) both}
+.ligne.fine{--h:64px;animation:none}
+.ligne::before{content:"";position:absolute;inset:0;background:var(--accent);-webkit-mask:url(images/ligne-adn-seisme.svg) center/auto 100% no-repeat;mask:url(images/ligne-adn-seisme.svg) center/auto 100% no-repeat}
+.ligne::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--encre);box-shadow:0 0 0 3px var(--fond)}
+@keyframes trace{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.mots{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:var(--e2) var(--marge) 0;font-weight:600}
+.mots span:first-child{text-align:right}
 .barre nav [aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--accent)}
 .contenu{padding:var(--e6) var(--marge) var(--e8)}
 .contenu p{max-width:52ch}   /* environ 70 caractères par ligne dans cette police */
@@ -39,7 +50,8 @@ body.court main{flex:1}
   .groupe{grid-template-columns:minmax(0,1fr);gap:var(--e4)}
   .groupe>h2{position:static}}
 @media (max-width:800px){
-  .page-tete{padding-top:136px;padding-bottom:var(--e5)}
+  .page-tete{padding-top:144px}
+  .ligne{--h:72px}.ligne.fine{--h:56px}
   .contenu{padding-top:var(--e5);padding-bottom:var(--e7)}
   .recherche{flex-basis:100%;max-width:none}
   .fiche{grid-template-columns:minmax(0,1fr);gap:var(--e4)}}

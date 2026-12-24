@@ -73,6 +73,7 @@ La version complète est dans `systeme/DESIGN.md`, la version vivante dans `syst
 | Avancer, reculer | `.etape`, `.etape.avant` |
 | Barre du haut | `.barre`, `.marque`, `.logo` |
 | Frise à l'échelle | `.frise` (`--de`, `--l` en %) |
+| Ligne ADN et séisme, sous le titre des pages du site | `.ligne` (accueil, tracée une fois), `.ligne.fine` (autres pages) ; dans `accueil/pages.css` |
 | Fenêtre | `dialog`, `.corps`, `.pied`, `.fermer` |
 | Quiz | `.rep`, `.retour` |
 | Choisir, ranger, associer | `.tuiles`, `.tuile` |

@@ -1,0 +1,17 @@
+/* L'UNIVERS DE CE JEU. Tout le reste vient du système.
+   Couleur du chapitre, lettrage du titre et scène : trois choix, pas plus. */
+:root{--p:#C9472B;--pt:#FFF9F5;--lettrage:var(--titre)}
+body{display:grid;grid-template-rows:auto 1fr}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:var(--e7);width:min(1240px,100%);margin:auto;padding:var(--e5)}
+#texte{display:grid;gap:var(--e4);align-content:center;justify-items:start}
+#texte h1{font-family:var(--lettrage);font-size:var(--t7);line-height:1}
+#texte h2{font-size:var(--t5)}
+#texte>p:not(.retour){max-width:46ch}#texte>.retour{max-width:none}
+.rep,.retour,.progression{width:100%}.rep{margin:0}.retour{margin:0}
+#scene svg{width:100%;background:var(--creux);max-height:calc(100dvh - 140px);border-radius:var(--r3)}
+.roche{fill:color-mix(in oklab,var(--encre) 26%,var(--fond))}
+.couche{fill:none;stroke:color-mix(in oklab,var(--encre) 44%,var(--fond));stroke-width:3}
+.vide{fill:color-mix(in oklab,var(--encre) 62%,var(--fond))}
+.magma{fill:var(--p);transform:translateY(calc(600px - var(--niveau,16)*4.7px));transition:transform .8s var(--courbe)}
+.noms{fill:var(--encre);font:600 17px var(--texte);paint-order:stroke;stroke:var(--fond);stroke-width:5px;stroke-linejoin:round}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--e5);padding:var(--e4)}#scene svg{max-height:44dvh}}

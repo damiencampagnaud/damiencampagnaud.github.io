@@ -1,0 +1,151 @@
+# Site de Damien Campagnaud : guide pour Claude
+
+Site d'un professeur de SVT en collège : une page d'accueil, des activités, et le jeu « Le voyage des continents ». Public : des élèves de 12 à 15 ans sur les ordinateurs de la salle ou un téléphone, et des collègues qui projettent. Tout doit se lire du fond de la classe et s'utiliser sans explication.
+
+Réponds en français, tutoie Damien, explique simplement : il enseigne les sciences, il n'est pas développeur.
+
+## Les dossiers
+
+| Dossier | Contenu |
+|---|---|
+| `accueil/` | Page d'accueil (`strates.html`), Ressources, Publications, Contact |
+| `voyage-des-continents/` | Le jeu : `strates.html`, `app.js` (moteur), `contenu.js` (textes), `extinctions.js`, `geo.js` (positions) |
+| `voyage-des-continents/3d/` | Globe (`globe3d.js`), vitrines (`milieux3d.js`, `vitrines/`), animaux seuls (`especes3d/`), modèles `.glb`, décors |
+| `systeme/` | Le système de design : `systeme.css`, `themes/strates.css`, `DESIGN.md`, `guide/` |
+| `modele/` | Un petit jeu prêt à copier pour créer une nouvelle activité |
+| `outils-3d/` | Fabrication des modèles avec Blender, et son mode d'emploi `PRODUCTION.md` |
+| `outils-test/` | Vérifications dans un vrai navigateur |
+| `../` (la racine du dépôt) | Ton site actuel, en Jekyll. Rien n'y a été changé |
+| `index.html` | Renvoie vers `accueil/strates.html` |
+| `recherche/` | Les sources : dates, roches, gisements, espèces ajoutées |
+| `A-VERIFIER.md` | Tout ce qui a été supposé et que Damien doit contrôler |
+
+Lancer le site : dans `v2/`, `python3 servir.py`, puis http://localhost:8770.
+
+## Règles à ne jamais enfreindre
+
+1. **Les textes du jeu sont dans `contenu.js` et `extinctions.js`.** Ne change jamais leur format. Ne réécris pas un texte de Damien sans qu'il le demande.
+2. **Rien d'inventé en sciences.** Une taille, une date, un régime alimentaire, une plante : soit c'est dans ses fiches, soit c'est sourcé, soit c'est ajouté à `A-VERIFIER.md` et dit à Damien. En cas de doute, ne le fais pas. Une taille peu sûre s'écrit « taille estimée : … » plutôt que rien, avec sa source dans `recherche/`.
+3. **Une vitrine ne montre que les animaux du même gisement.** Un animal d'un autre gisement a la vitrine de son propre gisement, avec des voisins trouvés au même endroit ; s'il n'a aucun voisin sourcé, il reste seul sur un socle (`especes3d/`). Seule exception, voulue par Damien : la vitrine d'une période peut réunir deux gisements proches et de même âge (Burgess et Wheeler au Cambrien) ; son titre les nomme alors tout seul.
+4. **Une échelle est vraie**, ou l'image porte « pas à l'échelle ». Chaque nombre a son unité, une virgule décimale et un vrai signe moins : −2,5 Ma.
+5. **Rien n'est envoyé en ligne sans son accord** : ni commit, ni push, ni publication.
+6. **Fais ce qui est demandé**, de la façon la plus simple, sans dépendance nouvelle. Le site est en HTML, CSS et JavaScript simples, sans étape de construction.
+
+## Système de design
+
+La version complète est dans `systeme/DESIGN.md`, la version vivante dans `systeme/guide/index.html`. L'essentiel :
+
+**Deux étages.** La maison ne change jamais (logo, couleurs, police de lecture, boutons, quiz, fenêtres, frise). L'univers appartient à chaque jeu et tient dans un seul fichier (`da/strates.css` pour Le voyage des continents) : la couleur du chapitre, une police de titre, la scène, un détail propre au jeu.
+
+**Chaque page charge**, dans cet ordre : `systeme/systeme.css`, puis `systeme/themes/strates.css`, puis sa propre feuille.
+
+**Couleurs : toujours par leur rôle, jamais par leur code.**
+
+| Rôle | Variable | Valeur (thème Strates, sombre) |
+|---|---|---|
+| Fond de page | `--fond` | `oklch(.205 .028 218)` |
+| Carte, fenêtre | `--carte` | `oklch(.262 .032 216)` |
+| Champ, réponse | `--champ` | `oklch(.3 .034 215)` |
+| Creux | `--creux` | `oklch(.34 .036 214)` |
+| Texte | `--encre` | `oklch(.955 .01 200)` |
+| Texte secondaire | `--doux` | `oklch(.8 .026 206)` |
+| Filets | `--bord`, `--bord-fort` | l'encre à 11 % et 30 % |
+| Action (un seul bleu clair) | `--accent`, texte `--sur-accent` | `oklch(.82 .095 200)` |
+| Juste / à revoir / alerte | `--ok`, `--essai`, `--alerte` | vert, ambre, rouge, chacun avec son fond `-fond` |
+| Contour au clavier | `--foyer` | `oklch(.9 .14 95)` |
+| Couleur du chapitre | `--p`, texte `--pt`, titre `--pc` | couleur officielle de la période |
+
+- Les périodes géologiques gardent les couleurs de la charte stratigraphique internationale (dans `contenu.js`). Le nom d'une période s'écrit dans sa couleur (`--pc`), éclaircie seulement si le contraste tombe sous 4,5:1.
+- Pas de noir ni de blanc purs, pas de dégradé de teinte, pas d'ombre colorée, pas d'effet de verre.
+
+**Textes.** Lecture : Atkinson (`--texte`, `--titre`). Titres du jeu : Saira Stencil (`--lettrage`), jamais pour du texte courant. Tailles : `--t1` 14 px (légende, jamais plus petit), `--t2` 16, `--t3` 20, `--t4` 26, `--t5` 34, `--t6` et `--t7` pour les titres d'écran. Lignes de 70 caractères au plus. Phrases courtes, minuscules sauf en début de phrase, pas de point final sur un bouton ou un titre, pas de point d'exclamation dans l'interface, aucun emoji.
+
+**Espaces.** Toujours un multiple de 4 : `--e1` 4, `--e2` 8, `--e3` 12, `--e4` 16, `--e5` 24, `--e6` 32, `--e7` 48, `--e8` 72. Arrondis : `--r1` 4, `--r2` 6, `--r3` 8.
+
+**Mouvement.** `--vite` (0,16 s) pour un survol, `--lent` (0,36 s) pour une apparition, avec `--courbe`. Un mouvement montre quelque chose (un continent dérive, un animal réagit). Rien ne tourne en boucle à côté d'un texte. Le réglage « réduire les animations » est respecté.
+
+**Composants** (classes de `systeme.css`) :
+
+| Besoin | Classe |
+|---|---|
+| Bouton principal, un seul par écran | `.btn` |
+| Boutons secondaires | `.btn.blanc`, `.btn.discret`, `.lien` |
+| Avancer, reculer | `.etape`, `.etape.avant` |
+| Barre du haut | `.barre`, `.marque`, `.logo` |
+| Frise à l'échelle | `.frise` (`--de`, `--l` en %) |
+| Fenêtre | `dialog`, `.corps`, `.pied`, `.fermer` |
+| Quiz | `.rep`, `.retour` |
+| Choisir, ranger, associer | `.tuiles`, `.tuile` |
+| Ce que l'élève a gagné | `.lettres`, `.progression`, `.album` |
+| Étiquette, alerte, rien à montrer | `.etiquette`, `.alerte`, `.vide-etat` |
+| Icônes (Lucide) | `<i class="ic ic-nom">`, toujours à côté d'un mot |
+
+**Accessibilité, à vérifier à chaque changement.** Contraste du texte d'au moins 4,5:1 ; tout ce qui se clique fait 44 px au moins et marche au clavier, avec un contour visible ; une couleur n'est jamais la seule information ; pas de défilement horizontal à 390 px de large.
+
+**Si un réglage sert à deux jeux, il monte dans `systeme.css`. S'il ne sert qu'à un, il reste dans son univers.**
+
+## Tâches courantes
+
+- **Changer un texte, un quiz, une énigme du jeu** : `voyage-des-continents/contenu.js`, rien d'autre.
+- **Ajouter une activité au site** : une entrée dans `accueil/strates.html` et dans `accueil/ressources.html` (même structure que les autres), son image en `.webp` dans `accueil/images/`.
+- **Créer un nouveau jeu** : copier `modele/`, écrire les questions dans son `contenu.js`, lui donner son univers dans `univers.css`.
+- **Ajouter ou refaire une vitrine 3D, ou un animal** : suivre `outils-3d/PRODUCTION.md`, `PRODUCTION-2.md` (dont la compression des modèles) et `PRODUCTION-3.md` (vitrines de gisement). Le jeu trouve les fichiers tout seul : `3d/vitrines/<étape>.js` pour la vitrine d'une période, `3d/vitrines/<gisement>.js` pour celle d'un gisement, `3d/especes3d/<animal>.js` pour un animal seul.
+- **Ajouter un voisin de vitrine** (une espèce montrée seulement en 3D, sans fiche ni photo) : son cartel va dans la liste `COMPAGNONS` de `contenu.js`. Les agents écrivent les cartels dans `recherche/fiches/<gisement>.json` ; `python3 recherche/fiches/fusionne.py` les recopie.
+- **Ajouter un fossile au jeu** (avec sa fiche) : une entrée dans `ESPECES`, son nom dans la liste `especes` de son gisement, puis `node recherche/ajoute-fossiles.js`, qui lui donne sa place sur les cartes (`geo.js`). Pour un gisement nouveau, ajouter d'abord sa latitude, sa longitude et sa position ancienne dans ce script (le mode d'emploi est en tête du fichier). Sans photo : `sansF: true, sansR: true`.
+- **« Qui mange qui ? »** : la table `LIENS` de `app.js`, uniquement avec ce que disent ses fiches.
+
+## Outils et skills à utiliser
+
+| Pour | Outil |
+|---|---|
+| Voir le site | le navigateur intégré de Claude, sur http://localhost:8770 |
+| Dessiner une planche anatomique, un fond peint, une texture | le connecteur **Creator** de LottieFiles (`creator_generate_media`, puis `creator_download_file`). Environ 2 crédits par image : demander avant d'en lancer plus de quelques-unes |
+| Sculpter un animal | **Blender**, lancé en ligne de commande avec les scripts de `outils-3d/` |
+| Écrire du code three.js | le connecteur **Context7** pour la documentation à jour (three.js r188, réduit dans `3d/three.min.js`) |
+| Fabriquer plusieurs animaux à la fois | des sous-agents, un par vitrine, avec `outils-3d/PRODUCTION.md` comme consigne |
+| Dessiner ou revoir une interface | le skill **impeccable** |
+| Chasser l'aspect « fait par une IA » | le skill **unslop** (de Damir Sokolovsky, licence CC BY 4.0) |
+| Liste de contrôle accessibilité et ergonomie | le skill **ui-ux-pro-max** |
+| Toucher au logo | le skill **logo-design** |
+| Garder le code court | le skill **ponytail** |
+
+Creator et Frolic font de l'animation en 2D : ils ne produisent pas de modèle 3D. Si un skill n'est pas installé, les règles du système de design ci-dessus suffisent.
+
+## Installer les mêmes outils
+
+Ce guide suffit pour travailler : Claude Code le lit tout seul dès qu'il travaille dans ce dossier. Pour refaire tout ce qui a été fait pendant la refonte, il faut en plus :
+
+| Outil | Pour | Comment l'avoir |
+|---|---|---|
+| Python 3 | lancer le site (`servir.py`) | déjà présent sur un Mac |
+| Node.js (version 24 utilisée) | les vérifications | nodejs.org, puis dans `outils-test/` : `npm install` et `npx playwright install chromium` |
+| Blender (version 5.3 utilisée) | sculpter les modèles 3D | blender.org, gratuit |
+| `npx @gltf-transform/cli` | compresser un modèle | rien à installer, Node.js le télécharge |
+| Connecteur Creator (LottieFiles) | planches anatomiques, fonds peints | facultatif ; un compte LottieFiles, payant en crédits |
+| Connecteur Context7 | documentation de three.js | facultatif |
+| Plugin ponytail | garder le code court | dépôt GitHub `DietrichGebert/ponytail` |
+| Skills impeccable, unslop, ui-ux-pro-max, logo-design | dessiner et relire une interface | facultatifs : ce qu'ils imposent ici est déjà écrit dans « Système de design » |
+
+Sans Blender ni Creator, tout marche sauf la fabrication de nouveaux modèles 3D. Les planches de référence des modèles (`outils-3d/ref/`, 200 Mo) ne sont pas dans le dépôt : elles sont restées sur l'ordinateur où la refonte a été faite.
+
+## Vérifier avant de dire que c'est fini
+
+Dans `outils-test/` (une fois : `npm install`, puis `npx playwright install chromium`), le site étant lancé :
+
+| Commande | Ce qu'elle vérifie |
+|---|---|
+| `node joue.js captures 1366x650 strates` (puis `390x844`) | une partie entière : toutes les espèces, 13 énigmes |
+| `node tous.js cam ord sil dev car per tri jur cr1 cr2 pal neo qua` | les treize vitrines à la taille d'un téléphone |
+| `node vit.js <étape> <animal> ...` | une vitrine : vue d'ensemble, gros plans, rotation |
+| `node site.js <gisement> <animal> ...` | la vitrine d'un gisement, ses cartels et l'aller-retour avec la fiche |
+| `node spe.js <animal>` | un animal seul |
+| `node mouv.js <étape> <animal>` | le geste d'un animal, en 8 images |
+| `node tour.js` | chaque fossile peut être amené devant sur le globe |
+| `node ext.js` | les cinq extinctions |
+| `node contraste.js` | les contrastes du thème |
+
+Regarde toujours les captures (`outils-test/captures/`) : un test qui passe ne dit pas si c'est beau ou juste. Dis ce que tu n'as pas pu vérifier.
+
+## État
+
+Ce dossier `v2/` est une version d'essai, mise en ligne le 24 décembre 2026 à l'adresse `/v2/`. Le site actuel de Damien, à la racine du dépôt, n'a pas été modifié. Chaque page de `v2/` porte `<meta name="robots" content="noindex">` : à retirer le jour où cette version remplace le site. Les liens vers les fiches PDF pointent vers `/assets/pdf/` à la racine : ils marchent en ligne, pas avec `servir.py`. Les quatre pages du site sont des fichiers statiques : pour qu'une nouvelle activité apparaisse toute seule, il faudra en faire les gabarits de son site Jekyll. Les points de science en attente sont dans `A-VERIFIER.md`.

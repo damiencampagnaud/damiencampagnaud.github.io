@@ -1,0 +1,9 @@
+// Les 13 vitrines, taille téléphone : ouverture, repères, clic sur chaque animal, erreurs
+const s=require('fs').readFileSync(__dirname+'/jeu.js','utf8');eval(s.slice(s.indexOf('const {chromium}'),s.indexOf('(async')).replace(/const /g,'var '));
+(async()=>{const ids=process.argv.slice(2);const b=await chromium.launch({executablePath:exe,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});let bad=0;
+for(const id of ids){const p=await b.newPage({viewport:{width:390,height:844}});const E=[];p.on('pageerror',e=>E.push('ERR '+e.message));p.on('console',m=>/Vitrine 3D indisponible/.test(m.text())&&E.push(m.text().slice(0,120)));p.on('response',r=>r.status()>399&&!/favicon/.test(r.url())&&E.push(r.status()+' '+r.url().split('/').slice(-2).join('/')));
+try{await p.goto(`http://localhost:8770/voyage-des-continents/strates.html#vitrine-${id}`);await p.waitForSelector('.repere3d',{state:'attached',timeout:20000});await p.waitForTimeout(1500);const n=await p.$$eval('.bornes [data-v]:not([data-v=""]):not([data-v^="@"])',x=>x.map(e=>e.dataset.v));
+for(const a of n){await p.evaluate(a=>document.querySelector(`.bornes [data-v="${a}"]`).click(),a);await p.waitForTimeout(700)}await p.waitForTimeout(900);await p.screenshot({path:`./captures/t-${id}.png`});
+const o=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,document.querySelector('#cartel h3')?.textContent]);const f=await p.evaluate(()=>new Promise(r=>{let n=0,t=performance.now();const k=()=>{n++;performance.now()-t<1000?requestAnimationFrame(k):r(n)};k()}));
+if(E.length||o[0]||f<40)bad++;console.log(id,n.length,'animaux | débordement',o[0],'|',f,'images/s |',o[1],E.length?'| '+E.join(' ; '):'')}catch(e){bad++;console.log(id,'FAIL',e.message.slice(0,120),E.join(' ; '))}await p.close()}
+console.log(bad?'ECHECS '+bad:'PASS');await b.close()})();

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide du système Damien Campagnaud</title>
+<meta name="description" content="Logo, couleurs, textes, boutons, quiz et frise : les pièces communes à toutes les activités de SVT, et la façon de donner à chaque jeu son propre univers.">
+<link rel="icon" id="fav" href="../logos/strates-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../systeme.css">
+<link rel="stylesheet" id="theme" href="../themes/strates.css">
+<style>
+:where(.barre){background:var(--fond)}
+.barre{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--bord)}
+.looks{display:flex;gap:4px;margin-left:auto}
+.page{max-width:1240px;margin:auto;padding:var(--e7) var(--e5) var(--e8)}
+.tete{display:grid;gap:var(--e4);max-width:760px;padding-bottom:var(--e7)}
+.tete p{font-size:var(--t3)}
+.sect{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--e5) var(--e7);padding-block:var(--e7);border-top:1px solid var(--bord-fort)}
+.sect>div:first-child{display:grid;gap:var(--e2);align-content:start}
+.sect h2{font-size:var(--t4)}
+.sect>div:last-child{display:grid;gap:var(--e6)}
+.bloc{display:grid;gap:var(--e3);justify-items:start}.bloc>*{max-width:100%}
+.bloc>.plein{width:100%}
+.ligne{display:flex;flex-wrap:wrap;gap:var(--e3);align-items:center}
+.bloc.surface{width:100%}#frise .bandes button{font-size:12px}
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e3);width:100%}
+.logos figure>div{display:grid;place-items:center;height:180px;padding:var(--e5);border-radius:var(--r2)}
+.logos img{max-height:100%;height:88px}
+.logos .petits{display:flex;justify-content:center;gap:var(--e5);align-items:end}
+.clair{background:oklch(.985 .004 230)}.sombre{background:oklch(.262 .032 216)}.sombre img{filter:invert(1)}
+.nuances{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:var(--e4) var(--e3);width:100%}
+.nuances i{display:block;height:72px;border-radius:var(--r1);background:var(--c);box-shadow:inset 0 0 0 1px var(--bord-fort)}
+.nuances b,.nuances code{display:block;font-size:var(--t1)}.nuances b{margin-top:8px}
+code{font:500 .9em/1.6 ui-monospace,Menlo,Consolas,monospace}
+pre{margin:0;padding:var(--e4);overflow:auto;border-radius:var(--r2);background:oklch(.17 .024 218);color:oklch(.94 .02 230);width:100%;font-size:14px}
+table{width:100%;border-collapse:collapse}th,td{padding:12px 16px 12px 0;border-bottom:1px solid var(--bord-fort);text-align:left;vertical-align:top}th{font-weight:600}
+.das{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5) var(--e4);width:100%}
+.das img{width:100%;border-radius:var(--r2)}.das figcaption b{display:block;color:var(--encre);font-size:var(--t2)}
+.tailles p{line-height:1.2}
+@media (max-width:900px){.sect{grid-template-columns:minmax(0,1fr)}.das,.logos{grid-template-columns:minmax(0,1fr)}.marque span{display:none}.looks .btn{padding-inline:10px;font-size:14px}.page{padding-inline:var(--e4)}.scroll{overflow-x:auto;width:100%}table{min-width:560px}}
+</style>
+</head>
+<body>
+<header class="barre"><a class="marque" href="#haut"><i class="logo"></i><span>Damien Campagnaud</span></a></header>
+
+<main class="page" id="haut">
+<div class="tete">
+  <h1>Un système pour toutes tes activités</h1>
+  <p>Un logo, deux couleurs, une boîte de composants. Chaque jeu les partage, puis ajoute son propre univers par-dessus.</p>
+</div>
+
+<section class="sect"><div><h2>Maison et jeu</h2><p class="doux">Ce qui ne bouge jamais, et ce que chaque activité invente</p></div><div>
+  <div class="scroll"><table><thead><tr><th></th><th>La maison, toujours pareil</th><th>Le jeu, libre</th></tr></thead><tbody>
+  <tr><th>Identité</th><td>Ton logo et ton nom en haut à gauche, avec le retour au site</td><td>Le titre du jeu et son lettrage</td></tr>
+  <tr><th>Couleurs</th><td>Bleu pétrole pour les surfaces et les actions, vert pour une bonne réponse</td><td>La couleur du chapitre, avec <code>--p</code></td></tr>
+  <tr><th>Textes</th><td>La police de lecture, les tailles, le tutoiement</td><td>Une police de titre au maximum</td></tr>
+  <tr><th>Gestes</th><td>Boutons, quiz, tuiles, fenêtres, carnet, sources</td><td>La scène : carte, coupe, microscope, paysage</td></tr>
+  <tr><th>3D</th><td>Un socle en couches, une échelle vraie, un cartel et un bouton par animal</td><td>Le décor et les animaux de la vitrine</td></tr>
+  <tr><th>Signature</th><td>Une échelle juste et des unités partout</td><td>Un détail que seul ce jeu possède</td></tr>
+  </tbody></table></div>
+  <div class="das" id="das"></div>
+</div></section>
+
+<section class="sect"><div><h2>Logo</h2><p class="doux">Une couleur à la fois, jamais de dégradé ni d'ombre</p></div><div>
+  <div class="logos">
+    <figure><div class="clair"><img id="l-nom" alt="Logo avec le nom"></div><figcaption>Avec le nom : en-têtes, documents, diaporamas</figcaption></figure>
+    <figure><div class="sombre"><img id="l-sym" alt="Logo seul, en clair sur fond sombre"></div><figcaption>Le symbole seul, en clair sur fond sombre</figcaption></figure>
+    <figure><div class="clair petits"><img id="l-64" alt="" style="height:64px"><img id="l-32" alt="" style="height:32px"><img id="l-16" alt="" style="height:16px"></div><figcaption>L'icône d'onglet à 64, 32 et 16 pixels</figcaption></figure>
+    <figure><div class="clair"><img src="logo-avant.webp" alt="Le logo actuel" style="height:120px"></div><figcaption>Le logo actuel, pour comparer</figcaption></figure>
+  </div>
+  <p>Laisse autour du logo un vide égal au quart de sa hauteur. En dessous de 32 pixels, prends l'icône d'onglet.</p>
+</div></section>
+
+<section class="sect"><div><h2>Couleurs</h2><p class="doux">Appelle-les par leur rôle, jamais par leur code</p></div><div>
+  <div class="bloc"><h3>Rôles du thème</h3><div class="nuances" id="roles"></div></div>
+  <div class="bloc"><h3>Périodes géologiques</h3><p>Les couleurs officielles de la charte stratigraphique internationale. Elles ne changent pas d'un thème à l'autre : un élève les retrouve sur les cartes géologiques.</p><div class="nuances" id="periodes"></div></div>
+</div></section>
+
+<section class="sect"><div><h2>Textes</h2><p class="doux">Une seule police de lecture</p></div><div class="tailles">
+  <div class="bloc"><p style="font:var(--gras) var(--t6)/1.1 var(--titre)">La dérive des continents</p><code>--t6, titre d'écran</code></div>
+  <div class="bloc"><p style="font:var(--gras) var(--t5)/1.1 var(--titre)">Le Carbonifère</p><code>--t5, titre de fenêtre</code></div>
+  <div class="bloc"><p style="font:var(--gras) var(--t3)/1.25 var(--titre)">Où vivait cet animal ?</p><code>--t3, question ou intertitre</code></div>
+  <div class="bloc"><p style="line-height:1.55;max-width:62ch">Près de l'équateur, d'immenses forêts humides donneront le charbon. L'arthropleure, <i lang="la">Arthropleura</i>, y avance entre les fougères.</p><code>--t2, texte courant, 16 pixels au moins</code></div>
+  <div class="bloc"><p class="doux" style="font-size:var(--t1)">Crédit, légende, unité</p><code>--t1, légende, jamais plus petit</code></div>
+</div></section>
+
+<section class="sect"><div><h2>Composants</h2><p class="doux">Tout fonctionne : clique</p></div><div>
+  <div class="bloc"><h3>Boutons</h3><div class="ligne"><button class="btn">Valider</button><button class="btn blanc"><i class="ic ic-indice"></i>Un indice</button><button class="btn discret"><i class="ic ic-aide"></i>Aide</button><button class="btn blanc" id="bascule" aria-pressed="false">Contours actuels</button><button class="btn" disabled>Indisponible</button></div><p class="doux">Un seul bouton plein par écran : celui qui fait avancer l'élève</p></div>
+  <div class="bloc"><h3>Bouton d'étape</h3><div class="ligne"><button class="etape"><i class="ic ic-gauche"></i><span><small>Reculer dans le temps</small>Dévonien, −370 Ma</span></button><button class="etape avant"><span><small>Avancer dans le temps</small>Permien, −280 Ma</span><i class="ic ic-droite"></i></button></div></div>
+  <div class="bloc"><h3>Frise à l'échelle</h3><div class="plein frise" id="frise" role="group" aria-label="Frise chronologique"></div><p class="doux">Donne un début <code>--de</code> et une longueur <code>--l</code> en pourcentage : la frise reste juste. Ajoute <code>verticale</code> pour la dresser, le plus ancien en bas</p></div>
+  <div class="bloc surface"><h3>Quiz</h3><p>Quelle roche se forme à partir de restes de végétaux ?</p><div class="rep plein" id="rep"><button data-ok="1">Le charbon</button><button>Le granite</button><button>Le basalte</button></div><p class="retour plein" id="ret" role="status"></p></div>
+  <div class="bloc surface"><h3>Tuiles</h3><p>Sélectionne les roches magmatiques</p><div class="tuiles plein" id="tuiles"><button class="tuile texte" aria-pressed="false" data-ok="1">Basalte<small>grains très fins</small></button><button class="tuile texte" aria-pressed="false">Calcaire<small>réagit à l'acide</small></button><button class="tuile texte" aria-pressed="false" data-ok="1">Granite<small>cristaux visibles</small></button><button class="tuile texte" aria-pressed="false">Grès<small>grains de sable soudés</small></button></div></div>
+  <div class="bloc surface"><h3>Réponse chiffrée</h3><label for="rg">Âge du fossile</label><input type="range" id="rg" min="0" max="540" step="10" value="300"><output class="valeur plein" for="rg" id="val">−300 Ma</output></div>
+  <div class="bloc surface"><h3>Lettres gagnées et progression</h3><div class="lettres"><span>P</span><span>A</span><span>L</span><span class="vide"></span><span class="vide"></span></div><div class="progression plein" role="img" aria-label="3 étapes sur 5" style="--v:60"><i></i></div></div>
+  <div class="bloc"><h3>Étiquettes et alerte</h3><div class="ligne"><span class="etiquette"><i class="ic ic-niveau"></i>4e</span><span class="etiquette"><i class="ic ic-horloge"></i>30 minutes</span><span class="etiquette p" style="--p:#812B92;--pt:#FBFCFB">Trias</span></div><p class="alerte plein"><i class="ic ic-alerte"></i><span>Le film ne se lance pas. Recharge la page, ou continue sans film avec la frise.</span></p></div>
+  <div class="bloc"><h3>Icônes</h3><div class="ligne" id="icones"></div><p class="doux">Lucide, licence libre ISC. Une icône accompagne un mot, elle ne le remplace pas</p></div>
+</div></section>
+
+<section class="sect"><div><h2>Règles de sciences</h2><p class="doux">Ce qui fait sérieux devant une classe</p></div><div>
+  <dl style="margin-top:-16px">
+    <dt>L'échelle est vraie</dt><dd>Une frise, une carte ou une barre de taille garde ses proportions. Si tu dois tricher, écris « pas à l'échelle ».</dd>
+    <dt>Chaque nombre a son unité</dt><dd>−300 Ma, 2,5 m, 37 °C. Virgule décimale, espace avant l'unité, vrai signe moins (−).</dd>
+    <dt>Les noms latins sont en italique</dt><dd><i lang="la">Tiktaalik roseae</i>, avec une majuscule au genre seulement.</dd>
+    <dt>Chaque image a sa source</dt><dd>Auteur et licence sous l'image, avec la classe <code>credit</code>.</dd>
+    <dt>Une couleur n'est jamais seule</dt><dd>Juste et faux ont aussi une icône et une phrase : certains élèves ne voient pas le rouge et le vert.</dd>
+    <dt>L'erreur fait avancer</dt><dd>Le retour dit quoi regarder. « C'est trop récent : recule le curseur » plutôt que « Faux ».</dd>
+  </dl>
+</div></section>
+
+<section class="sect"><div><h2>Nouvelle activité</h2><p class="doux">Quatre gestes pour partir du modèle</p></div><div>
+  <div class="bloc"><p><b>Copie le dossier <code>modele</code></b> et donne-lui le nom du jeu, à côté du dossier <code>systeme</code>. Le thème se charge dans <code>index.html</code> :</p>
+<pre>&lt;link rel="stylesheet" href="../systeme/themes/<span class="nomtheme">strates</span>.css"&gt;</pre></div>
+  <div class="bloc"><p><b>Écris tes questions</b> dans <code>contenu.js</code>, le seul fichier de texte.</p></div>
+  <div class="bloc"><p><b>Donne-lui son univers</b> dans <code>univers.css</code> : la couleur du chapitre, le lettrage du titre et la scène.</p></div>
+  <div class="bloc"><p><b>Vérifie</b> au clavier, sur un téléphone, et au vidéoprojecteur depuis le fond de la salle.</p></div>
+  <div class="ligne"><a class="btn" id="modele" href="../../modele/index.html">Ouvrir le modèle</a></div>
+</div></section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const THEMES = {
+  strates: ["Strates", "Le voyage des continents", "La réserve du musée, la nuit : un seul globe éclairé, le pochoir des caisses et les figurés de roches"],
+  vitrine: ["Strates", "Une vitrine en 3D", "Un écosystème posé sur ses couches de roche. L'échelle gravée sur le socle est vraie"] };
+const ROLES = [["--fond", "Fond"], ["--carte", "Carte, fenêtre"], ["--creux", "Creux"], ["--encre", "Texte"], ["--doux", "Texte secondaire"], ["--accent", "Action"], ["--ok", "Juste"], ["--essai", "À revoir"], ["--alerte", "Alerte"]];
+const PERIODES = [["Cambrien", 538.8, "#7FA056"], ["Ordovicien", 486.85, "#009270"], ["Silurien", 443.1, "#B3E1B6"], ["Dévonien", 419.62, "#CB8C37"], ["Carbonifère", 358.9, "#67A599"], ["Permien", 298.9, "#F04028"], ["Trias", 251.9, "#812B92"], ["Jurassique", 201.4, "#34B2C9"], ["Crétacé", 143.1, "#7FC64E"], ["Paléogène", 66, "#FD9A52"], ["Néogène", 23.04, "#FFE619"], ["Quaternaire", 2.58, "#F9F97F"]];
+const virgule = n => String(n).replace(".", ",");
+
+$("das").innerHTML = Object.keys(THEMES).map(t => `<figure><img src="jeu-${t}.webp" width="960" height="600" loading="lazy" alt="${THEMES[t][1]}"><figcaption><b>${THEMES[t][1]}</b>${THEMES[t][2]}</figcaption></figure>`).join("");
+$("roles").innerHTML = ROLES.map(([v, n]) => `<div style="--c:var(${v})"><i></i><b>${n}</b><code>${v}</code></div>`).join("");
+$("periodes").innerHTML = PERIODES.map(([n, , c]) => `<div style="--c:${c}"><i></i><b>${n}</b><code>${c}</code></div>`).join("");
+$("icones").innerHTML = "livre quiz globe contours horloge repere milieu indice valide recommencer lecture imprimer recherche externe".split(" ").map(i => `<i class="ic ic-${i}" title="ic-${i}"></i>`).join("");
+
+const pct = a => (538.8 - a) / 538.8 * 100;
+$("frise").innerHTML = `<div class="bandes">` + PERIODES.map(([n, de, c], i) => { const l = pct(PERIODES[i + 1]?.[1] ?? 0) - pct(de);
+  return `<button data-p="${["cam", "ord", "sil", "dev", "car", "per", "tri", "jur", "cre", "pal", "neo", "qua"][i]}" aria-label="${n}" title="${n}, depuis −${virgule(de)} Ma" style="--de:${pct(de)};--l:${l};--c:${c};--ct:${n === "Trias" ? "#FBFCFB" : "#12110F"}">${l < 5 ? "" : n}</button>`; }).join("") +
+  `<div class="curseur" id="curseur" style="--de:${pct(300)}"></div></div><div class="reperes">` + [500, 400, 300, 200, 100].map(a => `<i style="--de:${pct(a)}">−${a} Ma</i>`).join("") + `</div>`;
+
+function theme(t) {
+  t = "strates";
+  $("theme").href = `../themes/${t}.css`; $("fav").href = `../logos/${t}-favicon.svg`;
+  $("l-nom").src = `../logos/${t}-nom.svg`; $("l-sym").src = `../logos/${t}.svg`;
+  for (const s of [64, 32, 16]) $("l-" + s).src = `../logos/${t}-favicon.svg`;
+  $("modele").href = `../../modele/index.html#${t}`;
+  document.querySelector(".nomtheme").textContent = t;
+  document.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
+}
+document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.t); theme(b.dataset.t); });
+theme(location.hash.slice(1));
+
+const bascule = b => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+$("bascule").onclick = e => bascule(e.currentTarget);
+$("rep").onclick = e => { const b = e.target.closest("button"); if (!b) return; const ok = b.dataset.ok;
+  b.className = ok ? "juste" : "essai"; $("ret").className = "retour plein" + (ok ? " ok" : "");
+  $("ret").textContent = ok ? "Oui. Les végétaux enfouis à l'abri de l'air se transforment en charbon." : "Pas encore. Cette roche vient du refroidissement d'un magma."; };
+$("tuiles").onclick = e => { const b = e.target.closest("button"); if (!b) return; bascule(b); b.classList.toggle("pris"); };
+$("rg").oninput = e => { const a = 0 - e.target.value; $("val").textContent = a ? `−${-a} Ma` : "Aujourd'hui"; $("curseur").style.setProperty("--de", pct(-a)); };
+</script>
+</body>
+</html>

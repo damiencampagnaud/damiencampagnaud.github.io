@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le voyage des continents</title>
+<meta name="claude:search" content="Activité interactive de SVT en français : un voyage de 500 millions d'années sur des cartes anciennes. On avance d'une période à l'autre, on ouvre les gisements pour découvrir 54 espèces fossiles, on résout des énigmes et on fait de petits quiz. Ressemble à un Genially ou à un jeu d'évasion sur la dérive des continents.">
+<link rel="icon" href="../systeme/logos/strates-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../systeme/systeme.css">
+<link rel="stylesheet" href="../systeme/themes/strates.css">
+<link rel="stylesheet" href="jeu.css">
+<link rel="stylesheet" href="da/strates.css">
+</head>
+<body data-vue="accueil">
+
+<header class="barre">
+  <a class="marque" href="../accueil/strates.html"><i class="logo"></i><span>Damien Campagnaud</span></a>
+  <span class="nom">Le voyage des continents</span>
+  <div class="lettres mini" id="progres" role="img"></div>
+  <nav>
+    <button class="btn discret" id="carnet"><i class="ic ic-livre"></i>Carnet <span class="nombre" id="compte"></span></button>
+    <button class="btn discret" data-texte="aide"><i class="ic ic-aide"></i>Aide</button>
+    <button class="btn discret" id="retour"><i class="ic ic-maison"></i>Accueil</button>
+  </nav>
+</header>
+
+<section class="frise" id="frise" aria-label="Frise chronologique à l'échelle"></section>
+
+<main id="accueil">
+  <div class="hero"><video id="hero" poster="cartes/220.webp" muted loop playsinline preload="auto"><source src="films/avance.webm" type="video/webm"><source src="films/avance.mp4" type="video/mp4"></video></div>
+  <div class="intro">
+    <h1>Le voyage <span>des continents</span></h1>
+    <p>Remonte 500 millions d'années, suis les continents et rencontre les espèces qui peuplaient chaque époque.</p>
+    <div class="actions">
+      <button class="btn grand" id="demarrer">Démarrer</button>
+      <button class="btn blanc grand" data-texte="explications">Explications</button>
+      <button class="btn discret" data-texte="aide"><i class="ic ic-aide"></i>Aide</button>
+      <button class="btn discret" data-texte="sources"><i class="ic ic-infos"></i>Sources</button>
+    </div>
+    <button class="lien" id="effacer" hidden>Tout recommencer à zéro</button>
+  </div>
+  <p class="instant" aria-hidden="true"><b id="hdate"></b> <span id="hper"></span></p>
+</main>
+
+<main id="jeu" hidden>
+  <header id="titre">
+    <p id="ere"></p>
+    <h1 id="periode"></h1>
+    <p id="date" aria-live="polite"></p>
+    <p id="monde"></p>
+  </header>
+  <section id="scene">
+    <div id="carte">
+      <div class="globe"><img id="c1" alt=""><img id="c2" alt="">
+        <video id="filmA" muted playsinline preload="auto" aria-hidden="true"><source src="films/avance.webm" type="video/webm"><source src="films/avance.mp4" type="video/mp4"></video>
+        <video id="filmR" muted playsinline preload="none" aria-hidden="true"><source src="films/recule.webm" type="video/webm"><source src="films/recule.mp4" type="video/mp4"></video></div>
+      <canvas id="trait" width="1200" height="600"></canvas>
+      <svg id="fils" viewBox="0 0 1200 600" aria-hidden="true"></svg>
+      <div id="points"></div>
+      <p id="note" role="status"></p>
+      <button class="btn blanc" id="revers" hidden></button>
+      <p id="lecture" aria-hidden="true"></p>
+      <div class="vuecarte" role="group" aria-label="Affichage de la Terre"><button class="btn blanc" id="vglobe" aria-pressed="false"><i class="ic ic-globe"></i>Globe</button><button class="btn blanc" id="vplat" aria-pressed="true">À plat</button><button class="btn blanc" id="centre" title="Revenir sur l'hémisphère des fossiles" hidden><i class="ic ic-repere"></i>Recentrer</button></div>
+    </div>
+  </section>
+  <div class="commandes">
+    <button class="etape" id="recule"></button>
+    <div class="outils">
+      <button class="btn blanc" id="quiz"><i class="ic ic-quiz"></i>Petit quiz</button>
+      <button class="btn blanc" id="present" aria-pressed="false"><i class="ic ic-horloge"></i><span>Et aujourd'hui ?</span></button>
+      <button class="btn blanc" id="contours" aria-pressed="false"><i class="ic ic-contours"></i>Contours actuels</button>
+    </div>
+    <button class="etape avant" id="avance"></button>
+  </div>
+  <section id="liste" class="liste" aria-label="Espèces de cette période"></section>
+</main>
+
+<dialog id="dlg"><button class="fermer" id="fermer" aria-label="Fermer"><i class="ic ic-fermer"></i></button><div class="corps" id="corps"></div></dialog>
+
+<script src="contenu.js"></script>
+<script src="extinctions.js"></script>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

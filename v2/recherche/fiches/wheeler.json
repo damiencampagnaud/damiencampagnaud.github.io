@@ -1,0 +1,19 @@
+{
+  "milieu": "Le fond calme et vaseux d'une mer, dans des eaux assez profondes. On y trouve des trilobites par milliers, souvent entiers.",
+  "voisins": {
+    "asaphiscus": {
+      "nom": "Asaphiscus",
+      "sci": "Asaphiscus wheeleri",
+      "age": "≈ −507 Ma",
+      "taille": "jusqu'à 8 cm de long",
+      "txt": "Un autre trilobite des mêmes fonds marins, au corps plat et ovale. Sa large queue est bordée d'un rebord lisse. On le reconnaît aux 9 anneaux du milieu de son corps."
+    },
+    "gogia": {
+      "nom": "Gogia",
+      "sci": "Gogia spiralis",
+      "age": "≈ −507 Ma",
+      "taille": "corps et tige : ≈ 3 cm ; bras : ≈ 5 cm",
+      "txt": "Un cousin des étoiles de mer et des oursins, fixé au fond par une petite tige. Son corps en forme de vase était couvert de petites plaques. Ses bras enroulés en spirale lui ont donné son nom."
+    }
+  }
+}

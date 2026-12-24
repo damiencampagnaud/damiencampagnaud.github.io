@@ -1,0 +1,6 @@
+{
+  "name": "outils-test",
+  "private": true,
+  "description": "Vérifications du site dans un vrai navigateur",
+  "dependencies": { "playwright-core": "^1.66.1" }
+}

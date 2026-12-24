@@ -1,0 +1,7 @@
+{
+  "milieu": "Des os déplacés puis déposés dans le lit d'une rivière. On ne sait pas à quoi ressemblait le paysage : aucune plante n'y est signalée. Quand l'isthme de Panama relie les deux Amériques, les animaux passent d'un continent à l'autre. Ces fossiles ont entre 2,6 et 2,3 millions d'années : ils sont bien plus anciens que la carte affichée.",
+  "voisins": {
+    "glyptotherium": { "nom": "Glyptotherium", "sci": "Glyptotherium arizonae", "age": "−2,6 à −2,3 Ma", "taille": "≈ 2 m de long", "txt": "Un cousin géant des tatous, avec une carapace faite de plus de 1 800 petites plaques. Il mesurait environ 2 m." },
+    "nannippus": { "nom": "Nannippus", "sci": "Nannippus peninsulatus", "age": "−2,6 à −2,3 Ma", "taille": "≈ 60 kg", "txt": "Un petit cheval aux longues pattes fines, d'environ 60 kg. Il avait encore trois doigts à chaque pied, mais il s'appuyait surtout sur celui du milieu." }
+  }
+}

@@ -1,0 +1,12 @@
+/* ACCUEIL « STRATES » : le mur d'une salle éteinte. Les activités y sont accrochées en petites vignettes, chacune avec son cartel. */
+.barre{position:absolute;inset:0 0 auto;z-index:2;padding-inline:var(--marge)}
+.vignettes{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e7) var(--e5)}
+.vignettes img{box-shadow:0 0 0 1px var(--bord-fort);transition:transform var(--vite) var(--courbe),box-shadow var(--vite) var(--courbe)}
+.vignettes a:hover img,.vignettes a:focus-visible img{transform:scale(1.03);box-shadow:0 0 0 2px var(--accent)}
+/* Cartel : un trait et un point relient l'image à son texte */
+.vignettes a>div{position:relative;padding-left:var(--e5)}
+.vignettes a>div::before{content:"";position:absolute;left:4px;top:-12px;width:1px;height:26px;background:var(--accent)}
+.vignettes a>div::after{content:"";position:absolute;left:1px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+@media (max-width:1000px){.vignettes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.vignettes{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e6) var(--e4)}.vignettes a>div{padding-left:var(--e4)}}
+@media (prefers-reduced-motion:reduce){.vignettes a:hover img,.vignettes a:focus-visible img{transform:none}}

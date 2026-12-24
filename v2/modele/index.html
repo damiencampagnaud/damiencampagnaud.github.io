@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sous le volcan</title>
+<link rel="icon" href="../systeme/logos/strates-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../systeme/systeme.css">
+<link rel="stylesheet" id="theme" href="../systeme/themes/strates.css">
+<link rel="stylesheet" href="univers.css">
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="../accueil/strates.html"><i class="logo"></i><span>Damien Campagnaud</span></a>
+  <nav><button class="btn discret" id="recommencer"><i class="ic ic-recommencer"></i>Recommencer</button></nav>
+</header>
+
+<main>
+  <section id="texte" aria-live="polite"></section>
+  <!-- La scène : ici une coupe. Remplace-la par ta carte, ton schéma ou ta photo. -->
+  <figure id="scene">
+    <svg viewBox="0 90 600 510" role="img" aria-label="Coupe d'un volcan : le magma monte dans la cheminée à chaque bonne réponse">
+      <path class="roche" d="M0 330 150 318 268 130h64l118 188 150 12v270H0z"/>
+      <path class="couche" d="M0 392 170 378 276 200M600 392 430 378 324 200M0 452 262 440M600 452 338 440"/>
+      <clipPath id="conduit"><path d="M284 130h32l6 310c70 8 126 40 126 80 0 46-66 80-148 80s-148-34-148-80c0-40 56-72 126-80z"/></clipPath>
+      <g clip-path="url(#conduit)"><rect class="vide" width="600" height="600"/><rect class="magma" id="magma" width="600" height="600"/></g>
+      <g class="noms"><text x="466" y="512">Chambre<tspan x="466" dy="22">magmatique</tspan></text><text x="334" y="284">Cheminée</text><text x="350" y="124">Cratère</text></g>
+    </svg>
+    <figcaption>Coupe schématique, pas à l'échelle</figcaption>
+  </figure>
+</main>
+
+<script src="contenu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

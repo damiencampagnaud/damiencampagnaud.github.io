@@ -1,0 +1,6 @@
+{
+  "voisins": {
+    "paralititan": { "nom": "Paralititan", "sci": "Paralititan stromeri", "age": "−100 à −94 Ma", "taille": "≈ 26 m de long (estimation)", "txt": "Un sauropode géant dont on ne connaît qu'une petite partie du squelette. Son os du bras mesure à lui seul 1,69 m. Sa tête et son cou sont dessinés d'après d'autres sauropodes." },
+    "carcharodontosaurus": { "nom": "Carcharodontosaurus", "sci": "Carcharodontosaurus saharicus", "age": "−100 à −94 Ma", "taille": "≈ 12,5 m de long", "txt": "Un grand carnivore avec un crâne d'environ 1,6 m et des dents tranchantes comme celles d'un requin. Il vivait dans la même région que le spinosaure." }
+  }
+}

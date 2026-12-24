@@ -1,0 +1,117 @@
+/* DIRECTION « STRATES » : une salle de musée éteinte, un seul globe éclairé, et la carotte de forage couchée au pied de la scène.
+   Composition de « Musée la nuit », lettrage au pochoir et figurés de roches de « Carothèque ». */
+@font-face{font-family:"Saira Stencil";src:url(../polices/saira-stencil.woff2) format("woff2");font-display:swap}
+:root{--lettrage:"Saira Stencil",Impact,sans-serif;--t6:clamp(38px,4vw,60px);--ombre-carte:oklch(.16 .024 220/.9)}
+#fils line{stroke:var(--accent);stroke-width:1.5}
+#fils circle{r:5px;stroke-width:2}
+.site span,.site.eco span{margin-top:4px;background:var(--ombre-carte);color:var(--encre);font-weight:500}
+.site.eco span{color:#9BE3AE}.site.vu:not(.eco) span{color:var(--accent)}
+.site img{border-width:2px}
+.frise .bandes{height:44px;box-shadow:0 0 0 1px var(--bord-fort)}
+.frise .bandes>button.ici{box-shadow:inset 0 0 0 3px var(--encre)}
+.etape,.btn{border-radius:var(--r1)}
+#ere,#monde{color:var(--doux)}
+/* Le nom et la date de la période prennent sa couleur officielle, comme sur la frise */
+#periode,#date,.instant,.per,.vitrine>header h2{color:var(--pc,var(--encre))}
+.frise .bandes>button{cursor:pointer;transition:filter var(--vite) var(--courbe)}.frise .bandes>button:hover{filter:brightness(1.22)}
+.frise .eres .q{position:absolute;inset:0 0 auto auto;height:26px;padding:0 0 0 24px;border:0;background:none;color:var(--doux);font:inherit;line-height:16px;cursor:pointer}.frise .eres .q:hover{color:var(--encre);text-decoration:underline;text-underline-offset:3px}
+@media (min-width:901px) and (min-height:521px){
+  body{grid-template:"barre" auto "scene" minmax(0,1fr) "commandes" auto "frise" auto/minmax(0,1fr)}
+  .frise{margin-block:0 var(--e3)}
+  #carte{width:min(100cqw - 232px,200cqh)}
+  .hero{width:148%;left:-24%;top:max(57%,300px)}
+  .intro{display:grid;justify-items:center;gap:var(--e4);padding:min(6vh,56px) var(--e5) 0;text-align:center}
+  .intro h1{font-size:min(7.4vw,15vh);line-height:1}
+  .intro>p{max-width:62ch}
+  .actions{justify-content:center}
+  .instant{position:absolute;left:50%;bottom:var(--e4);translate:-50% 0;z-index:1;padding:var(--e2) var(--e5);border-radius:var(--r1);background:var(--ombre-carte);text-align:center}
+  /* La fiche glisse à droite : la carte reste visible */
+  dialog:has(.fiche,.paysage){width:min(560px,46vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:var(--r3) 0 0 var(--r3)}
+  dialog:has(.fiche,.paysage)::backdrop{background:oklch(.13 .025 220/.35)}
+  dialog:has(.fiche,.paysage)[open]{animation-name:glisse}
+  .trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio figure:last-child{grid-column:1/-1}
+  .trio .cadre{height:clamp(130px,22dvh,220px)}
+  .lieu,.contexte{grid-template-columns:1fr;gap:var(--e2)}
+  .fiche header{display:grid}.age{margin:0;justify-self:start}}
+@keyframes glisse{from{opacity:0;translate:32px 0}}
+@media (min-width:1100px) and (min-height:521px) and (max-height:720px){
+  .outils{flex-direction:column}
+  body{grid-template:"barre" auto "scene" minmax(0,1fr) "commandes" 56px "frise" auto/minmax(0,1fr)}
+  .commandes{grid-template:"recule . outils" auto "recule . avance" 56px/1fr auto auto;align-self:end;gap:var(--e2)}}
+
+/* ---------- Vitrine en 3D ---------- */
+dialog:has(.vitrine){width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;overflow:hidden;background:var(--fond)}
+dialog:has(.vitrine) .corps{padding:0;height:100%}
+dialog:has(.vitrine) .fermer{position:absolute;right:var(--e5);top:var(--e4);margin:0;background:var(--ombre-carte)}
+.vitrine{position:relative;height:100%;overflow:hidden}
+.verre,.verre canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.verre canvas{cursor:grab}
+.vitrine>header{position:absolute;left:var(--e5);top:var(--e4);pointer-events:none;padding:var(--e2) var(--e4);border-radius:var(--r1);background:var(--ombre-carte)}
+.vitrine>header h2{padding:0;font-size:var(--t5)}.vitrine>header p{font-size:18px}
+.reperes3d{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity var(--lent) var(--courbe)}.reperes3d.loin{opacity:0}
+.reperes3d:not(.loin) .repere3d{pointer-events:auto}
+.repere3d{position:absolute;left:0;top:0;display:grid;justify-items:center;padding:0;border:0;background:none;color:var(--encre);translate:-50% -100%;will-change:transform}
+.repere3d span{order:-1;display:grid;place-items:center;min-height:44px;padding:0}
+.repere3d span{padding:0 12px;min-height:32px;margin-top:12px;border-radius:var(--r1);background:var(--ombre-carte);font-weight:600;font-size:15px;white-space:nowrap;transition:background-color var(--vite) var(--courbe),color var(--vite) var(--courbe)}
+.repere3d i{width:1px;height:26px;background:var(--encre);position:relative}.repere3d i::after{content:"";position:absolute;left:-3px;bottom:-3px;width:7px;height:7px;border-radius:50%;background:var(--encre)}
+.repere3d:is(:hover,:focus-visible) span{background:var(--accent);color:var(--sur-accent)}
+.cartel3d{position:absolute;right:var(--e5);top:50%;translate:0 -50%;width:380px;max-height:calc(100% - 200px);overflow:auto;display:grid;justify-items:start;gap:var(--e3);padding:var(--e5);border-radius:var(--r3);background:var(--ombre-carte)}
+.cartel3d:not([hidden]){animation:glisse var(--lent) var(--courbe)}
+.cartel3d h3{margin:0!important;font:400 var(--t5)/1.05 var(--lettrage)}.cartel3d em{display:block;margin-top:4px;color:var(--doux);font-size:18px}
+.cartel3d details>*+*{margin-top:var(--e3)}.cartel3d small{display:block}.cartel3d details>.btn{display:flex;width:fit-content}.cartel3d summary{display:flex;min-height:0;font:inherit;text-decoration:none;pointer-events:none}
+.cartel3d p{font-size:17px}.mesures{display:flex;flex-wrap:wrap;gap:var(--e2)}.cartel3d small{font-size:var(--t1);line-height:1.4;color:var(--doux)}
+.bornes{position:absolute;left:50%;bottom:var(--e5);translate:-50% 0;display:flex;gap:var(--e2);max-width:calc(100% - 2*var(--e5));padding:var(--e2);border-radius:var(--r3);background:var(--ombre-carte);overflow-x:auto;scrollbar-width:none}
+.bornes .btn{flex:none;white-space:nowrap}.bornes span{flex:none;width:1px;margin:6px var(--e1);background:var(--bord-fort)}
+.montage{position:absolute;inset:0;display:grid;place-content:center;gap:var(--e3);background:var(--fond);text-align:center}.montage .progression{width:240px}.montage i{--v:0;transition:width var(--lent) var(--courbe)}
+@media (max-width:760px){
+  .vitrine>header{left:var(--e3);top:var(--e3);max-width:calc(100% - 84px)}.vitrine>header h2{font-size:26px}dialog:has(.vitrine) .fermer{right:var(--e3);top:var(--e3)}
+  .bornes{left:0;right:0;bottom:0;translate:none;max-width:none;border-radius:0;padding-bottom:max(var(--e2),env(safe-area-inset-bottom))}
+  .cartel3d summary{pointer-events:auto;min-height:44px;align-items:center;justify-content:space-between;gap:var(--e3);cursor:pointer}.cartel3d summary::after{content:"Réduire";font:500 var(--t1) var(--texte);text-decoration:underline;text-underline-offset:3px}.cartel3d details:not([open]) summary::after{content:"Lire"}
+  .cartel3d{left:var(--e3);right:var(--e3);top:auto;bottom:76px;translate:none;width:auto;max-height:46%;padding:var(--e4);gap:var(--e2)}.cartel3d h3{font-size:26px}.cartel3d p{font-size:16px}
+  .repere3d span{font-size:14px;padding:0 8px}}
+
+/* ---------- Globe ---------- */
+.rond .toile{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;border-radius:var(--r2)}.rond .toile:active{cursor:grabbing}
+.rond>.globe,.rond>.globe *,.rond>#trait,.hero.rond>video{visibility:hidden!important}
+.rond .site,.rond .point{transition:opacity var(--vite) var(--courbe)}.rond .loin{opacity:0;pointer-events:none!important}
+#lecture{position:absolute;left:50%;bottom:-6px;translate:-50% 0;margin:0;padding:2px 10px;border-radius:var(--r1);background:var(--ombre-carte);color:var(--doux);font-size:var(--t1);white-space:nowrap;pointer-events:none}#lecture:empty{display:none}
+#revers{position:absolute;right:0;top:50%;translate:0 -50%;z-index:3}
+#carte:not(.rond)>:is(#revers,#lecture){display:none}
+/* Globe ou planisphère, et retour sur les fossiles */
+.vuecarte{position:absolute;left:0;bottom:0;z-index:3;display:flex;gap:var(--e1)}.vuecarte .btn{min-height:44px;padding-inline:12px;font-size:15px}
+.voyage .vuecarte{pointer-events:none;opacity:.5}
+.hero.rond{aspect-ratio:1;touch-action:none}
+@media (min-width:901px) and (min-height:521px){.hero.rond{width:max(70vw,120vh);left:50%;translate:-50% 0;top:max(50%,290px)}}
+@media (max-width:900px),(max-height:520px){#carte.rond{aspect-ratio:1/1.02}.hero.rond{width:92%;left:4%}#revers{top:auto;bottom:0;translate:none;font-size:14px}.vuecarte{left:50%;top:100%;bottom:auto;translate:-50% 0;margin-top:var(--e2)}#carte{margin-bottom:60px}#lecture{display:none}
+  .frise .eres .q{height:26px}}
+
+/* ---------- Progression sur la frise ---------- */
+.frise .bandes>button::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--vu,0)*100%);background:var(--ct);transition:width var(--lent) var(--courbe)}
+.frise .bandes>button.ferme::after{background:var(--encre)}
+.frise .bandes>button>i{display:none;position:absolute;right:4px;top:4px;width:12px;height:12px;background:currentColor;-webkit-mask:var(--m-valide) center/contain no-repeat;mask:var(--m-valide) center/contain no-repeat}
+.frise .bandes>button.resolu>i{display:block}
+/* ---------- Bulles de première visite ---------- */
+.bulle{position:fixed;z-index:20;translate:-50% 0;width:min(320px,calc(100vw - 32px));display:flex;flex-wrap:wrap;align-items:center;gap:var(--e2) var(--e4);padding:var(--e4);border-radius:var(--r3);background:var(--encre);color:var(--fond);box-shadow:var(--ombre);animation:monte var(--lent) var(--courbe)}
+.bulle p{flex-basis:100%;font-weight:600;line-height:1.4}.bulle .btn{background:var(--fond);color:var(--encre)}.bulle .btn:hover{background:var(--carte)}.bulle .lien{color:inherit}
+.aidee{outline:3px solid var(--foyer);outline-offset:4px;border-radius:var(--r2)}
+/* ---------- Mode classe : pour projeter ---------- */
+body.classe{--t1:16px;--t2:19px;--t3:23px}.classe #monde{font-size:19px;max-width:30ch}.classe .fiche .txt,.classe .cartel3d p{font-size:22px}.classe .site span{font-size:clamp(14px,1.6cqw,19px)}
+.classe .barre .nom::after{content:" · mode classe";color:var(--encre)}
+/* ---------- Qui mange qui ---------- */
+.liens3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.liens3d .l{fill:none;stroke:var(--alerte);stroke-width:3;stroke-linecap:round}.liens3d marker path{fill:var(--alerte)}
+.repere3d[data-plus] span::after{content:" · " attr(data-plus);font-weight:400;white-space:pre}
+.loupe3d{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border:2px solid var(--encre);border-radius:50%;opacity:.75;pointer-events:none}
+.bornes span:last-child{display:none}
+
+/* ---------- Les grandes extinctions ---------- */
+.frise .crise{cursor:pointer;transition:scale var(--vite) var(--courbe)}.frise .crise::after{content:"";position:absolute;inset:-4px -9px}
+.frise .crise:hover,.frise .crise.ici{scale:2 1;z-index:2}.frise .crise.ici{box-shadow:0 0 0 2px var(--encre)}
+.recit{position:absolute;right:0;top:50%;translate:0 -50%;z-index:3;width:min(372px,34cqw);max-height:100%;overflow:auto;padding:var(--e5);border-radius:var(--r3);background:var(--ombre-carte)}
+.recit h2{font:400 var(--t4)/1.1 var(--lettrage);color:var(--alerte)}.recit h3{margin:var(--e4) 0 var(--e1);font-size:var(--t2)}.recit .mesures{margin-top:var(--e3)}.recit .credit{margin-top:var(--e4)}.recit .pied{margin-top:var(--e4)}
+.cause{position:absolute;translate:-50% -50%;z-index:2;pointer-events:none}
+.cause span{display:block;padding:4px 10px;border-radius:var(--r1);background:var(--alerte);color:var(--fond);font-weight:700;font-size:clamp(13px,1.4cqw,16px);white-space:nowrap}
+#carte:not(.rond) .cause span{margin-top:34px}
+#carte:not(.rond) .cause::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--alerte);box-shadow:0 0 0 3px var(--fond)}
+#carte.encrise #fils circle{fill:var(--alerte)}#carte.encrise #fils line{stroke:var(--alerte)}
+@media (max-width:900px),(max-height:520px){.recit{position:static;translate:none;width:auto;max-height:none;margin:var(--e4) var(--e2) 0;padding:var(--e4)}}
+.frise .reperes i:last-child{display:none}

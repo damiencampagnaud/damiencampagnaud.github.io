@@ -1,0 +1,18 @@
+{
+  "voisins": {
+    "compsognathus": {
+      "nom": "Compsognathus",
+      "sci": "Compsognathus longipes",
+      "age": "≈ −150 Ma",
+      "taille": "70 à 90 cm de long",
+      "txt": "Un petit dinosaure carnivore, qui courait sur ses deux pattes arrière. Sa longue queue l'aidait à garder l'équilibre. Dans le ventre d'un fossile, on a retrouvé un lézard."
+    },
+    "mesolimulus": {
+      "nom": "Mesolimulus",
+      "sci": "Mesolimulus walchi",
+      "age": "≈ −150 Ma",
+      "taille": "10 à 22 cm de long",
+      "txt": "Une limule, cousine de celles qui vivent encore aujourd'hui. Dans la boue de la lagune, on a retrouvé ses traces de pas avec l'animal mort au bout."
+    }
+  }
+}

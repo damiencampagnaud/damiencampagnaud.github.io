@@ -1,0 +1,118 @@
+# Building a 3D diorama ("vitrine") for Le voyage des continents
+
+Work in ponytail mode (full): smallest complete solution, no extra features. You are one of several agents working in parallel. Touch only the files this brief says are yours.
+
+## What exists
+
+- Project: the folder that holds `CLAUDE.md` (French educational game for pupils aged 12 to 15, made by an SVT teacher). Served at http://localhost:8770 (already running, never restart it).
+- Game: `voyage-des-continents/strates.html`, engine `app.js`, content `contenu.js` (species texts, sizes, ecosystems: read it, never edit it).
+- 3D engine: `voyage-des-continents/3d/milieux3d.js` (read-only for you). Two finished dioramas are built into it: `cam` (Cambrian sea, units = cm) and `cr2` (end-Cretaceous forest, units = m). Their decor code (search `if (DECORS[id])`) and `BETES` animations are your worked examples.
+- Reference quality: look at `outils-test/captures/cr2-0.png`, `cr2-trex.png`, `cam-0.png`. Match this level.
+- Blender 5.3: `/Applications/Blender.app/Contents/MacOS/Blender`. Sculpting tools in `outils-3d` (call it B3D): `sculpte.py`, `sculpte2.py`, `grille.py`, `prep.py` are shared and read-only.
+
+## Your deliverables, per diorama `<id>`
+
+1. One GLB per animal: `voyage-des-continents/3d/<animal>.glb` (animal ids are those of `ESPECES` in contenu.js). At most 1.3 MB each.
+2. `voyage-des-continents/3d/vitrines/<id>.js` exporting `milieu`, `betes`, `decor` (format below).
+3. Decor images in `voyage-des-continents/3d/decor/<id>/` (webp; backdrop 2048x1152 q80, others at most 1024 px; at most 1.2 MB in total).
+4. Sources copied to `damien-redesign/outils-3d/<animal>.py` and `outils-3d/ref/<animal>.png`.
+
+Nothing else. Do not edit `milieux3d.js`, `app.js`, `contenu.js`, CSS, or another agent's files. If you need an engine change, say so in your report.
+
+## Science rules (the teacher will check)
+
+- A diorama shows only the animals listed for you: they come from the same fossil site. Add no other animal.
+- Anatomy: read the species text and size in `contenu.js` (`ESPECES[id]`: `taille`, `max` in metres, `txt`) and look at the game's reconstruction `voyage-des-continents/especes/<id>-r.webp` (and `-f.webp`, the fossil). Your model must agree with them. Real size: model length = the species size.
+- Scenery must fit the period and place: read `ETAPES[..].ecosysteme` (`climat`, `mer`, `terre`) and the site's `milieu` in `GISEMENTS`. No grass before the Cenozoic, no flowers before the Cretaceous, no anachronistic trees. Plants and non-animal decor only.
+- List every doubt (anatomy, colours, plants) in your report so the teacher can check.
+
+## Making an animal
+
+Blender coordinates: x = forward (head at +x), y = left, z = up, in the diorama's units. Models are symmetric: you sculpt the +y half and the tool mirrors it.
+
+Two methods, both produce a rigged GLB plus two preview renders (`B3D/out/<animal>-0.png`, `-1.png`). Always open the previews and compare with the reference before going on.
+
+Run: `cd B3D && /Applications/Blender.app/Contents/MacOS/Blender -b -t 4 -P <animal>.py -- "$PWD" 2>&1 | grep -i "FAIT\|Error\|line [0-9]"` (10 to 20 s). Put your script at `B3D/<animal>.py`.
+
+### Method A: profile plate (best for vertebrates) : `sculpte2.py`
+
+Worked examples: `B3D/trex.py`, `triceratops.py`, `ankylosaurus.py`. Read one fully before starting.
+
+1. Generate ONE anatomical plate with the Creator image tool (load it with ToolSearch `select:mcp__creator-mcp__creator_generate_media,mcp__creator-mcp__creator_download_file`): `kind: "image"`, `aspect_ratio: "16:9"`, `max_px: 2048`, `transparent: true`, unique `name` prefixed with your diorama id. Prompt recipe that works: "<Species>, scientifically accurate modern reconstruction, anatomical plate: strict orthographic left side profile, facing left, no perspective at all. The whole animal fits in the frame, <spine/tail/head posture>. The eye clearly visible. All legs stand square and vertical: the right legs are hidden exactly behind the left legs, so only one front leg and one hind leg are seen, with a gap between them. <skin, colours>. Extremely detailed skin texture, even flat lighting without shadows or highlights, plain background." Then `creator_download_file` gives a URL: `curl -sL -o B3D/ref/<animal>.png <url>`. Look at it. If the anatomy is wrong (extra horns, wrong finger count, wrong posture), regenerate once with a corrected prompt.
+2. `python3 B3D/grille.py <animal> <real length>` then `python3 B3D/prep.py <animal>`. Open `B3D/ref/<animal>-g.png`: the plate flipped to face +x with a metric grid (x from the tail tip, z from the ground). Read the body outline off this grid.
+3. Write `<animal>.py`: `s=S2(x0,x1,ymax,z0,z1,voxel)` (box around the animal in grid coordinates; voxel about length/450), then volumes:
+   - `s.chain([(x,y,z,r[,widthRatio]),...], col=None, k=smoothing, n=interpolation)`: a tube through stations. `tb(x, top, bottom, widthRatio, y=0)` builds a station from the outline's top and bottom at x (widthRatio = body width / body height there).
+   - `s.ell(center,(rx,ry,rz),col,k,rot=None,cut=False)`: ellipsoid; `cut=True` carves.
+   - `col=None` means "take the skin from the plate"; give an RGB tuple only for parts the plate cannot show (mouth inside, teeth, claws).
+   - Limbs: sculpt only the left one at y>0 (mirror is automatic), following the plate.
+   - Bones: `s.os(name,(head),(tail),parent,radius,sym=False)`; `sym=True` makes `name_G` and `name_D`. Radius = how far the bone's influence reaches.
+   - Eyes: `s.eyes2=[(A(x,y,z),radius)]`.
+   - `finit2(s,'<animal>',post,sys.argv[-1]+'/out',...)`: `post(v)` must recentre x so the animal's middle is at 0 (and may rescale). Options: `proj`, `plaques`, `bosse` (bump strength), `rough`.
+
+### Method B: hand coloured (invertebrates, simple fish) : `sculpte.py`
+
+Worked examples: `B3D/anomalocaris.py`, `opabinia.py`, `hallucigenia.py`, `pikaia.py`. `s=S(...)`, the same `chain`/`ell` but every volume needs a colour, `s.oeil(pos,r,col)`, bones with `s.os`, a `peau(p,n,c)` function painting patterns and relief from positions and normals, then `finit(s,name,peau,tris,tex,rough,out)`. The decor models `eponge.py` and `rocher.py` are also examples if you need a coral, shell or log as a GLB (list it in `milieu.modeles`).
+
+## The diorama file: `3d/vitrines/<id>.js`
+
+```js
+import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
+
+export const milieu = {
+  large: 31, prof: 21,          // width (x) and depth (z) of the base, in units. The visitor looks from +z towards -z
+  eau: false,                   // true = underwater look (caustics, particles, light shafts)
+  regle: [5, "5 m"],            // scale bar engraved on the base: length in units, label
+  brume: [0x7f8a83, .0135],     // fog colour and density (density about 0.42 / large)
+  sol: [0xffffff, 0xb9b2a4],    // two ground tints (use near-white ones when `terre` gives a texture)
+  cam: { r: 31, az: .02, el: .13, y: 3.2 },   // overview camera: distance, azimuth, elevation (rad), height looked at
+  echelle: ["humain", 1.75, "1,75 m", [-10.6, 8.9]],   // scale figure and where it stands [x, z]; for cm scenes: ["main", 18, "18 cm", [x, z]]
+  decor: ["jur/fond", "jur/sol"],   // images loaded from 3d/decor/<name>.webp, available as images["jur/fond"]
+  fond: "jur/fond",             // optional painted backdrop (16:9, horizon in the lower third). Without it: a plain procedural backdrop
+  terre: "jur/sol", trame: [7, 4.8],   // optional seamless ground texture and its repeat
+  modeles: ["rocher"],          // extra GLBs from 3d/ (default: rocher, plus eponge when eau)
+  lumiere: { ciel: 0xc4d6de, terre: 0x5b5038, force: .9, contre: 0xffc27a, contreForce: 2.6, spot: 0xffe9c8 },   // all optional
+  animaux: {                    // p = [x, height above ground, z]; cap = heading in rad (0 = facing +x); tour = [radiusX, radiusZ, speed] for a swimmer circling
+    diplodocus: { p: [-4, 0, -3], cap: .3 },
+  },
+};
+
+export const betes = {
+  diplodocus: { taille: 1,      // model units to diorama units
+    vue: [.72, .1, .98],        // close-up camera: angle from the animal's side (rad), elevation (rad), zoom (about 1)
+    haut: .06,                  // optional: lift the look-at point by this fraction of the animal's size
+    bouge(m, t, a) {            // every frame. m(bone, axis, angle) adds a rotation; t = seconds; a = seconds since the visitor clicked the animal
+      const g = geste(a, 3.4);  // 0 to 1 to 0 after a click: use it for the animal's signature move
+      m("cou1", Y, .12 * sin(t * .4));   // idle: slow, small, alive
+      m("tete", Z, .05 * sin(t * .6) - .2 * g);
+    } },
+};
+
+export function decor(K) {      // builds plants, rocks, water. K is the toolbox
+  const { T, V, W, D, scene, images, lus, haut, place, plante, bouquet, touffe, fougere, buisson, algue, piece, troue, percer, alea, libre, bord, toile, garde, spot } = K;
+  place(120, () => { const q = bord(3)(); return q && [q[0], q[1], alea(.6, 1.3)]; }, touffe(11, 1, .3, [.7, 1.15], 1.5), plante(0xbac79a, .05, .7, images["jur/fronde"]));
+}
+```
+
+Axes in `bouge`: X = roll, Y = turn left/right (yaw), Z = nod up/down (pitch, also jaws and legs swinging forward/back). A positive Z angle lifts the head end of a bone that points forward. Check each move in the screenshots.
+
+Toolbox `K`:
+- `haut(x,z)`: ground height. `alea(a,b)`: seeded random. `libre(x,z,r)`: true when the spot is clear of the animals and of the view in front of them. `bord(r, front=.47)()`: a random free `[x,z]` or null.
+- `place(n, pick, geometry, material, shadows=true)`: n instances standing on the ground, random heading; `pick(k)` returns `[x, z, scale, heightFactor, sink]` or null to try again.
+- `plante(colour, sway, roughness, map)`: leaf material that sways and fades when it blocks the view. With `map` (an image with transparency) it cuts out the leaf shape.
+- `bouquet([{o: V(x,y,z), a: azimuth, el: elevation, l: length, w: width, chute: droop, tour: roll, pend: bool}, ...])`: curved ribbons carrying a leaf image (stem at the bottom of the image; `pend: true` when the stem is at the top). `touffe(n, length, width, [elMin, elMax], droop)`: a rosette of n ribbons (ferns, cycads, palms).
+- `fougere()`, `buisson()`, `algue()`: untextured plant shapes about 1 unit tall. `piece("rocher")`: `{geometry, material}` of a loaded GLB.
+- `troue(material, percer, "roc")`: apply to any opaque material you create so it fades when it blocks the view of the selected animal.
+- `images[name]`, `lus[name]`, `scene`, `spot` (main light: `spot.map` can hold a dappled-light canvas), `toile(w,h,draw)` (canvas texture), `garde(x)` (dispose later), `T` (three.js), `V(x,y,z)`.
+- cr2's images can be reused by listing them in `decor`: `sol` (forest floor), `ecorce` (conifer bark), `fronde` (fern frond), `feuilles` (broadleaf branch), `palme` (fan palm leaf), `rameau` (dawn redwood branch), `fond-cretace`.
+
+Generating scenery images with Creator (same tool): a backdrop ("Painted backdrop of a natural history museum diorama: <place, period, plants, light>. No animals, no people, no text. Eye level horizon exactly at the lower third, realistic oil painting, deep atmospheric perspective, muted natural colours", 16:9, 2048), seamless ground ("Seamless tileable texture, photographed straight from above: ...", 1:1, 1024), single leaves or branches (`transparent: true`, "botanical specimen seen flat, stem at the bottom centre, even flat light, no shadow"). Convert to webp with PIL. For cut-out leaves, bleed the colour under the edge first as `B3D/decor.py` does, or a pale fringe shows.
+
+Image budget: at most 4 images per animal and 8 per diorama's scenery. Each costs about 2 credits of the user's account: do not waste them. Use unique names prefixed by your diorama id.
+
+## Checking your work
+
+`cd outils-test && node vit.js <id> <animal> [<animal>...]` opens the diorama in a real browser and writes to `outils-test/captures/`: `<id>-0.png` (overview), `<id>-<animal>.png` (close-up), `<id>-<animal>-2.png` (after orbiting), `<id>-<animal>-3.png` (during its move). It prints errors and the frame rate. Required: no `ERR`/`FAIL` line, 50 images/s or more, and you have looked at every screenshot. Fix what looks wrong: animals sunk in or floating above the ground, plants through bodies, empty or cluttered composition, camera too close or too far (`vue`, `cam`), a move that bends the wrong way.
+
+## Report back (short)
+
+For each diorama: files written, animals built, images generated (count), frame rate, what you could not get right, and every science doubt for the teacher.

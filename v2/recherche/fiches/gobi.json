@@ -1,0 +1,6 @@
+{
+  "voisins": {
+    "protoceratops": { "nom": "Protoceratops", "sci": "Protoceratops andrewsi", "age": "−75 à −71 Ma", "taille": "≈ 2 m de long", "txt": "Un herbivore à quatre pattes, avec un bec de perroquet et une collerette. Un fossile le montre en plein combat avec un vélociraptor." },
+    "pinacosaurus": { "nom": "Pinacosaurus", "sci": "Pinacosaurus grangeri", "age": "−75 à −71 Ma", "taille": "≈ 5 m de long", "txt": "Un dinosaure cuirassé d'environ 5 m, avec une petite massue au bout de la queue. On a surtout trouvé des jeunes." }
+  }
+}

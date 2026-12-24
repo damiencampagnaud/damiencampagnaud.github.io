@@ -1,0 +1,43 @@
+// Complète voyage-des-continents/geo.js pour les fossiles et les gisements ajoutés dans contenu.js :
+// position du gisement sur la carte ancienne et sur la carte actuelle, place de la bulle, point de la carte finale.
+//   node recherche/ajoute-fossiles.js      (peut être relancé : ce qui existe déjà n'est pas touché)
+// Positions anciennes : service GPlates (gws.gplates.org/reconstruct/reconstruct_points, modèle PALEOMAP de C. R. Scotese,
+// le même que le reste du fichier), à l'âge de la carte de l'étape. Cartes de 1200 x 600 en projection de Mollweide.
+const fs = require("fs"), path = require("path"), R = path.join(__dirname, "../voyage-des-continents/");
+/* gisement : [latitude, longitude aujourd'hui, longitude, latitude à l'âge de la carte de son étape] */
+const NOUVEAUX = {
+  churchill: [58.77, -94.14, -57.8967, -10.6307],      // carte de −470 Ma
+  dudley: [52.53, -2.09, -14.89, -24.9056],            // −430 Ma
+  zguilma: [29.71, -6.70, 4.1661, -36.5313],           // −370 Ma
+  shunner: [54.37, -2.22, 11.0509, 5.5699],            // −300 Ma
+  qinglong: [26.03, 105.10, 94.6134, -9.8337],         // −280 Ma
+  montsec: [42.02, 0.89, 5.9076, 29.66],               // −105 Ma
+  aramis: [10.5, 40.5, 38.7383, 9.1552],               // −20 Ma
+  hadar: [11.167, 40.633, 38.8786, 9.8206],            // −20 Ma
+};
+let src = fs.readFileSync(R + "geo.js", "utf8"); const GEO = new Function(src + ";return GEO")(), plus = { sites: {}, bulles: {}, fin: {} };
+const { ETAPES, GISEMENTS } = new Function(fs.readFileSync(R + "contenu.js", "utf8") + ";return { ETAPES, GISEMENTS }")();
+const moll = (lon, lat) => { let t = lat * Math.PI / 180; const k = Math.PI * Math.sin(t);
+  for (let i = 0; i < 30; i++) t -= (2 * t + Math.sin(2 * t) - k) / (2 + 2 * Math.cos(2 * t) || 1e-9);
+  return [Math.round(600 + lon / 180 * 600 * Math.cos(t)), Math.round(300 - 300 * Math.sin(t))]; };
+const pres = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+/* contrôle : la formule redonne un gisement existant (Wheeler, aujourd'hui et à −500 Ma) */
+console.assert(pres(moll(-113.3, 39.3), GEO.sites.wheeler.a) < 2 && pres(moll(-91.0496, -1.1606), GEO.sites.wheeler.p) < 2, "projection fausse");
+for (const [g, [lat, lon, lonp, latp]] of Object.entries(NOUVEAUX)) if (!GEO.sites[g]) GEO.sites[g] = plus.sites[g] = { p: moll(lonp, latp), a: moll(lon, lat), latp: Math.round(latp), lat, lon };
+/* la place la plus dégagée autour d'un point, parmi des cercles de rayons r */
+const libre = (q, autres, r, x0, x1, y0, y1) => { let m, sm = -1e9;
+  for (const rr of r) for (let a = 0; a < 360; a += 15) { const c = [Math.round(q[0] + rr * Math.cos(a * Math.PI / 180)), Math.round(q[1] + rr * Math.sin(a * Math.PI / 180))];
+    if (c[0] < x0 || c[0] > x1 || c[1] < y0 || c[1] > y1) continue;
+    const s = Math.min(r[0] * 1.3, ...autres.map(o => pres(o, c))) - rr * .12; if (s > sm) sm = s, m = c; }
+  return m; };
+let n = 0;
+for (const e of ETAPES) { if (e.final) continue;
+  const tous = e.gisements.flatMap(g => GISEMENTS[g].especes.map(x => [x, g]));
+  for (const [x, g] of tous) { if (GEO.bulles[x]) continue; const s = GEO.sites[g]; if (!s) throw Error("gisement sans position : " + g);
+    const autres = k => [...tous.map(([y]) => y), "@" + e.id].filter(y => GEO.bulles[y]).map(y => GEO.bulles[y].slice(k, k + 2)).concat(e.gisements.map(h => GEO.sites[h][k ? "a" : "p"]));
+    GEO.bulles[x] = plus.bulles[x] = [...libre(s.p, autres(0), [110, 140, 170, 200, 240, 280], 70, 1130, 60, 520), ...libre(s.a, autres(2), [110, 140, 170, 200, 240, 280], 70, 1130, 60, 520)];
+    GEO.fin[x] = plus.fin[x] = libre(s.a, Object.values(GEO.fin), [18, 26, 34, 44], 10, 1190, 10, 590); n++; console.log(e.id, x, GEO.bulles[x].join(","), "fin", GEO.fin[x].join(",")); } }
+/* le fichier garde ses commentaires : les ajouts sont glissés au début de chaque liste */
+for (const k in plus) { const cle = `"${k}":{`, t = JSON.stringify(plus[k]).slice(1, -1); if (src.split(cle).length !== 2) throw Error("liste introuvable : " + k); if (t) src = src.replace(cle, cle + t + ","); }
+fs.writeFileSync(R + "geo.js", src);
+console.log(n, "fossiles ajoutés");

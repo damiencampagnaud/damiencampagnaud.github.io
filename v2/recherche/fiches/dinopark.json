@@ -1,0 +1,6 @@
+{
+  "voisins": {
+    "centrosaurus": { "nom": "Centrosaurus", "sci": "Centrosaurus apertus", "age": "−76,5 à −75 Ma", "taille": "≈ 6 m de long", "txt": "Un herbivore à quatre pattes avec une grande corne sur le nez et une collerette bordée de pointes. Il mesurait environ 6 m." },
+    "gorgosaurus": { "nom": "Gorgosaurus", "sci": "Gorgosaurus libratus", "age": "−76,5 à −75 Ma", "taille": "≈ 8,5 m de long", "txt": "Un cousin du tyrannosaure, long d'environ 8,5 m. Ses petits bras n'avaient que deux doigts." }
+  }
+}

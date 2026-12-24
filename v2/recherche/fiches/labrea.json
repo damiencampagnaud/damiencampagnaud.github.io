@@ -1,0 +1,6 @@
+{
+  "voisins": {
+    "aenocyon": { "nom": "Loup terrible", "sci": "Aenocyon dirus", "age": "Fin du Pléistocène", "taille": "≈ 97 cm de haut au garrot", "txt": "Un grand canidé, aux dents plus robustes que celles du loup actuel. Des milliers d'entre eux ont été piégés dans l'asphalte." },
+    "columbi": { "nom": "Mammouth de Colomb", "sci": "Mammuthus columbi", "age": "Fin du Pléistocène", "taille": "≈ 4 m de haut au garrot", "txt": "Un cousin de l'éléphant, haut d'environ 4 m à l'épaule. Ses défenses pouvaient dépasser 4 m. C'est une autre espèce que le mammouth laineux de Sibérie." }
+  }
+}

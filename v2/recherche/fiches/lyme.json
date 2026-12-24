@@ -1,0 +1,18 @@
+{
+  "voisins": {
+    "plesiosaurus": {
+      "nom": "Plésiosaure",
+      "sci": "Plesiosaurus dolichodeirus",
+      "age": "−201 à −184 Ma",
+      "taille": "2,9 à 3,5 m de long",
+      "txt": "Un reptile marin, pas un dinosaure. Il avait un long cou, une petite tête et quatre grandes nageoires. Mary Anning a découvert des fossiles de plésiosaures à Lyme Regis."
+    },
+    "dimorphodon": {
+      "nom": "Dimorphodon",
+      "sci": "Dimorphodon macronyx",
+      "age": "−201 à −184 Ma",
+      "taille": "≈ 1,45 m d'envergure",
+      "txt": "Un ptérosaure à grosse tête et à longue queue, qui volait au bord de cette mer. Il avait deux sortes de dents : de longs crocs à l'avant et beaucoup de petites dents derrière."
+    }
+  }
+}

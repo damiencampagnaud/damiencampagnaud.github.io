@@ -1,0 +1,18 @@
+{
+  "voisins": {
+    "asaphus": {
+      "nom": "Asaphus",
+      "sci": "Asaphus expansus",
+      "age": "−470 à −458 Ma",
+      "taille": "≈ 5,5 à 8,5 cm de long",
+      "txt": "Un trilobite de la mer Baltique, au corps large et lisse. Ses yeux dépassaient du dessus de sa tête. Il sert aux géologues à reconnaître l'âge des roches."
+    },
+    "echinosphaerites": {
+      "nom": "Echinosphaerites",
+      "sci": "Echinosphaerites aurantium",
+      "age": "−470 à −458 Ma",
+      "taille": "1,6 à 4,6 cm de diamètre",
+      "txt": "Une boule couverte de petites plaques, cousine des oursins et des étoiles de mer. Elle vivait posée au fond de la mer. Des petits bras entouraient sa bouche, tout en haut."
+    }
+  }
+}

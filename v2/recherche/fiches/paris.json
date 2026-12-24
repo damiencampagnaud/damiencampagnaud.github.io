@@ -1,0 +1,6 @@
+{
+  "milieu": "Une basse plaine subtropicale, avec des rivières, des deltas et des eaux saumâtres. Une forêt suivait les cours d'eau, entourée d'une végétation plus sèche. Un arbre de la famille des légumineuses produisait de l'ambre.",
+  "voisins": {
+    "coryphodon": { "nom": "Coryphodon", "sci": "Coryphodon oweni", "age": "Début de l'Éocène", "taille": "≈ 2,5 m de long", "txt": "Un mammifère trapu d'environ 2,5 m, avec de courtes défenses. Il mangeait des plantes au bord des marais." }
+  }
+}

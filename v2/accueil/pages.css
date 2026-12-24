@@ -1,0 +1,45 @@
+/* PAGES INTÉRIEURES : ressources, publications, contact. À charger après accueil.css et da/strates.css. */
+.page-tete{padding:104px var(--marge) var(--e6)}
+/* La frise de l'accueil, réduite à un filet : du Cambrien à aujourd'hui, à l'échelle */
+.filet{display:flex;height:20px}
+.filet i{background-color:var(--c);box-shadow:inset -1px 0 var(--fond)}
+.filet i::before{background:var(--fond);opacity:.42}
+.barre nav [aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--accent)}
+.contenu{padding:var(--e6) var(--marge) var(--e8)}
+.contenu p{max-width:52ch}   /* environ 70 caractères par ligne dans cette police */
+.outils{align-items:end;justify-content:space-between;gap:var(--e4) var(--e6)}
+.recherche{flex:1 1 280px;max-width:440px;display:grid;gap:var(--e1)}
+.recherche label{font-weight:600}
+#compte{padding-top:var(--e4);color:var(--doux)}
+#vide{padding-top:var(--e3)}
+.lien{display:inline-flex;align-items:center;gap:var(--e2)}
+
+/* Le niveau ou l'année reste en marge pendant qu'on lit sa liste */
+.groupe{display:grid;grid-template-columns:140px minmax(0,1fr);gap:var(--e6);padding-top:var(--e7)}
+.groupe:not([hidden])~.groupe{margin-top:var(--e7);border-top:1px solid var(--bord-fort)}
+.groupe>h2{position:sticky;top:var(--e5);align-self:start;font-size:var(--t4)}
+.groupe>ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--e7)}
+.fiche{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--e6);align-items:start}
+.fiche+.fiche{padding-top:var(--e7);border-top:1px solid var(--bord)}
+.fiche>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r2);background:var(--creux);box-shadow:0 0 0 1px var(--bord-fort)}
+.fiche>img.entiere{aspect-ratio:auto}
+.fiche>.logo{width:112px;height:112px;color:var(--accent)}
+.fiche>div{display:grid;gap:var(--e3)}
+.fiche h3{font-size:var(--t4);line-height:1.2}
+.fiche .actions{max-width:none;gap:var(--e1) var(--e5);align-items:center;padding-top:var(--e1)}
+
+.adresses{list-style:none;margin:var(--e5) 0 0;padding:0;max-width:760px;border-top:1px solid var(--bord-fort)}
+.adresses li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e2) var(--e5);padding:var(--e4) 0;border-bottom:1px solid var(--bord-fort)}
+.adresses a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t3);font-weight:600;overflow-wrap:anywhere}
+#copie{min-height:1.55em;padding-top:var(--e4)}
+body.court{display:flex;flex-direction:column}
+body.court main{flex:1}
+
+@media (max-width:1000px){
+  .groupe{grid-template-columns:minmax(0,1fr);gap:var(--e4)}
+  .groupe>h2{position:static}}
+@media (max-width:800px){
+  .page-tete{padding-top:136px;padding-bottom:var(--e5)}
+  .contenu{padding-top:var(--e5);padding-bottom:var(--e7)}
+  .recherche{flex-basis:100%;max-width:none}
+  .fiche{grid-template-columns:minmax(0,1fr);gap:var(--e4)}}

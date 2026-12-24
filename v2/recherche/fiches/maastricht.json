@@ -1,0 +1,6 @@
+{
+  "voisins": {
+    "plioplatecarpus": { "nom": "Plioplatecarpus", "sci": "Plioplatecarpus marshi", "age": "un peu avant −66 Ma", "taille": "≈ 5,5 m de long", "txt": "Un cousin du mosasaure, deux fois plus petit environ. Il vivait dans la même mer chaude. Son crâne était court et ses palettes avant très puissantes." },
+    "allopleuron": { "nom": "Allopleuron", "sci": "Allopleuron hofmanni", "age": "un peu avant −66 Ma", "taille": "carapace ≈ 1,4 m de long", "txt": "Une tortue marine géante dont la carapace mesurait souvent environ 1,4 m. On en a trouvé plusieurs fossiles à Maastricht, presque tous adultes." }
+  }
+}

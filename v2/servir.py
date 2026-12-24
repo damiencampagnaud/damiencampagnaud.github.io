@@ -14,6 +14,13 @@ class Page(SimpleHTTPRequestHandler):
         self.send_header("Accept-Ranges", "bytes")
         super().end_headers()
 
+    def translate_path(self, path):
+        # Les fiches PDF et les activités rangées à la racine du dépôt, à côté de v2/
+        chemin = super().translate_path(path)
+        if path.startswith(("/assets/pdf/", "/nouveaux-alleles/")):
+            return chemin.replace(str(self.directory), str(Path(self.directory).parent), 1)
+        return chemin
+
     def send_head(self):
         # Les films se lisent par morceaux (Range), comme sur GitHub Pages : sans cela, on ne peut pas s'y déplacer
         chemin, m = self.translate_path(self.path), re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))

@@ -9,4 +9,4 @@
 .vignettes a>div::after{content:"";position:absolute;left:1px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 @media (max-width:1000px){.vignettes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.vignettes{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e6) var(--e4)}.vignettes a>div{padding-left:var(--e4)}}
-@media (prefers-reduced-motion:reduce){.vignettes a:hover img,.vignettes a:focus-visible img{transform:none}}
+@media (prefers-reduced-motion:reduce){.vignettes a:hover :is(img,h3),.vignettes a:focus-visible :is(img,h3){transform:none}}

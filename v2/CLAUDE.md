@@ -62,7 +62,7 @@ La version complète est dans `systeme/DESIGN.md`, la version vivante dans `syst
 
 **Espaces.** Toujours un multiple de 4 : `--e1` 4, `--e2` 8, `--e3` 12, `--e4` 16, `--e5` 24, `--e6` 32, `--e7` 48, `--e8` 72. Arrondis : `--r1` 4, `--r2` 6, `--r3` 8.
 
-**Mouvement.** `--vite` (0,16 s) pour un survol, `--lent` (0,36 s) pour une apparition, avec `--courbe`. Un mouvement montre quelque chose (un continent dérive, un animal réagit). Rien ne tourne en boucle à côté d'un texte. Le réglage « réduire les animations » est respecté.
+**Mouvement.** `--vite` (0,16 s) pour un survol, `--lent` (0,36 s) pour une apparition, avec `--courbe`. Un mouvement montre quelque chose (un continent dérive, un animal réagit). Rien ne tourne en boucle à côté d'un texte, sauf la ligne ADN et séisme des quatre pages du site, voulue par Damien. Le réglage « réduire les animations » est respecté.
 
 **Composants** (classes de `systeme.css`) :
 
@@ -73,7 +73,8 @@ La version complète est dans `systeme/DESIGN.md`, la version vivante dans `syst
 | Avancer, reculer | `.etape`, `.etape.avant` |
 | Barre du haut | `.barre`, `.marque`, `.logo` |
 | Frise à l'échelle | `.frise` (`--de`, `--l` en %) |
-| Ligne ADN et séisme, sous le titre des pages du site | `.ligne` (accueil, tracée une fois), `.ligne.fine` (autres pages) ; dans `accueil/pages.css` |
+| Ligne ADN et séisme, sous le titre des pages du site | `.ligne` (accueil), `.ligne.fine` (autres pages, plus petite) ; dans `accueil/pages.css`, animée par `accueil/ligne.js` |
+| Vignettes de Ressources, un clic les agrandit | `.activites` > `.activite` (`pages.css`, `pages.js`). `ressources.html#apocalypse` ouvre directement une fiche |
 | Fenêtre | `dialog`, `.corps`, `.pied`, `.fermer` |
 | Quiz | `.rep`, `.retour` |
 | Choisir, ranger, associer | `.tuiles`, `.tuile` |
@@ -89,6 +90,8 @@ La version complète est dans `systeme/DESIGN.md`, la version vivante dans `syst
 
 - **Changer un texte, un quiz, une énigme du jeu** : `voyage-des-continents/contenu.js`, rien d'autre.
 - **Ajouter une activité au site** : une entrée dans `accueil/strates.html` et dans `accueil/ressources.html` (même structure que les autres), son image en `.webp` dans `accueil/images/`.
+- **Ajouter une publication** : dans `accueil/publications.html`, sous son année scolaire, la plus récente en haut. La plus récente est aussi recopiée en entier dans « Publication à la une » de `accueil/strates.html` (`<article class="fiche">`) : modifier les deux ensemble.
+- **Remplacer un Genially par une page web** : la page prend sa place dans l'accueil et les ressources ; l'ancien Genially et sa vignette passent dans la publication « Les Genially deviennent des pages web ».
 - **Créer un nouveau jeu** : copier `modele/`, écrire les questions dans son `contenu.js`, lui donner son univers dans `univers.css`.
 - **Ajouter ou refaire une vitrine 3D, ou un animal** : suivre `outils-3d/PRODUCTION.md`, `PRODUCTION-2.md` (dont la compression des modèles) et `PRODUCTION-3.md` (vitrines de gisement). Le jeu trouve les fichiers tout seul : `3d/vitrines/<étape>.js` pour la vitrine d'une période, `3d/vitrines/<gisement>.js` pour celle d'un gisement, `3d/especes3d/<animal>.js` pour un animal seul.
 - **Ajouter un voisin de vitrine** (une espèce montrée seulement en 3D, sans fiche ni photo) : son cartel va dans la liste `COMPAGNONS` de `contenu.js`. Les agents écrivent les cartels dans `recherche/fiches/<gisement>.json` ; `python3 recherche/fiches/fusionne.py` les recopie.
@@ -149,4 +152,4 @@ Regarde toujours les captures (`outils-test/captures/`) : un test qui passe ne d
 
 ## État
 
-Ce dossier `v2/` est une version d'essai, mise en ligne le 24 décembre 2026 à l'adresse `/v2/`. Le site actuel de Damien, à la racine du dépôt, n'a pas été modifié. Chaque page de `v2/` porte `<meta name="robots" content="noindex">` : à retirer le jour où cette version remplace le site. Les liens vers les fiches PDF pointent vers `/assets/pdf/` à la racine : ils marchent en ligne, pas avec `servir.py`. Les quatre pages du site sont des fichiers statiques : pour qu'une nouvelle activité apparaisse toute seule, il faudra en faire les gabarits de son site Jekyll. Les points de science en attente sont dans `A-VERIFIER.md`.
+Ce dossier `v2/` est une version d'essai, mise en ligne le 24 décembre 2026 à l'adresse `/v2/`. Le site actuel de Damien, à la racine du dépôt, n'a pas été modifié. Chaque page de `v2/` porte `<meta name="robots" content="noindex">` : à retirer le jour où cette version remplace le site. Les fiches PDF (`/assets/pdf/`) et l'activité `/nouveaux-alleles/` sont à la racine du dépôt : `servir.py` va les y chercher. Les quatre pages du site sont des fichiers statiques : pour qu'une nouvelle activité apparaisse toute seule, il faudra en faire les gabarits de son site Jekyll. Les points de science en attente sont dans `A-VERIFIER.md`.

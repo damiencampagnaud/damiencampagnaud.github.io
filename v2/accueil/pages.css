@@ -7,8 +7,10 @@
 .marque span{display:grid;line-height:1.2}
 .marque small{font-size:var(--t1);font-weight:400;color:var(--doux)}
 /* La ligne : un brin d'ADN qui devient un tracé de séisme, de la vie à la Terre.
-   Sur l'accueil elle se trace une fois, comme un sismographe. Avec .fine (autres pages), elle est plus petite et fixe. */
-.ligne{--h:96px;position:relative;height:var(--h);animation:trace 2s cubic-bezier(.4,0,.3,1) both}
+   ligne.js la fait vivre (.vivante) sur toutes les pages. Sur l'accueil, elle se trace d'abord une fois ; avec .fine (autres pages), elle est plus petite. */
+.ligne{--h:96px;position:relative;height:var(--h);color:var(--accent);animation:trace 2s cubic-bezier(.4,0,.3,1) both}
+.ligne canvas{display:none;position:absolute;inset:0;width:100%;height:100%}
+.ligne.vivante canvas{display:block}.ligne.vivante::before{content:none}
 .ligne.fine{--h:64px;animation:none}
 .ligne::before{content:"";position:absolute;inset:0;background:var(--accent);-webkit-mask:url(images/ligne-adn-seisme.svg) center/auto 100% no-repeat;mask:url(images/ligne-adn-seisme.svg) center/auto 100% no-repeat}
 .ligne::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--encre);box-shadow:0 0 0 3px var(--fond)}
@@ -17,7 +19,7 @@
 .mots span:first-child{text-align:right}
 .barre nav [aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--accent)}
 .contenu{padding:var(--e6) var(--marge) var(--e8)}
-.contenu p{max-width:52ch}   /* environ 70 caractères par ligne dans cette police */
+:is(.contenu,.fiche) p{max-width:52ch}   /* environ 70 caractères par ligne dans cette police */
 .outils{align-items:end;justify-content:space-between;gap:var(--e4) var(--e6)}
 .recherche{flex:1 1 280px;max-width:440px;display:grid;gap:var(--e1)}
 .recherche label{font-weight:600}
@@ -30,15 +32,47 @@
 .groupe:not([hidden])~.groupe{margin-top:var(--e7);border-top:1px solid var(--bord-fort)}
 .groupe>h2{position:sticky;top:var(--e5);align-self:start;font-size:var(--t4)}
 .groupe>ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--e7)}
-.fiche{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--e6);align-items:start}
+.fiche{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--e6);align-items:center}   /* la vignette est centrée sur la hauteur du texte */
 .fiche+.fiche{padding-top:var(--e7);border-top:1px solid var(--bord)}
-.fiche>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r2);background:var(--creux);box-shadow:0 0 0 1px var(--bord-fort)}
+.fiche>a{display:block}
+.fiche>img,.fiche>a>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r2);background:var(--creux);box-shadow:0 0 0 1px var(--bord-fort)}
 .fiche>img.entiere{aspect-ratio:auto}
-.fiche>.logo{width:112px;height:112px;color:var(--accent)}
+.fiche>a:hover>img{box-shadow:0 0 0 2px var(--accent)}
+.fiche>.logo{place-self:center;width:min(100%,280px);height:auto;aspect-ratio:1;color:var(--accent)}
 .fiche>div{display:grid;gap:var(--e3)}
 .fiche h3{font-size:var(--t4);line-height:1.2}
 .fiche .actions{max-width:none;gap:var(--e1) var(--e5);align-items:center;padding-top:var(--e1)}
 
+/* Ressources : des vignettes. Un clic agrandit l'activité sur toute la largeur, juste sous sa rangée, avec sa fiche.
+   Sans JavaScript, toutes les fiches restent ouvertes. La classe .repliee vient de pages.js */
+.activites{list-style:none;margin:0;padding:var(--e6) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:var(--e6) var(--e5);align-items:start}
+.activite{position:relative;scroll-margin:var(--e5);grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto auto 1fr;gap:var(--e3) var(--e6);padding:var(--e5);border-radius:var(--r3);background:var(--carte)}
+.activite>img{grid-row:1/4;align-self:center;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r2);background:var(--creux);box-shadow:0 0 0 1px var(--bord-fort);cursor:pointer}
+.activite h3{font-size:var(--t4);line-height:1.2;padding-right:52px;scroll-margin:var(--e7)}
+.activite h3 button{padding:0;border:0;background:none;font:inherit;text-align:left}
+.activite .meta{display:flex;align-items:center;gap:var(--e3);font-size:var(--t1);color:var(--doux)}
+.activite:not(.repliee) .meta>:last-child{display:none}   /* la durée est déjà écrite dans la fiche */
+.activite .detail{display:grid;gap:var(--e3);align-content:start}
+.activite .actions{max-width:none;gap:var(--e1) var(--e5);align-items:center;padding-top:var(--e1)}
+.activite .reduire{position:absolute;top:var(--e3);right:var(--e3);width:44px;padding:0}
+.activite.repliee{grid-column:auto;display:block;padding:0;background:none}
+.activite.repliee :is(.detail,.reduire){display:none}
+.activite.repliee .meta{padding-top:var(--e3)}
+.activite.repliee h3{padding:var(--e3) 0 0;font-size:var(--t3)}
+.activite.repliee>img{transition:box-shadow var(--vite) var(--courbe)}
+.activite.repliee:is(:hover,:focus-within)>img{box-shadow:0 0 0 2px var(--accent)}
+@media (hover:hover){
+  .activite.repliee h3{position:absolute;inset:0 0 auto;aspect-ratio:16/9;padding:0;border-radius:var(--r2);background:color-mix(in oklab,var(--fond) 90%,transparent);opacity:0;transition:opacity var(--vite) var(--courbe)}
+  .activite.repliee:is(:hover,:focus-within) h3{opacity:1}
+  .activite.repliee h3 button{width:100%;height:100%;padding:var(--e3);text-align:center}}
+/* L'agrandissement : seules les vignettes bougent, le reste de la page ne clignote pas */
+.anime{view-transition-name:none}
+::view-transition-group(*){animation-duration:var(--lent);animation-timing-function:var(--courbe)}
+::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:cover;object-position:top left}
+
+/* Contact : le logo en grand, à côté des adresses */
+.avec-logo{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:var(--e7);align-items:center}
+.avec-logo>.logo{order:1;justify-self:center;width:min(100%,300px);height:auto;aspect-ratio:1;color:var(--accent)}
 .adresses{list-style:none;margin:var(--e5) 0 0;padding:0;max-width:760px;border-top:1px solid var(--bord-fort)}
 .adresses li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e2) var(--e5);padding:var(--e4) 0;border-bottom:1px solid var(--bord-fort)}
 .adresses a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t3);font-weight:600;overflow-wrap:anywhere}
@@ -47,11 +81,19 @@ body.court{display:flex;flex-direction:column}
 body.court main{flex:1}
 
 @media (max-width:1000px){
+  .activites{grid-template-columns:repeat(3,minmax(0,1fr))}
   .groupe{grid-template-columns:minmax(0,1fr);gap:var(--e4)}
   .groupe>h2{position:static}}
 @media (max-width:800px){
-  .page-tete{padding-top:144px}
   .ligne{--h:72px}.ligne.fine{--h:56px}
   .contenu{padding-top:var(--e5);padding-bottom:var(--e7)}
   .recherche{flex-basis:100%;max-width:none}
-  .fiche{grid-template-columns:minmax(0,1fr);gap:var(--e4)}}
+  .fiche{grid-template-columns:minmax(0,1fr);gap:var(--e4)}
+  .activites{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5) var(--e4)}
+  .activite{display:block;padding:var(--e4)}.activite:not(.repliee)>*+*{margin-top:var(--e3)}
+  .activite h3{padding-right:0}.activite .reduire{top:var(--e5);right:var(--e5);margin:0}
+  .avec-logo{grid-template-columns:minmax(0,1fr);gap:var(--e6)}.avec-logo>.logo{order:0;justify-self:start;width:180px}}
+/* Le menu passe sous le logo seulement quand il ne tient plus à côté */
+@media (max-width:700px){
+  .barre{flex-wrap:wrap;gap:var(--e3) 0;padding-block:var(--e3)}.barre nav{flex-basis:100%;margin:0 0 0 -12px}
+  .page-tete{padding-top:168px}}

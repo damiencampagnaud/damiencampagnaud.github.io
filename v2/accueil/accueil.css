@@ -11,13 +11,13 @@ footer{padding:var(--e6) var(--marge);border-top:1px solid var(--bord);color:var
 .vignettes{list-style:none;margin:0;padding:0;display:grid;gap:var(--e6) var(--e5)}
 .vignettes a{display:grid;gap:var(--e3);align-content:start;height:100%;color:inherit;text-decoration:none}
 .vignettes img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r2);background:var(--creux)}
-.vignettes img.entiere{object-fit:contain;background:#02020a}   /* le fond de l'affiche d'Exploding Planet */
 .vignettes a>div{display:grid;gap:var(--e1);align-content:start}
-.vignettes h3{text-decoration:underline transparent;text-underline-offset:4px;transition:text-decoration-color var(--vite) var(--courbe)}
-.vignettes a:hover h3{text-decoration-color:currentColor}
+/* À la souris et au clavier, le titre se pose sur l'image. Sur un écran tactile, rien ne se survole : il reste sous l'image */
+@media (hover:hover){
+  .vignettes h3{position:absolute;left:0;bottom:calc(100% + var(--e3));display:grid;place-items:center;width:100%;aspect-ratio:16/9;padding:var(--e3);border-radius:var(--r2);background:color-mix(in oklab,var(--fond) 90%,transparent);text-align:center;opacity:0;transition:opacity var(--vite) var(--courbe),transform var(--vite) var(--courbe)}
+  .vignettes a:hover h3,.vignettes a:focus-visible h3{opacity:1;transform:scale(1.03)}}
 .vignettes a:focus-visible{outline-offset:6px;border-radius:var(--r1)}
 .vignettes .meta{display:flex;align-items:center;gap:var(--e3);padding-top:var(--e1);font-size:var(--t1);color:var(--doux)}
 .etiquette{color:var(--encre);font-weight:600}
 @media (max-width:800px){
-  :root{--marge:var(--e4)}
-  .barre{flex-wrap:wrap;gap:0;padding-block:var(--e1)}.barre nav{flex-basis:100%;margin:0 0 0 -12px}}
+  :root{--marge:var(--e4)}}

@@ -23,3 +23,13 @@ defaults:
     values: { layout: item }
   - scope: { type: publications }
     values: { layout: item }
+
+# Notes et outils de travail de la v2 : gardés dans le dépôt, mais pas mis en ligne
+exclude:
+  - v2/CLAUDE.md
+  - v2/A-VERIFIER.md
+  - v2/servir.py
+  - v2/systeme/DESIGN.md
+  - v2/recherche
+  - v2/outils-3d
+  - v2/outils-test

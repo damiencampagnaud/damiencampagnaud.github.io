@@ -4,6 +4,7 @@
 @font-face{font-family:Roboto;font-weight:400 900;font-display:swap;src:url(polices/roboto-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
 *{box-sizing:border-box}
 :root{--bordeaux:#7a1f45;--sombre:#4b1530;--rose:#c0637a;--nuit:rgba(34,34,38,.9);--rouge:#f08484;--vert:#7cc454;--bleu:#85bff0;--titre:Bangers,Impact,"Arial Narrow",sans-serif;--texte:Roboto,Arial,sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* sinon l'iPhone couché grossit les textes */
 html,body{margin:0;height:100%;overflow:hidden;background:#17131a;color:#fff;font-family:var(--texte)}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 #cadre{overflow:hidden;flex:none}
@@ -24,8 +25,13 @@ footer button{background:none;border:0;color:#d8cdd6;text-decoration:underline;f
   #site{gap:6px;font-size:12px;line-height:1.1;white-space:normal}#site span{width:min-content}}
 @media(max-width:640px) and (min-width:561px){#site span{display:none}}
 @media(max-width:560px){footer{flex-wrap:wrap;height:auto}.pied-gauche{flex:0 0 100%}}
+/* téléphone couché : boutons en colonne à droite, l'activité prend toute la hauteur */
+.couche body{flex-direction:row}
+.couche footer{flex-flow:column nowrap;width:110px;height:100%;max-height:100dvh;padding:6px 0 6px 6px;gap:0;justify-content:space-evenly}
+.couche .pied-gauche{flex:none}.couche #site span{display:block}
+.couche footer button{flex:0 1 44px;width:100%;min-height:0;font-size:12px;line-height:1.15;padding:2px;white-space:normal}.couche #btn-liste{flex-basis:34px;font-size:12px;padding:2px}
 #tourner{display:none;margin:12px;font-size:15px;text-align:center}
-@media(orientation:portrait) and (max-width:700px){#tourner{display:block}}
+@media(orientation:portrait) and (max-width:700px) and (pointer:coarse){#tourner{display:block}}
 
 /* décors et personnages */
 .fond{inset:0;width:100%;height:100%;object-fit:cover}

@@ -9,31 +9,33 @@ const img = (f) => "images/" + f;
 const CLE = "apocalypse";
 /* Chaque test se fait d'une traite. « suite » : questions réussies d'affilée dans chaque test.
    attente : erreur au premier test, les 10 secondes doivent s'écouler ; mort : erreur au deuxième test, il faut réussir la résurrection ;
+   ressuscite : l'élève a déjà eu sa seconde chance ; une nouvelle erreur (mort = "fin") ou une résurrection ratée ramène juste avant la sortie du laboratoire ;
    retour : l'élève est revenu compléter sa fiche ; fini : tout est réussi, le sommaire reste accessible partout. */
 const TESTS = { un: ["q1", "q2", "q3", "q4"], deux: ["c1", "c2", "i1", "i2", "i3", "i4", "i5", "i6", "m1", "m2", "m3", "m4", "m5"], vie: ["r1", "r2", "r3"] };
-const MORT = ["mort1", "mort2", "ressusciter", ...TESTS.vie];
+const MORT = ["mort1", "mort2", "ressusciter", ...TESTS.vie], AVANT_SORTIE = "bien-joue";
 const LIBRES = ["accueil", "avertissement"]; // pages toujours permises
 const CARREFOURS = ["s0", "recherche", "danger", "compris", "bien-joue", "certitude", "bravo"]; // d'où l'on revient au sommaire quand on complète sa fiche
-const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, retour: false, fini: false });
+const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, ressuscite: false, retour: false, fini: false });
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
 const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(partie)); } catch { /* idem */ } };
 const testDe = (id) => Object.keys(TESTS).find((t) => TESTS[t].includes(id));
+function reprendreAvantSortie() { partie.suite.deux = partie.suite.vie = 0; partie.mort = partie.ressuscite = false; partie.page = AVANT_SORTIE; }
 function noter(id, bon) {
   const t = testDe(id);
   if (bon) {
     partie.suite[t] = Math.max(partie.suite[t], TESTS[t].indexOf(id) + 1);
-    if (t === "vie" && partie.suite.vie === TESTS.vie.length) { partie.mort = false; partie.suite.deux = partie.suite.vie = 0; }
+    if (t === "vie" && partie.suite.vie === TESTS.vie.length) { partie.mort = false; partie.ressuscite = true; partie.suite.deux = partie.suite.vie = 0; }
   } else if (t === "un") { partie.suite.un = 0; partie.attente = true; }
-  else if (t === "deux") { partie.suite.deux = partie.suite.vie = 0; partie.mort = true; }
-  else partie = vierge(); // résurrection ratée : tout recommence
+  else if (t === "deux") { partie.suite.deux = partie.suite.vie = 0; partie.mort = partie.ressuscite ? "fin" : true; }
+  else reprendreAvantSortie(); // résurrection ratée
   sauver();
 }
 /* page à afficher à la place de celle demandée, si l'élève essaie de contourner une étape */
 function detour(id) {
   if (LIBRES.includes(id)) return "";
   if (partie.attente) return id === "boucle" ? "" : "boucle";
-  if (partie.mort && !MORT.includes(id)) return "mort1";
+  if (partie.mort && !(partie.mort === "fin" ? MORT.slice(0, 2) : MORT).includes(id)) return "mort1";
   if (!partie.mort && MORT.includes(id)) return "accueil";
   const t = testDe(id);
   return t && TESTS[t].indexOf(id) > partie.suite[t] ? TESTS[t][0] : "";
@@ -102,7 +104,7 @@ const RENDU = {
   masque: (s) => fond(s, "flou") + `<div class="page panneau masque">${masqueVideo}<p>${s.texte}</p></div>${suivant(s)}`,
   document: (s) => fond(s, "flou") + `<div class="page panneau document"><h1>${s.titre}</h1><div class="colonnes ${s.film ? "avec-film" : ""}"><div class="${s.gauche ? "" : "illustre"}">${s.gauche || `<img src="${img(s.image)}" alt="${s.alt}"><div class="legende">${s.legende}</div>`}</div><div>${s.film ? filmInfection(s.film) : ""}${s.texte}</div></div>
     <button type="button" class="fermer-doc" data-vers="${retourListe(s.suivant)}" aria-label="Fermer le document">×</button></div>`,
-  annonce: (s) => fond(s, "flou") + `<div class="page panneau annonce"><h1>${s.titre}</h1><p>${s.texte}</p>${boutons(s.boutons)}</div>`,
+  annonce: (s) => fond(s, "flou") + `<div class="page panneau annonce"><h1>${s.titre}</h1><p>${s.texte}</p>${boutons(partie.mort === "fin" && s.boutonsFin || s.boutons)}</div>`,
   tableau: (s) => { const t = SCENES.tableau, cartes = s.fini ? [] : melanger(t.lignes.flatMap((l) => l.slice(1)));
     const carte = (c) => `<button type="button" class="carte" aria-pressed="false">${c}</button>`;
     return fond(s, "flou") + (s.fini ? "" : `<div class="reserve g">${cartes.slice(0, 6).map(carte).join("")}</div><div class="reserve d">${cartes.slice(6).map(carte).join("")}</div>`) +
@@ -127,8 +129,8 @@ const jouer = (f) => { if (muet) return; son.src = "sons/" + f; son.play().catch
 let nettoyer = null; // arrête minuteurs et écouteurs quand on quitte la page
 function calme() { return document.documentElement.classList.contains("calme") || matchMedia("(prefers-reduced-motion:reduce)").matches; }
 
-/* laboratoire animé : un film en boucle passe sous la page et continue d'une page à l'autre. L'image fixe reste affichée tant qu'il ne tourne pas, et quand les animations sont coupées. */
-const FILMS = { [EQUIPE]: "labo-equipe.mp4", [LABO]: "labo-vide.mp4" }, films = document.createElement("div"), lecteurs = {};
+/* laboratoire et extérieurs animés : un film en boucle passe sous la page et continue d'une page à l'autre. L'image fixe reste affichée tant qu'il ne tourne pas, et quand les animations sont coupées. */
+const FILMS = { [EQUIPE]: "labo-equipe.mp4", [LABO]: "labo-vide.mp4", [DESERT]: "desert.mp4", [NUIT]: "nuit.mp4" }, films = document.createElement("div"), lecteurs = {};
 films.id = "films"; films.ariaHidden = "true"; cadre.prepend(films);
 let film = null; // celui de la page affichée
 function animerLabo() {
@@ -139,10 +141,11 @@ function animerLabo() {
   const ranger = () => setTimeout(() => Object.values(lecteurs).forEach((x) => { if (x !== film) { x.pause(); x.className = ""; } }), 700);
   if (!v) { surFilm(false); ranger(); return; }
   if (!v.isConnected) films.append(v);
-  const zoom = fixe.classList.contains("zoom");
+  const zoom = fixe.classList.contains("zoom"), memeLieu = avant?.src.includes("labo-") && v.src.includes("labo-");
   if (v === avant) { v.classList.toggle("zoom", zoom); surFilm(!v.paused); if (!v.paused) return; }
-  else if (avant) { avant.classList.toggle("zoom", zoom); surFilm(true); v.currentTime = avant.currentTime; } // le virus garde la même position quand l'équipe entre ou sort
-  v.play().then(() => { if (film !== v) return; Object.values(lecteurs).forEach((x) => x.classList.remove("dessus")); v.className = "visible" + (avant && avant !== v ? " dessus" : "") + (zoom ? " zoom" : ""); surFilm(true); ranger(); })
+  else if (memeLieu) { avant.classList.toggle("zoom", zoom); surFilm(true); v.currentTime = avant.currentTime; } // le virus garde la même position quand l'équipe entre ou sort
+  else { surFilm(false); v.currentTime = 0; } // autre lieu : l'image fixe, qui est la première du film, attend qu'il démarre
+  v.play().then(() => { if (film !== v) return; Object.values(lecteurs).forEach((x) => { if (memeLieu) x.classList.remove("dessus"); else x.className = ""; }); v.className = "visible" + (memeLieu && avant !== v ? " dessus" : "") + (zoom ? " zoom" : ""); surFilm(true); ranger(); })
     .catch(() => { if (film === v) { film = null; surFilm(false); ranger(); } }); // lecture refusée (économie d'énergie) : l'image fixe reste
 }
 
@@ -337,6 +340,7 @@ const ACTIONS = {
 let scenePrecedente = null;
 function afficherScene() {
   const demande = location.hash.slice(1), id = SCENES[demande] ? demande : DEPART, s = SCENES[id];
+  if (partie.mort === "fin" && id === AVANT_SORTIE) reprendreAvantSortie();
   const ailleurs = detour(id);
   if (ailleurs) { location.replace("#" + ailleurs); return; }
   if (nettoyer) { nettoyer(); nettoyer = null; }

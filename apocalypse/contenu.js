@@ -33,7 +33,7 @@ const AVERTISSEMENT = `
 const DROITS = `
   <p><strong>© 2026 Damien Campagnaud. Tous droits réservés.</strong><br>Les textes, les questions, le scénario et le programme de cette activité ne peuvent pas être copiés, modifiés ou republiés sans son autorisation écrite. Les images, les vidéos, les sons et les polices d'autres auteurs gardent leurs propres droits, indiqués ci-dessous.</p>`;
 
-const EQUIPE = "fond-labo-equipe.jpg", LABO = "fond-labo.jpg", NUIT = "fond-nuit.jpg", VILLE = "fond-ville.jpg";
+const EQUIPE = "fond-labo-equipe.jpg", LABO = "fond-labo.jpg", DESERT = "fond-desert.jpg", NUIT = "fond-nuit.jpg", VILLE = "fond-ville.jpg";
 const CARACTERISTIQUES = "Les caractéristiques de cet agent pathogène non identifié sont les suivantes : il fait <r>0,5 µm</r>, il ne dispose <r>pas de noyau</r>, l'<r>ADN</r> se trouve <r>dans une enveloppe</r> et il ne peut se reproduire qu'en présence d'un <r>hôte viable</r>.";
 const ENTREE = "L'entrée des micro-organismes dans l'organisme", MULTIPLICATION = "La multiplication des micro-organismes pathogènes dans l'organisme";
 
@@ -109,7 +109,7 @@ const SCENES = {
   "tableau-fini": { type: "tableau", fini: true, bouton: "Agent pathogène non identifié : virus", suivant: "bien-joue" },
   "bien-joue": { type: "lieu", fond: EQUIPE, texte: "Bien joué !<br>Nous savons désormais que l'agent pathogène non identifié est un <c>virus</c>.<br>Rejoins-nous dehors pour la suite des opérations.", zones: [], choix: [["Continuer", "dehors"]] },
 
-  dehors: { type: "lieu", fond: "fond-desert.jpg", texte: "Nous devons désormais capturer un infecté pour pouvoir étudier le <j>mode de transmission</j> de ce nouveau <c>virus</c>. Mais reste quand même près de moi, la nuit ne va pas tarder à tomber et il reste pas mal de danger dehors.", zones: [], suivant: "nuit" },
+  dehors: { type: "lieu", fond: DESERT, texte: "Nous devons désormais capturer un infecté pour pouvoir étudier le <j>mode de transmission</j> de ce nouveau <c>virus</c>. Mais reste quand même près de moi, la nuit ne va pas tarder à tomber et il reste pas mal de danger dehors.", zones: [], suivant: "nuit" },
   nuit: { type: "lieu", fond: NUIT, texte: "La nuit est déjà tombée et nous n'avons encore croisé personne...<br>Oh attends, j'ai cru entendre quelque chose...", zones: [], precedent: "dehors", suivant: "bruit" },
   bruit: { type: "surprise", fond: NUIT, image: "zombie.jpg", alt: "Un zombie surgit, le visage en sang", son: "cri.mp3", secondes: 5, suivant: "mordu" },
   mordu: { type: "dialogue", fond: NUIT, perso: true, grand: true, texte: "Tu as été <r>mordu</r>,<br>retournons vite au labo !", suivant: "urgence" },
@@ -165,12 +165,12 @@ const SCENES = {
 
   /* ---------- Une erreur dans la partie 2 : mort, puis résurrection ---------- */
   mort1: { type: "dialogue", fond: LABO, perso: true, teinte: "rouge", texte: "Je suis désolé, nous ne pourrons pas te sauver à temps...<br>On se retrouvera peut-être un jour de l'autre côté. Adieu.", suivant: "mort2" },
-  mort2: { type: "annonce", teinte: "rouge", titre: "Échec de la mission", texte: "Tu es mort (vivant).<br>Recommence et prends le temps de lire avant de répondre.", boutons: [["Recommencer", "ressusciter"]] },
+  mort2: { type: "annonce", teinte: "rouge", titre: "Échec de la mission", texte: "Tu es mort (vivant).<br>Recommence et prends le temps de lire avant de répondre.", boutons: [["Recommencer", "ressusciter"]], boutonsFin: [["Recommencer", "bien-joue"]] }, // boutonsFin : deuxième mort, on reprend juste avant de sortir
   ressusciter: { type: "annonce", teinte: "verte", titre: "Ressusciter", texte: "Tu vas pouvoir revenir à la vie et ne pas perdre ta progression, mais pour réussir on va voir si tu te souviens de tout.<br>Sinon il va falloir tout recommencer ! Attention...", boutons: [["Ressusciter", "r1"]] },
   r1: { type: "question", titre: "Question 1", question: "Le <c>patient zéro</c> est :", reponses: ["La première personne à avoir été contaminée par l'agent pathogène", "La première personne à avoir guéri de l'agent pathogène"], bonnes: [0], suivant: "r2", faux: "perdu" },
   r2: { type: "memory", titre: "Question 2", texte: "Associe les paires !", paires: 4, suivant: "r3" },
   r3: { type: "question", titre: "Question 3", question: "Je promets de ne <r>RIEN</r> faire au hasard et de faire l'<r>EFFORT</r> de bien lire <r>TOUS</r> les documents avant de répondre ?", reponses: ["Oui !", "Non ?"], bonnes: [0], fixe: true, suivant: "revenu", faux: "perdu" },
-  perdu: { type: "annonce", teinte: "rouge", titre: "Dommage", texte: "Sois plus attentif et lis bien <r>tous</r> les documents avant de répondre aux questions !", boutons: [["Recommencer", "accueil"]] },
+  perdu: { type: "annonce", teinte: "rouge", titre: "Dommage", texte: "Sois plus attentif et lis bien <r>tous</r> les documents avant de répondre aux questions !", boutons: [["Recommencer", "bien-joue"]] },
   revenu: { type: "annonce", teinte: "verte", titre: "Ressusciter", texte: "Tu as le droit à une seconde chance.<br>Ne la gaspille pas !", boutons: [["Ressusciter", "danger"]] },
 
   /* ---------- Bilan : les mots entre crochets sont à replacer ---------- */

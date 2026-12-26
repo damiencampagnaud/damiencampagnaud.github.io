@@ -16,7 +16,7 @@ Pour ralentir ou accélérer les animations, changer la valeur de `--d` dans `st
 ## Les deux tests
 
 - Premier test (`q1` à `q4`) : une erreur fait attendre 10 secondes, puis reprendre les explications.
-- Deuxième test (`c1` à `m5`) : une erreur fait mourir. Il faut réussir les trois questions de résurrection pour revenir aux documents, sinon tout recommence.
+- Deuxième test (`c1` à `m5`) : une erreur fait mourir. Il faut réussir les trois questions de résurrection pour revenir aux documents. Si elles sont ratées, ou si l'élève meurt une deuxième fois, il reprend juste avant de sortir du laboratoire : la première partie n'est jamais à refaire.
 
 La progression est gardée dans le navigateur, sans compte et sans envoi. Sur un poste partagé, l'élève suivant choisit « Nouvelle partie » à l'accueil.
 

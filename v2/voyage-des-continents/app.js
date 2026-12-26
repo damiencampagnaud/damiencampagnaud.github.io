@@ -290,11 +290,16 @@ const teinte = e => { const p = per(e.periode), r = document.documentElement.sty
 const lisible = h => { const L = c => [.2126, .7152, .0722].reduce((s, k, i) => { const x = c[i] / 255; return s + k * (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); }, 0); let c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   for (let i = 0; i < 40 && (L(c) + .05) / .072 < 4.5; i++) c = c.map(x => x + (255 - x) * .06); return `rgb(${c.map(Math.round)})`; };
 const nomPer = e => `<span class="per" style="--pc:${lisible(per(e.periode).couleur)}">${e.nom}${e.precision ? ", " + e.precision : ""}</span>`;
-function espece(x) {
-  const E = ESPECES[x], g = LIEU[x], G = GISEMENTS[g], s = GEO.sites[g], e = etapeDe(g); teinte(e); ajoute("vus", x);
+/* Le contenu d'une fiche : fossile, reconstitution, taille, texte, lieu */
+function feuille(x) {
+  const E = ESPECES[x], g = LIEU[x], G = GISEMENTS[g], s = GEO.sites[g], e = etapeDe(g); ajoute("vus", x);
   const im = (k, nom, cr, abs) => `<figure><div class="cadre">${abs ? `<p>${k === "f" ? "Photo du fossile" : "Reconstitution"} bientôt disponible</p>` : `<img src="especes/${x}-${k}.webp" alt="${nom}, ${E.nom}">`}</div><figcaption><strong>${nom}</strong>${abs ? "" : "<br>" + cr}</figcaption></figure>`;
-  fenetre(`<div class="fiche"><header><h2>${E.nom}</h2><em>${E.sci}</em><span class="age">${E.age}</span></header><div class="trio">${im("f", "Fossile", E.cf, E.sansF)}${im("r", "Reconstitution", E.cr, E.sansR)}<figure><div class="cadre">${echelle(E)}</div><figcaption><strong>${E.max == null ? "Taille" : E.taille}</strong></figcaption></figure></div><p class="txt">${E.txt}</p></div>
-    <div class="lieu"><div><h3>Son milieu de vie</h3><p>${G.milieu}</p></div><div><h3>Où l'a-t-on trouvé ?</h3><p>${G.nom}</p><div class="ou"><p>Aujourd'hui<b>${G.pays}</b>${latTxt(Math.round(s.lat))}</p><p>Sur la carte, ${dateTxt(e.carte)}<b>${latTxt(s.latp)}</b></p></div></div></div>
+  return `<div class="fiche"><header><h2>${E.nom}</h2><em>${E.sci}</em><span class="age">${E.age}</span></header><div class="trio">${im("f", "Fossile", E.cf, E.sansF)}${im("r", "Reconstitution", E.cr, E.sansR)}<figure><div class="cadre">${echelle(E)}</div><figcaption><strong>${E.max == null ? "Taille" : E.taille}</strong></figcaption></figure></div><p class="txt">${E.txt}</p></div>
+    <div class="lieu"><div><h3>Son milieu de vie</h3><p>${G.milieu}</p></div><div><h3>Où l'a-t-on trouvé ?</h3><p>${G.nom}</p><div class="ou"><p>Aujourd'hui<b>${G.pays}</b>${latTxt(Math.round(s.lat))}</p><p>Sur la carte, ${dateTxt(e.carte)}<b>${latTxt(s.latp)}</b></p></div></div></div>`;
+}
+function espece(x) {
+  const E = ESPECES[x], g = LIEU[x], e = etapeDe(g); teinte(e);
+  fenetre(feuille(x) + `
     <div class="pied"><button class="btn" id="vers3d" hidden>Voir l'animal en 3D</button><button class="btn blanc" id="versEco">${!lente && VITRINES[e.id]?.includes(x) ? "Voir l'animal en 3D" : "Voir l'écosystème de l'époque"}</button></div>`);
   $("versEco").onclick = () => ecosysteme(e, x);
   /* Les espèces d'un autre gisement ont la vitrine de leur gisement : 3d/vitrines/<gisement>.js. À défaut, leur modèle seul sur un socle */
@@ -311,6 +316,14 @@ const vitrinesPretes = Promise.allSettled(ETAPES.filter(e => e.ecosysteme && !VI
 const fiche = x => ESPECES[x] || COMPAGNONS[x] || { nom: x, sci: x, age: "", taille: "", txt: "" };      // sans fiche : le cartel montre le nom du fichier, à corriger dans contenu.js
 const SUPPOSES = ["qianodus", "ozarkodina", "iowagnathus"];      // connus par leurs dents ou les pièces de leur bouche : le corps du modèle est supposé
 const SANS3D = ["toumai", "haramiyida"];      // connus par trop peu de restes pour être modélisés
+/* Depuis une vitrine, la fiche s'ouvre par-dessus : la vitrine reste en place derrière */
+const fossile = $("fossile");
+function surVitrine(x) {
+  $("corpsFossile").innerHTML = feuille(x) + `<div class="pied"><button class="btn" id="retourVitrine">Retour à la vitrine</button></div>`;
+  $("retourVitrine").onclick = () => fossile.close(); fossile.showModal(); fossile.scrollTop = 0;
+}
+$("fermerFossile").onclick = () => fossile.close();
+fossile.addEventListener("click", e => { if (e.target === fossile) fossile.close(); });
 let vitrine3d = null, choisi = "", lente = false;   // lente : cet appareil ne suit pas en 3D, on montre les images
 /* Échap revient d'abord à la vue d'ensemble, puis ferme */
 dlg.addEventListener("cancel", e => { if (vitrine3d && choisi) { e.preventDefault(); corps.querySelector('.bornes [data-v=""]').click(); } });
@@ -333,13 +346,13 @@ async function vitrine(e, debut, seul, site) {      // seul : un animal sur son 
     if (M[v]) cartel.innerHTML = `<details open><summary><h3>${M[v][0]}</h3></summary><p>${M[v][1]}</p></details>`;
     else { const E = fiche(v); if (LIEU[v]) ajoute("vus", v);      // un voisin de vitrine (COMPAGNONS) n'a pas de fiche
       cartel.innerHTML = `<details open><summary><h3>${E.nom}</h3></summary>${E.sci === E.nom ? "" : `<em>${E.sci}</em>`}<p class="mesures"><span class="etiquette p">${E.age}</span><span class="etiquette">${E.taille}</span></p><p>${E.txt}</p>${LIEU[v] ? `<button class="btn blanc" id="versFiche">Voir le fossile</button>` : ""}<small>Garde le clic enfoncé pour tourner autour. Clique à côté pour revenir. ${SUPPOSES.includes(v) ? "Modèle 3D : corps supposé, d'après des animaux voisins." : "Modèle 3D fait d'après les fossiles, couleurs supposées."}</small></details>`;
-      if (LIEU[v]) $("versFiche").onclick = () => { dlg.close(); espece(v); }; }
+      if (LIEU[v]) $("versFiche").onclick = () => surVitrine(v); }
   };
   corps.querySelectorAll("[data-v]").forEach(b => b.onclick = () => choisit(b.dataset.v));
   try {
     const { ouvre } = await import("./3d/milieux3d.js");
     const v = await ouvre(boite, seul ? "@" + debut : site || e.id, { noms: Object.fromEntries(B.map(x => [x, fiche(x).nom])), couleur: per(e.periode).couleur, choisit, avance: p => { const i = corps.querySelector("#montage i"); if (i) i.style.setProperty("--v", p * 100); },
-      lent: () => { lente = true; if (!boite.isConnected || !dlg.open) return; vitrine3d?.ferme(); vitrine3d = null; seul || site ? espece(debut) : ecosysteme(e, debut, true); } });
+      lent: () => { lente = true; if (!boite.isConnected || !dlg.open) return; fossile.close(); vitrine3d?.ferme(); vitrine3d = null; seul || site ? espece(debut) : ecosysteme(e, debut, true); } });
     if (!boite.isConnected || !dlg.open) return v.ferme();         // fenêtre refermée pendant le chargement
     vitrine3d = v; $("montage").remove(); choisit(B.includes(debut) ? debut : "");
   } catch (err) { console.warn("Vitrine 3D indisponible :", err); if (boite.isConnected && dlg.open) site ? espece(debut) : ecosysteme(e, debut, true); }

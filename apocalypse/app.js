@@ -1,0 +1,407 @@
+"use strict";
+const scene = document.getElementById("scene");
+const cadre = document.getElementById("cadre");
+const fenetre = document.getElementById("fenetre");
+const DEPART = "accueil";
+const img = (f) => "images/" + f;
+
+/* ---------- partie en cours, gardée uniquement dans le navigateur de l'élève ---------- */
+const CLE = "apocalypse";
+/* Chaque test se fait d'une traite. « suite » : questions réussies d'affilée dans chaque test.
+   attente : erreur au premier test, les 10 secondes doivent s'écouler ; mort : erreur au deuxième test, il faut réussir la résurrection ;
+   retour : l'élève est revenu compléter sa fiche ; fini : tout est réussi, le sommaire reste accessible partout. */
+const TESTS = { un: ["q1", "q2", "q3", "q4"], deux: ["c1", "c2", "i1", "i2", "i3", "i4", "i5", "i6", "m1", "m2", "m3", "m4", "m5"], vie: ["r1", "r2", "r3"] };
+const MORT = ["mort1", "mort2", "ressusciter", ...TESTS.vie];
+const LIBRES = ["accueil", "avertissement"]; // pages toujours permises
+const CARREFOURS = ["s0", "recherche", "danger", "compris", "bien-joue", "certitude", "bravo"]; // d'où l'on revient au sommaire quand on complète sa fiche
+const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, retour: false, fini: false });
+let partie = vierge();
+try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
+const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(partie)); } catch { /* idem */ } };
+const testDe = (id) => Object.keys(TESTS).find((t) => TESTS[t].includes(id));
+function noter(id, bon) {
+  const t = testDe(id);
+  if (bon) {
+    partie.suite[t] = Math.max(partie.suite[t], TESTS[t].indexOf(id) + 1);
+    if (t === "vie" && partie.suite.vie === TESTS.vie.length) { partie.mort = false; partie.suite.deux = partie.suite.vie = 0; }
+  } else if (t === "un") { partie.suite.un = 0; partie.attente = true; }
+  else if (t === "deux") { partie.suite.deux = partie.suite.vie = 0; partie.mort = true; }
+  else partie = vierge(); // résurrection ratée : tout recommence
+  sauver();
+}
+/* page à afficher à la place de celle demandée, si l'élève essaie de contourner une étape */
+function detour(id) {
+  if (LIBRES.includes(id)) return "";
+  if (partie.attente) return id === "boucle" ? "" : "boucle";
+  if (partie.mort && !MORT.includes(id)) return "mort1";
+  if (!partie.mort && MORT.includes(id)) return "accueil";
+  const t = testDe(id);
+  return t && TESTS[t].indexOf(id) > partie.suite[t] ? TESTS[t][0] : "";
+}
+
+/* typographie française : ne pas couper « micro-organismes », ni isoler « ? ! : » en début de ligne */
+const typo = (t) => t.replace(/(\p{L})-(?=\p{L})/gu, "$1-\u2060").replace(/ ([?!:;»…])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (?=(?:µm|millions|espèces|secondes))/g, "$1\u00a0");
+const SANS_TYPO = ["type", "fond", "image", "schema", "vignette", "photo", "vers", "suivant", "precedent", "faux", "forme", "fichier", "affiche", "video", "son", "de", "retour", "teinte"];
+(function soigner(o) {
+  for (const k in o) {
+    if (SANS_TYPO.includes(k)) continue;
+    if (typeof o[k] === "string") { if (/[ '’-]/.test(o[k]) && !/\.(jpg|png|mp4)$/.test(o[k])) o[k] = typo(o[k]); } else if (o[k] && typeof o[k] === "object") soigner(o[k]);
+  }
+})(SCENES);
+for (const [id, s] of Object.entries(SCENES)) s.id = id;
+/* « Pages » des boutons : [texte, page]. La page ne doit pas être touchée par la typographie. */
+const versPage = (v) => v.replace(/\u2060/g, "");
+
+/* ---------- petits composants ---------- */
+const FLECHE = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M19 32h25M34 21l11 11-11 11"/></svg>`;
+const retourListe = (v) => partie.retour && CARREFOURS.includes(v) ? "completer" : v;
+const suivant = (s) => s.suivant ? `<button type="button" class="fleche suiv" data-vers="${retourListe(s.suivant)}" aria-label="Page suivante">${FLECHE}</button>` : "";
+const precedent = (s) => s.precedent ? `<button type="button" class="fleche prec" data-vers="${retourListe(s.precedent)}" aria-label="Page précédente">${FLECHE}</button>` : "";
+const fond = (s, cls = "") => `<img class="fond ${s.zoom ? "zoom" : ""} ${cls}" src="${img(s.fond || LABO)}" alt="">` + (s.teinte ? `<div class="teinte ${s.teinte}"></div>` : "");
+const melanger = (t) => { t = [...t]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const boutons = (liste) => liste?.length ? `<div class="choix">${liste.map(([t, v]) => `<button type="button" class="bouton" data-vers="${versPage(v)}">${t}</button>`).join("")}</div>` : "";
+const bandeau = (s, cls = "") => `<div class="bandeau panneau ${cls} ${s.grand ? "grand" : ""}">${precedent(s)}<div class="dit"><p>${s.texte}</p>${boutons(s.choix)}</div>${suivant(s)}</div>`;
+const scientifique = (s) => s.perso ? `<img class="perso ${s.zoom ? "decale" : ""}" src="${img("scientifique.png")}" alt="Scientifique en combinaison de protection">` : "";
+const masqueVideo = `<video class="boucle-video" src="video/masque.mp4" poster="${img("masque.jpg")}" loop muted playsinline aria-label="Deux personnes de profil qui soufflent. Sans masque, l'air part loin devant la personne. Avec un masque, il reste près de son visage."></video>`;
+
+/* rectangle qui entoure un contour « x,y x,y … » */
+function contour(points) {
+  const p = points.split(" ").map((q) => q.split(",").map(Number)), xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+  const x = Math.min(...xs), y = Math.min(...ys);
+  return { x, y, l: Math.max(...xs) - x, h: Math.max(...ys) - y };
+}
+const zone = (z) => { const c = contour(z.forme), id = "z" + c.x + "-" + c.y;
+  return `<button type="button" class="zone ${partie.vues.includes(z.vers) ? "vue" : ""} ${c.x < 200 ? "bord-g" : c.x + c.l > 1180 ? "bord-d" : ""} ${c.l < 60 ? "petite" : ""}" data-zone="${z.vers}" style="left:${c.x}px;top:${c.y}px;width:${c.l}px;height:${c.h}px" aria-label="${z.nom}">
+    <svg viewBox="${c.x} ${c.y} ${c.l} ${c.h}" aria-hidden="true">${z.vignette ? `<clipPath id="${id}"><polygon points="${z.forme}"/></clipPath><image href="${img(z.vignette)}" x="${c.x}" y="${c.y}" width="${c.l}" height="${c.h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})" opacity=".8"/>` : ""}<polygon class="trace" points="${z.forme}"/></svg><span class="nom">${z.nom}</span></button>`; };
+
+/* textes à trous : « … [mot] … » */
+const mots = (t) => [...t.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]);
+const complet = (t) => t.replace(/\[([^\]]+)\]/g, "<r>$1</r>");
+
+/* ---------- types de pages ---------- */
+const RENDU = {
+  titre: (s) => `<img class="fond" src="${img(VILLE)}" alt="Une autoroute vide devant une ville abandonnée">
+    <div class="titre-jeu panneau"><h1>${s.titre}</h1></div>
+    <div class="signature panneau"><p>${s.auteur}<br>${s.college}</p></div>
+    <div class="depart">${partie.page ? `<p>${partie.fini ? "Tu as déjà tout terminé !" : "Une partie est déjà commencée"}</p><button type="button" class="bouton fort" data-vers="${partie.page}">Reprendre</button><button type="button" class="bouton neuve">Nouvelle partie</button>`
+      : `<button type="button" class="bouton fort start" data-vers="${s.suivant}">Start</button>`}</div>`,
+  avertissement: (s) => `<img class="fond flou" src="${img(VILLE)}" alt=""><div class="page panneau avert"><h1>Avant de commencer</h1>${AVERTISSEMENT}<button type="button" class="bouton fort" data-vers="${s.suivant}">J'ai compris, c'est parti !</button></div>`,
+  video: (s) => `<img class="fond flou" src="${img(VILLE)}" alt=""><div class="page panneau lecteur"><video controls preload="metadata" playsinline poster="${img(s.affiche)}" src="video/${s.fichier}" aria-label="${s.titre}"></video></div>${precedent(s)}${suivant(s)}`,
+  mission: (s) => `<img class="fond flou" src="${img(VILLE)}" alt=""><div class="page panneau mission"><h1>${s.titre}</h1>${s.texte}</div>${precedent(s)}${suivant(s)}`,
+  dialogue: (s) => fond(s) + scientifique(s) + (s.photo ? `<img class="photo" src="${img(s.photo)}" alt="${s.alt}">` : "") + bandeau(s),
+  lieu: (s) => fond(s) + (s.zones.some((z) => z.forme === HOLO_CENTRE) ? `<div class="halo"></div>` : "") + s.zones.map(zone).join("") + bandeau(s, "haut"),
+  surprise: (s) => fond(s) + `<div class="surgit" hidden><img src="${img(s.image)}" alt="${s.alt}"></div>${suivant(s)}`,
+  minuteur: (s) => fond(s) + scientifique(s) + `<div class="chrono panneau"><strong role="timer">00:${String(s.secondes).padStart(2, "0")}</strong><i><em></em></i></div>` + bandeau(s),
+  question: (s) => {
+    const rep = (s.fixe ? s.reponses.map((r, i) => [r, i]) : melanger(s.reponses.map((r, i) => [r, i]))).map(([r, i]) => `<button type="button" class="reponse" data-r="${i}">${r}</button>`).join("");
+    const reponses = `<div class="reponses n${s.reponses.length} ${s.reponses.every((r) => r.length < 18) ? "courtes" : ""}">${rep}</div>`;
+    if (s.perso) return fond(s) + scientifique(s) + `<div class="bandeau panneau quiz"><div class="dit"><p>${s.question}</p>${reponses}</div></div>`;
+    return fond(s, "flou") + `<div class="page panneau question ${s.image || s.video ? "avec-image" : ""}">${s.titre ? `<h1>${s.titre}</h1>` : ""}${s.image || s.video ? `<h2>${s.question}</h2>${s.video ? masqueVideo : `<img src="${img(s.image)}" alt="${s.alt}">`}` : `<p class="enonce">${s.question}</p>`}${reponses}</div>`; },
+  "choix-image": (s) => fond(s, "flou") + `<div class="page panneau choix-image"><h1>${s.titre}</h1><div class="images">${melanger(s.images.map((r, i) => [r, i])).map(([[f, alt], i]) => `<button type="button" class="reponse" data-r="${i}"><img src="${img(f)}" alt="${alt}"></button>`).join("")}</div></div>`,
+  synthese: (s) => fond(s, "flou") + `<div class="page panneau synthese"><div class="images">${s.images.map(([f, alt, t]) => `<figure><img src="${img(f)}" alt="${alt}"><figcaption>${t}</figcaption></figure>`).join("")}</div><p>${s.texte}</p></div>${suivant(s)}`,
+  masque: (s) => fond(s, "flou") + `<div class="page panneau masque">${masqueVideo}<p>${s.texte}</p></div>${suivant(s)}`,
+  document: (s) => fond(s, "flou") + `<div class="page panneau document"><h1>${s.titre}</h1><div class="colonnes ${s.film ? "avec-film" : ""}"><div class="${s.gauche ? "" : "illustre"}">${s.gauche || `<img src="${img(s.image)}" alt="${s.alt}"><div class="legende">${s.legende}</div>`}</div><div>${s.film ? filmInfection(s.film) : ""}${s.texte}</div></div>
+    <button type="button" class="fermer-doc" data-vers="${retourListe(s.suivant)}" aria-label="Fermer le document">×</button></div>`,
+  annonce: (s) => fond(s, "flou") + `<div class="page panneau annonce"><h1>${s.titre}</h1><p>${s.texte}</p>${boutons(s.boutons)}</div>`,
+  tableau: (s) => { const t = SCENES.tableau, cartes = s.fini ? [] : melanger(t.lignes.flatMap((l) => l.slice(1)));
+    const carte = (c) => `<button type="button" class="carte" aria-pressed="false">${c}</button>`;
+    return fond(s, "flou") + (s.fini ? "" : `<div class="reserve g">${cartes.slice(0, 6).map(carte).join("")}</div><div class="reserve d">${cartes.slice(6).map(carte).join("")}</div>`) +
+      `<div class="tableau ${s.fini ? "fini" : ""}"><div class="coin"></div>${t.colonnes.map((c, i) => `<div class="tete ${t.images[i] ? "" : "inconnu"}">${t.images[i] ? `<img src="${img(t.images[i])}" alt="">` : `<i aria-hidden="true"></i>`}<span>${c}</span></div>`).join("")}${t.lignes.map((l, i) => `<div class="ligne">${l[0]}</div>` + l.slice(1).map((c, j) => s.fini ? `<div class="case">${c}</div>` : `<button type="button" class="case" data-attendu="${c}" data-nom="${t.colonnes[j].replace("<br>", " ")}, ${l[0]}"></button>`).join("")).join("")}</div>` +
+      (s.fini ? `<div class="commandes"><button type="button" class="bouton fort" data-vers="${retourListe(s.suivant)}">${s.bouton}</button></div>`
+        : `<p class="message" role="status">${s.aide}</p><div class="commandes"><button type="button" class="bouton" data-vers="${s.retour}">↩ Retour</button><button type="button" class="bouton recommencer">Tout enlever</button><button type="button" class="bouton fort verifier">Vérification</button><button type="button" class="bouton fort ok" data-vers="${s.suivant}" hidden>Identification</button></div>`); },
+  trous: (s) => fond(s, "flou") + `<div class="page panneau trous ${s.petit ? "petit" : ""}"><h1>${s.titre}</h1><div class="texte">${s.texte.replace(/\[([^\]]+)\]/g, (m, t) => `<button type="button" class="case" data-attendu="${t}" data-nom="Trou" style="min-width:${Math.max(6, t.length + 2) * .6}em"></button>`)}</div>
+    <div class="reserve">${melanger(mots(s.texte)).map((c) => `<button type="button" class="carte" aria-pressed="false">${c}</button>`).join("")}</div>
+    <p class="message" role="status">Remplis les blancs avec les bonnes réponses.</p><button type="button" class="bouton fort verifier">Vérifier</button></div>${precedent(s)}${suivant(s)}`,
+  recap: (s) => fond(s, "flou") + `<div class="page panneau trous recap ${s.petit ? "petit" : ""}"><h1>${s.titre || SCENES[s.de[0]].titre}</h1><div class="texte">${s.de.map((d) => complet(SCENES[d].texte)).join("")}</div></div>${precedent(s)}${suivant(s)}`,
+  memory: (s) => fond(s, "flou") + `<div class="page panneau page-memory"><h1>${s.titre}</h1><p class="message" role="status">${s.texte}</p><div class="memory p${s.paires}">${melanger(PAIRES.slice(0, s.paires).flatMap((p, i) => p.map((c) => [i, ...c])))
+    .map(([i, f, nom, alt]) => `<button type="button" class="memo" data-p="${i}" data-nom="${nom || alt}"><span class="tourne"><span class="dos"><img src="${img("logo-site.svg")}" alt=""></span><span class="face"><img src="${img(f)}" alt="">${nom ? `<strong>${nom}</strong>` : ""}</span></span></button>`).join("")}</div></div>${precedent(s)}${suivant(s)}`,
+  completer: (s) => fond(s, "flou") + `<div class="page panneau completer"><h1>${s.titre}</h1><p>${s.texte}</p><div class="liens">${s.liens.map((l) => `<button type="button" class="reponse lien" data-fiche="${l.vers}"><strong>${l.nom}</strong>${l.detail}<small>${l.fiche}</small></button>`).join("")}</div></div>${precedent(s)}`,
+};
+
+/* ---------- sons et réglages ---------- */
+let muet = false;
+const son = new Audio();
+/* Safari n'autorise le son qu'après un clic : le premier clic « ouvre » le lecteur, sans rien faire entendre, pour que le cri puisse partir plus tard */
+addEventListener("click", () => { son.src = "sons/minuteur.mp3"; son.muted = true; son.play().catch(() => {}).then(() => { son.pause(); son.muted = false; }); }, { once: true, capture: true });
+const jouer = (f) => { if (muet) return; son.src = "sons/" + f; son.play().catch(() => {}); };
+let nettoyer = null; // arrête minuteurs et écouteurs quand on quitte la page
+function calme() { return document.documentElement.classList.contains("calme") || matchMedia("(prefers-reduced-motion:reduce)").matches; }
+
+/* laboratoire animé : un film en boucle passe sous la page et continue d'une page à l'autre. L'image fixe reste affichée tant qu'il ne tourne pas, et quand les animations sont coupées. */
+const FILMS = { [EQUIPE]: "labo-equipe.mp4", [LABO]: "labo-vide.mp4" }, films = document.createElement("div"), lecteurs = {};
+films.id = "films"; films.ariaHidden = "true"; cadre.prepend(films);
+let film = null; // celui de la page affichée
+function animerLabo() {
+  const fixe = scene.querySelector(":scope > .fond"), nom = fixe && !fixe.classList.contains("flou") && !calme() && !navigator.connection?.saveData && FILMS[fixe.getAttribute("src").split("/").pop()];
+  const avant = film, v = nom ? (lecteurs[nom] ??= Object.assign(document.createElement("video"), { src: "video/" + nom, muted: true, loop: true, playsInline: true, preload: "auto", disablePictureInPicture: true })) : null;
+  film = v;
+  const surFilm = (oui) => { scene.classList.toggle("film", oui); fixe?.classList.toggle("animee", oui); };
+  const ranger = () => setTimeout(() => Object.values(lecteurs).forEach((x) => { if (x !== film) { x.pause(); x.className = ""; } }), 700);
+  if (!v) { surFilm(false); ranger(); return; }
+  if (!v.isConnected) films.append(v);
+  const zoom = fixe.classList.contains("zoom");
+  if (v === avant) { v.classList.toggle("zoom", zoom); surFilm(!v.paused); if (!v.paused) return; }
+  else if (avant) { avant.classList.toggle("zoom", zoom); surFilm(true); v.currentTime = avant.currentTime; } // le virus garde la même position quand l'équipe entre ou sort
+  v.play().then(() => { if (film !== v) return; Object.values(lecteurs).forEach((x) => x.classList.remove("dessus")); v.className = "visible" + (avant && avant !== v ? " dessus" : "") + (zoom ? " zoom" : ""); surFilm(true); ranger(); })
+    .catch(() => { if (film === v) { film = null; surFilm(false); ranger(); } }); // lecture refusée (économie d'énergie) : l'image fixe reste
+}
+
+/* le texte s'écrit au fil de la parole : la partie pas encore dite est masquée sans toucher au texte, donc les lecteurs d'écran lisent tout et rien ne se décale */
+let finirTexte = null;
+const lus = new Set(); // pages déjà lues : le texte s'affiche d'un coup
+function parler(id) {
+  const p = scene.querySelector(":scope > .bandeau p");
+  if (!p || lus.has(id) || calme() || !CSS.highlights) return;
+  lus.add(id);
+  const noeuds = [], w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); while (w.nextNode()) noeuds.push(w.currentNode);
+  const lettres = noeuds.flatMap((n) => [...n.data].map((c, i) => [n, i, c]));
+  let t = 450; const quand = lettres.map(([, , c], i) => { const a = t; t += 19 + (/[.?!,]/.test(c) && !/[.?!]/.test(lettres[i + 1]?.[2] || "") ? 150 : 0); return a; });
+  const debut = performance.now(), fin = noeuds.at(-1); let image, dites = -1;
+  finirTexte = () => { cancelAnimationFrame(image); CSS.highlights.delete("pas-dit"); finirTexte = null; };
+  const avancer = () => {
+    const passe = performance.now() - debut; let n = Math.max(dites, 0);
+    while (n < quand.length && quand[n] <= passe) n++;
+    if (n >= quand.length) { finirTexte(); return; }
+    if (n !== dites) { dites = n; const r = new Range(); r.setStart(lettres[n][0], lettres[n][1]); r.setEnd(fin, fin.length); CSS.highlights.set("pas-dit", new Highlight(r)); }
+    image = requestAnimationFrame(avancer);
+  };
+  avancer();
+}
+
+/* ---------- étiquettes à glisser dans des cases (tableau et textes à trous) ----------
+   On peut glisser, ou cliquer l'étiquette puis la case. Deux étiquettes au même texte sont interchangeables. */
+function etiquettes({ gagne: quandGagne, erreur }) {
+  const cartes = [...scene.querySelectorAll(".carte")], cases = [...scene.querySelectorAll("button.case")];
+  const message = scene.querySelector(".message"), verifier = scene.querySelector(".verifier"), aide = message.innerHTML;
+  let pose = cases.map(() => null), prise = null, gagne = false;
+  const afficher = () => {
+    cartes.forEach((c) => { c.classList.toggle("posee", pose.includes(c)); c.setAttribute("aria-pressed", c === prise); });
+    cases.forEach((b, i) => {
+      const c = pose[i];
+      b.className = "case" + (c ? " pleine" : "") + (prise ? " attend" : "") + (prise && c === prise ? " choisie" : "") + (gagne ? " bon" : "");
+      b.innerHTML = c ? c.innerHTML : "";
+      b.setAttribute("aria-label", `${b.dataset.nom} ${b.dataset.nom === "Trou" ? i + 1 : ""} : ${c ? c.textContent : "vide"}`);
+    });
+  };
+  const placer = (c, i) => { // si l'étiquette vient d'une autre case, les deux sont échangées
+    const origine = pose.indexOf(c), delogee = pose[i];
+    if (origine >= 0) pose[origine] = delogee === c ? null : delogee;
+    pose[i] = c; prise = null; afficher();
+  };
+  const retirer = (c) => { pose = pose.map((x) => x === c ? null : x); prise = null; afficher(); };
+  const vientDeGlisser = { oui: false }, abandons = [], abandonner = () => abandons.forEach((f) => f());
+  addEventListener("blur", abandonner);
+  nettoyer = () => removeEventListener("blur", abandonner);
+  const deplacable = (el, carteDe) => {
+    let depart = null, fantome = null;
+    const finir = () => { depart = null; fantome?.remove(); fantome = null; el.classList.remove("en-main"); };
+    abandons.push(finir);
+    el.addEventListener("pointerdown", (e) => {
+      abandonner(); vientDeGlisser.oui = false;
+      if (gagne || e.button || !carteDe()) return;
+      depart = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!depart) return;
+      if (!e.buttons) { finir(); return; } // bouton relâché hors de la fenêtre : l'étiquette reprend sa place
+      const dx = e.clientX - depart[0], dy = e.clientY - depart[1];
+      if (!fantome) {
+        if (Math.hypot(dx, dy) < 8) return;
+        const r = el.getBoundingClientRect(), o = scene.getBoundingClientRect();
+        fantome = document.createElement("div");
+        fantome.className = "carte fantome"; fantome.innerHTML = carteDe().innerHTML;
+        fantome.style.cssText = `left:${(r.left - o.left) / echelle}px;top:${(r.top - o.top) / echelle}px;width:${r.width / echelle}px;height:${r.height / echelle}px`;
+        scene.append(fantome); el.classList.add("en-main");
+      }
+      fantome.style.transform = `translate(${dx / echelle}px,${dy / echelle}px)`;
+    });
+    el.addEventListener("pointerup", (e) => {
+      if (fantome) {
+        vientDeGlisser.oui = true;
+        const c = carteDe(), cible = document.elementFromPoint(e.clientX, e.clientY)?.closest("button.case");
+        finir();
+        if (cible) placer(c, cases.indexOf(cible)); else retirer(c);
+      } else finir();
+    });
+    el.addEventListener("pointercancel", finir); el.addEventListener("lostpointercapture", finir);
+  };
+  const clic = (action) => () => { if (vientDeGlisser.oui) { vientDeGlisser.oui = false; return; } if (!gagne) action(); };
+  cartes.forEach((c) => { deplacable(c, () => c); c.onclick = clic(() => { prise = prise === c ? null : c; afficher(); }); });
+  cases.forEach((b, i) => {
+    deplacable(b, () => pose[i]);
+    b.onclick = clic(() => {
+      if (prise && prise !== pose[i]) placer(prise, i);
+      else if (prise) retirer(prise);           // deuxième clic sur la même étiquette : retour à la réserve
+      else if (pose[i]) { prise = pose[i]; afficher(); }
+    });
+  });
+  const recommencer = scene.querySelector(".recommencer");
+  if (recommencer) recommencer.onclick = () => { pose = cases.map(() => null); prise = null; message.innerHTML = aide; message.classList.remove("alerte"); afficher(); };
+  verifier.onclick = () => {
+    prise = null; afficher();
+    const bons = pose.map((c, i) => c?.textContent === cases[i].dataset.attendu);
+    gagne = bons.every(Boolean); message.classList.toggle("alerte", !gagne);
+    if (gagne) { afficher(); verifier.hidden = true; if (recommencer) recommencer.hidden = true; quandGagne(message); return; }
+    cases.forEach((b, i) => { if (pose[i]) b.classList.add(bons[i] ? "bon" : "mauvais"); });
+    message.textContent = pose.includes(null) ? "Il reste des cases vides." : erreur;
+  };
+  afficher();
+}
+
+/* ---------- comportements ---------- */
+const repondre = (s) => scene.querySelectorAll(".reponse").forEach((b) => b.onclick = () => { const bon = s.bonnes.includes(+b.dataset.r); noter(s.id, bon); aller(bon ? s.suivant : s.faux); });
+const filmInfection = (f) => `<div class="infection"><div class="ecran"><video class="boucle-video" src="video/${f.fichier}.mp4" poster="${img(f.fichier + ".jpg")}" muted loop playsinline disablepictureinpicture preload="${calme() ? "none" : "auto"}" aria-label="${f.alt}"></video>
+  ${f.noms.map(([t, x, y]) => `<span class="nom-film" style="left:${x}%;top:${y}%" aria-hidden="true">${t}</span>`).join("")}
+  <button type="button" class="agrandir" aria-label="Agrandir l'animation" aria-pressed="false"></button></div>
+  <div class="etapes">${f.etapes.map(([t], i) => `<button type="button" class="etape"><b>${i + 1}</b>${t}</button>`).join("")}</div></div>`;
+/* noms et étapes suivent le film ; un clic sur une étape y va directement. Animations coupées : une image fixe par étape. */
+function suivreFilm(f) {
+  const boite = scene.querySelector(".infection"), v = boite.querySelector("video"), noms = boite.querySelectorAll(".nom-film"), etapes = boite.querySelectorAll(".etape");
+  const maj = () => { const t = calme() && !v.currentTime ? f.etapes[2][3] : v.currentTime; // l'image fixe montre l'étape 3
+    f.noms.forEach(([, x, y, de, a, x2, y2, fin], i) => { noms[i].classList.toggle("la", t >= de && t < a); if (fin) { const k = Math.min(1, t / fin); noms[i].style.left = x + (x2 - x) * k + "%"; noms[i].style.top = y + (y2 - y) * k + "%"; } });
+    const e = Math.max(0, f.etapes.findIndex((x) => t >= x[1] && t < x[2])); etapes.forEach((b, i) => b.setAttribute("aria-current", i === e ? "step" : "false")); };
+  // certains serveurs ne savent pas lire un film à partir du milieu : dans ce cas on le charge en entier d'abord
+  const placer = (t) => { v.currentTime = t; lancerBoucle(); };
+  const sauter = async (t) => {
+    if (v.seekable.length && v.seekable.end(0) > t) return placer(t);
+    try { v.src = URL.createObjectURL(await (await fetch(v.src)).blob()); } catch { /* page ouverte sans serveur : le film se lit directement */ }
+    v.addEventListener("loadedmetadata", () => placer(t), { once: true }); v.preload = "auto"; v.load();
+  };
+  ["timeupdate", "seeked", "emptied", "loadeddata", "play"].forEach((x) => v.addEventListener(x, maj));
+  etapes.forEach((b, i) => b.onclick = () => sauter(f.etapes[i][calme() ? 3 : 1] + .01));
+  const grand = boite.querySelector(".agrandir");
+  v.onclick = grand.onclick = () => { const oui = boite.classList.toggle("grand"); grand.setAttribute("aria-pressed", oui); grand.setAttribute("aria-label", oui ? "Réduire l'animation" : "Agrandir l'animation"); };
+  maj(); lancerBoucle();
+}
+const lancerBoucle = () => { const v = scene.querySelector(".boucle-video"); if (v && !calme()) v.play().catch(() => {}); };
+const ACTIONS = {
+  titre() { const b = scene.querySelector(".neuve"); if (b) b.onclick = () => { partie = vierge(); sauver(); aller("avertissement"); }; },
+  video() { const v = scene.querySelector("video"); v.muted = muet; },
+  lieu() { scene.querySelectorAll(".zone").forEach((b) => b.onclick = () => { const v = b.dataset.zone; if (!partie.vues.includes(v)) { partie.vues.push(v); sauver(); } aller(v); }); },
+  question(s) { repondre(s); lancerBoucle(); },
+  "choix-image": repondre,
+  masque: lancerBoucle,
+  document(s) { if (s.film) suivreFilm(s.film); },
+  surprise(s) {
+    const boite = scene.querySelector(".surgit"), fleche = scene.querySelector(".suiv"); fleche.hidden = true;
+    son.src = "sons/" + s.son; son.preload = "auto";
+    const t = setTimeout(() => {
+      const doux = calme(); // animations coupées : apparition lente et sans cri
+      boite.hidden = false; boite.classList.toggle("doux", doux); fleche.hidden = false;
+      if (!doux) jouer(s.son); // le premier clic a pu charger un autre son entre-temps
+    }, s.secondes * 1000);
+    nettoyer = () => { clearTimeout(t); son.pause(); };
+  },
+  minuteur(s) {
+    const texte = scene.querySelector(".chrono strong"), barre = scene.querySelector(".chrono em"), fleche = scene.querySelector(".suiv"), fin = Date.now() + s.secondes * 1000;
+    fleche.hidden = true;
+    const t = setInterval(() => {
+      const reste = Math.max(0, fin - Date.now());
+      texte.textContent = "00:" + String(Math.ceil(reste / 1000)).padStart(2, "0");
+      barre.style.width = 100 - reste / s.secondes / 10 + "%";
+      if (!reste) { clearInterval(t); partie.attente = false; sauver(); jouer("minuteur.mp3"); fleche.hidden = false; }
+    }, 100);
+    nettoyer = () => { clearInterval(t); son.pause(); };
+  },
+  tableau(s) {
+    if (s.fini) return;
+    etiquettes({ erreur: s.erreur, gagne: (m) => { m.textContent = ""; const b = scene.querySelector(".ok"); b.hidden = false; b.focus({ preventScroll: true }); } });
+  },
+  trous(s) {
+    const fleche = scene.querySelector(".suiv"); fleche.hidden = true;
+    etiquettes({ erreur: "Pas encore : les mots en rouge ne sont pas à leur place.", gagne: (m) => { m.textContent = "C'est juste ! Note-le, puis continue avec la flèche."; fleche.hidden = false; } });
+  },
+  memory(s) {
+    const cartes = [...scene.querySelectorAll(".memo")], message = scene.querySelector(".message"), fleche = scene.querySelector(".suiv");
+    let levees = [], coups = 0, attente; fleche.hidden = true;
+    const nommer = () => cartes.forEach((c, i) => c.setAttribute("aria-label", `Carte ${i + 1}, ` + (c.matches(".levee,.trouvee") ? c.dataset.nom : "face cachée")));
+    const cacher = () => { clearTimeout(attente); levees.forEach((c) => c.classList.remove("levee")); levees = []; nommer(); };
+    cartes.forEach((c) => c.onclick = () => {
+      if (c.matches(".trouvee") || levees.length < 2 && levees.includes(c)) return;
+      if (levees.length === 2) cacher();
+      c.classList.add("levee"); levees.push(c); nommer();
+      if (levees.length < 2) return;
+      coups++;
+      if (levees[0].dataset.p !== levees[1].dataset.p) { attente = setTimeout(cacher, 1600); return; }
+      levees.forEach((x) => x.classList.replace("levee", "trouvee")); levees = []; nommer();
+      if (!cartes.every((x) => x.matches(".trouvee"))) return;
+      message.textContent = `Bravo ! ${s.paires} paires en ${coups} coups.`; fleche.hidden = false;
+      if (testDe(s.id)) noter(s.id, true);
+    });
+    nommer(); nettoyer = () => clearTimeout(attente);
+  },
+  completer() { scene.querySelectorAll("[data-fiche]").forEach((b) => b.onclick = () => { partie.retour = true; sauver(); aller(b.dataset.fiche); }); },
+};
+
+/* ---------- navigation ---------- */
+let scenePrecedente = null;
+function afficherScene() {
+  const demande = location.hash.slice(1), id = SCENES[demande] ? demande : DEPART, s = SCENES[id];
+  const ailleurs = detour(id);
+  if (ailleurs) { location.replace("#" + ailleurs); return; }
+  if (nettoyer) { nettoyer(); nettoyer = null; }
+  if (["completer", "accueil", "bravo"].includes(id)) partie.retour = false;
+  if (id === "bravo") partie.fini = true;
+  if (!["accueil", "avertissement", "perdu"].includes(id)) partie.page = partie.fini ? "completer" : id;
+  sauver();
+  document.getElementById("btn-accueil").hidden = id === "accueil";
+  document.getElementById("btn-liste").hidden = id === "completer" || !partie.fini;
+  if (fenetre.open) fenetre.close();
+  finirTexte?.();
+  // l'ancienne page reste un instant par-dessus et s'efface en fondu
+  const ancienne = document.createElement("div"), avant = scenePrecedente;
+  ancienne.className = "ancienne"; ancienne.inert = true;
+  scene.querySelectorAll(".ancienne, .fantome").forEach((x) => x.remove());
+  scene.querySelectorAll("video").forEach((v) => v.pause());
+  const memePerso = avant?.perso && s.perso && !avant.zoom === !s.zoom;
+  const souffle = () => scene.querySelector(".perso")?.getAnimations().find((a) => a.animationName === "respire");
+  const temps = memePerso ? souffle()?.currentTime : null; // le scientifique continue de respirer d'une page à l'autre
+  ancienne.append(...scene.childNodes);
+  scenePrecedente = s;
+  scene.className = "type-" + s.type + (memePerso ? " meme-perso" : "");
+  scene.innerHTML = RENDU[s.type](s);
+  ACTIONS[s.type]?.(s);
+  animerLabo();
+  if (["dialogue", "minuteur", "lieu"].includes(s.type)) parler(id);
+  if (temps != null && souffle()) souffle().currentTime = temps;
+  if (avant && s.type !== "surprise") { scene.append(ancienne); setTimeout(() => ancienne.remove(), 700); }
+  scene.focus({ preventScroll: true });
+  [s.suivant, s.faux].forEach((v) => { const n = SCENES[v]; [n?.fond, n?.image].forEach((f) => { if (f) new Image().src = img(f); }); });
+}
+function aller(id) { if (location.hash === "#" + id) afficherScene(); else location.hash = id; }
+function ouvrir(html) { document.getElementById("fenetre-contenu").innerHTML = html; fenetre.showModal(); }
+
+document.addEventListener("click", (e) => { finirTexte?.(); const b = e.target.closest("[data-vers]"); if (b) aller(b.dataset.vers); });
+document.addEventListener("keydown", (e) => {
+  if (fenetre.open || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input, video")) return;
+  const b = e.key === "ArrowRight" ? scene.querySelector(".suiv:not([hidden])") : e.key === "ArrowLeft" ? scene.querySelector(".prec") : e.key === "Escape" ? scene.querySelector(".grand .agrandir") || scene.querySelector(".fermer-doc") : null;
+  if (b) b.click();
+});
+fenetre.addEventListener("click", (e) => { const r = fenetre.getBoundingClientRect(), dehors = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  if (e.target.closest(".fermer") || e.target === fenetre && dehors) fenetre.close(); });
+document.getElementById("btn-credits").onclick = () => ouvrir(`<h2>Sources et crédits</h2>${DROITS}${AVERTISSEMENT}<ul class="credits">${CREDITS.map((c) => `<li><strong>${c.quoi}</strong><br>${c.source || "Auteur non identifié. Si c'est vous, signalez-le : l'image sera créditée ou retirée."}</li>`).join("")}</ul>
+  <p>Polices : Orbitron et Roboto (licence libre SIL Open Font). Ta progression reste dans ce navigateur : rien n'est envoyé. Vous êtes ayant droit et souhaitez le retrait d'une image ? Signalez-le sur la page GitHub du projet : elle sera retirée.</p>`);
+document.getElementById("btn-accueil").onclick = () => aller("accueil");
+document.getElementById("btn-liste").onclick = () => aller("completer");
+document.getElementById("btn-son").onclick = (e) => { muet = !muet; if (muet) son.pause(); scene.querySelectorAll("video[controls]").forEach((v) => { v.muted = muet; }); e.target.textContent = "Son : " + (muet ? "coupé" : "activé"); };
+const btnAnim = document.getElementById("btn-anim");
+const reglerAnim = (non) => { document.documentElement.classList.toggle("calme", non); btnAnim.textContent = "Animations : " + (non ? "coupées" : "activées"); };
+btnAnim.onclick = () => { const non = !document.documentElement.classList.contains("calme"); reglerAnim(non);
+  animerLabo();
+  finirTexte?.(); const v = scene.querySelector(".boucle-video"); if (v) { if (calme()) v.load(); else lancerBoucle(); }
+  try { localStorage.setItem(CLE + "-calme", non ? "1" : ""); } catch { /* stockage indisponible */ } };
+try { reglerAnim(!!localStorage.getItem(CLE + "-calme")); } catch { /* idem */ }
+document.getElementById("btn-plein").hidden = !document.fullscreenEnabled; // iPhone : pas de plein écran
+document.getElementById("btn-plein").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+
+let echelle = 1;
+function ajuster() {
+  const racine = document.documentElement, pied = document.querySelector("footer").offsetHeight;
+  echelle = Math.min(racine.clientWidth / 1280, (racine.clientHeight - pied) / 720);
+  scene.style.transform = films.style.transform = `scale(${echelle})`;
+  cadre.style.width = 1280 * echelle + "px"; cadre.style.height = 720 * echelle + "px";
+}
+addEventListener("resize", ajuster);
+new ResizeObserver(ajuster).observe(document.documentElement);
+addEventListener("hashchange", afficherScene);
+ajuster(); afficherScene();

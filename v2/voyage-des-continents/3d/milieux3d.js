@@ -49,7 +49,7 @@ const BETES = {
     m("queue1", Y, .08 * sin(t * .7) + .34 * g * k); m("queue2", Y, .1 * sin(t * .7 - .5) + .42 * g * sin(a * 4.2 - .4)); m("massue", Y, .1 * sin(t * .7 - 1) + .4 * g * sin(a * 4.2 - .8)); } }
 };
 
-/* Pattes posées : le corps bouge, le pied reste où il est au repos, le coude et le genou se plient (appui: true, os bras, avantbras, main, cuisse, jambe, pied) ; trop loin du sol, la patte se tend et suit */
+/* Pattes posées : le corps bouge, le pied reste où il est au repos, le coude et le genou se plient (appui: true, ou "arriere" pour les animaux sur deux pattes ; os bras, avantbras, main, cuisse, jambe, pied) ; trop loin du sol, la patte se tend et suit */
 const PATTES = ["_G", "_D"].flatMap(c => [["bras" + c, "avantbras" + c, "main" + c], ["cuisse" + c, "jambe" + c, "pied" + c]]);
 const campe = (() => { const a = V(), b = V(), c = V(), but = V(), axe = V(), plie = V(), q = new T.Quaternion(), p = new T.Quaternion();
   const tourne = (k, de, vers) => { k.getWorldQuaternion(q).premultiply(p.setFromUnitVectors(de.normalize(), vers.normalize())); k.quaternion.copy(k.parent.getWorldQuaternion(p).invert()).multiply(q); k.updateWorldMatrix(false, true); };
@@ -243,7 +243,7 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
     const q = new T.Quaternion(), b = new T.Box3().setFromObject(o), dim = b.getSize(V()), mil = b.getCenter(V());
     o.traverse(k => { if (k.isBone) { k.getWorldQuaternion(q); os[k.name] = { k, r: k.quaternion.clone(), i: q.clone().invert(), d: new T.Quaternion() }; } if (k.isMesh) { k.castShadow = k.receiveShadow = true; k.frustumCulled = false; k.userData.bete = n; k.material.envMapIntensity = 1; peaux.push(k); troue(k.material, percee, "bete"); } });
     const ax = V(), dq = new T.Quaternion(), m = (nom, axe, angle) => { const j = os[nom]; if (j) j.d.multiply(dq.setFromAxisAngle(ax.copy(axe).applyQuaternion(j.i), angle)); };
-    const appuis = (B.appui ? PATTES : []).map(([h, m, f]) => ({ h: os[h].k, m: os[m].k, f: os[f].k, lieu: os[f].k.getWorldPosition(V()), sens: os[f].i.clone().invert() }));
+    const appuis = (B.appui ? PATTES.filter(([h]) => B.appui !== "arriere" || h[0] === "c") : []).map(([h, m, f]) => ({ h: os[h].k, m: os[m].k, f: os[f].k, lieu: os[f].k.getWorldPosition(V()), sens: os[f].i.clone().invert() }));
     const sol = c.p[1] === 0 || !B.vit ? haut(c.p[0], c.p[2]) : 0;
     A[n] = { n, B, c, g, os, appuis, m, peaux, mil, dim, r: dim.length() / 2, clic: -99, ph: alea(9), va: c.tour ? c.tour[2] * 2.1 : 0, pos: V(...c.p).setY(c.p[1] + sol), cap: c.cap || 0, lent: 1, face: 0, percee };
     g.position.copy(A[n].pos); g.rotation.y = A[n].cap;

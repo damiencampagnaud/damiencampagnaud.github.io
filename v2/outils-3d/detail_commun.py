@@ -63,9 +63,10 @@ def cone(b,d,l,r,cb,aplat=1.,n=7,k=5):                           # base, directi
     for i in range(k-1):q+=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for j in range(n)]
     q+=[((k-1)*n+j,(k-1)*n+(j+1)%n,k*n) for j in range(n)];return v,q
 def mater(n,c,r):m=bpy.data.materials.new(n);m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=r;return m
-def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,grain=(60.,112.),relief=.0026,ombre=.44,iris=(.40,.17,.028),dents=(.70,.60,.42),pupille=(1.,1.),teteuv=1.7,cb=A(-.2,0,0)):
+def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,grain=(60.,112.),relief=.0026,ombre=.44,iris=(.40,.17,.028),dents=(.70,.60,.42),pupille=(1.,1.),teteuv=1.7,cb=A(-.2,0,0),post=None):
     # peau(V,N,mat) -> couleur, relief, force du grain (écailles ou granulation), part de grain fin ; tete(V) -> vrai sur la tête, qui reçoit plus de détail
-    T0=time.time();u=s.u;H=s.h;DX=A(dx,0,0)
+    # post(V) : remet à l'échelle une tête sculptée plus grande que nature, pour garder ses détails
+    T0=time.time();u=s.u;H=s.h;DX=A(dx,0,0);post=post or (lambda v:v);pt=lambda p:post(np.asarray(p,np.float32)[None])[0];s.bones=[(n,pt(a),pt(b),pa,r) for n,a,b,pa,r in s.bones]
     g=openvdb.FloatGrid(9.);g.copyFromArray(s.d);r=g.convertToPolygons(isovalue=0.,adaptivity=0.);P=np.asarray(r[0]);Q=np.asarray(r[-1] if len(r)==3 else r[1])[:,::-1];del g
     V=(P*H+s.o).astype(np.float32);mat=np.clip(lit(s.c,P),0,1);N=np.stack([lit(s.d,P+A(*(1.5*(j==i) for j in range(3))))-lit(s.d,P-A(*(1.5*(j==i) for j in range(3)))) for i in range(3)],1);N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9
     tm=max(s.n)*H;oc=np.zeros(len(V),np.float32)
@@ -73,9 +74,9 @@ def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,
     ao=1-.78*np.clip(oc,0,1);s.c=s.d=None;col,dep,ec,fin=peau(V,N,mat);col=np.clip(col,0,1)*ao[:,None]**1.05
     def mesh(n,v,q):
         m=bpy.data.meshes.new(n);m.vertices.add(len(v));m.vertices.foreach_set('co',v.astype(np.float32).ravel());m.loops.add(q.size);m.loops.foreach_set('vertex_index',q.ravel().astype(np.int32));m.polygons.add(len(q));m.polygons.foreach_set('loop_start',np.arange(0,q.size,q.shape[1],dtype=np.int32));m.update();m.validate();o=bpy.data.objects.new(n,m);bpy.context.collection.objects.link(o);m.polygons.foreach_set('use_smooth',np.ones(len(m.polygons),bool));return o
-    V=V-DX;hi=mesh('hi',V,Q);nr=np.zeros(len(V)*3,np.float32);hi.data.vertices.foreach_get('normal',nr)
+    HD=post(V+N*dep[:,None])-DX;V=post(V)-DX;hi=mesh('hi',V,Q);nr=np.zeros(len(V)*3,np.float32);hi.data.vertices.foreach_get('normal',nr)
     if (nr.reshape(-1,3)*N).sum()<0:hi.data.flip_normals()
-    lo=hi.copy();lo.data=hi.data.copy();lo.name=nom;bpy.context.collection.objects.link(lo);hi.data.vertices.foreach_set('co',(V+N*dep[:,None]).astype(np.float32).ravel());hi.data.update()
+    lo=hi.copy();lo.data=hi.data.copy();lo.name=nom;bpy.context.collection.objects.link(lo);hi.data.vertices.foreach_set('co',HD.astype(np.float32).ravel());hi.data.update()
     for n,v in(('col',col),('m',np.stack([ec,fin,0*ec],1))):hi.data.color_attributes.new(n,'FLOAT_COLOR','POINT').data.foreach_set('color',np.concatenate([v,np.ones((len(V),1))],1).astype(np.float32).ravel())
     mh=bpy.data.materials.new('hi');mh.use_nodes=True;nt=mh.node_tree;NN=nt.nodes;Lk=nt.links.new;bs=NN['Principled BSDF']
     def nd(t,**k):
@@ -98,12 +99,12 @@ def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,
         if not L:return
         v,q,vg=[],[],{}
         for os_,(a,b) in L:vg.setdefault(os_,[]).extend(range(len(v),len(v)+len(a)));q+=[tuple(i+len(v) for i in f) for f in b];v+=a
-        me=bpy.data.meshes.new(n);me.from_pydata([tuple(p-DX) for p in v],[],q);me.update();o=bpy.data.objects.new(n,me);bpy.context.collection.objects.link(o);o.data.materials.append(m);me.polygons.foreach_set('use_smooth',np.ones(len(me.polygons),bool));bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
+        me=bpy.data.meshes.new(n);me.from_pydata([tuple(p) for p in post(np.array(v,np.float32))-DX],[],q);me.update();o=bpy.data.objects.new(n,me);bpy.context.collection.objects.link(o);o.data.materials.append(m);me.polygons.foreach_set('use_smooth',np.ones(len(me.polygons),bool));bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
         for k,i in vg.items():o.vertex_groups.new(name=k).add(i,1.,'REPLACE')
         parts.append(o)
-    groupe('dents',[(o,cone(b,d,l,r,cb,.9,6,4)) for o,b,d,l,r in s.dents],mater('dents',dents,.35));groupe('griffes',[(o,cone(b,d,l,r,A(0,0,-.4),.8)) for o,b,d,l,r in s.griffes],mater('griffes',(.035,.026,.02),.4))
+    groupe('dents',[(o,cone(b,d,l,r,cb,.9,6,4)) for o,b,d,l,r in s.dents],mater('dents',dents,.35));groupe('griffes',[(o,cone(b,d,l,r,*(e or [A(0,0,-.4)]),.8)) for o,b,d,l,r,*e in s.griffes],mater('griffes',(.035,.026,.02),.4))
     for c,rr,d in s.yeux:
-        d=d/np.linalg.norm(d)
+        d=d/np.linalg.norm(d);rr,c=float(np.linalg.norm(pt(c+A(rr,0,0))-pt(c))),pt(c)
         for i,(k,r_,cc,ro) in enumerate(((0,1.,(.03,.014,.006),.12),(.10,.955,iris,.08),(.70,.46,(.004,.003,.003),.04))):
             bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=rr*r_,location=tuple(c-DX+d*rr*k));o=bpy.context.object
             if i==2:o.scale=(pupille[0],1,pupille[1])

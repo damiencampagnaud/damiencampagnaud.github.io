@@ -16,13 +16,17 @@ class Tube:
         return q[:,:3]+W*(q[:,3]*k*c)[:,None]+N*(q[:,4]*k*z)[:,None]
     def normale(s,u,v,e=2e-3):
         u=np.clip(u,.004,.996);n=np.cross(s(u+e,v)-s(u-e,v),s(u,v+e)-s(u,v-e));n/=np.linalg.norm(n,axis=1,keepdims=True)+1e-15;return n*np.where(((s(u,v)-s.axe(u)[0][:,:3])*n).sum(1)<0,-1,1)[:,None]
+class Nappe:                                                                 # surface libre : f(u,v) -> points ; L, per : longueurs approchées ; t : (u,v,direction du dehors) en un point sûr
+    def __init__(s,f,L,per,t):s.f,s.L,s.per,s.sg=f,L,per,1;s.sg=1 if s.normale(np.array([t[0]]),np.array([t[1]]))[0]@np.array(t[2],float)>0 else -1
+    def __call__(s,u,v):return s.f(np.asarray(u,float),np.asarray(v,float))
+    def normale(s,u,v,e=2e-3):u=np.clip(u,2*e,1-2*e);n=np.cross(s(u+e,v)-s(u-e,v),s(u,v+e)-s(u,v-e));return s.sg*n/(np.linalg.norm(n,axis=1,keepdims=True)+1e-15)
 class Animal:
     def __init__(s,nom):s.nom=nom;s.p=[];s.bones=[]
     def os(s,nom,a,b,par='',sym=False):
         for g,y in((('_G',1),('_D',-1)) if sym else (('',1),)):s.bones.append((nom+g,A(a[0],a[1]*y,a[2]),A(b[0],b[1]*y,b[2]),par+g if sym and any(x[0]==par+g for x in s.bones) else par))
     # nu : nombre de tranches ou liste des u ; os : nom, ou fonction (u,P) -> {os: poids} ; ile : partage la texture d'une autre pièce ; sym : aussi en miroir à droite
-    def piece(s,f,nu,nv,os_,peau=None,sym=False,dens=1.,mat='peau',ile=None):
-        s.p.append(dict(f=f,u=np.linspace(0,1,nu+1) if np.isscalar(nu) else np.array(nu,float),nv=nv,os=os_,peau=peau,sym=sym,dens=dens,mat=mat,ile=ile));return len(s.p)-1
+    def piece(s,f,nu,nv,os_,peau=None,sym=False,dens=1.,mat='peau',ile=None,ombre=None):          # ombre(u) : part gardée de l'ombre cuite (bouche fermée au repos, mais qui s'ouvre)
+        s.p.append(dict(f=f,u=np.linspace(0,1,nu+1) if np.isscalar(nu) else np.array(nu,float),nv=nv,os=os_,peau=peau,sym=sym,dens=dens,mat=mat,ile=ile,ombre=ombre));return len(s.p)-1
 def segs(n,pts=(.03,.4,.75,.97)):return np.r_[0,[(i+p)/n for i in range(n) for p in pts],1]
 def atlas(L,T,pad=4):                                                        # range les rectangles par étagères, à la plus grande échelle qui tient
     def pose(k):
@@ -39,12 +43,15 @@ def atlas(L,T,pad=4):                                                        # r
         if pose(m):lo=m
         else:hi=m
     return pose(lo),lo
-def fabrique(s,out,T,rough=.5,ao=.9,tn=None,qual=80,ech=1.):                # ech : modèle construit sur une unité, exporté à cette taille
-    t0=time.time();P=s.p;R,k=atlas([(i,p['f'].L*p['dens'],p['f'].per*p['dens']) for i,p in enumerate(P) if p['ile'] is None],T);C=np.zeros((T,T,3),np.float32);M=np.tile(np.float32([.5,.5,1]),(T,T,1));pad=4
+def fabrique(s,out,T,rough=.5,ao=.9,tn=None,qual=80,ech=1.,bas=0.):         # bas : enfonce le modèle dans le sol ; ech : modèle construit sur une unité, exporté à cette taille
+    t0=time.time();P=s.p;R,k=atlas([(i,p['f'].L*p['dens'],p['f'].per*p['dens']) for i,p in enumerate(P) if p['ile'] is None],T);C=np.zeros((T,T,3),np.float32);M=np.tile(np.float32([.5,.5,1]),(T,T,1));AL=None;pad=4
     for i,(x,y,w,h) in R.items():
-        p=P[i];U,Vv=np.meshgrid((np.arange(-pad,w+pad)+.5)/w,(np.arange(-pad,h+pad)+.5)/h);u=np.clip(U.ravel(),0,1);v=Vv.ravel();X=p['f'](u,v);n=p['f'].normale(u,v);c,r=p['peau'](u,v%1,X,n);c=np.clip(c,0,1).reshape(U.shape+(3,));r=np.asarray(r).reshape(U.shape);G=X.reshape(U.shape+(3,))
+        p=P[i];U,Vv=np.meshgrid((np.arange(-pad,w+pad)+.5)/w,(np.arange(-pad,h+pad)+.5)/h);u=np.clip(U.ravel(),0,1);v=Vv.ravel();X=p['f'](u,v);n=p['f'].normale(u,v);c,r,*al=p['peau'](u,v%1,X,n);c=np.clip(c,0,1).reshape(U.shape+(3,));r=np.asarray(r).reshape(U.shape);G=X.reshape(U.shape+(3,))
         du=np.linalg.norm(np.gradient(G,axis=1),axis=2)+2e-5;dv=np.linalg.norm(np.gradient(G,axis=0),axis=2)+2e-5;gu,gv=[np.clip(g,-1.6,1.6) for g in(np.gradient(r,axis=1)/np.maximum(du,.25/k),np.gradient(r,axis=0)/np.maximum(dv,.25/k))];m=np.stack([-gu,-gv,np.ones_like(gu)],2);m/=np.linalg.norm(m,axis=2,keepdims=True)
         sl=np.s_[y-pad:y+h+pad,x-pad:x+w+pad];C[sl]=c;M[sl]=m*.5+.5
+        if al:                                                               # troisième valeur : opacité (membranes) ; seule la matière 'aile' s'en sert
+            if AL is None:AL=np.ones((T,T),np.float32)
+            AL[sl]=np.asarray(al[0]).reshape(U.shape)
     t1=time.time();V,N,UV,F,MA,W=[],[],[],[],[],[];nv0=0
     for i,p in enumerate(P):
         x,y,w,h=R[p['ile'] if p['ile'] is not None else i];us=p['u'];nv=p['nv'];U,Q=np.meshgrid(us,np.linspace(0,1,nv+1) if np.isscalar(nv) else np.array(nv,float),indexing='ij');u,v=U.ravel(),Q.ravel();X=p['f'](u,v);n=p['f'].normale(u,v);w_=p['os'] if callable(p['os']) else (lambda u,X,o=p['os']:{o:np.ones(len(u))});g=np.arange(len(u)).reshape(U.shape);q=np.stack([g[:-1,:-1],g[1:,:-1],g[1:,1:],g[:-1,1:]],-1).reshape(-1,4)
@@ -53,9 +60,9 @@ def fabrique(s,out,T,rough=.5,ao=.9,tn=None,qual=80,ech=1.):                # ec
         for g_ in((1,-1) if p['sym'] else (1,)):
             Y=X*[1,g_,1];V.append(Y);N.append(n*[1,g_,1]);UV.append(np.stack([(x+u*w)/T,(y+v*h)/T],1));F.append((q if g_>0 else q[:,::-1])+nv0);MA+=[p['mat']]*len(q);d=w_(u,X)
             W.append({(b[:-2]+'_D' if g_<0 and b.endswith('_G') else b):(nv0,z) for b,z in d.items()});nv0+=len(u)
-    V,N,UV,F=[np.concatenate(z) for z in(V,N,UV,F)];V=V*ech;me=bpy.data.meshes.new(s.nom);me.from_pydata(V.tolist(),[],F.tolist());uv=me.uv_layers.new(name='uv');li=np.zeros(len(me.loops),np.int32);me.loops.foreach_get('vertex_index',li);uv.data.foreach_set('uv',UV[li].astype(np.float32).ravel());me.polygons.foreach_set('use_smooth',np.ones(len(F),bool));me.normals_split_custom_set_from_vertices(N.tolist())
+    V,N,UV,F=[np.concatenate(z) for z in(V,N,UV,F)];V=V*ech-A(0,0,bas);me=bpy.data.meshes.new(s.nom);me.from_pydata(V.tolist(),[],F.tolist());uv=me.uv_layers.new(name='uv');li=np.zeros(len(me.loops),np.int32);me.loops.foreach_get('vertex_index',li);uv.data.foreach_set('uv',UV[li].astype(np.float32).ravel());me.polygons.foreach_set('use_smooth',np.ones(len(F),bool));me.normals_split_custom_set_from_vertices(N.tolist())
     [bpy.data.objects.remove(o) for o in list(bpy.data.objects)];o=bpy.data.objects.new(s.nom,me);bpy.context.collection.objects.link(o);mats=sorted(set(MA));ims={}
-    def image(n,a,cs):I=bpy.data.images.new(n,a.shape[1],a.shape[0],alpha=False);I.colorspace_settings.name=cs;I.pixels.foreach_set(np.concatenate([a,np.ones(a.shape[:2]+(1,),np.float32)],2).astype(np.float32).ravel());I.pack();return I
+    def image(n,a,cs,op=None):I=bpy.data.images.new(n,a.shape[1],a.shape[0],alpha=op is not None);I.colorspace_settings.name=cs;I.pixels.foreach_set(np.concatenate([a,np.ones(a.shape[:2]+(1,),np.float32) if op is None else op[...,None]],2).astype(np.float32).ravel());I.pack();return I
     srgb=lambda c:np.where(c<=.0031308,c*12.92,1.055*np.maximum(c,1e-9)**(1/2.4)-.055)
     AO=bpy.data.images.new('ao',1024,1024);noeuds=[]
     for n in mats:
@@ -63,12 +70,14 @@ def fabrique(s,out,T,rough=.5,ao=.9,tn=None,qual=80,ech=1.):                # ec
     me.polygons.foreach_set('material_index',np.array([mats.index(a) for a in MA],np.int32));sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=24;sc.render.bake.margin=6;sc.world=sc.world or bpy.data.worlds.new('w');sc.world.light_settings.distance=.12*ech
     bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.bake(type='AO');z=np.zeros(1024*1024*4,np.float32);AO.pixels.foreach_get(z);z=z.reshape(1024,1024,4)[:,:,0];r=T//1024;z=np.repeat(np.repeat(z,r,0),r,1)
     for _ in range(2*(r>1)):z=(z+np.roll(z,1,0)+np.roll(z,1,1)+np.roll(z,(1,1),(0,1)))/4
-    ic=image(s.nom+'_c',srgb(C*(1-ao*(1-np.clip(z,0,1)))[...,None]),'sRGB');q=1 if not tn or tn>=T else T//tn;im=image(s.nom+'_n',M[::q,::q] if q==1 else M.reshape(T//q,q,T//q,q,3).mean((1,3)),'Non-Color')
+    for i,(x,y,w,h) in R.items():
+        if P[i]['ombre']:z[y-pad:y+h+pad,x-pad:x+w+pad]=1-(1-z[y-pad:y+h+pad,x-pad:x+w+pad])*np.asarray(P[i]['ombre'](np.clip((np.arange(-pad,w+pad)+.5)/w,0,1)))[None]
+    ic=image(s.nom+'_c',srgb(C*(1-ao*(1-np.clip(z,0,1)))[...,None]),'sRGB',AL);q=1 if not tn or tn>=T else T//tn;im=image(s.nom+'_n',M[::q,::q] if q==1 else M.reshape(T//q,q,T//q,q,3).mean((1,3)),'Non-Color')
     for m,a in noeuds:
-        nt=m.node_tree;b=nt.nodes['Principled BSDF'];a.image=ic;nt.links.new(a.outputs[0],b.inputs['Base Color']);e=nt.nodes.new('ShaderNodeTexImage');e.image=im;w=nt.nodes.new('ShaderNodeNormalMap');nt.links.new(e.outputs[0],w.inputs[1]);nt.links.new(w.outputs[0],b.inputs['Normal'])
+        nt=m.node_tree;b=nt.nodes['Principled BSDF'];a.image=ic;nt.links.new(a.outputs[0],b.inputs['Base Color']);AL is not None and m.name=='aile' and nt.links.new(a.outputs[1],b.inputs['Alpha']);e=nt.nodes.new('ShaderNodeTexImage');e.image=im;w=nt.nodes.new('ShaderNodeNormalMap');nt.links.new(e.outputs[0],w.inputs[1]);nt.links.new(w.outputs[0],b.inputs['Normal'])
     ar=bpy.data.armatures.new('os');ob=bpy.data.objects.new('squelette',ar);bpy.context.collection.objects.link(ob);bpy.ops.object.select_all(action='DESELECT');bpy.context.view_layer.objects.active=ob;ob.select_set(True);bpy.ops.object.mode_set(mode='EDIT')
     for n,a,b,pa in s.bones:
-        e=ar.edit_bones.new(n);e.head=a*ech;e.tail=b*ech
+        e=ar.edit_bones.new(n);e.head=a*ech-A(0,0,bas);e.tail=b*ech-A(0,0,bas)
         if pa:e.parent=ar.edit_bones[pa]
     bpy.ops.object.mode_set(mode='OBJECT');noms={b[0] for b in s.bones}
     for d in W:

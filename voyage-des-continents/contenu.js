@@ -489,7 +489,8 @@ const TEXTES = {
   <dt>Lire la carte</dt><dd>Bleu foncé : océan profond. Bleu clair : mer peu profonde. Blanc : glace. La ligne horizontale du milieu est l'équateur.</dd>
   <dt>Ma</dt><dd>« Millions d'années ». −150 Ma veut dire « il y a 150 millions d'années ».</dd>
   <dt>Sauvegarde</dt><dd>Ta progression reste sur cet ordinateur, dans ce navigateur.</dd></dl>`,
-  sources: `<h3>Cartes</h3><p>Ron Blakey, Colorado Plateau Geosystems, images extraites de la vidéo « Dérive des continents » et réduites à 1200 × 600 px. D'après Wikimedia Commons, ces versions basse définition sont diffusées sous licence CC BY-SA.</p>
+  sources: `<p><strong>© 2026 Damien Campagnaud. Tous droits réservés.</strong><br>Les textes, les questions, les énigmes et le programme de cette activité ne peuvent pas être copiés, modifiés ou republiés sans son autorisation écrite. Les cartes, les images et les données d'autres auteurs gardent leurs propres droits, indiqués ci-dessous.</p>
+  <h3>Cartes</h3><p>Ron Blakey, Colorado Plateau Geosystems, images extraites de la vidéo « Dérive des continents » et réduites à 1200 × 600 px. D'après Wikimedia Commons, ces versions basse définition sont diffusées sous licence CC BY-SA.</p>
   <h3>Animation des continents</h3><p>Entre deux cartes de R. Blakey, chaque bloc continental est déplacé selon le modèle PALEOMAP, puis ajusté au dessin. Les positions intermédiaires sont une estimation.</p>
   <h3>Position des gisements et contours</h3><p>Calculés avec le modèle de plaques PALEOMAP (C. R. Scotese) et le logiciel pyGPlates. Côtes actuelles : Natural Earth, domaine public. Marge d'erreur : plusieurs degrés, surtout avant −300 Ma.</p>
   <h3>Dates et couleurs</h3><p>Charte chronostratigraphique internationale (ICS), stratigraphy.org.</p>

@@ -27,6 +27,10 @@ const AVERTISSEMENT = `
   <p><strong>My Hero Academia</strong> © Kōhei Horikoshi / Shūeisha. Anime © My Hero Academia Production Committee, studio Bones.<br>Ce site n'est ni affilié à ces ayants droit, ni approuvé par eux.</p>
   <p class="attention">Certaines pages montrent des photographies de personnes atteintes de maladies génétiques. Elles sont à regarder avec respect.</p>`;
 
+/* Affiché en haut de « Sources et crédits ». */
+const DROITS = `
+  <p><strong>© 2026 Damien Campagnaud. Tous droits réservés.</strong><br>Les textes, les questions, le scénario et le programme de cette activité ne peuvent pas être copiés, modifiés ou republiés sans son autorisation écrite. Les personnages, les images, les vidéos et les polices d'autres auteurs gardent leurs propres droits, indiqués ci-dessous.</p>`;
+
 const APPART = "fond-appartement.jpg", COULOIR = "fond-couloir.jpg", LABO = "fond-labo-documents.jpg";
 const IZUKU = "izuku", AIZAWA = "aizawa", DUO = "duo";
 

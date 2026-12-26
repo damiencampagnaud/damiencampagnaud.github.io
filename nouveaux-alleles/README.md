@@ -23,6 +23,8 @@ Au labo, la flèche vers le test n'apparaît qu'une fois les trois documents ouv
 
 ## Droits
 
+© 2026 Damien Campagnaud. Tous droits réservés : les textes, les questions, le scénario et le programme ne peuvent pas être copiés, modifiés ou republiés sans autorisation écrite.
+
 Les images de My Hero Academia appartiennent à leurs auteurs et ne sont pas couvertes par une licence de réutilisation.
 Les photographies ont chacune leur source et leur licence, indiquées dans « Sources et crédits » dans l'activité.
 Ayants droit : ouvrez un ticket (« Issue ») sur ce dépôt pour demander un retrait.

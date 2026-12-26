@@ -40,3 +40,8 @@ Dossier `voyage-des-continents/`, page autonome sans dépendance, servie telle q
 - **Déplacer une vignette** : `GEO.bulles` à la fin de `geo.js` (position à l'époque, puis aujourd'hui, repère 1200 x 600).
 - `films/` : animation des continents dans les deux sens. Si on change l'âge d'une étape, il faut la recalculer.
 - `geo.js` est généré (positions des gisements et contours, modèle de plaques PALEOMAP).
+
+## Droits
+
+© 2026 Damien Campagnaud. Tous droits réservés : aucune copie, modification ou republication sans autorisation écrite.
+Les contenus d'autres auteurs (images, vidéos, sons, polices…) gardent leur propre licence. Détails dans [LICENSE](LICENSE).

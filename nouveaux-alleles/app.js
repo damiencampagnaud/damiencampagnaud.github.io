@@ -490,7 +490,7 @@ document.addEventListener("keydown", (e) => {
 });
 fenetre.addEventListener("click", (e) => { const r = fenetre.getBoundingClientRect(), dehors = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   if (e.target.closest(".fermer") || e.target === fenetre && dehors) fenetre.close(); });
-document.getElementById("btn-credits").onclick = () => ouvrir(`<h2>Sources et crédits</h2>${AVERTISSEMENT}<ul class="credits">${CREDITS.map((c) => `<li><strong>${c.quoi}</strong><br>${c.source || "Auteur non identifié. Si c'est vous, signalez-le : l'image sera créditée ou retirée."}</li>`).join("")}</ul>
+document.getElementById("btn-credits").onclick = () => ouvrir(`<h2>Sources et crédits</h2>${DROITS}${AVERTISSEMENT}<ul class="credits">${CREDITS.map((c) => `<li><strong>${c.quoi}</strong><br>${c.source || "Auteur non identifié. Si c'est vous, signalez-le : l'image sera créditée ou retirée."}</li>`).join("")}</ul>
   <p>Polices : Bangers et Roboto (licence libre SIL Open Font). Ta progression reste dans ce navigateur : rien n'est envoyé. Vous êtes ayant droit et souhaitez le retrait d'une image ? Signalez-le sur la page GitHub du projet : elle sera retirée.</p>`);
 document.getElementById("btn-accueil").onclick = () => aller("accueil");
 document.getElementById("btn-liste").onclick = () => aller("completer");

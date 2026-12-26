@@ -654,5 +654,16 @@ const TEXTES = {
   <h3>Position des gisements et contours</h3><p>Calculés avec le modèle de plaques PALEOMAP (C. R. Scotese) et le logiciel pyGPlates. Côtes actuelles : Natural Earth, domaine public. Marge d'erreur : plusieurs degrés, surtout avant −300 Ma.</p>
   <h3>Dates et couleurs</h3><p>Charte chronostratigraphique internationale (ICS), version 2026/06, stratigraphy.org.</p>
   <h3>Roches de la frise</h3><p>Chaque période porte le figuré d'une roche qui lui est liée. Cambrien : schiste (les schistes de Burgess, au Canada). Ordovicien et Silurien : calcaire (le calcaire à orthocères de la Baltique, les récifs de l'île de Gotland). Dévonien : grès (les « vieux grès rouges » de Grande-Bretagne). Carbonifère : charbon, qui lui donne son nom. Permien : sel (laissé par la mer du Zechstein, en Europe du Nord). Trias : grès (le grès bigarré des Vosges, l'une des trois couches qui donnent son nom au Trias). Jurassique : calcaire (ceux du Jura, qui lui donnent son nom). Crétacé : craie, qui lui donne son nom. Paléogène : argile (l'argile plastique du Bassin parisien, où Gastornis a été découvert à Meudon). Néogène : sable (les faluns de Touraine, des sables pleins de coquilles). Quaternaire : galets (les moraines des glaciers et les graviers des rivières).</p>
-  <h3>Tailles et âges des espèces</h3><p>Articles Wikipédia de chaque espèce, repris du diaporama « Les espèces fossiles au fil des temps géologiques ».</p>`
+  <h3>Tailles et âges des espèces</h3><p>Articles Wikipédia de chaque espèce, repris du diaporama « Les espèces fossiles au fil des temps géologiques ».</p>
+  <h3>Modèles 3D</h3><p>Modèles faits pour ce site. Les proportions de certains animaux ont été mesurées sur ces travaux, puis adaptées ; les couleurs sont supposées.</p>
+  <ul><li><strong>Pentecopterus</strong> : Lamsdell et ses collègues, 2015, CC BY 4.0</li>
+  <li><strong>Fanjingshania</strong> : Andreev et ses collègues, CC BY 4.0</li>
+  <li><strong>Dunkleosteus</strong> : Russell K. Engelman, 2024, CC BY 4.0</li>
+  <li><strong>Acanthostega et Ichthyostega</strong> : Per E. Ahlberg, CC BY 4.0</li>
+  <li><strong>Arthropleura</strong> : Lhéritier et ses collègues, 2024, CC BY 4.0 ; Junnn11, CC BY-SA 4.0</li>
+  <li><strong>Proterosuchus</strong> : Jaime A. Headden, CC BY 3.0 ; Terras et ses collègues, CC BY 4.0</li>
+  <li><strong>Diplodocus</strong> : Gunnar Bivens, CC BY 3.0</li>
+  <li><strong>Brachiosaurus</strong> : Gunnar Bivens, CC BY-SA 4.0</li>
+  <li><strong>Stegosaurus</strong> : Fred Wierum, CC BY-SA 4.0</li>
+  <li><strong>Allosaurus</strong> : Scott Hartman, modifié par Chure et Loewen, CC BY 4.0</li></ul>`
 };

@@ -8,7 +8,7 @@ export const milieu = {
   cam: { r: 53, az: .02, el: .16, y: 5.9 }, echelle: ["main", 18, "18 cm", [-9.5, -10]],
   decor: ["alice/fond", "alice/sol"], fond: "alice/fond", terre: "alice/sol", trame: [1.6, 1.07], modeles: [],
   lumiere: { ciel: 0xe2f4f2, terre: 0x9a8258, force: 1.35, contre: 0xb8ecec, contreForce: 1.4, spot: 0xfff4dc },
-  animaux: { arandaspis: { p: [1, 7, -1], tour: [6, 2, .13] }, cyrtodonta: { p: [5.5, -.35, 8], cap: .5 } },
+  animaux: { arandaspis: { p: [1, 7, -1], tour: [6, 2, .13] }, cyrtodonta: { p: [5.5, -.85, 8], cap: .5 } },
 };
 
 export const betes = {

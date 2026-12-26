@@ -7,20 +7,20 @@ export const milieu = {
   decor: ["sil/fond", "sil/sol", "sil/corail", "sil/bras"], fond: "sil/fond", terre: "sil/sol", trame: [3.4, 2.3], modeles: ["rocher"],
   lumiere: { ciel: 0xd6f0f4, terre: 0x7a5a40, force: 1.3, contre: 0x8fdcf0, contreForce: 1.4, spot: 0xfff2dc },
   animaux: { fanjingshania: { p: [1, 11, 2.5], tour: [7.5, 2, .15] },
-    qianodus: { p: [4, 14.5, -6], tour: [11, 2, -.13] }, ozarkodina: { p: [1, 5.5, 8], tour: [6, 2, .1] } },
+    qianodus: { p: [11, 14.5, -6], tour: [11, 2, -.13] }, ozarkodina: { p: [1, 5.5, 8], tour: [6, 2, .1] } },
 };
 
 export const betes = {
   fanjingshania: { taille: 1, vue: [.85, .12, .95], vit: 1, bouge(m, t, a) {
     const g = geste(a, 2.8), v = t * 4.2, k = Math.abs(cos(a * 3.1));
     m("tete", Y, .035 * sin(v + .8)); for (let i = 1; i < 6; i++) m("queue" + i, Y, (.03 + .035 * i) * (1 + .5 * g) * sin(v - i * .75));
-    m("tete", Z, .16 * g * (1 - k)); m("machoire", Z, -.03 - .025 * sin(t * 1.6) - .75 * g * (1 - k));
+    m("tete", Z, .16 * g * (1 - k)); m("machoire", Z, -.03 - .025 * sin(t * 1.6) - .42 * g * (1 - k));
     for (const [c, s] of [["_G", -1], ["_D", 1]]) { m("nageoire" + c, X, s * (.12 * sin(t * 1.5) - .25 * g)); m("nageoire" + c, Y, s * .08 * sin(t * 1.5 + 1)); } } },
   /* Connu par ses seules spirales de dents : 12 cm est une taille estimée. Au clic : il ouvre la gueule et montre ses dents */
   qianodus: { taille: 1, vue: [.75, .1, .95], vit: 1, bouge(m, t, a) {
     const g = geste(a, 3.2), v = t * 3.8;
     m("tete", Y, .035 * sin(v + .8)); for (let i = 1; i < 6; i++) m("queue" + i, Y, (.03 + .035 * i) * (1 + .5 * g) * sin(v - i * .75));
-    m("tete", Z, .14 * g); m("machoire", Z, .1 - .02 * sin(t * 1.6) - .36 * g);
+    m("tete", Z, .14 * g); m("machoire", Z, -.02 - .02 * sin(t * 1.6) - .42 * g);
     for (const [c, s] of [["_G", -1], ["_D", 1]]) m("nageoire" + c, X, s * (.1 * sin(t * 1.4) - .22 * g)); } },
   /* Conodonte : 4,5 cm est une taille estimée. Nage d'anguille ; au clic : une forte ondulation, la lèvre s'ouvre sur les pièces de la bouche */
   ozarkodina: { taille: 1, vue: [.75, .16, .95], vit: 1, bouge(m, t, a) {

@@ -1,37 +1,40 @@
-import sys;sys.path.insert(0,sys.argv[-1]);from nageoire import *
-# Qianodus duplicis, 12 cm (« 10 à 15 cm », J. Long 2022). Seules les spirales de dents (2,5 mm) sont connues : corps, épines et nageoires supposés, d'après les acanthodiens et l'image du jeu
-B=(.3,.36,.4);C=(.1,.04,.04);I=(.62,.56,.42);D=(.9,.84,.66);F=(.45,.5,.5)
-s=S(-6.3,6.3,2.4,-2.9,2.5,.028)
-Q=[tb(*q) for q in((-6.05,.8,.66,.8),(-5,.86,.3,.5),(-4,.76,-.12,.5),(-2.8,.7,-.5,.55),(-1.4,.72,-.76,.6),(0,.76,-.9,.64),(1.4,.78,-.96,.68),(2.7,.76,-.95,.72),(3.8,.68,-.86,.78),(4.7,.55,-.72,.85),(5.35,.4,-.5,.95),(5.75,.2,-.28,1.05))]
-s.chain(Q,B,.06,8)
-s.chain([(4.35,0,-.42,.05,13),(4.7,0,-.36,.09,9),(5.55,0,-.2,.11,8),(6.2,0,-.12,.13,7)],C,.03,5,cut=True)
-nag=lambda P,e,*a,**k:aile(s,P,e,*a,k=.05,col=F,**k)
-nag([(2.2,.7),(.25,1.95),(.4,1.55),(.5,1.1),(.35,.72),(1,.5)],.045)
-nag([(-.65,.7),(-2.8,2.05),(-2.55,1.6),(-2.4,1.15),(-2.45,.72),(-1.6,.5)],.045)
-nag([(-1,-.75),(-2.85,-1.95),(-2.6,-1.4),(-2.35,-.9),(-2.4,-.55),(-1.6,-.5)],.045)
-nag([(-6.1,.75),(-5,.6),(-3.3,-.2),(-3.5,-.5),(-4.2,-.95),(-4.75,-1.6),(-5.15,-1.05),(-5.5,-.35)],.05)
-nag([(1.1,-.75),(.05,-1.55),(.15,-1.2),(.2,-.8),(.6,-.6)],.075,.36,-.7,.5)
-nag([(3.2,-.7),(1.0,-2.5),(1.3,-1.9),(1.6,-1.3),(1.9,-.8)],.085,.52,-.7,.75)
-ep=lambda a,b,r:s.chain([(*a,r),(*((A(*a)+A(*b))/2+A(.05,0,.05 if b[2]>0 else -.05)),r*.7),(*b,.025)],I,.03,6)
-ep((2.3,0,.68),(.2,0,2.0),.1);ep((-.55,0,.68),(-2.85,0,2.1),.1);ep((-.9,0,-.72),(-2.9,0,-2),.09);ep((1.2,.38,-.75),(0,1.0,-1.6),.08);ep((3.3,.52,-.7),(.95,1.9,-2.55),.13)
-for i in range(5):x=3.7-.17*i;s.chain([(x+.08,peau_y(s,x,.2),.25,.03),(x,peau_y(s,x,-.1),-.1,.04),(x+.06,peau_y(s,x,-.45),-.45,.03)],(.04,.05,.06),.03,5,cut=True)
-# spirales de dents, à leur vraie taille : 2,5 mm, deux rangées décalées, le long des deux mâchoires
-for x0,y in((5.6,.13),(5.4,.25),(5.16,.33),(4.9,.38)):
-    for g in(1,-1):
-        x=x0-.06+.06*g;z=np.interp(x,(4.35,5,5.55,6.2),(-.42,-.3,-.2,-.12))-.125*g
-        s.ell((x,y,z-.03*g),(.09,.06,.05),D,.02)
-        for j in(-1,1):s.chain([(x+.045*j,y+.018*j,z+.0*g,.036),(x+.045*j-.02,y+.018*j,z+.1*g,.008)],D,.012,2)
-s.oeil(A(5.02,peau_y(s,5.02,.12)-.1,.12),.21)
-s.os('tronc',(1.6,0,-.1),(3.6,0,-.1),'',.9);s.os('tete',(3.8,0,.1),(5.95,0,.1),'tronc',.42);s.os('machoire',(4.4,0,-.62),(5.95,0,-.36),'tete',.34)
-s.os('gueule',(4.45,.5,-.56),(5.75,.2,-.4),'machoire',.3,True);s.os('joue',(4.3,.5,-.24),(5.75,.2,.04),'tete',.3,True)      # les lèvres suivent chacune leur mâchoire
-X_=[1.6,-.1,-1.6,-2.9,-4.1,-6]
-for i in range(5):s.os('queue%d'%(i+1),(X_[i],0,-.05),(X_[i+1],0,-.05 if i<4 else .6),'queue%d'%i if i else 'tronc',.85)
-s.os('nageoire',(3.0,.6,-.8),(1.2,1.65,-2.2),'tronc',.36,True)
-def peau(p,n,c):
-    z=p[:,2];pr=lambda k:np.abs(c-A(*k)).sum(1)<.13;ep_,na=pr(I),pr(F);av=(p[:,0]>4.2)&(z<.05);dent=av&(c[:,0]>.5);bou=av&(c.sum(1)<.85);f=fbm(p*1.6,4);f2=fbm(p*.9+5,3);e=cell(p*np.array([9,9,9]));tete=ss(3.7,4.1,p[:,0])
-    k=mel(np.broadcast_to(A(.66,.68,.62),c.shape),(.11,.2,.27),ss(-.55,.45,z+.5*(f2-.45)));k=mel(k,(.07,.13,.18),ss(.5,.62,f)*ss(-.2,.3,z)*.6);k=k*(.72+.35*ss(.02,.3,e))[:,None]
-    ray=np.abs(((p[:,0]*.75+np.abs(z)*1.1)*6)%1-.5);k=mel(k,A(.3,.36,.37)*1.,na*.75);k=mel(k,(.15,.2,.22),na*ss(.22,.06,ray)*.5)
-    st=np.abs((n[:,2]*3+f)%1-.5);k=mel(k,A(.6,.54,.4),ep_*.9);k=mel(k,C,bou*1.);k=mel(k,D,dent*1.);sombre=(c.sum(1)<.8)&~bou;k=mel(k,(.05,.08,.1),sombre*.8)
-    oe=np.hypot(p[:,0]-5.02,z-.12);k=mel(k,(.62,.5,.24),ss(.3,.26,oe)*(~bou))
-    return k*(.85+.3*f)[:,None],(ss(.02,.3,e)-1)*.012*(~(dent|bou|ep_))*(1-.6*tete)-na*.008*ss(.22,.06,ray)+.004*(f-.45)
-finit(s,'qianodus',peau,15000,1024,.38,sys.argv[-1]+'/out')
+# Qianodus duplicis, 12,6 cm (« 10 à 15 cm », J. Long 2022). SEULES LES SPIRALES DE DENTS SONT CONNUES : 2,5 mm au plus, deux rangées de dents décalées qui grandissent vers l'intérieur de la bouche, jusqu'à 8 par rangée,
+# placées en travers de la mâchoire, sur les cotés, les plus grandes à l'avant (Andreev et al. 2022, manuscrit en accès libre de l'université de Birmingham). Ici, à leur vraie taille, 5 dents par rangée.
+# TOUT LE CORPS EST SUPPOSÉ : poisson élancé à épines, d'après les « acanthodiens » et la reconstitution d'Apokryltaros montrée sur la fiche. Couleurs supposées, narines non dessinées.
+import sys,os
+OUTILS,OUT,TX=sys.argv[-3],sys.argv[-2],int(sys.argv[-1]);sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),OUTILS]
+from epineux import *
+a=Animal('qianodus');ACIER,BLEU,ARGENT,SOMBRE=A(.045,.105,.165),A(.165,.265,.315),A(.66,.69,.66),A(.016,.034,.060)
+OU=[.292,.276,.260,.244,.228];ouies=lambda x:sum(.0050*ss(q-.0010,q+.0010,x)*ss(q+.0155,q+.003,x) for q in OU)
+c=Corps([(.470,-.030),(.489,-.019),(.500,.001),(.493,.021),(.466,.042),(.426,.058),(.385,.068),(.30,.080),(.2,.086),(.1,.084),(0,.077),(-.1,.067),(-.2,.055),(-.3,.048),(-.38,.057),(-.45,.083),(-.5,.109)],
+        [(.456,-.030),(.465,-.036),(.462,-.045),(.447,-.053),(.427,-.060),(.406,-.065),(.385,-.068),(.30,-.077),(.2,-.080),(.1,-.077),(0,-.068),(-.1,-.054),(-.2,-.034),(-.3,-.007),(-.38,.026),(-.45,.068),(-.5,.105)],7,
+        [(.385,-.030),(.32,-.016),(.24,-.004),(.1,.004),(-.05,.008),(-.2,.013),(-.3,.021),(-.38,.042),(-.45,.076),(-.5,.107)],[(.385,.060),(.32,.065),(.24,.067),(.14,.063),(.04,.055),(-.06,.045),(-.16,.034),(-.26,.023),(-.34,.015),(-.41,.009),(-.46,.005),(-.5,.0006)],cav=.026,ouies=ouies,arc=(.26,.010))
+w,wc=rig(a,c,[-.39,-.28,-.17,-.06,.06],.30,((.215,.045,-.045),(.05,.150,-.135)))
+def motif(P,h,N1,N2):                                                        # marbrures serrées sur le dos, une bande sombre dans l'axe
+    x=P[:,0];q=np.sin(x*2*np.pi/.062+4.5*(fbm(P*A(13,24,24),3,9)-.5)*2);return ss(.0,.8,q+.6*(N2-.5))*.70*ss(.44,.34,x)+ss(.58,.70,fbm(P*38,3,12))*.35
+def plus(q,r,u,v,P,n,h,N2):
+    x0=c.x0(u);z=P[:,2];co=ss(.55,.85,np.abs(n[:,1]))
+    for g in OU:
+        k=ss(.0040,.0012,np.abs(x0-g+.0012))*co;q=mel(q,NUIT,k*.92);r=r-.0008*k
+    q=mel(q,BLEU*1.9,ss(.012,.004,np.abs(z-c.mil(P[:,0])-.020-.004*np.sin(P[:,0]*40)))*(u>c.ub)*ss(.20,.10,P[:,0])*.55*(np.abs(n[:,1])>.3));return q,r
+a.piece(c,c.us(np.concatenate([[g-.003,g-.0010,g+.0010,g+.0035,g+.009] for g in OU])),VS,wc,p_corps(c,ACIER,BLEU,ARGENT,SOMBRE,motif,pas=.0070,N=70,tess=78.,plus=plus),dens=1.,ombre=bouche(c))
+E1=p_epine(IVOIRE*A(1,1.05,1.15),ACIER*1.5,n=11,noeuds=0.,rel=.0011);V1=p_voile(BLEU*.80,ARGENT*.65,SOMBRE,rangs=30)
+def nageoire(base,pointe,arriere,creux,r,os_,bombe=(0,0,0),cote=(0,1,0),sym=False,ep=.0036,large=(1,0,0)):
+    C=courbe(base,pointe,bombe);a.piece(epine(C,r,.66,large),18,16,os_,E1,sym=sym,dens=1.6);i=[A(*q) for q in C[:-1]];bp=i[-1]*.45+i[-2]*.55;a.piece(voile([*i[:-1],bp],courbe(arriere,bp-(A(*base)-A(*arriere))*.05,creux,5),ep,cote),16,12,os_,V1,sym=sym,dens=1.1)
+nageoire((.128,0,.068),(-.030,0,.198),(-.022,0,.062),(.020,0,-.008),.0085,fixe(w,.06),(.012,0,.014));nageoire((-.100,0,.052),(-.262,0,.182),(-.250,0,.034),(.020,0,-.006),.0085,fixe(w,-.16),(.012,0,.014))
+nageoire((-.160,0,-.032),(-.278,0,-.128),(-.268,0,-.002),(.018,0,.006),.0072,fixe(w,-.20),(.008,0,-.010));nageoire((-.010,.018,-.052),(-.108,.050,-.122),(-.098,.014,-.038),(.014,0,.004),.0068,fixe(w,-.05),(.006,.002,-.008),(0,1,.4),sym=True)
+nageoire((.232,.038,-.044),(.020,.172,-.142),(.108,.040,-.050),(-.002,.012,.004),.0115,'nageoire_G',(.006,.022,-.002),(0,.35,1),sym=True,ep=.0042,large=(1,-.5,0))
+a.piece(voile([(-.255,0,-.012),(-.312,0,-.030),(-.366,0,-.060),(-.402,0,-.092)],[(-.490,0,.096),(-.446,0,.040),(-.418,0,-.030),(-.407,0,-.090)],.0038),18,18,lambda u,P:w(P[:,0]),p_voile(BLEU*.80,ARGENT*.65,SOMBRE,rangs=40),dens=1.1)
+oeil(a,c,.418,.018,.0150,A(.62,.40,.12),ARGENT*.45,anneau=1.42)
+# ---- spirales de dents, à leur vraie taille, le long des deux mâchoires
+D=[]
+def p_dent(u,v,P,n):N=fbm(P*500,2,3);return mel(np.broadcast_to(A(.80,.70,.50),(len(u),3)),A(.92,.89,.80),ss(.2,.8,u))*(.8+.4*N)[:,None],0*u
+def dent(st,os_,nu,nv,sym=True):D.append(a.piece(Tube(st),nu,nv,os_,p_dent,sym=sym,dens=2.5,ile=D[0] if D else None,ombre=lambda u:.25+0*u))
+for g,os_,F in((1,'tete',c.F[0]),(-1,'machoire',c.F[1])):
+    for j,t in enumerate((72,52,34,18)):
+        t=math.radians(t-(5 if g<0 else 0));lx,hy=float(F[0][0])-c.xc,float(c.lar(c.xc));p=np.array([c.xc+lx*math.sin(t)*.88,hy*math.cos(t)*.88,c.zm+g*.0085]);i=-np.array([hy*math.sin(t),lx*math.cos(t),0]);i/=np.linalg.norm(i);l=np.cross(i,(0,0,1));R=.0070*(1-.10*j);z=np.array([0,0,-g*1.])
+        arc=lambda b,k=1.:p+i*R*.6+R*k*(i*math.sin(b)+z*math.cos(b))
+        dent([(*arc(b,.72),R*.50*q,R*.36*q) for b,q in zip(np.linspace(-1.5,1.7,7),(.3,.75,1,1.05,1.05,.9,.3))],os_,8,8)
+        for m in range(5):
+            for d in(-1,1):b=-1.15+.56*m+.14*d;h=R*(.34+.13*m);o=arc(b,.95)+l*d*R*.30;s=arc(b+.16,.95+h/R)+l*d*R*.34;dent([(*o,R*.17+.0004*m,R*.17+.0004*m),(*(o*.5+s*.5),R*.12+.0002*m,R*.12+.0002*m),(*s,0,0)],os_,3,5)
+fabrique(a,OUT,TX,rough=.34,tn=1024 if TX>1024 else None,ech=12.6)

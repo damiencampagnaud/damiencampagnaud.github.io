@@ -21,7 +21,8 @@ export const betes = {
     for (let i = 0; i < 9; i++) { const g = geste(a - i * .09, 3), v = t * 1.1 + i * 2.1, q = g * Math.abs(sin((a - i * .09) * 5));
       m("corps_" + i, Z, .07 * sin(v) + .22 * g); m("corps_" + i, Y, .1 * sin(v * .6) + .25 * g * sin(i * 2));
       m("abd1_" + i, Z, .06 * sin(v + 1) + .5 * q); m("abd2_" + i, Z, .08 * sin(v + .5) + .7 * q); m("telson_" + i, Z, .3 * q);
-      for (let k = 1; k < 4; k++) m("pattes" + k + "_" + i, Z, .3 * sin(t * 7 - k * .9 + i)); } } },
+      for (let k = 1; k < 4; k++) m("pattes" + k + "_" + i, Z, .3 * sin(t * 7 - k * .9 + i));
+      m("nage1_" + i, Z, (.3 + .25 * q) * sin(t * 7 - 3.6 + i)); m("nage2_" + i, Z, (.3 + .25 * q) * sin(t * 7 - 4.5 + i)); } } },
   pentecopterus: { taille: 10, vue: [.6, .4, 1], vit: 1, bouge(m, t, a) {
     const g = geste(a, 3.8), o = geste(a, 1.7), f = geste(a - 1, 2.7);      // o : les pattes s'écartent ; f : elles se referment d'un coup sous la tête
     for (let i = 1; i < 6; i++) m("corps" + i, Z, (.035 + .012 * i) * sin(t * 1.9 - i * .7) + .07 * g);      // l'abdomen ondule de haut en bas
@@ -29,7 +30,7 @@ export const betes = {
     for (const [c, s] of [["_G", -1], ["_D", 1]]) {      // s : sens qui referme vers le milieu
       const r = sin(t * 1.9); m("rame1" + c, Y, -s * .3 * r); m("rame2" + c, Y, -s * .22 * sin(t * 1.9 - .6)); m("rame2" + c, X, s * .28 * cos(t * 1.9));
       ["a", "c", "d"].forEach((p, i) => { m(p + "1" + c, Y, s * (.06 * sin(t * 1.1 + i) - .2 * o + .4 * f)); m(p + "2" + c, Z, .1 * sin(t * 1.3 + i * 1.4)); });
-      m("b1" + c, Y, s * (.05 * sin(t * .8) - .5 * o + .62 * f)); m("b1" + c, Z, .06 * sin(t * .9) + .4 * o - .22 * f); m("b2" + c, Y, s * (.06 * sin(t * .8 - .5) - .35 * o + 1.15 * f)); } } },
+      m("b1" + c, Y, s * (.05 * sin(t * .8) - .5 * o + .36 * f)); m("b1" + c, Z, .06 * sin(t * .9) + .4 * o - .22 * f); m("b2" + c, Y, s * (.06 * sin(t * .8 - .5) - .35 * o + .52 * f)); } } },
 };
 
 export function decor({ T, V, W, D, images, place, plante, bouquet, piece, troue, percer, alea, libre, bord }) {

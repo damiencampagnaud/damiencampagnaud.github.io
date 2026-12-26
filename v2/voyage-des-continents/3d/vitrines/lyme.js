@@ -1,19 +1,22 @@
 /* Jurassique inférieur, Lyme Regis (Angleterre) : la mer vue en coupe, de l'air au fond vaseux. Unité : le mètre. La profondeur est réduite pour tenir dans la vitrine. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 import { bete as ichtyosaure } from "../especes3d/ichtyosaure.js";
+import { bete as asteroceras } from "../especes3d/asteroceras.js";
 
 const MER = 3.1;      // hauteur de la surface
 
 export const milieu = {
   large: 12, prof: 7.8, eau: true, regle: [2, "2 m"], brume: [0x3f8c9c, .014], sol: [0xffffff, 0xb9c4bc], relief: .035,
   cam: { r: 11.6, az: .02, el: .07, y: 2.35 }, echelle: ["humain", 1.75, "1,75 m", [-4.6, -1.6]],
-  decor: ["lyme/fond", "dev/sol", "sil/bras", "ecorce"], fond: "lyme/fond", terre: "dev/sol", trame: [5, 3.2], modeles: ["rocher"],
+  decor: ["lyme/fond", "dev/sol", "sil/bras", "ecorce"], fond: "lyme/fond", terre: "dev/sol", trame: [5, 3.2], modeles: ["rocher", "coquille"],
   lumiere: { ciel: 0xd8eef2, terre: 0x5a6a64, force: 1.35, contre: 0xbfe6ee, contreForce: 1.3, spot: 0xfff2dc },
-  animaux: { ichtyosaure: { p: [-1.5, .95, 1.5], tour: [1.3, .7, .2] }, plesiosaurus: { p: [.9, 1.95, -.7], tour: [1.7, .8, -.1] }, dimorphodon: { p: [.6, 4.1, .1], tour: [2.5, 1.1, .24] } },
+  animaux: { ichtyosaure: { p: [-1.5, .95, 1.5], tour: [1.3, .7, .2] }, plesiosaurus: { p: [.9, 1.95, -.7], tour: [1.7, .8, -.1] }, dimorphodon: { p: [.6, 4.1, .1], tour: [2.5, 1.1, .24] },
+    asteroceras: { p: [1.9, .75, 2.9], tour: [.3, .15, .06] } },
 };
 
 export const betes = {
   ichtyosaure,
+  asteroceras: { ...asteroceras, taille: .01 },      // sculptée en centimètres
   plesiosaurus: { taille: 1, vue: [.7, .16, .98], vit: 1, bouge(m, t, a) {      // il « vole » sous l'eau avec ses quatre nageoires ; au clic : grands coups de nageoires et le cou qui balaie
     const g = geste(a, 4.4), v = t * 1.5, b = (d, k) => k * (sin(v - d) * (1 - g) + 1.5 * g * sin(a * 3.6 - d));
     for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("avant" + c, X, s * (.22 + b(0, .3))); m("avant2" + c, X, s * b(.7, .16)); m("avant" + c, Y, s * b(1.5, .1)); m("arriere" + c, X, s * (.2 + b(2.2, .28))); }
@@ -36,17 +39,16 @@ function pentacrinites({ T, V, bouquet, alea }) {
   for (let i = 0; i < P.count; i++) { const y = P.getY(i) + .38; P.setXYZ(i, P.getX(i) + .05 * sin(y * 4), y, P.getZ(i) + .03 * sin(y * 6)); tige.attributes.uv.setXY(i, .5, .07); const v = (i / 6 | 0) % 2 ? .95 : .55; C.push(v, v, v); } tige.setAttribute("color", new T.Float32BufferAttribute(C, 3));
   return joint(T, [tige, bouquet(Array.from({ length: 22 }, (_, i) => ({ o: V(.005, .75, -.03), a: i * 2.4, el: alea(.5, 1.25), l: alea(.2, .29), w: .075, chute: alea(-.7, .1) })))]);
 }
-/* Coquille d'ammonite vide : tube enroulé dans un plan, côtelé */
-function ammonite(T) { const n = 260, k = 12, P = [], C = [], I = [], tours = 4.2; for (let i = 0; i <= n; i++) { const a = i / n * tours * 2 * PI, R = Math.exp((a - tours * 2 * PI) * .125) * .72, r = R * .36 * (1 + .07 * sin(i * 1.7)), v = .55 + .35 * (.5 + .5 * sin(i * 1.7));
-    for (let j = 0; j < k; j++) { const b = j / k * 2 * PI, q = R + r * cos(b); P.push(q * cos(a), r * .8 * sin(b), q * sin(a)); C.push(v, v * .93, v * .84); if (i < n) { const u = i * k + j, w = i * k + (j + 1) % k; I.push(u, w, u + k, w, w + k, u + k); } } }
-  const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("color", new T.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; }
-
 export function decor(K) {
   const { T, V, W, D, scene, images: im, haut, place, plante, piece, troue, percer, alea, libre, bord, toile, garde } = K, roc = piece("rocher"); roc.material.color.set(0x8f9a98);
   place(12, () => { const q = bord(1)(); return q && [q[0], q[1], alea(.06, .3), .6, .04]; }, roc.geometry, roc.material);
   const dur = o => troue(new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .6, ...o }), percer, "roc");
-  /* Coquilles d'ammonites vides et huîtres Gryphaea posées sur la vase */
-  place(13, () => { const q = bord(.7)(); return q && [q[0], q[1], alea(.09, .26), 1, -.03]; }, ammonite(T), dur({ color: 0xd8cdb6 }));
+  /* Coquilles d'ammonites vides, à demi enfoncées dans la vase, la spirale tournée vers le visiteur (à Lyme Regis, certaines dépassent 50 cm) */
+  { const co = piece("coquille"), g = co.geometry, n = 13; g.computeBoundingSphere(); const { center: c, radius: r } = g.boundingSphere, mat = troue(co.material.clone(), percer, "roc"); mat.color.set(0xc9c6bb);
+    const M = new T.InstancedMesh(g, mat, n), o = new T.Object3D(), vers = new T.Matrix4().makeTranslation(-c.x, -c.y, -c.z); let k = 0;
+    for (let e = 0; e < 400 && k < n; e++) { const q = bord(.7)(); if (!q) continue; const R = alea(.09, .26), pli = alea(.45, 1.15); o.position.set(q[0], haut(q[0], q[1]) + R * (cos(pli) * .62 + .06), q[1]); o.rotation.set(-pli, alea(-.5, .5), 0, "YXZ"); o.rotateZ(alea(6.3)); o.scale.setScalar(R / r); o.updateMatrix(); M.setMatrixAt(k, o.matrix.multiply(vers)); M.setColorAt(k++, new T.Color().setHSL(0, 0, alea(.75, 1))); }
+    M.count = k; M.castShadow = M.receiveShadow = true; M.frustumCulled = false; scene.add(M); }
+  /* Huîtres Gryphaea posées sur la vase */
   const gr = new T.SphereGeometry(1, 28, 20), p = gr.attributes.position, C = []; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = Math.max(0, -x), v = .6 + .3 * sin(Math.hypot(x - 1, y) * 16); p.setXYZ(i, x * 1.1 + .25 * f * f, (y > 0 ? y * .12 : y * .75) + 1.1 * f * f * f, z * (.8 - .55 * f)); C.push(v, v * .96, v * .9); } gr.setAttribute("color", new T.Float32BufferAttribute(C, 3)); gr.computeVertexNormals();      // valve bombée au crochet enroulé
   const bancs = Array.from({ length: 9 }, () => bord(.8)() || [4, 2]);
   place(130, () => { const b = bancs[alea(9) | 0], x = b[0] + alea(-.8, .8), z = b[1] + alea(-.5, .5); return Math.abs(x) < W * .47 && Math.abs(z) < D * .47 ? [x, z, alea(.03, .055), 1, -.02] : null; }, gr, dur({ color: 0xb4b6b0 }));

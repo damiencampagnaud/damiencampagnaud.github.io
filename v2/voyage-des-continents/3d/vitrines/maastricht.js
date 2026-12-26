@@ -1,6 +1,7 @@
 /* Maastricht (Pays-Bas), toute fin du Crétacé : une mer chaude et peu profonde, vue en coupe, sur un fond de craie. Unité : le mètre. La profondeur est réduite pour tenir dans la vitrine. */
 import { X, Y, Z, geste, sin, PI } from "../outils.js";
 import { bete as mosasaure } from "../especes3d/mosasaure.js";
+import { bete as hoploscaphites } from "../especes3d/hoploscaphites.js";
 import { coupe } from "./mer_coupe.js";
 
 const MER = 7.7;
@@ -10,11 +11,13 @@ export const milieu = {
   cam: { r: 29, az: .02, el: .07, y: 5.8 }, echelle: ["humain", 1.75, "1,75 m", [12.4, 1.6]],
   decor: ["maastricht/fond", "solnhofen/sol"], fond: "maastricht/fond", terre: "solnhofen/sol", trame: [6, 4], modeles: [],
   lumiere: { ciel: 0xdff4f4, terre: 0x9a9a86, force: 1.35, contre: 0xd2f2f2, contreForce: 1.2, spot: 0xfff4de },
-  animaux: { mosasaure: { p: [2, 4, -2.8], tour: [4.6, 2.2, .1] }, plioplatecarpus: { p: [-5.6, 3.5, 4.4], tour: [3.2, 1.4, -.16] }, allopleuron: { p: [6.2, 2.3, 5.4], tour: [2.4, 1.1, .2] } },
+  animaux: { mosasaure: { p: [2, 4, -2.8], tour: [4.6, 2.2, .1] }, plioplatecarpus: { p: [-5.6, 3.5, 4.4], tour: [3.2, 1.4, -.16] }, allopleuron: { p: [6.2, 2.3, 5.4], tour: [2.4, 1.1, .2] },
+    hoploscaphites: { p: [-1.6, 1.5, 7.6], tour: [.25, .12, .06] } },
 };
 
 export const betes = {
   mosasaure: { ...mosasaure, vue: [.75, .08, .98] },      // caméra plus basse : elle reste sous la surface
+  hoploscaphites: { ...hoploscaphites, taille: .01 },      // sculptée en centimètres
   plioplatecarpus: { taille: 1, vit: 1, vue: [.75, .2, .98], bouge(m, t, a) {      // clic : de grands coups de ses larges palettes avant
     const g = geste(a, 4.2), v = t * 1.9, b = d => .16 * sin(t * 1.1 - d) * (1 - g) + .42 * g * sin(a * 3.4 - d);
     m("cou", Y, .04 * sin(v + 1.2)); m("tete", Y, .06 * sin(v + 1.7) + .16 * g * sin(a * 1.7)); m("torse", Y, .03 * sin(v + .5)); m("torse", Z, .04 * g * sin(a * 3.4 - 1.4));

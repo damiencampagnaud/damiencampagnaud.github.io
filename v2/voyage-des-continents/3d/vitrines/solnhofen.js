@@ -7,7 +7,7 @@ const MARE = [48, 46, 100, 44], LIM = [50, 60, PI + .3];      // la lagune ; la 
 
 export const milieu = {
   large: 330, prof: 215, eau: false, regle: [50, "50 cm"], brume: [0xc4d2d4, .0008], sol: [0xffffff, 0xd9d2c2],
-  cam: { r: 318, az: .02, el: .15, y: 48 }, mare: MARE, echelle: ["main", 18, "18 cm", [-112, 72]],
+  cam: { r: 318, az: .02, el: .15, y: 48 }, mare: MARE, echelle: ["main", 18, "18 cm", [-112, 72], .65],
   decor: ["solnhofen/fond", "solnhofen/sol", "jur/araucaria", "jur/cycas"], fond: "solnhofen/fond", terre: "solnhofen/sol", trame: [4, 2.6],
   lumiere: { ciel: 0xd6e6ee, terre: 0x8a7a60, force: 1.05, contre: 0xffe0b0, contreForce: 1.3, spot: 0xfff4e0 },
   animaux: { archaeopteryx: { p: [74, 0, -32], cap: PI + .45 }, rhamphorhynchus: { p: [2, 98, -20], tour: [56, 26, .24] }, compsognathus: { p: [-82, 0, 34], cap: .25 }, mesolimulus: { p: [LIM[0], 0, LIM[1]], cap: LIM[2] } },

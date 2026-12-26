@@ -10,22 +10,20 @@ export const milieu = {
   animaux: { dimetrodon: { p: [-1.5, 0, -.9], cap: -.32 }, eryops: { p: [4.7, 0, 1.9], cap: 3.5 }, seymouria: { p: [-2.5, 0, 3.7], cap: -.2 } }
 };
 
-const cotes = [["_G", 1], ["_D", -1]];
 export const betes = {
-  dimetrodon: { taille: 1, vue: [.66, .12, .98], bouge(m, t, a) {            // clic : il ouvre grand la gueule et secoue la tête
+  dimetrodon: { taille: 1, appui: true, vue: [.66, .12, .98], bouge(m, t, a) {            // clic : il ouvre grand la gueule et secoue la tête
     const g = geste(a, 3.4), r = .012 * sin(t * 1.1);
     m("torse", Z, r); m("cou", Y, .13 * sin(t * .4) * (1 - g) + .16 * g * sin(a * 3)); m("cou", Z, -r + .14 * g); m("tete", Y, .13 * sin(t * .4 - .5) * (1 - g) + .12 * g * sin(a * 3 - .5)); m("tete", Z, .04 * sin(t * .6) + .14 * g);
     m("machoire", Z, .2 + .02 * sin(t * 1.1) - .42 * g); for (let i = 1; i < 5; i++) m("queue" + i, Y, .08 * sin(t * .7 - i * .6) + .1 * g * sin(a * 3 - i * .6));
   } },
-  eryops: { taille: 1, vue: [.72, .2, 1], bouge(m, t, a) {                   // clic : la gueule s'ouvre d'un coup, puis claque. Modèle sculpté gueule ouverte de 0,3
+  eryops: { taille: 1, appui: true, vue: [.72, .2, 1], bouge(m, t, a) {                   // clic : la gueule s'ouvre d'un coup, puis claque. Modèle sculpté gueule ouverte de 0,3
     const g = geste(a, 3), r = .012 * sin(t * .9);
     m("torse", Z, r + .05 * g); m("tete", Z, -r + .03 * sin(t * .5) + .2 * g); m("tete", Y, .06 * sin(t * .37)); m("machoire", Z, .31 + .006 * sin(t * .9) - .42 * g);
     for (let i = 1; i < 4; i++) m("queue" + i, Y, .1 * sin(t * .6 - i * .6) + .14 * g * sin(a * 4 - i * .7));
   } },
-  seymouria: { taille: 1, vue: [.7, .16, 1.05], bouge(m, t, a) {             // clic : il se dresse sur ses pattes avant et regarde autour de lui
+  seymouria: { taille: 1, appui: true, vue: [.7, .16, 1.05], bouge(m, t, a) {             // clic : il se dresse sur ses pattes avant et regarde autour de lui
     const g = geste(a, 3.8), r = .015 * sin(t * 1.6);
-    m("bassin", Z, .1 * g); m("torse", Z, r + .12 * g); m("cou", Z, -r + .06 * g); m("cou", Y, .16 * sin(t * .6) * (1 - g) + .3 * g * sin(a * 2.2)); m("tete", Y, .14 * sin(t * .6 - .4) * (1 - g) + .22 * g * sin(a * 2.2 - .4)); m("tete", Z, .05 * sin(t * .9));
-    for (const [c] of cotes) { m("bras" + c, Z, -.2 * g); m("cuisse" + c, Z, -.1 * g); }
+    m("torse", Z, r + .13 * g); m("cou", Z, -r + .12 * g); m("cou", Y, .16 * sin(t * .6) * (1 - g) + .3 * g * sin(a * 2.2)); m("tete", Y, .14 * sin(t * .6 - .4) * (1 - g) + .22 * g * sin(a * 2.2 - .4)); m("tete", Z, .05 * sin(t * .9) + .06 * g);
     for (let i = 1; i < 4; i++) m("queue" + i, Y, .12 * sin(t * .9 - i * .7) + .16 * g * sin(a * 3 - i * .7));
   } }
 };

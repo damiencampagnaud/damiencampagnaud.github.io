@@ -13,7 +13,7 @@ export const milieu = {
 
 export const betes = {
   orthoceras,
-  asaphus: { taille: 1, vue: [.75, .4, .95], bouge: marche(13) },
+  asaphus: { taille: 1, vue: [.75, .4, .95], bouge: marche(20) },
   echinosphaerites: { taille: 1, vue: [.6, .3, 1.05], bouge(m, t, a) {      // au clic : les petits bras se rabattent vers la bouche, l'un après l'autre
     const g = geste(a, 4); m("corps", Z, .015 * sin(t * .7)); m("corps", X, .012 * sin(t * .55 + 1) + .05 * g * sin(a * 3));
     [["00", 60, 0], ["01", 60, 1.1], ["10", 175, 2.2]].forEach(([n, d, p]) => { for (const [c, k] of [["_G", 1], ["_D", -1]]) ecarte(m, `bras${n}${c}`, k * d * PI / 180, .12 * sin(t * 1.1 + p + k) + g * (.3 - 1.0 * Math.max(0, sin(a * 3 + p + k * .5)))); }); } },

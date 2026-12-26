@@ -12,27 +12,27 @@ const sin = Math.sin, cos = Math.cos, PI = Math.PI;
 const geste = (t, d = 3.4) => t < 0 || t > d ? 0 : T.MathUtils.smoothstep(t, 0, .7) * (1 - T.MathUtils.smoothstep(t, d - .9, d));
 
 /* ---------- Les animaux : m = articulations, t = temps, a = secondes depuis le clic ---------- */
-const nage = (m, t, n, amp, v, pas) => { for (let i = 0; i < n; i++) for (const c of ["_G", "_D"]) m("lobe" + String(i).padStart(2, "0") + c, X, (c === "_G" ? -1 : 1) * amp * sin(t * v - i * pas)); };
-const BRAS = [16, 52, 88, 125, 163].map(d => d * PI / 180);
+const nage = (m, t, n, amp, v, pas) => { for (let i = 0; i < n; i++) for (const c of ["_G", "_D"]) { const l = "lobe" + String(i).padStart(2, "0"), k = c === "_G" ? -amp : amp; m(l + c, X, k * sin(t * v - i * pas)); m(l + "b" + c, X, k * .8 * sin(t * v - i * pas - 1)); } };      // le bout de la nageoire suit avec un temps de retard
+const BRAS = [9, 58, 72, 87, 131, 146, 162].map(d => d * PI / 180);
 const BETES = {
   trilobite,
-  asaphiscus: { taille: 1, vue: [.75, .42, .95], bouge: marche(14) },
+  asaphiscus: { taille: 1, vue: [.75, .42, .95], bouge: marche(19) },
   gogia: { taille: 1, vue: [.5, .12, 1], bouge(m, t, a) {      // au clic : les bras se serrent, puis s'ouvrent en corolle
     const s = geste(a, 1.9), o = geste(a - 1.5, 3); m("coupe", Z, .03 * sin(t * .6)); m("base", Z, .015 * sin(t * .6 + .5));
     BRAS.forEach((az, i) => { for (const [c, k] of [["_G", 1], ["_D", -1]]) { const q = k * az, w = sin(t * .9 + i * 1.7 + k);
-      ecarte(m, `bras${i}a${c}`, q, .05 * w - .3 * s + .26 * o); ecarte(m, `bras${i}b${c}`, q, .07 * sin(t * .9 - .7 + i * 1.7 + k) - .22 * s + .3 * o); ecarte(m, `bras${i}c${c}`, q, .1 * sin(t * .9 - 1.4 + i * 1.7 + k) + .1 * s + .4 * o); } }); } },
-  anomalocaris: { taille: 26, vue: [.7, .2, .98], vit: 1, bouge(m, t, a) {
-    const g = geste(a); nage(m, t, 13, .5, 3.4, .55);
+      ecarte(m, `bras${i}a${c}`, q, .05 * w - .2 * s + .16 * o); ecarte(m, `bras${i}b${c}`, q, .07 * sin(t * .9 - .7 + i * 1.7 + k) - .16 * s + .2 * o); ecarte(m, `bras${i}c${c}`, q, .1 * sin(t * .9 - 1.4 + i * 1.7 + k) + .1 * s + .3 * o); } }); } },
+  anomalocaris: { taille: 26, vue: [.8, .42, .98], vit: 1, bouge(m, t, a) {
+    const g = geste(a); nage(m, t, 13, .24, 3.2, .42);
     for (const c of ["_G", "_D"]) { const s = c === "_G" ? 1 : -1; m("bras1" + c, Z, .1 * sin(t * .9) + .35 * g); m("bras2" + c, Z, -.15 * sin(t * .9 + 1) + g * (.5 - .9 * Math.abs(sin(a * 3.2)))); m("bras3" + c, Z, -.7 * g * Math.abs(sin(a * 3.2))); m("bras1" + c, Y, -s * .12 * g); m("eventail" + c, X, .14 * s * sin(t * 1.7)); }
     m("corps2", Z, .05 * sin(t * 1.7)); m("corps3", Z, .08 * sin(t * 1.7 - .8)); } },
-  opabinia: { taille: 6.5, vue: [.8, .2, 1.05], vit: .7, bouge(m, t, a) {
-    const g = geste(a, 4); nage(m, t, 15, .42, 4.2, .5);
+  opabinia: { taille: 6.3, vue: [.8, .28, 1.05], vit: .7, bouge(m, t, a) {
+    const g = geste(a, 4); nage(m, t, 15, .26, 4.2, .42);
     m("trompe1", Z, .16 * sin(t * .8) - .5 * g); m("trompe2", Z, .2 * sin(t * .8 + .9) - 1.1 * g); m("pince", Z, .25 * sin(t * 1.3) - .7 * g); m("trompe1", Y, .16 * sin(t * .53));
     m("corps2", Z, .05 * sin(t * 2.1)); m("corps3", Z, .07 * sin(t * 2.1 - .7)); } },
   hallucigenia: { taille: 3.6, vue: [.95, .16, .98], bouge(m, t, a) {
     const g = geste(a, 4), v = .22 + g * .9;
-    for (let i = 0; i < 7; i++) for (const c of ["_G", "_D"]) { const s = c === "_G" ? 1 : -1; m("patte" + i + c, Z, (.09 + .2 * g) * sin(t * (1 + 2.6 * (g > .5)) - i * .9 + (s > 0 ? 0 : PI))); m("epine" + i + c, X, s * (.03 * sin(t + i) + .22 * g * sin(a * 5 + i * .6))); }
-    m("cou", Y, .22 * sin(t * .6)); m("tete", Z, -.18 + .16 * sin(t * .8)); for (let j = 0; j < 3; j++) for (const c of ["_G", "_D"]) m("tentacule" + j + c, Z, v * .6 * sin(t * 1.4 + j)); } },
+    for (let i = 0; i < 7; i++) for (const c of ["_G", "_D"]) { const s = c === "_G" ? 1 : -1; const w = a * 4.6 + i * .9 + (s > 0 ? 0 : PI), l = Math.max(0, cos(w)); m("patte" + i + c, Z, .02 * sin(t + i) + g * .24 * sin(w)); m("patte" + i + "b" + c, Z, -.5 * g * l); m("patte" + i + "b" + c, X, -s * .22 * g * l); m("epine" + i + c, X, s * (.03 * sin(t + i) + .22 * g * sin(a * 5 + i * .6))); }
+    m("cou", Y, .22 * sin(t * .6)); m("tete", Z, -.18 + .16 * sin(t * .8)); for (let j = 0; j < 3; j++) for (const c of ["_G", "_D"]) { m("tentacule" + j + c, Z, v * .6 * sin(t * 1.4 + j)); m("tentacule" + j + "b" + c, Z, v * .9 * sin(t * 1.4 + j - .9)); } } },
   pikaia: { taille: 5, vue: [1.15, .14, 1], vit: 1.5, bouge(m, t, a) { const g = geste(a, 2.6); for (let i = 0; i < 7; i++) m("corps" + i, Y, (.1 + .035 * i) * (1 + .7 * g) * sin(t * (3.4 + 3 * (g > .4)) - i * .85)); } },
   trex: { taille: 1, vue: [.72, .1, .98], haut: .06, bouge(m, t, a) {
     const g = geste(a, 3.2), r = .02 * sin(t * 1.2);
@@ -48,6 +48,16 @@ const BETES = {
     m("torse", Z, .01 * sin(t * 1.1)); m("tete", Z, .06 * sin(t * .55) - .05); m("tete", Y, .16 * sin(t * .4));
     m("queue1", Y, .08 * sin(t * .7) + .34 * g * k); m("queue2", Y, .1 * sin(t * .7 - .5) + .42 * g * sin(a * 4.2 - .4)); m("massue", Y, .1 * sin(t * .7 - 1) + .4 * g * sin(a * 4.2 - .8)); } }
 };
+
+/* Pattes posées : le corps bouge, le pied reste où il est au repos, le coude et le genou se plient (appui: true, os bras, avantbras, main, cuisse, jambe, pied) ; trop loin du sol, la patte se tend et suit */
+const PATTES = ["_G", "_D"].flatMap(c => [["bras" + c, "avantbras" + c, "main" + c], ["cuisse" + c, "jambe" + c, "pied" + c]]);
+const campe = (() => { const a = V(), b = V(), c = V(), but = V(), axe = V(), plie = V(), q = new T.Quaternion(), p = new T.Quaternion();
+  const tourne = (k, de, vers) => { k.getWorldQuaternion(q).premultiply(p.setFromUnitVectors(de.normalize(), vers.normalize())); k.quaternion.copy(k.parent.getWorldQuaternion(p).invert()).multiply(q); k.updateWorldMatrix(false, true); };
+  return (g, { h, m, f, lieu, sens }) => { h.updateWorldMatrix(true, true); h.getWorldPosition(a); m.getWorldPosition(b); f.getWorldPosition(c); but.copy(lieu).applyMatrix4(g.matrixWorld);
+    const l1 = a.distanceTo(b), l2 = b.distanceTo(c), d = clamp(a.distanceTo(but), Math.abs(l1 - l2) * 1.01, (l1 + l2) * .999), x = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+    axe.copy(but).sub(a).normalize(); plie.copy(b).sub(a); plie.addScaledVector(axe, -plie.dot(axe)).normalize(); but.copy(a).addScaledVector(axe, d); const coude = plie.multiplyScalar(Math.sqrt(Math.max(0, l1 * l1 - x * x))).addScaledVector(axe, x).add(a);
+    tourne(h, b.sub(a), axe.copy(coude).sub(a)); m.getWorldPosition(b); f.getWorldPosition(c); tourne(m, c.sub(b), axe.copy(but).sub(b));
+    f.quaternion.copy(f.parent.getWorldQuaternion(p).invert()).multiply(g.getWorldQuaternion(q)).multiply(sens); }; })();
 
 /* ---------- Les vitrines ---------- */
 export const MILIEUX = {
@@ -88,7 +98,7 @@ const algue = () => { const F = []; for (let i = 0; i < 9; i++) { let p = V(alea
 
 /* Les fichiers d'une vitrine : app.js les demande en avance, pour que l'ouverture soit immédiate */
 /* Les autres vitrines sont chacune dans un fichier : vitrines/<étape>.js, qui exporte milieu, betes et decor */
-const DECORS = {}, modeles = M => [...Object.keys(M.animaux), ...(M.modeles || ["rocher", ...(M.eau ? ["eponge"] : [])])];
+const DECORS = {}, modeles = M => [...Object.keys(M.animaux), ...(M.modeles || ["rocher", ...(M.eau ? ["eponge"] : [])]), ...(M.echelle ? [M.echelle[0]] : [])];
 async function prepare(id) { if (!MILIEUX[id]) {
     if (id[0] === "@") {      // un animal seul sur son socle : especes3d/<animal>.js exporte bete et pose
       const n = id.slice(1), { bete, pose = {} } = await import(`./especes3d/${n}.js`), L = pose.large; BETES[n] = bete;
@@ -233,18 +243,18 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
     const q = new T.Quaternion(), b = new T.Box3().setFromObject(o), dim = b.getSize(V()), mil = b.getCenter(V());
     o.traverse(k => { if (k.isBone) { k.getWorldQuaternion(q); os[k.name] = { k, r: k.quaternion.clone(), i: q.clone().invert(), d: new T.Quaternion() }; } if (k.isMesh) { k.castShadow = k.receiveShadow = true; k.frustumCulled = false; k.userData.bete = n; k.material.envMapIntensity = 1; peaux.push(k); troue(k.material, percee, "bete"); } });
     const ax = V(), dq = new T.Quaternion(), m = (nom, axe, angle) => { const j = os[nom]; if (j) j.d.multiply(dq.setFromAxisAngle(ax.copy(axe).applyQuaternion(j.i), angle)); };
+    const appuis = (B.appui ? PATTES : []).map(([h, m, f]) => ({ h: os[h].k, m: os[m].k, f: os[f].k, lieu: os[f].k.getWorldPosition(V()), sens: os[f].i.clone().invert() }));
     const sol = c.p[1] === 0 || !B.vit ? haut(c.p[0], c.p[2]) : 0;
-    A[n] = { n, B, c, g, os, m, peaux, mil, dim, r: dim.length() / 2, clic: -99, ph: alea(9), va: c.tour ? c.tour[2] * 2.1 : 0, pos: V(...c.p).setY(c.p[1] + sol), cap: c.cap || 0, lent: 1, face: 0, percee };
+    A[n] = { n, B, c, g, os, appuis, m, peaux, mil, dim, r: dim.length() / 2, clic: -99, ph: alea(9), va: c.tour ? c.tour[2] * 2.1 : 0, pos: V(...c.p).setY(c.p[1] + sol), cap: c.cap || 0, lent: 1, face: 0, percee };
     g.position.copy(A[n].pos); g.rotation.y = A[n].cap;
     const e = document.createElement("button"); e.className = "repere3d"; e.type = "button"; e.innerHTML = `<i></i><span>${noms[n]}</span>`; e.onclick = () => choisit(n); points.append(e); A[n].e = e; A[n].o = points.appendChild(document.createElement("i")); A[n].o.className = "loupe3d"; }
 
-  /* Repère d'échelle : une silhouette découpée à la taille réelle, toujours tournée vers le visiteur */
-  let carton = null; if (M.echelle) { const [genre, taille, texte, [x, z]] = M.echelle, t = garde(toile(256, 512, (c, w, h) => { c.fillStyle = c.strokeStyle = "#EEF5F5"; c.lineCap = "round"; c.font = "600 34px Atkinson,Verdana,sans-serif"; c.textAlign = "center"; c.fillText(texte, w / 2, 38);
-      const y0 = 64, H = h - y0, L = (a, b, e, f, l) => { c.lineWidth = l * H; c.beginPath(); c.moveTo(w / 2 + a * H, y0 + b * H); c.lineTo(w / 2 + e * H, y0 + f * H); c.stroke(); };
-      if (genre === "humain") { c.beginPath(); c.arc(w / 2, y0 + .07 * H, .066 * H, 0, 7); c.fill(); L(0, .25, 0, .46, .2); L(-.14, .2, -.15, .5, .06); L(.14, .2, .15, .5, .06); L(-.056, .5, -.06, .955, .085); L(.056, .5, .06, .955, .085); }
-      else { L(0, .7, 0, .83, .34); [[-.14, .2], [-.047, .1], [.047, .06], [.14, .16]].forEach(([a, b]) => L(a, .62, a * 1.1, b, .08)); L(-.2, .8, -.3, .62, .085); }      // paume, quatre doigts, pouce
-    })), hc = taille * 512 / 448;
-    carton = new T.Mesh(new T.PlaneGeometry(hc / 2, hc), new T.MeshBasicMaterial({ map: t, transparent: true, opacity: .82, depthWrite: false, side: T.DoubleSide })); carton.position.set(x, haut(x, z) + hc / 2, z); scene.add(carton); }
+  /* Repère d'échelle : une maquette d'humain ou de main à la taille réelle, et sa mesure écrite au-dessus */
+  let mesure = null; if (M.echelle) { const [genre, taille, texte, [x, z], clarte = M.eau ? 1 : 1.6] = M.echelle, o = lus[genre];      // clarte : plus clair en forêt pour bien ressortir, plus sombre sur du sable blanc
+    o.scale.setScalar(taille / { humain: 1.75, main: 18 }[genre]); o.position.set(x, haut(x, z), z); o.rotation.y = Math.atan2(-x, M.cam.r - z) - PI / 2 + (x < 0 ? .4 : -.4); scene.add(o);      // de trois quarts, face au visiteur
+    o.traverse(k => { if (k.isMesh) { k.castShadow = k.receiveShadow = true; k.frustumCulled = false; k.material.color.setScalar(clarte); troue(k.material, percer, "roc"); } });
+    mesure = new T.Mesh(new T.PlaneGeometry(160 / 56, 1).translate(0, .5, 0), new T.MeshBasicMaterial({ map: garde(toile(160, 56, (c, w, h) => { c.fillStyle = "#EEF5F5"; c.strokeStyle = "#0c1c21"; c.lineWidth = 7; c.lineJoin = "round"; c.font = "600 36px Atkinson,Verdana,sans-serif"; c.textAlign = "center"; c.strokeText(texte, w / 2, 40); c.fillText(texte, w / 2, 40); })), transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+    mesure.position.set(x, haut(x, z) + taille * 1.03, z); scene.add(mesure); }
   const NS = "http://www.w3.org/2000/svg", svg = boite.appendChild(document.createElementNS(NS, "svg")); svg.setAttribute("class", "liens3d"); svg.innerHTML = '<defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z"/></marker></defs>'; let liens = [];
 
   /* Caméra : elle tourne un peu autour de la vitrine, s'approche de l'animal choisi */
@@ -279,7 +289,7 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
     for (const a of Object.values(A)) { const { c, g, B } = a; a.clic += dt; a.lent = lerp(a.lent, vise === a.n ? 0 : 1, neuf ? 1 : 1 - Math.exp(-dt * 2));
       if (c.tour && !fixe) { a.ph += dt * a.va * a.lent; const [rx, rz] = c.tour, s = Math.sign(a.va); g.position.set(a.pos.x + rx * sin(a.ph), a.pos.y + a.r * .16 * sin(t * .7 + a.pos.x), a.pos.z + rz * cos(a.ph)); const y0 = Math.atan2(rz * sin(a.ph) * s, rx * cos(a.ph) * s), e = Math.atan2(sin(a.face - y0), cos(a.face - y0)); g.rotation.set(0, y0 + e * (1 - a.lent), 0);      // choisi, il se tourne vers le visiteur
         g.rotateX(.1 * sin(a.ph * 2) - s * .12); g.rotateZ(.06 * sin(t * .6)); }
-      for (const j of Object.values(a.os)) j.d.identity(); B.bouge(a.m, fixe ? .6 : t + a.pos.x, fixe ? -1 : a.clic); for (const j of Object.values(a.os)) j.k.quaternion.copy(j.r).multiply(j.d);
+      for (const j of Object.values(a.os)) j.d.identity(); B.bouge(a.m, fixe ? .6 : t + a.pos.x, fixe ? -1 : a.clic); for (const j of Object.values(a.os)) j.k.quaternion.copy(j.r).multiply(j.d); for (const q of a.appuis) campe(g, q);
       for (const p of a.peaux) { p.material.emissive.setHex(M.eau ? 0x2fb8b0 : 0xffb070); p.material.emissiveIntensity = lerp(p.material.emissiveIntensity, survol === a.n && !vise ? .1 : 0, .2); } }
     if (!fixe) { for (const f of animes) f(t); poussiere.position.set(sin(t * .13) * W * .012, sin(t * .09) * W * .01, cos(t * .11) * W * .012); scene.traverse(o => { if (o.name === "rayon") o.material.opacity = o.userData.o * (.65 + .35 * sin(t * .5 + o.userData.p)); }); }
     if (!doigts.size && Math.abs(vaz) + Math.abs(vel) > .0004) { tourne(); const f = fixe ? 0 : Math.exp(-dt * 4.5); vaz *= f; vel *= f; }
@@ -289,15 +299,14 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
     else { c2.set(0, M.cam.y, 0); const large = clamp(.68 / cam.aspect, 1, 1.5); R = M.cam.r * zoom * large; scene.fog.density = M.brume[1] / large; th = M.cam.az + az + (fixe ? 0 : .035 * sin(t * .16)); ph = M.cam.el + el; }
     o2.set(sin(th) * cos(ph), sin(ph), cos(th) * cos(ph)).multiplyScalar(R).add(c2); if (a) o2.y = Math.max(o2.y, haut(clamp(o2.x, -W / 2, W / 2), clamp(o2.z, -D / 2, D / 2)) + a.r * .12);
     cible.lerp(c2, k); oeil.lerp(o2, k); cam.position.copy(oeil); cam.lookAt(cible);
-    sx = lerp(sx, a && !etroit ? 210 : 0, k); sy = lerp(sy, etroit ? (a ? h * .2 : 0) : a ? h * .03 : h * (M.salle ? .15 : .07), k); cam.setViewOffset(w, h, sx, sy, w, h);
+    sx = lerp(sx, a && !etroit ? 210 : 0, k); sy = lerp(sy, etroit ? (a ? h * .2 : 0) : a ? h * .03 : h * (M.salle ? .15 : .07), k); cam.near = Math.min(W * .004, R * .3); cam.setViewOffset(w, h, sx, sy, w, h);      // de très près, un animal minuscule ne doit pas être coupé
     percer.uA.value.copy(oeil); percer.uB.value.copy(cible); percer.uP.value = lerp(percer.uP.value, a ? 1 : 0, k); if (a) { percer.uR.value = a.r * .95; percer.uF.value = 1 - a.r * .8 / R; }
     for (const b of Object.values(A)) {      // un autre animal devant celui qu'on regarde s'efface en entier
       let devant = false; if (a && b !== a) { S.copy(b.mil).applyMatrix4(b.g.matrixWorld); const ab = o2.clone().sub(c2), u = clamp(S.clone().sub(c2).dot(ab) / ab.lengthSq(), 0, 1.2); devant = u > .12 && S.distanceTo(c2.clone().addScaledVector(ab, u)) < a.r * .9 + b.r; }
       b.percee.uR.value = 1e4; b.percee.uP.value = lerp(b.percee.uP.value, devant ? 1 : 0, k); for (const p of b.peaux) p.visible = b.percee.uP.value < .97; b.percee.uP.value < .021 && (b.percee.uP.value = 0); }
     /* projecteur : large sur toute la vitrine, serré sur l'animal choisi */
     spot.target.position.lerp(a ? c2 : S.set(0, W * .06, 0), k); spot.angle = lerp(spot.angle, a ? clamp(a.r * 2.1 / (W * .85), .07, .42) : .56, k); spot.shadow.bias = -.0006 * spot.angle / .56; spot.shadow.normalBias = W * .0009 * spot.angle / .56; spot.intensity = lerp(spot.intensity, a ? (M.eau ? 5.2 : 4.4) : 3.6, k); amb.intensity = lerp(amb.intensity, ambF * (a ? .75 : 1), k); neuf = false;
-    if (carton) carton.material.opacity = lerp(carton.material.opacity, a ? .4 : .82, k);
-    if (carton) carton.rotation.y = Math.atan2(cam.position.x - carton.position.x, cam.position.z - carton.position.z);
+    if (mesure) { mesure.material.opacity = lerp(mesure.material.opacity, a ? .5 : 1, k); mesure.quaternion.copy(cam.quaternion); mesure.scale.setScalar(26 / h * 2 * Math.tan(cam.fov * PI / 360) * mesure.position.distanceTo(cam.position)); }      // toujours face au visiteur, et de la même taille à l'écran
     rendu.render(scene, cam);
     for (const b of Object.values(A)) { S.copy(b.mil).applyMatrix4(b.g.matrixWorld); const petit = b.r / S.distanceTo(cam.position) * h / (2 * Math.tan(cam.fov * PI / 360)) < 24; S.project(cam);      // un animal minuscule dans la vue d'ensemble est entouré
       b.o.style.display = petit ? "" : "none"; b.o.style.transform = `translate(${((S.x + 1) / 2 * w).toFixed(1)}px,${((1 - S.y) / 2 * h).toFixed(1)}px)`;

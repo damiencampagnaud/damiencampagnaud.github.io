@@ -7,27 +7,27 @@ export const milieu = {
   cam: { r: 106, az: .02, el: .16, y: 11 }, echelle: ["humain", 17.5, "1,75 m", [-37, 8]],
   decor: ["dev/fond", "dev/sol", "dev/rameau", "ecorce"], fond: "dev/fond", terre: "dev/sol", trame: [5, 3.4], modeles: ["rocher"],
   lumiere: { ciel: 0xb4d4ea, terre: 0x2c3440, force: 1.25, contre: 0x7fc4ec, contreForce: 1.8, spot: 0xeaf4ff },
-  animaux: { dunkleosteus: { p: [2, 27, 3], tour: [15, 4.5, .085] },
-    cladoselache: { p: [22, 13, 15], tour: [12, 4, .12] }, titanichthys: { p: [-17, 13.5, -13], tour: [11, 3, -.05] } },
+  animaux: { dunkleosteus: { p: [2, 23.5, 3], tour: [15, 4.5, .085] },
+    cladoselache: { p: [22, 13, 15], tour: [12, 4, .12] }, titanichthys: { p: [-17, 12.5, -13], tour: [11, 3, -.05] } },
 };
 
 export const betes = {
   /* Clic : il ouvre grand sa gueule sans lames et avance ainsi, comme un filtreur */
   titanichthys: { taille: 10, vue: [.72, .06, .84], vit: 1, bouge(m, t, a) {
     const g = geste(a, 4.4), v = t * 1.3;
-    m("tete", Y, .02 * sin(v + .9)); [.03, .06, .1, .14].forEach((q, i) => m("queue" + (i + 1), Y, q * (1 + .4 * g) * sin(v - i * .7)));
-    m("tete", Z, .1 * g); m("machoire", Z, .08 + .012 * sin(t * .8) - .5 * g);
+    m("tete", Y, .02 * sin(v + .9)); [.02, .04, .07, .1, .13].forEach((q, i) => m("queue" + (i + 1), Y, q * (1 + .4 * g) * sin(v - i * .6)));
+    m("tete", Z, .1 * g); m("machoire", Z, -.02 - .012 * sin(t * .8) - .42 * g);
     for (const [c, s] of [["_G", -1], ["_D", 1]]) { m("nageoire" + c, X, s * .1 * sin(t * .8)); m("nageoire" + c, Z, .06 * sin(t * .8 + 1)); } } },
   /* Clic : une accélération, puis il happe */
   cladoselache: { taille: 10, vue: [.72, .1, .9], vit: 1, bouge(m, t, a) {
     const g = geste(a, 3.4), v = t * 3, k = Math.pow(Math.abs(sin(a * 2.4)), .7);
-    m("tete", Y, .03 * sin(v + .9) + .05 * g * sin(a * 9)); [.05, .1, .16, .22].forEach((q, i) => m("queue" + (i + 1), Y, q * (sin(v - i * .7) + .8 * g * sin(a * 9 - i * .7))));
-    m("tete", Z, .14 * g * k); m("machoire", Z, -.42 * g * k);
+    m("tete", Y, .03 * sin(v + .9) + .05 * g * sin(a * 9)); [.03, .06, .1, .15, .2].forEach((q, i) => m("queue" + (i + 1), Y, q * (sin(v - i * .6) + .8 * g * sin(a * 9 - i * .6))));
+    m("tete", Z, .12 * g * k); m("machoire", Z, -.015 - .4 * g * k);
     for (const [c, s] of [["_G", -1], ["_D", 1]]) { m("nageoire" + c, X, s * (.08 * sin(t * 1.2) + .2 * g)); m("nageoire" + c, Z, .05 * sin(t * 1.2 + 1)); } } },
-  dunkleosteus: { taille: 10, vue: [.72, .08, .94], vit: 1, bouge(m, t, a) {
+  dunkleosteus: { taille: 10, vue: [.78, -.03, .9], vit: 1, bouge(m, t, a) {
     const g = geste(a, 3.6), v = t * 2, k = Math.pow(Math.abs(sin(a * 2.2)), .7);      // la gueule s'ouvre d'un coup, puis claque
-    m("tete", Y, .025 * sin(v + .9)); [.05, .1, .15, .2].forEach((q, i) => m("queue" + (i + 1), Y, q * (1 + .4 * g) * sin(v - i * .7)));
-    m("tete", Z, .015 * sin(t * .9) + .17 * g * k); m("machoire", Z, .43 + .025 * sin(t * .9) - .75 * g * k);
+    m("tete", Y, .025 * sin(v + .9) + .09 * g * sin(a * 8)); [.025, .05, .085, .125, .17].forEach((q, i) => m("queue" + (i + 1), Y, q * (sin(v - i * .6) + .7 * g * sin(a * 8 - i * .6))));
+    m("tete", Z, .04 + .015 * sin(t * .9) + .18 * g * k); m("machoire", Z, -.64 - .04 * sin(t * .9) - .2 * g * k);
     for (const [c, s] of [["_G", -1], ["_D", 1]]) { m("nageoire" + c, X, s * .1 * sin(t * 1.1)); m("nageoire" + c, Z, .08 * sin(t * 1.1 + 1)); } } },
 };
 

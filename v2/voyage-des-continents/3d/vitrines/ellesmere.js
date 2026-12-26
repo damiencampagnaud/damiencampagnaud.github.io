@@ -15,7 +15,7 @@ export const betes = {
   tiktaalik,
   laccognathus: { taille: 1, vue: [.86, .17, .95], bouge(m, t, a) {      // immobile au fond, à l'affût ; clic : la gueule s'ouvre d'un coup et avale
     const g = geste(a, 3.2), r = sin(t * 1.1);
-    m("machoire", Z, .035 - .012 * r - .34 * g); m("tete", Z, .006 * r + .14 * g); m("tronc", Z, .03 * g); m("tete", Y, .03 * sin(t * .4));
+    m("machoire", Z, -.01 - .012 * r - .42 * g); m("tete", Z, .006 * r + .14 * g); m("tronc", Z, .03 * g); m("tete", Y, .03 * sin(t * .4));
     for (const [c, s] of [["_G", -1], ["_D", 1]]) { m("bras" + c, X, s * (.05 * sin(t * .9) + .16 * g * sin(a * 5))); m("pelvis" + c, X, s * .05 * sin(t * .9 + 1)); }
     for (let i = 1; i < 5; i++) m("queue" + i, Y, (.02 + .012 * i) * sin(t * .9 - i * .7) + (.05 + .03 * i) * g * sin(a * 5 - i * .7));
   } }

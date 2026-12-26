@@ -10,7 +10,7 @@ export const milieu = {
 };
 
 /* Trajet d'Arthropleura : une boucle ovale. Le corps suit sa tête, les pas sont réglés sur le chemin parcouru, donc les pattes ne glissent pas */
-const BOUCLE = [1.75, 1.3], SEG = .274, marche = { d: 0, plis: Array(9).fill(0) };
+const BOUCLE = [1.75, 1.3], SEG = .263, marche = { d: 0, plis: Array(9).fill(0) };
 function suivre({ lus, T, M, haut, percer, anime }) {
   const [cx, , cz] = M.animaux.arthropleura.p, [rx, rz] = BOUCLE, N = 600, L = [0], pt = i => [cx + rx * cos(i / N * 2 * PI), cz + rz * sin(i / N * 2 * PI)];
   for (let i = 1; i <= N; i++) L.push(L[i - 1] + Math.hypot(pt(i)[0] - pt(i - 1)[0], pt(i)[1] - pt(i - 1)[1]));
@@ -20,7 +20,7 @@ function suivre({ lus, T, M, haut, percer, anime }) {
     const P = Array.from({ length: 10 }, (_, i) => en(marche.d + i * SEG)), A = P.slice(1).map((p, i) => Math.atan2(P[i][1] - p[1], p[0] - P[i][0]));
     A.forEach((a, i) => { marche.plis[i] = i ? Math.atan2(sin(a - A[i - 1]), cos(a - A[i - 1])) : 0; });
     const mx = P.reduce((s, p) => s + p[0], 0) / 10, mz = P.reduce((s, p) => s + p[1], 0) / 10, cap = Math.atan2(P[0][1] - P[9][1], P[9][0] - P[0][0]), c = cos(cap), s = sin(cap);
-    const x = P[0][0] + 1.33 * cos(A[0]) - mx, z = P[0][1] - 1.33 * sin(A[0]) - mz;
+    const x = P[0][0] + 1.277 * cos(A[0]) - mx, z = P[0][1] - 1.277 * sin(A[0]) - mz;
     g.position.set(mx, haut(P[5][0], P[5][1]), mz); g.rotation.y = cap; o.position.set(x * c - z * s, 0, x * s + z * c); o.rotation.y = A[0] - cap; });
 }
 
@@ -30,9 +30,10 @@ export const betes = {
   /* Clic : il lève la tête, entrouvre la gueule, puis se tourne d'un côté à l'autre ; les pieds restent posés */
   actinodon: { taille: 1, vue: [.68, .3, .98], bouge(m, t, a) {
     const g = geste(a, 4), b = g * sin(a * 1.9);
-    m("torse", Z, .01 * sin(t * 1.5) + .05 * g); m("cou", Z, .12 * g); m("tete", Z, .015 * sin(t * .7) + .1 * g); m("cou", Y, .05 * sin(t * .4) + .2 * b); m("tete", Y, .05 * sin(t * .4 - .5) + .22 * b);
-    m("machoire", Z, -.02 - .02 * sin(t * 1.5) - .24 * g * Math.abs(sin(a * 2.2)));
-    [.05, .09, .13].forEach((q, i) => m("queue" + (i + 1), Y, q * sin(t * .6 - i * .8) - (.12 + .05 * i) * b)); } },
+    const p = .006 + .006 * sin(t * 1.5) + .09 * g;      // p : tronc redressé ; les rapports plus bas gardent les mains au sol (calculés par outils-3d/appui.py)
+    m("tronc", Z, p); m("tete", Z, .015 * sin(t * .7) + .12 * g); m("tete", Y, .07 * sin(t * .4) + .24 * b); m("machoire", Z, -.008 - .008 * sin(t * 1.5) - .24 * g * Math.abs(sin(a * 2.2)));
+    for (const [c, s] of cotes) { m("bras" + c, X, -1.21 * s * p); m("bras" + c, Z, -.48 * p); m("avantbras" + c, X, 2.15 * s * p); m("avantbras" + c, Z, -1.66 * p); m("main" + c, X, -.94 * s * p); m("main" + c, Z, 1.14 * p); }
+    [.03, .05, .07, .09].forEach((q, i) => m("queue" + (i + 1), Y, q * sin(t * .6 - i * .8) - (.08 + .03 * i) * b)); } },
   meganeura: { taille: 1, vit: 1, vue: [.75, .3, 1.05], bouge(m, t, a) {      // clic : les pattes se referment en panier, comme pour saisir une proie en vol
     const g = geste(a, 3), v = t * 27;
     for (const [c, s] of cotes) {
@@ -46,7 +47,7 @@ export const betes = {
     for (let i = 1; i < 9; i++) m("corps" + i, Y, marche.plis[i] * (i > 5 ? 1 - .5 * g : 1));
     m("corps6", Z, .1 * g); m("corps7", Z, .17 * g); m("corps8", Z, .15 * g); m("tete", Z, -.12 * g + .05 * sin(t * .8)); m("tete", Y, .12 * sin(t * .5) + .2 * g * sin(a * 2.4));
     for (const [c, s] of cotes) { m("antenne" + c, Y, .2 * sin(t * 1.7 + s)); m("antenne" + c, Z, .18 * sin(t * 2.1 + s * 2));
-      for (let i = 0; i < 28; i++) { const w = i < 9 ? g : 0, p = marche.d * 39 + 8 * w * Math.max(0, a) + i * .6 + (s > 0 ? 0 : PI), n = String(i).padStart(2, "0"); m("patte" + n + c, Y, -s * .28 * sin(p)); m("patte" + n + c, X, s * .24 * Math.max(0, cos(p))); } }
+      for (let i = 0; i < 28; i++) { const w = i < 9 ? g : 0, p = marche.d * 40.6 + 8 * w * Math.max(0, a) + i * .6 + (s > 0 ? 0 : PI), n = String(i).padStart(2, "0"); m("patte" + n + c, Y, -s * .28 * sin(p)); m("patte" + n + c, X, s * .24 * Math.max(0, cos(p))); } }
   } }
 };
 
@@ -73,10 +74,10 @@ export const tachete = ({ spot, garde, toile, alea }, n) => { spot.map = garde(t
 export function decor(K) {
   const { T, V, W, D, M, scene, images: im, lus, haut, place, plante, bouquet, touffe, alea, libre, bord } = K;
   /* Actinodon : posé sur la berge en pente, d'après la hauteur du sol sous ses quatre pieds (u vers l'avant, v vers sa droite) */
-  { const { p, cap } = M.animaux.actinodon, o = lus.actinodon, c = cos(cap), s = sin(cap), h = (u, v) => haut(RIVE[0] + u * c + v * s, RIVE[1] - u * s + v * c), [a, b, e, f] = [h(.2, .11), h(.2, -.11), h(-.1, .11), h(-.1, -.11)], x = RIVE[0] - p[0], z = RIVE[1] - p[2];
-    o.position.set(x * c - z * s, (a + b + 2 * e + 2 * f) / 6 - haut(p[0], p[2]), x * s + z * c); o.rotation.set(Math.atan2(b + f - a - e, .44), 0, Math.atan2(a + b - e - f, .6)); }
-  /* Les ailes sont des membranes : on les rend un peu transparentes */
-  lus.meganeura.traverse(o => { if (!o.isMesh || !o.material.map) return; const p = o.geometry.attributes.position, c = new Float32Array(p.count * 4).fill(1); for (let i = 0; i < p.count; i++) c[i * 4 + 3] = Math.abs(p.getZ(i)) > .035 && p.getY(i) > .012 ? .74 : 1; o.geometry.setAttribute("color", new T.Float32BufferAttribute(c, 4)); Object.assign(o.material, { vertexColors: true, transparent: true, depthWrite: true }); });
+  { const { p, cap } = M.animaux.actinodon, o = lus.actinodon, c = cos(cap), s = sin(cap), h = (u, v) => haut(RIVE[0] + u * c + v * s, RIVE[1] - u * s + v * c), [a, b, e, f] = [h(.13, .14), h(.13, -.14), h(-.1, .14), h(-.1, -.14)], x = RIVE[0] - p[0], z = RIVE[1] - p[2];
+    o.position.set(x * c - z * s, (10 * (a + b) + 13 * (e + f)) / 46 - haut(p[0], p[2]), x * s + z * c); o.rotation.set(Math.atan2(b + f - a - e, .56), 0, Math.atan2(a + b - e - f, .46)); }
+  /* Les ailes sont des membranes : leur transparence est dans leur image, plus forte entre les nervures */
+  lus.meganeura.traverse(o => { if (o.isMesh && o.material.name === "aile") { Object.assign(o.material, { transparent: true, depthWrite: false, side: T.DoubleSide }); o.renderOrder = 1; } });
 
   const mare = (x, z, k = 1.15) => Math.hypot((x - M.mare[0]) / M.mare[2], (z - M.mare[1]) / M.mare[3]) < k, sec = (r, a) => () => { const q = bord(r, a)(); return q && !mare(...q) && Math.hypot((q[0] - M.animaux.arthropleura.p[0]) / (BOUCLE[0] + .5), (q[1] - M.animaux.arthropleura.p[2]) / (BOUCLE[1] + .5)) > 1 ? q : null; };
   /* Lycophytes géants : Lepidodendron (losanges) et Sigillaria (côtes), racines étalées */

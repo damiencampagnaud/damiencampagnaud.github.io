@@ -9,10 +9,11 @@ Tout ce qui a été supposé en construisant le site et les vitrines 3D. Rien ic
 - Une vitrine réunit les animaux d'un même gisement de `contenu.js`. Ils ne viennent pas forcément de la même couche : les montrer ensemble le même jour est une simplification.
 - La date de l'en-tête vient de la carte de l'étape, pas de l'animal. Trois écarts visibles : Trias −220 Ma (Eoraptor : −231 à −228), Crétacé début −105 Ma (Iguanodon : −130 à −120), Crétacé fin −65 Ma (T. rex disparaît à −66).
 - Les planches de profil des vertébrés ont été dessinées par une IA, puis sculptées : doigts, dents, plaques et crêtes sont à contrôler.
+- Le repère d'échelle est une maquette : un mannequin sans visage de 1,75 m, ou une main de 18 cm du pli du poignet au bout du majeur. Teintes de plâtre exprès, pour qu'aucun élève ne croie que des humains vivaient à ces époques.
 
 ## Par vitrine
 
-**Cambrien (Burgess)** : anatomie des quatre animaux d'après les reconstitutions du jeu. Éponges et algues du décor génériques.
+**Cambrien (Burgess)** : les quatre animaux ont été refaits en décembre 2026. Hallucigenia (Wikipédia et schéma de Junnn11, Commons) : 3 paires de membres fins au cou, 7 paires de pattes à 1 ou 2 griffes, 7 paires d'épines couvertes de petites écailles ; supposés : couleurs, écartement des épines, pose du cou, démarche. Pikaïa : retourné selon l'étude de Mussini et coll. 2024 (Wikipédia et schémas de l'étude sur Commons), avec les 9 paires d'appendices sur le dessus, le tube digestif en bas et la grande nageoire dessous ; l'ancien modèle suivait la version d'avant 2024. À vérifier : la fiche et le tableau des chordés parlent d'une « tige » dans le dos, or le schéma de 2024 marque cette tige comme hypothétique ; textes non modifiés. Anomalocaris et Opabinia d'après les descriptions résumées sur Wikipédia et les schémas de Junnn11 (Commons) : 13 paires de nageoires, 3 petites au cou, 14 articles par bras et bouche à 3 grandes plaques pour Anomalocaris ; 15 paires de nageoires, 5 yeux et pince à 5 épines par mors pour Opabinia. Supposés : couleurs, taches, nervures et rythme de la nage ; pour Opabinia, position des branchies sur les nageoires discutée, et petites pattes possibles sous le ventre non représentées. À vérifier : dans la vitrine, Anomalocaris mesure 38 cm bras et queue compris ; les 34 à 38 cm publiés ne comptent ni les bras ni la queue. Éponges et algues du décor génériques.
 
 **Ordovicien (Decorah)** : pas de coraux ni de coquilles, exprès, car le texte du gisement parle d'une eau peu salée. Pentecopterus sculpté à la main (12 segments, pattes sous le bouclier, palettes natatoires) : proportions des pattes et nombre d'épines à comparer à la description de 2015. Les 1,7 m vont du bouclier au bout de la queue.
 
@@ -22,7 +23,7 @@ Tout ce qui a été supposé en construisant le site et les vitrines 3D. Rien ic
 
 **Carbonifère (Massif central)** : Lepidodendron déclinait en Europe vers −300 Ma, à confirmer pour Commentry et Montceau. Arthropleura : 28 anneaux visibles, tête d'après la description de 2024 (faite sur des jeunes). Meganeura : battement d'ailes ralenti pour être visible.
 
-**Permien (Texas)** : Dimetrodon à sa taille maximale (4,6 m), voile couverte de peau presque jusqu'au bout des épines (débattu). Eryops : 4 doigts devant, 5 derrière. Fougère à graines Autunia à confirmer pour le Texas. Les conifères du fond peint ressemblent un peu à des épicéas.
+**Permien (Texas)** : Dimetrodon à sa taille maximale (4,6 m), posture en marche, à demi écartée. Voile : la peau s'arrête avant la pointe des épines (Rega et al. 2012, étude faite sur *D. giganhomogenes*) ; la longueur qui dépasse, environ un cinquième, et le nombre d'épines (26) sont des choix. Tête sculptée d'après la photo d'un crâne monté. Écailles déduites des empreintes de Bromacker (2025), attribuées à un petit Dimetrodon : rectangulaires sous le ventre, hexagonales sur les pattes. Longueur des doigts supposée. Eryops : crâne d'après une photo du musée de Tübingen, 4 doigts devant (squelette monté), 5 derrière, sans griffes ; bosses ovales de la peau d'après la « momie » de Romer et Witter (1941, lu sur Wikipédia), leur taille et leur répartition sont des choix ; tympan supposé dans l'encoche du crâne. Seymouria : tête et pattes d'après des squelettes montés, 5 doigts ronds sans griffes et aucune écaille osseuse (Berman et al. 2000, lu sur Wikipédia) ; grain de la peau et aspect du tympan supposés. Couleurs supposées. Fougère à graines Autunia à confirmer pour le Texas. Les conifères du fond peint ressemblent un peu à des épicéas.
 
 **Trias (Ischigualasto)** : le jeu n'a pas de reconstitution d'Eoraptor, le modèle s'appuie sur le fossile et le texte. Main à 3 doigts griffus et un petit quatrième. Le volcan fumant à l'horizon est artistique.
 
@@ -64,7 +65,7 @@ Tout ce qui a été supposé en construisant le site et les vitrines 3D. Rien ic
 **Isotelus, Calymène et Erbenochile, modélisés (seuls sur un socle).**
 
 - Erbenochile : « taille estimée : ≈ 4 cm ». Le magazine Discover dit « un pouce et demi » (3,8 cm) sans dire comment c'est mesuré ; un spécimen de l'espèce sœur fait 45 mm. Sourcé (Wikipédia, d'après Fortey & Chatterton 2003) : 11 segments, épines du dos, yeux en tours à visière. Le modèle montre un peu trop de lentilles (environ 630 par œil ; les sources disent 280, 450 ou 560).
-- Isotelus : 72 cm (Rudkin et al. 2003, résumé lu). 8 segments, tête et queue lisses : sourcé. Le modèle a 13 paires de pattes ; un spécimen du genre en montre au moins 26.
+- Isotelus : 72 cm (Rudkin et al. 2003, résumé lu). 8 segments, tête et queue lisses : sourcé. Modèle refait en décembre 2026 : 40 cm de large et 7 cm de haut pour 72 cm de long (holotype), sillons presque effacés, pas de pointes aux joues, contours relevés sur le moulage de la fiche ; 26 paires de pattes, le minimum connu chez Isotelus maximus. Supposés : couleurs, antennes, forme exacte des yeux.
 - Calymène : modèle à 5 cm, le haut de ta fourchette. 13 segments et forme de la tête : sourcés pour le genre, pas pour l'espèce. Enroulé, un petit vide reste sous les côtés de la tête ; un vrai se ferme complètement.
 - Pour les trois : pattes, antennes et couleurs supposées. Articles d'origine non lus en entier.
 
@@ -112,9 +113,9 @@ Tu as demandé que chaque animal seul soit montré dans une vitrine avec des esp
 
 **Karoo (Lystrosaurus)** : voisin Proterosuchus. 3,5 m est sa taille maximale, d'après une source secondaire ; posture des pattes supposée. Glossopteris : présence sourcée, port supposé. Laissé de côté : Thrinaxodon (seule la taille du crâne est sourcée).
 
-**Wheeler (trilobite)** : voisins Asaphiscus et Gogia. Le texte du gisement ne dit plus « pauvre en dioxygène » (c'est discuté) et parle d'eaux assez profondes. Gogia : taille mesurée sur la photo d'un seul fossile (université du Kansas), pas écrite dans un article. Asaphiscus : taille et forme d'après Wikipédia ; pattes et antennes supposées. Petites touffes d'algues : signalées sur le site, aspect supposé.
+**Wheeler (trilobite)** : voisins Asaphiscus et Gogia. Le texte du gisement ne dit plus « pauvre en dioxygène » (c'est discuté) et parle d'eaux assez profondes. Gogia a maintenant sa fiche : photo du fossile « Gogia spiralis Utah » (Commons, Stickpen, domaine public, Antelope Springs) et reconstitution maison tirée du modèle 3D. Modèle refait en décembre 2026 : taille mesurée sur la photo d'un seul fossile (université du Kansas), pas écrite dans un article ; proportions, grandes plaques du corps, grains de la tige et bras en rubans torsadés relevés sur les photos de Commons (Gogia spiralis Utah, Gogia spiralis Robison 1965 - 41 mm) ; cinq sillons autour de la bouche (Wikipédia). Supposés : couleurs, nombre exact de bras (14), stries des plaques, place des pores entre les plaques (trait général des éocrinoïdes, Digital Atlas of Ancient Life), et le geste des bras. Asaphiscus, modèle refait en décembre 2026 : 8 cm, 9 segments, tête d'environ 40 % et queue d'environ 30 % de la longueur, large rebord plat (Wikipédia) ; contours, yeux et sutures relevés sur deux photos de Commons (Asaphiscus wheeleri red CRF et grey CRF). Supposés : couleurs, antennes, pattes et leur nombre (19 paires, plan général des trilobites). Petites touffes d'algues : signalées sur le site, aspect supposé.
 
-**Calcaires de la Baltique (Orthoceras)** : voisins Asaphus et Echinosphaerites. Asaphus : tailles mesurées sur des photos de la collection de l'université de Tartu, dont un fossile vient de la région de Saint-Pétersbourg ; pattes et antennes supposées. Echinosphaerites : diamètre d'après Orviku 1927 ; nombre et forme des petits bras supposés. Les coquilles droites vides au sol peuvent appartenir à d'autres genres qu'Orthoceras, dont la taille (20 cm) reste une hypothèse.
+**Calcaires de la Baltique (Orthoceras)** : voisins Asaphus et Echinosphaerites. Asaphus : tailles mesurées sur des photos de la collection de l'université de Tartu, dont un fossile vient de la région de Saint-Pétersbourg. Modèle refait en décembre 2026 : 7 cm, 8 segments, tête et queue en demi-cercle sans rebord, yeux en cône court (Wikipédia, page du genre), contours relevés sur quatre photos de Commons ; supposés : pattes (20 paires), antennes, couleurs, hauteur exacte des yeux. Echinosphaerites : diamètre d'après Orviku 1927 ; nombre et forme des petits bras supposés. Les coquilles droites vides au sol peuvent appartenir à d'autres genres qu'Orthoceras, dont la taille (20 cm) reste une hypothèse.
 
 **Alice Springs (Arandaspis)** : voisin Cyrtodonta, un coquillage, dessiné à moitié sorti du sable pour qu'on le voie (il vivait sans doute enfoui). Laissé de côté : le trilobite Basilicus, dont ni la taille ni la forme ne sont accessibles.
 
@@ -168,6 +169,18 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 - Permien : Pseudophillipsia qinglongensis, Guizhou (Chine), parmi les tout derniers trilobites. Taille non trouvée. Fossiles de −254 à −252 Ma, carte de −280.
 - Leurs positions sur les cartes anciennes sont calculées avec le même modèle que le reste du jeu (PALEOMAP), par le service public GPlates ; la formule a été contrôlée sur deux gisements existants.
 
+**Les ammonites au fil des périodes.** Sept ammonites, ajoutées le 25 décembre 2026 (sources : `recherche/ammonites.md`). Ce sont des étapes, pas une lignée. Le mot est pris au sens large : au sens strict, les plus anciennes sont des « ammonoïdes ». À toi de dire si cela te convient.
+- Supposés sur les sept modèles : nombre et forme des bras, yeux, couleurs, sens de la nage. Au clic, l'animal rentre dans sa coquille : c'est appuyé par une étude de 2021 sur un fossile du Jurassique.
+- Dévonien : Erbenoceras advolvens, Filon Douze (Maroc), jusqu'à ≈ 16 cm. La photo montre une ammonite du Maroc du même âge, espèce non précisée : à confirmer. Fossiles d'environ 405 millions d'années, carte de 370.
+- Carbonifère : Goniatites crenistria, région de Bowland (Angleterre), jusqu'à 7 cm. Position approximative. La page de la photo porte l'ancien nom, Glyphioceras. Fossiles d'environ 335 millions d'années, carte de 300.
+- Permien : Paratirolites kittli, mont Baghuk (Iran), ≈ 13 cm. Fossiles de −254 à −252 Ma, carte de −280.
+- Trias : Ceratites nodosus, Gottwollshausen (Allemagne), 13 à 17 cm. Fossiles de −241 à −237 Ma, carte de −220.
+- Jurassique : Asteroceras obtusum, dans la vitrine de Lyme Regis. Taille estimée (≈ 10 cm) d'après des fossiles en vente, sans source scientifique.
+- Crétacé, milieu : Turrilites costatus, Rouen. Taille estimée (≈ 11 cm), une seule source, Wikipédia. Carrière exacte inconnue.
+- Crétacé, fin : Hoploscaphites constrictus, dans la vitrine de Maastricht, 3 à 5 cm. La photo montre une espèce voisine des États-Unis. Quelques individus ont peut-être survécu très peu de temps à la crise : la fiche ne le dit pas.
+- Cinq d'entre elles (Erbenoceras, Goniatites, Paratirolites, Ceratites, Turrilites) sont seules sur un socle. Leur image de reconstitution est une vue de notre modèle 3D, créditée « reconstitution maison » : bras, yeux et couleurs supposés.
+- Lyme Regis : les coquilles vides du fond sont refaites (≈ 18 à 52 cm). Elles reprennent la forme d'Asteroceras, sans être cette espèce.
+
 **La plante à fleurs du Crétacé.** À Bernissart, on n'a trouvé que du pollen de plantes à fleurs : aucun fossile à montrer. La fiche ajoutée est celle de Montsechia vidalii, une plante aquatique d'Espagne (Serra del Montsec), placée sur la carte comme un gisement à part ; sa fiche et le texte du gisement disent qu'elle ne vient pas de Bernissart. Âge : environ −125 Ma (−130 selon une autre source). Longueur de la plante non publiée.
 
 ## Le jeu
@@ -189,7 +202,7 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 - Ces animaux étaient seuls sur un socle ; ils sont maintenant dans la vitrine de leur gisement (plus haut). Les remarques ci-dessous sur chacun restent valables. Toumaï et l'haramiyidé n'ont pas de modèle : on connaît trop peu de leur corps.
 - Une liste à cocher sur téléphone reprend tous ces points, avec une image pour chacun : `relecture/index.html`. Le lot 1 est la première relecture, le lot 2 (`relecture/donnees2.js`) ce qui a été fait depuis.
 
-**Elrathia** (l'ancienne fiche « Trilobite ») : suit *Elrathia kingii*, l'espèce de ta fiche (13 segments, pas de longs filaments). Le dessin du jeu montre un autre trilobite.
+**Elrathia** (l'ancienne fiche « Trilobite ») : suit *Elrathia kingii*, l'espèce de ta fiche (13 segments, pas de longs filaments). Modèle refait en décembre 2026 : 6 cm, petites pointes aux coins de la tête, queue à 4 anneaux avec une encoche au bord (Wikipédia, et proportions relevées sur deux photos de Commons, dont une série de croissance) ; les plus grands de cette série font 4 cm, la fiche dit 3 à 10 cm. Supposés : couleurs, antennes, pattes et leur nombre (20 paires). Le dessin du jeu montre un autre trilobite.
 
 **Orthoceras** : **taille supposée** (20 cm) pour le modèle ; la fiche dit « taille estimée : au moins 12 cm ». Seule la coquille est connue : tête, bras et couleurs déduits.
 

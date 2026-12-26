@@ -49,6 +49,12 @@ Worked examples: `B3D/trex.py`, `triceratops.py`, `ankylosaurus.py`. Read one fu
    - Eyes: `s.eyes2=[(A(x,y,z),radius)]`.
    - `finit2(s,'<animal>',post,sys.argv[-1]+'/out',...)`: `post(v)` must recentre x so the animal's middle is at 0 (and may rescale). Options: `proj`, `plaques`, `bosse` (bump strength), `rough`.
 
+### Method A2: detailed vertebrate, no plate : `dimetrodon.py`
+
+Sculpted from skeleton photos in one self-contained script: walking pose, procedural folds and scales, real cones for teeth and claws, 2048 px colour. About 1.2 MB after meshopt. Run: `Blender -b -t 4 -P dimetrodon.py -- <outils-3d> <out dir> .0066` (`.0105` = quick draft saved as `brouillon.blend`).
+
+Same method, shared code in `detail_commun.py` (`u` = animal scale, 1 for the 4.6 m Dimetrodon): `eryops.py` (`.0036`, draft `.0052`) and `seymouria.py` (`.00098`, draft `.0015`). Drafts are saved as `<name>.blend`. Under 1 MB each after meshopt.
+
 ### Method B: hand coloured (invertebrates, simple fish) : `sculpte.py`
 
 Worked examples: `B3D/anomalocaris.py`, `opabinia.py`, `hallucigenia.py`, `pikaia.py`. `s=S(...)`, the same `chain`/`ell` but every volume needs a colour, `s.oeil(pos,r,col)`, bones with `s.os`, a `peau(p,n,c)` function painting patterns and relief from positions and normals, then `finit(s,name,peau,tris,tex,rough,out)`. The decor models `eponge.py` and `rocher.py` are also examples if you need a coral, shell or log as a GLB (list it in `milieu.modeles`).
@@ -65,7 +71,7 @@ export const milieu = {
   brume: [0x7f8a83, .0135],     // fog colour and density (density about 0.42 / large)
   sol: [0xffffff, 0xb9b2a4],    // two ground tints (use near-white ones when `terre` gives a texture)
   cam: { r: 31, az: .02, el: .13, y: 3.2 },   // overview camera: distance, azimuth, elevation (rad), height looked at
-  echelle: ["humain", 1.75, "1,75 m", [-10.6, 8.9]],   // scale figure and where it stands [x, z]; for cm scenes: ["main", 18, "18 cm", [x, z]]
+  echelle: ["humain", 1.75, "1,75 m", [-10.6, 8.9]],   // scale figure and where it stands [x, z]; for cm scenes: ["main", 18, "18 cm", [x, z]]; optional 5th value = brightness (.65 on white sand). Models: humain.py, main.py
   decor: ["jur/fond", "jur/sol"],   // images loaded from 3d/decor/<name>.webp, available as images["jur/fond"]
   fond: "jur/fond",             // optional painted backdrop (16:9, horizon in the lower third). Without it: a plain procedural backdrop
   terre: "jur/sol", trame: [7, 4.8],   // optional seamless ground texture and its repeat
@@ -116,3 +122,5 @@ Image budget: at most 4 images per animal and 8 per diorama's scenery. Each cost
 ## Report back (short)
 
 For each diorama: files written, animals built, images generated (count), frame rate, what you could not get right, and every science doubt for the teacher.
+
+**Animals made of clean parts (`pieces.py`, December 2026).** For segmented or finned animals, use `pieces.py` instead of `sculpte.py`: every flap, segment, spine and eye is a parametric `Tube` painted straight into its own texture area, so edges stay clean. Worked examples: `anomalocaris.py`, `opabinia.py`, `hallucigenia.py` (soft body, legs with a second bone `patteNb`), `pikaia.py`. Trilobites: `trilos.py` builds head, one overlapping plate per segment, tail and legs from a settings class (`trilobite.py`, `asaphiscus.py`, `asaphus.py`, `isotelus.py`); `calymene`, `paladin`, `erbenochile`, `pseudophillipsia` still use the older `trilo_commun.py`. Before compressing, bring the normal map to 1024 (`gltf-transform resize --pattern '*_n' --width 1024 --height 1024`): 30 % lighter, no visible change. `gogia.py`: upright animal in centimetres, plates from evenly spread points (`semis`, `plaques`), twisted ribbon arms (`Ruban`). Run: `Blender -b -t 4 -P <animal>.py -- <outils-3d> <out> 2048` (1024 = draft, about 8 s), then compress with gltf-transform `meshopt --level medium`. Lobes have a second bone (`lobeNNb_G/_D`) that `nage()` moves with a delay.

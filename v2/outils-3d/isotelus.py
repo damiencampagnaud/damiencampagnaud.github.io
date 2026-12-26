@@ -1,21 +1,15 @@
-import sys;sys.path.insert(0,sys.argv[-1]);from trilo_commun import *
-# Isotelus rex, unité : 10 cm. Holotype : 72 cm de long, 40 de large, 7 de haut à l'arrière de la tête ; 8 segments ; pas de pointes aux joues chez l'adulte.
-# Proportions tête / thorax / queue, lobe central large et place des yeux : lues sur le moulage (especes/isotelus-f.webp). Pattes et antennes comme trilobite.py
-L,XC,XP=7.2,4.6,2.2
-wf=lambda x:np.interp(x,(2.1,3.2,4.2,4.8),(1.8,1.87,1.92,1.95))
-P=[(7.2,0)]+[(4.7+2.5*math.cos(a)**.93,2.0*math.sin(a)**.93) for a in np.linspace(.09,1.5,18)]+[(4.5,1.99),(4.36,1.93),(4.33,1.82)]+bords(XC,XP,8,wf,.8)[3:]
-P+=[(1.95,1.84)]+[(1.9-1.9*math.sin(a)**.95,1.84*math.cos(a)**.88) for a in np.linspace(.1,1.5,16)]+[(0,0)]
-axe=lambda x:np.interp(x,(.5,.8,1.5,2.2,4.6,5.2,5.9,6.6,6.9),(.1,.45,.78,.92,1.03,.86,.78,.95,.6))
-def relief_(x,y,D,w,u,t,th):
-    b=np.clip(-D/1.55,0,1);H=.03+.5*(1-(1-b)**2)**.75;ce=u>XC;q=u<=XP;a=axe(x)
-    H=H+.15*np.sqrt(np.clip(1-(y/np.maximum(a,.02))**2,0,1))*np.where(ce,.75*ss(6.95,6.2,x),ss(.5,1.6,x)*np.where(q,.5,1))-np.where(ce|q,.012,.05)*g(y,a,.08)*(x>.9)*(x<6.4)
-    H=H-(ce|q)*.035*g(-D,.34,.1)+(ce|q)*.012*g(-D,.14,.1)                                       # rebord plat, à peine marqué
-    H=H+th*(.075*t*ss(1,.88,t)-.05*g(t+.12*(y-a)/(w-a+.01),.45,.11)*(y>a+.05)*ss(w-.02,w-.35,y))-.05*g(u,XC,.035)-.04*g(u,XP,.035)
-    return H+ce*.2*np.exp(-(np.hypot((x-5.78)/.36,(y-1.02)/.27))**4)-ce*.05*g(np.hypot(x-5.78,(y-.55)*1.4),0,.2)      # socle de l'oeil
-R=[[.97,.24,0],[-.24,.97,0],[0,0,1]]
-def peau(p,n,c,champ):
-    x,y,z=p.T;Y,w,u,t,th,D=champ(x,y);f=fbm(p*1.1,5);m=fbm(p*7+3,4,2);car=(z>SOL-.02)&(c.sum(1)>.2)
-    k=mel(np.broadcast_to(A(.27,.235,.2),c.shape),(.4,.25,.09),ss(.46,.62,f));k=mel(k,(.11,.085,.075),ss(.5,.68,m)*.6);k=mel(k,(.46,.32,.13),ss(.4,.03,D)*.5)
-    k=mel(k,(.05,.035,.03),th*ss(.82,1.0,t)*.8);k=mel(k,(.42,.22,.07),th*ss(axe(x)+.1,axe(x)+.45,Y)*(1-ss(.8,1,t))*.45);k=k*(.42+.55*m)[:,None]
-    k=np.where(car[:,None],k,c*(.7+.6*m)[:,None]);return np.where((c.sum(1)<.06)[:,None],c,k),np.where(car,.004*(m-.5)-.002*ss(.6,.75,bruit(p*26,5)),0)      # petits creux de la carapace
-trilobite('isotelus',L,P,XC,XP,8,axe,relief_,dict(corps=(.3,.22,.12),patte=(.25,.15,.08),peau=peau),[((5.78,1.1,SOL+.56),(.23,.15,.12),R),((5.77,1.02,SOL+.625),(.25,.16,.06),R,(.3,.22,.12))],.0165,.9,rough=.34)
+# Isotelus rex, 72 cm (modèle en décimètres) : holotype de 72 cm de long, 40 de large, 7 de haut à l'arrière de la tête ; 8 segments ; tête et queue lisses, sillons presque effacés, pas de pointes
+# aux joues chez l'adulte (Rudkin et al. 2003, Wikipédia) ; proportions relevées sur le moulage de la fiche. 26 paires de pattes : minimum connu chez Isotelus maximus. Antennes et couleurs supposées.
+import sys,os
+OUTILS,OUT,TX=sys.argv[-3],sys.argv[-2],int(sys.argv[-1]);sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),OUTILS]
+from trilos import *
+class E:
+    nom='isotelus';taille=7.2;xc=.150;xp=-.185;n=8;z0=.036;W=.278;xg=.215;ex=1.92;dome=.046;pente=.20;grain=1.7;efface=(.30,.75,.22)
+    large=((-.19,-.05,.08,.16),(.258,.268,.274,.275));axe=((-.19,0,.16),(.112,.126,.128));glab=profil(*((.14,.21,.29,.38,.44,.468),(.120,.104,.096,.116,.106,.080)))
+    arr=staticmethod(lambda y:.150+.004*np.clip(y/.278,0,1)**2+.060*(1-np.sqrt(np.clip(1-np.clip((y-.215)/.0635,0,1)**2,0,1))));rentre=None;flanc=[]
+    suture=lisse([(.498,.003),(.470,.060),(.430,.108),(.385,.128),(.340,.128),(.312,.160),(.270,.160),(.240,.160),(.205,.195),(.170,.232)])
+    oeil=(.300,.146,.036,.024,(.975,.22));ho=.024;hoe=.015;crete=0;hg=.014;ha=.014;lb=.045;rebord=.0025;sillon=.0035;sp=.022;sg=()
+    biais=.014;pointe=.18;arrondi=.30;tubercule=0;Wq=.262;qa=-.030;exq=1.80;encoche=0;axq=profil(*((-.40,-.38,-.30,-.18),(.045,.060,.088,.110)));lbq=.048;plat=.004;nq=1;rq=0;nc=1;rc=0;npq=14;pq=.0195;nu=26;nt=28;ntq=24
+    yeux='peau'
+    granule=-.0003;fond,sombre,clair,or_,nuit=A(.110,.092,.072),A(.040,.032,.028),A(.30,.205,.085),A(.36,.215,.070),A(.010,.008,.007);patte,branchie=A(.15,.085,.045),A(.22,.09,.065);teinte,reflet=(.05,.045,.03),(.17,.15,.08);rough=.40
+trilobite(E,OUT,TX)

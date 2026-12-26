@@ -400,12 +400,18 @@ document.getElementById("btn-plein").onclick = () => document.fullscreenElement 
 
 let echelle = 1;
 function ajuster() {
-  const racine = document.documentElement, pied = document.querySelector("footer").offsetHeight;
-  echelle = Math.min(racine.clientWidth / 1280, (racine.clientHeight - pied) / 720);
+  const racine = document.documentElement, pied = document.querySelector("footer"), v = window.visualViewport;
+  const l = racine.clientWidth, h = v && Math.abs(v.scale - 1) < .01 ? Math.min(racine.clientHeight, v.height) : racine.clientHeight;
+  // téléphone couché : les boutons passent sur le côté (110 px) si l'activité y gagne en taille
+  const dessous = Math.min(l / 1280, (h - 34) / 720), aCote = Math.min((l - 110) / 1280, h / 720), cote = h < 500 && aCote > dessous;
+  racine.classList.toggle("couche", cote);
+  echelle = cote ? aCote : Math.min(l / 1280, (h - pied.offsetHeight) / 720);
   scene.style.transform = films.style.transform = `scale(${echelle})`;
   cadre.style.width = 1280 * echelle + "px"; cadre.style.height = 720 * echelle + "px";
 }
 addEventListener("resize", ajuster);
+window.visualViewport?.addEventListener("resize", ajuster);
+addEventListener("orientationchange", () => [100, 400, 900].forEach((t) => setTimeout(() => { scrollTo(0, 0); ajuster(); }, t))); // sur iPhone, la bonne taille n'est connue qu'un peu après la rotation
 new ResizeObserver(ajuster).observe(document.documentElement);
 addEventListener("hashchange", afficherScene);
 ajuster(); afficherScene();

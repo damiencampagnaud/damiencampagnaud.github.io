@@ -9,6 +9,7 @@
   --cadre-bouton:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M3 3H87L117 33V117H3Z' fill='%234a525d' stroke='%23ffffff66' stroke-width='3.5'/%3E%3Cpath d='M3 92V117H30' fill='none' stroke='%2380f3e6' stroke-width='7'/%3E%3C/svg%3E");
   --cadre-survol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M3 3H87L117 33V117H3Z' fill='%235f6977' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M3 92V117H30' fill='none' stroke='%2380f3e6' stroke-width='7'/%3E%3C/svg%3E");
   --cadre-fort:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M3 3H87L117 33V117H3Z' fill='%23128074' stroke='%2380f3e6' stroke-width='3.5'/%3E%3Cpath d='M3 92V117H30' fill='none' stroke='%23fff' stroke-width='7'/%3E%3C/svg%3E")}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* sinon l'iPhone couché grossit les textes */
 html,body{margin:0;height:100%;overflow:hidden;background:#14171b;color:#fff;font-family:var(--texte)}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center}
 #cadre{overflow:hidden;flex:none}
@@ -31,8 +32,13 @@ footer button{background:none;border:0;color:#d5dade;text-decoration:underline;f
   #site{gap:6px;font-size:12px;line-height:1.1;white-space:normal}#site span{width:min-content}}
 @media(max-width:640px) and (min-width:561px){#site span{display:none}}
 @media(max-width:560px){footer{flex-wrap:wrap;height:auto}.pied-gauche{flex:0 0 100%}}
+/* téléphone couché : boutons en colonne à droite, l'activité prend toute la hauteur */
+.couche body{flex-direction:row}
+.couche footer{flex-flow:column nowrap;width:110px;height:100%;max-height:100dvh;padding:6px 0 6px 6px;gap:0;justify-content:space-evenly}
+.couche .pied-gauche{flex:none}.couche #site span{display:block}
+.couche footer button{flex:0 1 44px;width:100%;min-height:0;font-size:12px;line-height:1.15;padding:2px;white-space:normal}.couche #btn-liste{flex-basis:34px;font-size:12px;padding:2px}
 #tourner{display:none;margin:12px;font-size:15px;text-align:center}
-@media(orientation:portrait) and (max-width:700px){#tourner{display:block}}
+@media(orientation:portrait) and (max-width:700px) and (pointer:coarse){#tourner{display:block}}
 
 /* décors et personnage */
 .fond{inset:0;width:100%;height:100%;object-fit:cover}

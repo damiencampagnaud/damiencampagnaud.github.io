@@ -17,7 +17,7 @@ class Page(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         # Les fiches PDF et les activités rangées à la racine du dépôt, à côté de v2/
         chemin = super().translate_path(path)
-        if path.startswith(("/assets/pdf/", "/nouveaux-alleles/")):
+        if path.startswith(("/assets/pdf/", "/nouveaux-alleles/", "/apocalypse/")):
             return chemin.replace(str(self.directory), str(Path(self.directory).parent), 1)
         return chemin
 

@@ -1,38 +1,94 @@
-import sys;sys.path.insert(0,sys.argv[-1]);from nageoire import *;import machoire
-G=(.33,.1,.085);D=(.84,.77,.6);C=(.05,.042,.036);H=(3.04,.75);AN=.32      # charnière ; gueule sculptée ouverte de 0,32 rad, l'animation la referme
-def ro(x,z,a=-AN):return H[0]+(x-H[0])*math.cos(a)-(z-H[1])*math.sin(a),H[1]+(x-H[0])*math.sin(a)+(z-H[1])*math.cos(a)
-s=S2(-.05,3.56,.62,-.02,.93,.0066)
-s.chain([(x,0,(t+b)/2,(t-b)/2,w) for x,t,b,w in((.015,.503,.487,.9),(.25,.545,.495,.8),(.5,.56,.478,.75),(.75,.575,.465,.75),(1,.595,.448,.78),(1.25,.625,.425,.82),(1.5,.665,.4,.9),(1.7,.69,.385,1.0),(2,.70,.33,1.08),(2.25,.69,.308,1.08),(2.4,.675,.325,1.02),(2.53,.668,.36,.95))]+[(2.64,0,.553,.12,.9),(2.74,0,.622,.1,.9),(2.84,0,.695,.092,.92),(2.93,0,.758,.089,.95),(3.02,0,.796,.086,1.0)],None,.03,7)
-l=lambda x:np.interp(x,(3.0,3.1,3.2,3.3,3.4,3.46,3.5),(.105,.095,.077,.06,.047,.04,.028))
-s.chain([(x,0,(t+b)/2,(t-b)/2,2*l(x)/(t-b)) for x,t,b in((2.97,.882,.75),(3.05,.892,.752),(3.13,.886,.754),(3.22,.872,.754),(3.32,.853,.754),(3.4,.832,.753),(3.44,.815,.75))],None,.02,7)
-s.chain([(3.42,0,.79,.037,1.2),(3.455,0,.77,.035,1.15),(3.474,0,.742,.029,1.15),(3.476,0,.714,.022,1.15),(3.468,0,.697,.013,1.2)],None,.012,7)      # prémaxillaire courbé vers le bas, avec ses dents
-J=[(2.99,.75,.69,.9),(3.1,.75,.699,.9),(3.22,.75,.71,.86),(3.33,.75,.716,.82),(3.4,.748,.719,.74),(3.418,.743,.725,.6)]
-s.tag=1;s.chain([(ro(x,(t+b)/2)[0],0,ro(x,(t+b)/2)[1],(t-b)/2,2*l(x)*k/(t-b)) for x,t,b,k in J],None,.01,7)
-s.chain([(*(lambda p:(p[0],0,p[1]))(ro(x,.7505)),.0045,1.75*l(x)*k/.009) for x,_,_,k in J[1:-1]],G,.003);s.tag=0      # langue et plancher
-s.chain([(x,0,.7525,.0045,1.75*l(x)/.009) for x in(3.06,3.2,3.32,3.42)],G,.003);s.chain([(3.03,0,.735,.022,3.2),(3.1,0,.735,.012,5)],G,.012)      # palais, fond de gueule
-s.ell((3.135,.082,.846),(.045,.018,.036),None,.02);s.eyes2=[(A(3.136,peau_y(s,3.136,.846)-.012,.846),.0215)];s.chain([(3.09,.082,.872,.011),(3.135,.09,.879,.013),(3.18,.075,.868,.009)],None,.016,4)
-s.ell((3.435,.04,.798),(.011,.01,.008),C,.006,cut=True)
-for i,x in enumerate(np.linspace(3.1,3.405,17)):y=l(x)*.93;h=.02+.009*(i%2);s.chain([(x,y,.757,.0078),(x-.001,y,.757-h*.6,.0062),(x-.006,y*.97,.757-h,.0018)],D,.004,3)
-for i,(x,z) in enumerate(((3.445,.738),(3.453,.722),(3.457,.708),(3.461,.696))):s.chain([(x,.02-.003*i,z,.0072),(x-.012,.019-.003*i,z-.014,.0055),(x-.022,.018-.003*i,z-.022,.0018)],D,.004,3)
-s.tag=1
-for i,x in enumerate(np.linspace(3.12,3.4,14)):y=l(x)*.68;s.chain([(*(lambda p:(p[0],y,p[1]))(ro(x-e,z)),q) for e,z,q in((0,.744,.007),(.001,.76,.0055),(.006,.773+.004*(i%2),.0018))],D,.004,3)
-s.tag=0
-def doigts(x,y,n,l,a0,a1):
-    for i in range(n):
-        a=math.radians(a0+(a1-a0)*i/(n-1));L=l*(1-.2*abs(i-(n-1)*.55)/(n/2));c_,s_=math.cos(a),math.sin(a);s.tag=2
-        s.chain([(x+.015*c_,y+.02*s_,.045,.03),(x+L*.55*c_,y+L*.55*s_,.032,.0215),(x+L*c_,y+L*s_,.021,.0175)],None,.014,4);s.chain([(x+L*.94*c_,y+L*.94*s_,.024,.0145),(x+L*1.16*c_,y+L*1.16*s_,.018,.0105),(x+L*1.36*c_,y+L*1.36*s_,.003,.004)],C,.006,4)
-    s.tag=0
-s.chain([(2.53,.13,.46,.125,.75),(2.5,.24,.38,.088),(2.455,.32,.3,.064),(2.5,.345,.19,.05),(2.555,.35,.1,.042),(2.58,.35,.05,.038,1.2)],None,.04,7);doigts(2.6,.35,5,.14,-42,48)
-s.chain([(1.63,.12,.48,.155,.7),(1.57,.24,.39,.115),(1.48,.335,.3,.083),(1.38,.36,.225,.06),(1.305,.37,.15,.047),(1.3,.37,.08,.044),(1.33,.37,.045,.038,1.2)],None,.045,7);doigts(1.35,.37,5,.17,-38,42)
-for q in(('bassin',(1.75,0,.52),(1.5,0,.52),'',.28),('torse',(1.75,0,.52),(2.5,0,.52),'bassin',.28),('cou1',(2.55,0,.53),(2.78,0,.65),'torse',.2),('cou2',(2.78,0,.65),(2.98,0,.79),'cou1',.16),('tete',(3.02,0,.81),(3.46,0,.78),'cou2',.13),('machoire',(H[0],0,H[1]-.015),(ro(3.4,.735)[0],0,ro(3.4,.735)[1]),'tete',.05),('queue1',(1.45,0,.525),(1.15,0,.52),'bassin',.18),('queue2',(1.15,0,.52),(.85,0,.52),'queue1',.13),('queue3',(.85,0,.52),(.55,0,.52),'queue2',.1),('queue4',(.55,0,.52),(.28,0,.52),'queue3',.08),('queue5',(.28,0,.52),(.02,0,.495),'queue4',.07)):s.os(*q)
-s.os('bras',(2.53,.15,.44),(2.455,.32,.3),'torse',.11,True);s.os('avantbras',(2.455,.32,.3),(2.56,.35,.08),'bras',.085,True);s.os('main',(2.58,.35,.045),(2.72,.35,.02),'avantbras',.08,True)
-s.os('cuisse',(1.61,.15,.45),(1.48,.335,.3),'bassin',.13,True);s.os('jambe',(1.48,.335,.3),(1.305,.37,.13),'cuisse',.09,True);s.os('pied',(1.32,.37,.06),(1.5,.37,.02),'jambe',.085,True)
-fin={};oe=sans_oeil(3.136,.846,.05,.1,-.025)
-def proj(V,N,tag,xz):
-    fin.update(V=V,tag=tag);xz=oe(V,N,tag,xz);X=V[:,0];top=np.interp(X,(2.97,3.05,3.13,3.22,3.32,3.4,3.44,3.5),(.882,.892,.886,.872,.853,.832,.815,.78));u=(N[:,2]>.62)&(X>3.)&(V[:,2]>.8);xz=np.where(u[:,None],np.stack([np.where((X>3.07)&(X<3.2),X+.13,X),top-.012-.5*np.abs(V[:,1])],1),xz)
-    b=ss(3.4,3.44,X)[:,None]*(tag<.5)[:,None];xz=xz*(1-b)+np.stack([3.3+(X-3.4)*.8,.81+(V[:,2]-.77)*.35],1)*b      # le crochet est un os couvert de peau, pas une griffe
-    j=((tag>.4)&(tag<1.6))[:,None];c,n=math.cos(AN),math.sin(AN);x,z=xz[:,0]-H[0],xz[:,1]-H[1];xz=np.where(j,np.stack([H[0]+x*c-z*n,np.clip(H[1]+x*n+z*c,.7,.732)],1),xz)                                  # sans les dents peintes
-    p=(tag>1.6)[:,None];return np.where(p,np.stack([np.where(X>2,2.5,1.5)+(X-np.where(X>2,2.6,1.4))*.25,.3+(np.abs(V[:,1])-.36)*.3+V[:,2]*.5],1),xz)
-def post(v):v=v.copy();v[:,0]-=1.75;return v
-finit2(s,'proterosuchus',post,sys.argv[-1]+'/out',proj=proj,bosse=.016,rough=.75,tris=17000)
-machoire.rigide('proterosuchus',post(fin['V']),np.where(fin['tag']<1.5,fin['tag'],0),post(A(H[0],0,H[1])[None])[0],.07,sys.argv[-1]+'/out')
+# Proterosuchus fergusi, 3,5 m. Crâne : dessin de J. A. Headden (Commons, CC BY 3.0) et fossile « Proterosuchus fergusi 43 » ; 47,7 cm pour le plus grand. Pente du museau : « Triassic archosauromorph head reconstructions » (E, NMQR 880). Dos bas et pattes écartées : silhouette « Proterosuchus Scale ».
+# Dents par côté : 9 au crochet, 31 en haut, 28 en bas. Peau à écailles (restes décrits par Thornley en 1970) ; leur dessin, les couleurs et le tympan sont des choix. Dents cachées par des lèvres gueule fermée : même planche que le museau. Pas de plaques osseuses.
+import sys,os
+OUTILS,OUT,H=sys.argv[-3],sys.argv[-2],float(sys.argv[-1]);sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),OUTILS]
+from detail_commun import *
+U=.72;s=Bete(-.04,3.56,.63,-.02,.66,H,U);deux=(1,-1)
+HX,HZ,AN=3.045,.440,.30                                          # charnière ; la gueule est sculptée ouverte de 0,3 rad, l'animation la referme
+def ro(x,z,a=-AN):return HX+(x-HX)*math.cos(a)-(z-HZ)*math.sin(a),HZ+(x-HX)*math.sin(a)+(z-HZ)*math.cos(a)
+Yq=lambda x:float(.17*(1-ss(0,1.35,x))*math.sin((1.35-min(float(x),1.35))*3.3))
+corps=[(.0,.150,.138,.006),(.2,.194,.148,.017),(.45,.254,.160,.030),(.7,.314,.172,.046),(.95,.368,.184,.066),(1.2,.412,.196,.092),(1.42,.442,.205,.124),(1.6,.459,.198,.150),(1.8,.469,.178,.174),(2.0,.475,.163,.191),(2.2,.476,.160,.191),(2.38,.472,.172,.172),(2.52,.468,.200,.144),(2.64,.474,.240,.112),(2.75,.492,.282,.092),(2.86,.519,.328,.082),(2.96,.549,.370,.081),(3.05,.568,.405,.086)]
+XC,TC,BC=[[q[i] for q in corps] for i in(0,1,2)]
+s.chain([tb(x,t,b,w,Yq(x)) for x,t,b,w in corps],k=.04,n=7)
+for i in range(50):x=2.84-i*.052;e=np.interp(x,(0,1.2,2.9),(.45,1,.9));s.ell((x,Yq(x),np.interp(x,XC,TC)-.002*e),(.0165*e,.010*e,.0135*e),k=.018*e)      # épines des vertèbres sous la peau
+for y in deux:
+    s.chain([(2.95,y*.034,.525,.034),(2.70,y*.045,.455,.038),(2.45,y*.058,.440,.040),(2.0,y*.064,.446,.042),(1.6,y*.056,.428,.042),(1.2,y*.040+Yq(1.2),.380,.032),(.8,y*.022+Yq(.8),.308,.020)],k=.05)      # muscles du dos
+    s.chain([(2.44,y*.120,.425,.034),(2.49,y*.143,.365,.048),(2.51,y*.140,.310,.055)],k=.05);s.ell((2.52,y*.075,.270),(.110,.062,.055),k=.06)         # omoplate, poitrine
+    s.ell((1.62,y*.105,.345),(.125,.070,.080),k=.05);s.chain([(1.52,y*.075,.300,.062),(1.30,y*.058+Yq(1.3),.285,.050),(1.05,y*.036+Yq(1.05),.265,.034)],k=.05)      # bassin et muscle qui tire la cuisse depuis la queue
+    s.chain([(3.02,y*.060,.475,.040),(2.88,y*.052,.420,.038),(2.72,y*.055,.350,.040)],k=.04)                                        # muscles du cou
+AVG,AVD=((2.50,.145,.325),(2.415,.325,.250),(2.540,.378,.078)),((2.47,-.145,.325),(2.320,-.300,.262),(2.345,-.388,.080))
+ARG,ARD=((1.62,.125,.335),(1.735,.340,.268),(1.560,.402,.082)),((1.60,-.125,.335),(1.800,-.305,.272),(1.790,-.402,.082))
+RA,RP=(.092,.075,.053,.054,.041,.037),(.112,.090,.058,.060,.045,.041)
+for P,R in((AVG,RA),(AVD,RA),(ARG,RP),(ARD,RP)):s.membre(P,R)
+FA,FP=(.62,.85,1.,.96,.62),(.52,.74,.92,1.06,.70);AA=(-40,-19,1,22,48)
+for c,cap,L,l,o in((AVG[2],.14,FA,.118,'main_G'),(AVD[2],-.32,FA,.118,'main_D'),(ARG[2],.24,FP,.160,'pied_G'),(ARD[2],-.16,FP,.160,'pied_D')):s.pied(c,l,cap,.044,L,AA,.0165,U,o)
+s.griffes=[(o,b+d*.004+A(0,0,.004),d,l*1.25,r*1.15) for o,b,d,l,r in s.griffes]
+# ---------- crâne : long et étroit, bout du museau recourbé en crochet
+CX=(3.05,3.10,3.15,3.20,3.27,3.34,3.40,3.435,3.455);CW=(.093,.090,.079,.066,.052,.043,.037,.033,.030)
+CT=(.574,.583,.585,.582,.569,.555,.541,.529,.518);CB=(.441,.444,.447,.449,.4535,.459,.466,.474,.480);lw=lambda x:np.interp(x,CX,CW);lz=lambda x:np.interp(x,CX,CB)
+s.chain([tb(x,t,b+.006,w*.93) for x,t,b,w in zip(CX,CT,CB,CW)],k=.016,n=6)
+s.chain([(3.430,0,.5000,.0300,1.0),(3.455,0,.4860,.0275,.98),(3.471,0,.4700,.0240,.94),(3.4755,0,.4560,.0185,.96),(3.4735,0,.4475,.0125,1.05)],k=.014,n=7)      # le bout du museau descend en pente et s'arrête au niveau du menton
+for y in deux:
+    s.chain([(x,y*w*.90,b+.012,.0125*(w/.05)**.4) for x,b,w in zip(CX[1:],CB[1:],CW[1:])],k=.012,n=5);s.chain([(x,y*w*.90,b+.0035,.0062) for x,b,w in zip(CX[2:],CB[2:],CW[2:])],k=.005,n=5)      # bord de la mâchoire, lèvre fine
+    s.chain([(3.450,y*.0220,.4770,.0066),(3.4595,y*.0190,.4620,.0064),(3.4650,y*.0135,.4500,.0056)],k=.006,n=5)                            # bord denté du crochet
+    s.chain([(3.075,y*.080,.525,.030),(3.120,y*.080,.500,.034),(3.170,y*.068,.485,.024)],k=.03)                                        # muscles de la mâchoire
+    s.chain([(3.09,y*.066,.560,.016),(3.15,y*.063,.568,.015),(3.19,y*.055,.572,.014),(3.232,y*.049,.568,.0145),(3.270,y*.041,.555,.011)],k=.018)      # arcade et sourcil
+    s.chain([(3.28,y*.032,.553,.010),(3.35,y*.027,.540,.009),(3.42,y*.020,.520,.008)],k=.018)                                          # arête du museau
+    s.ell((3.322,y*.055,.507),(.040,.0095,.017),k=.018,cut=True)                                                                  # creux devant l'oeil
+    s.ell((3.226,y*.0690,.5330),(.0225,.0170,.0185),k=.008,cut=True)
+    s.chain([(3.2030,y*.0560,.5365,.0048),(3.2130,y*.0595,.5475,.0066),(3.2290,y*.0575,.5500,.0066),(3.2470,y*.0500,.5400,.0048)],k=.006,n=5);s.chain([(3.2030,y*.0585,.5300,.0046),(3.2140,y*.0620,.5180,.0052),(3.2300,y*.0595,.5165,.0052),(3.2470,y*.0520,.5260,.0046)],k=.006,n=5)      # paupières
+    s.chain([(3.4640,y*.0270,.4920,.0032),(3.4710,y*.0255,.4840,.0038),(3.4760,y*.0225,.4755,.0028)],k=.004,n=5,cut=True)              # narine en fente, sur le côté du crochet
+    s.ell((3.074,y*.0985,.517),(.0110,.0045,.0140),k=.012,cut=True)                                                               # tympan
+    s.yeux.append((A(3.2255,y*.0452,.5335),.0165,A(.12,y*1.,.14)))
+s.chain([(3.06,0,.436,.022,2.3),(3.15,0,.4475,.0085,6.6),(3.24,0,.4535,.0075,6.0),(3.34,0,.4600,.0070,4.8),(3.42,0,.4720,.0060,4.0)],GUEULE,.006)      # palais
+# ---------- mâchoire du bas : basse et droite
+J=[(3.00,.445,.412,.082),(3.06,.449,.412,.083),(3.12,.4485,.407,.076),(3.20,.4480,.404,.058),(3.30,.4500,.416,.0425),(3.37,.4535,.423,.0345),(3.42,.4590,.431,.0275),(3.438,.4600,.439,.0195)];JX,JT,JB,JW=zip(*J);jw=lambda x:np.interp(x,JX,JW);jt=lambda x:np.interp(x,JX,JT)
+s.chain([(ro(x,(t+b)/2)[0],0,ro(x,(t+b)/2)[1],(t-b)/2,2*w*.95/(t-b)) for x,t,b,w in J],k=.014,n=6)
+q=[ro(*p) for p in((3.415,.4500),(3.436,.4490),(3.4470,.4460))];s.chain([(a,0,b,r,w) for (a,b),r,w in zip(q,(.0150,.0135,.0110),(1.75,1.6,1.3))],k=.010,n=5)      # bout de la mâchoire, logé derrière la pointe du museau
+for y in deux:                                                   # lèvre du bas : elle passe devant les dents du haut et rejoint la lèvre du haut
+    q=[(*ro(x,lz(x)-.0085),lw(x)*.87,.0064) for x in(3.12,3.17,3.23,3.30,3.37,3.42)]+[(*ro(x,z),w,.0060) for x,z,w in((3.4400,.4660,.0245),(3.4500,.4560,.0195),(3.4560,.4475,.0120),(3.4575,.4445,0.))]
+    s.chain([(a,y*w,b,r) for a,b,w,r in q],k=.007,n=5);s.chain([(ro(x,jt(x)-.002)[0],y*lw(x)*.80,ro(x,jt(x)-.002)[1],.0085) for x in(3.12,3.20,3.30,3.37,3.42)],k=.008,n=5)
+q=[ro(x,jt(x)-.0005) for x in(3.08,3.18,3.28,3.36,3.415)];s.chain([(a,0,b,.0060,w) for (a,b),w in zip(q,(7.4,6.6,4.9,3.9,3.0))],GUEULE,.005)
+q=[ro(x,jt(x)+.003) for x in(3.09,3.18,3.28,3.35,3.385)];s.chain([(a,0,b,r,2.3) for (a,b),r in zip(q,(.017,.0145,.0115,.0075,.0035))],GUEULE,.010)      # langue
+s.chain([(3.03,0,.434,.022,2.1),(3.08,0,.440,.015,3.4)],GUEULE,.014)
+s.chain([(3.13,0,.418,.034,1.8),(3.02,0,.405,.048,1.7),(2.92,0,.375,.052,1.4)],k=.04)                                                 # gorge
+# dents coniques, recourbées vers l'arrière
+R0=np.random.default_rng(11)
+for y in deux:
+    for i in range(9):t=i/8;s.dents.append(('tete',A(3.4490+.0190*t,y*(.0170-.0095*t),.4755-.0280*t),A(-.50+.25*t,y*.04,-1),(.0170+.002*R0.random())*(1-.58*t),.0040))
+    for i,x in enumerate(np.linspace(3.428,3.190,31)):s.dents.append(('tete',A(x,y*lw(x)*.735,lz(x)+.0030),A(-.22,y*.02,-1),(.0195+.0055*R0.random())*(1-.42*(i/30)**1.5),.0042*(1-.25*i/30)))
+    for i,x in enumerate(np.linspace(3.432,3.200,28)):
+        a=ro(x,jt(x)-.0035);n=ro(x,1+jt(x)-.0035);s.dents.append(('machoire',A(a[0],y*jw(x)*.64,a[1]+.0020),A(n[0]-a[0]-.18,-y*.02,n[1]-a[1]),(.0170+.0045*R0.random())*(1-.35*i/27),.0036))
+q=lambda x,z:(x,Yq(x),z)
+for n in(('bassin',(1.45,0,.33),(1.95,0,.33),'',.20),('torse',(1.95,0,.33),(2.52,0,.33),'bassin',.20),('cou1',(2.58,0,.35),(2.80,0,.40),'torse',.14),('cou2',(2.80,0,.40),(3.00,0,.47),'cou1',.11),('tete',(3.06,0,.51),(3.46,0,.50),'cou2',.085),('machoire',(HX,0,HZ-.012),(ro(3.42,.442)[0],0,ro(3.42,.442)[1]),'tete',.048),('queue1',q(1.40,.32),q(1.12,.30),'bassin',.13),('queue2',q(1.12,.30),q(.84,.265),'queue1',.10),('queue3',q(.84,.265),q(.56,.232),'queue2',.075),('queue4',q(.56,.232),q(.28,.19),'queue3',.055),('queue5',q(.28,.19),q(.01,.145),'queue4',.04)):s.os(*n)
+s.os('mandibule',(3.08,.072,.420),(ro(3.40,.440)[0],.030,ro(3.40,.440)[1]),'machoire',.048,True);s.os('joue',(3.06,.075,.500),(3.44,.024,.500),'tete',.070,True)
+for g,P,noms,pa in(('_G',AVG,('bras','avantbras','main'),'torse'),('_D',AVD,('bras','avantbras','main'),'torse'),('_G',ARG,('cuisse','jambe','pied'),'bassin'),('_D',ARD,('cuisse','jambe','pied'),'bassin')):
+    a,b,c=P;s.os(noms[0]+g,a,b,pa,.090);s.os(noms[1]+g,b,(c[0],c[1],.066),noms[0]+g,.070);s.os(noms[2]+g,(c[0]+.018,c[1],.040),(c[0]+.145,c[1],.020),noms[1]+g,.070)
+def peau(V,N,mat):
+    x,y,z=V.T;gu=mat[:,0];D,K,JO,JU,AT=reperes(s,V);haut,bas=np.interp(x,XC,TC),np.interp(x,XC,BC);h=np.clip((z-bas)/(haut-bas),0,1.2);n=lambda f,o=3,g=1:fbm(V*f/U,o,g)
+    yq=np.array([Yq(a) for a in np.linspace(0,3.6,400)]);yr=y-np.interp(x,np.linspace(0,3.6,400),yq)
+    fv,f1,f2=n(1.6,3,3),n(6,4,1),n(17,3,5);pat,pat2=ss(.42,.6,n(6,2,21)),ss(.4,.62,n(9,2,33));sol=(z<.078)&(np.abs(yr)>.25)&(x>1.3)
+    K=np.where(sol,np.maximum(K,2.3),K);mb=np.where(sol,1,ss(1.75,1.15,D)*ss(.12,.4,np.where(K<1,K,1)));te=ss(3.03,3.08,x);co=(1-mb)*(1-te)*(1-gu);pe=1-gu
+    dep=np.zeros(len(V),np.float32)
+    dep-=.0055*pli((x+.40*np.abs(yr)-.35*(z-.4)+.035*f1)/.040)*ss(2.58,2.68,x)*ss(3.09,3.02,x)*(.4+.6*pat)*ss(1.,.72,h)*pe               # cou et gorge
+    dep-=.0050*pli((AT+.035*f1)/.031)*ss(.095,.125,AT)*ss(.25,.18,AT)*(.3+.7*pat)*ss(.92,.65,h)*(1-te)                              # aisselles, aine
+    dep-=.0046*pli((JU+.010*f2)/.0195)*ss(1.6,.7,JO)*mb*(.45+.55*pat2)                                                            # articulations
+    dep-=.0030*pli((x+.18*z+.05*f1)/.062,.2)*ss(1.72,1.85,x)*ss(2.42,2.32,x)*ss(.78,.55,h)*ss(.08,.25,h)*co*(.35+.65*pat)                # côtes devinées
+    dep+=.0065*(f1-.47)*pe*(1-.65*te)*(1-.5*mb)
+    # écailles : grandes et allongées sur le dos et la queue, petites sur le flanc, larges plaques souples sous le ventre
+    d1,t1=centres(V/A(.034,.024,.024),3,.7);d2,t2=centres(V/A(.0165,.0125,.0125),9,.75);dos=ss(.50,.80,h)*co;ventre=ss(.16,.06,h)*co*ss(-.2,-.6,N[:,2])
+    b1=ss(.50,.12,d1);b2=ss(.48,.14,d2);dep+=(b1*(.45+.55*t1)*.0050*dos+b2*(.4+.6*t2)*.0022*(co*(1-dos)*(1-ventre)+.9*mb)+b2*.0010*te)*pe
+    vp=np.maximum(pli(x/.034,.13),pli((yr+.02*(np.floor(x/.034+.5)%2))/.040,.10));dep-=.0022*vp*ventre
+    FAUVE,SOMBRE,BANDE,ROUX,CLAIR=A(.225,.150,.070),A(.090,.070,.042),A(.026,.024,.018),A(.330,.150,.055),A(.500,.390,.225)
+    col=np.broadcast_to(FAUVE,(len(V),3)).copy();col=mel(col,SOMBRE,ss(.45,1.,h+.4*(fv-.5))*.75*(1-te));col=mel(col,ROUX,co*np.exp(-((h-.42+.25*(f1-.5))/.17)**2)*.50);col=mel(col,CLAIR,ss(.30,.05,h+.26*(f1-.5))*.88*(1-mb*.8)*(1-te))
+    ph=(x+.10*(f1-.5)+.05*(h-.5))/.235;w=.5+.5*np.cos(2*np.pi*ph);ba=ss(.60,.86,w+.95*(n(5,4,41)-.5))*ss(.20,.55,h+.35*(n(4,3,47)-.5))*ss(3.0,2.85,x)*(1-mb);col=mel(col,BANDE,ba*.68*(.75+.5*f2))                           # bandes sombres, déchirées
+    col=mel(col,BANDE,ss(.575,.63,n(9,3,43))*ss(.3,.6,h)*(1-te)*(1-mb)*.55)
+    lu=ss(.462,.480,z+.10*(3.45-x)*0+.0*x);col=mel(col,CLAIR,te*ss(.485,.462,z-.035*ss(3.44,3.1,x)*-1+0*lu)*.55*pe);col=mel(col,SOMBRE,te*ss(.535,.575,z+.10*(x-3.2)*ss(3.2,3.25,x))*.75*pe)
+    col=mel(col,BANDE,te*ss(.0165,.005,np.abs(z-(.531-.10*(3.226-x)*ss(3.226,3.0,x)-.10*np.maximum(x-3.226,0))))*ss(.024,.034,np.abs(y))*ss(3.42,3.30,x)*pe*.80)      # bande sombre à travers l'oeil
+    col=mel(col,SOMBRE,mb*ss(1.1,2.2,K)*.6);col=mel(col,BANDE,mb*ss(.55,.61,n(7,3,51))*.65)
+    col*=(.70+.60*f2)[:,None];col=mel(col,FAUVE*1.5,b1*dos*.20*(1-ba));col=mel(col,CLAIR,b2*(co*(1-dos)+mb)*.10);col*=(1-.30*vp*ventre)[:,None]
+    r=lambda c,l:np.exp(-(np.linalg.norm(np.stack([x-c[0],np.abs(y)-c[1],z-c[2]],1)/A(*l),axis=1))**4)
+    col=mel(col,(.045,.034,.024),r((3.074,.093,.517),(.013,.013,.017))*.6);col=mel(col,(.014,.011,.009),np.clip(r((3.4675,.026,.488),(.0050,.007,.0065))+r((3.4735,.024,.480),(.0045,.007,.0065)),0,1)*pe)
+    lv=mel(np.broadcast_to(A(.40,.13,.10),(len(V),3)),(.12,.028,.026),ss(3.20,3.08,x));col=mel(col,lv*(.8+.4*f2)[:,None],ss(.3,.7,gu));col*=(1-.32*np.clip(-dep/.0046,0,1)*(1-te)*pe)[:,None]
+    return col,dep,np.clip(.75*co+.75*mb+.45*te,0,1)*pe,np.clip(.8*te+.3*mb,0,1)
+finit(s,'proterosuchus',peau,1.75,OUT,H>.0060,lambda c:c[:,0]>3.05,tris=24000,rough=.62,relief=.0028,ombre=.42,iris=(.50,.30,.04),pupille=(.42,1.15),teteuv=1.55,cb=A(-.20,0,0))

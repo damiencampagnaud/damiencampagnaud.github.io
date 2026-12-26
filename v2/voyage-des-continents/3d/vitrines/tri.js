@@ -9,7 +9,7 @@ export const milieu = {
   cam: { r: 5.3, az: .03, el: .1, y: .6 }, mare: MARE, echelle: ["humain", 1.75, "1,75 m", [-1.55, -.05]],
   decor: ["tri/fond", "tri/sol", "tri/dicroidium", "tri/araucaria", "cr1/prele", "fronde", "ecorce"], fond: "tri/fond", terre: "tri/sol", trame: [4, 2.6],
   lumiere: { ciel: 0xc9d3dc, terre: 0x6b4a38, force: .95, contre: 0xffb870, contreForce: 1.5, spot: 0xffe6c4 },
-  animaux: { eoraptor: { p: [.05, -.012, .3], cap: -.3 } },
+  animaux: { eoraptor: { p: [.05, 0, .3], cap: -.3 } },
 };
 
 /* Petit bruit par paliers : la tête reste immobile, puis change de direction d'un coup, comme chez un oiseau */
@@ -17,16 +17,14 @@ const hasard = n => { const s = sin(n * 91.7) * 4373.3; return (s - Math.floor(s
 const regard = (t, d, n) => { const k = Math.floor(t / d), u = Math.min(1, (t / d - k) * 7), e = u * u * (3 - 2 * u); return hasard(k - 1 + n) * (1 - e) + hasard(k + n) * e; };
 
 export const betes = {
-  eoraptor: { taille: 1, vue: [.62, .1, .92], bouge(m, t, a) {
-    const g = geste(a, 5.2), c = geste(a - 1.7, 3.5), p = 1 - c, v = g * p * Math.max(0, sin(a * 7)), o = Math.min(1, g * p * (.55 + .45 * sin(a * 7)) + .3 * c), f = a * 13, r = .012 * sin(t * 1.9);      // g : tout le geste, v : coups de tête, c : course sur place, o : gueule ouverte
-    m("bassin", Z, .05 * c * sin(f * 2) - .05 * c); m("torse", Z, r - .06 * v);
-    m("machoire", Z, .42 - .44 * o - .02 * Math.max(0, sin(t * .7)));
-    m("cou1", Z, -.32 * v - .2 * c - r); m("cou2", Z, -.2 * v + .1 * c); m("tete", Z, .4 * v + .14 * c + .1 * regard(t, 2.3, 40) * p);
-    m("cou1", Y, .16 * regard(t, 1.7, 3) * p); m("tete", Y, .42 * regard(t, 1.7, 3) * p); m("tete", X, .16 * regard(t, 2.9, 17) * p);
-    for (let i = 1; i < 6; i++) { m("queue" + i, Y, .05 * sin(t * .9 - i * .7) + .1 * c * sin(f - i * .5)); m("queue" + i, Z, -.02); }
-    for (const [k, s, cu, ja, pi, or] of [["_G", f, -.15, 0, -.249, .4], ["_D", f + PI, .5, 0, -.378, -.12]]) {      // au repos : pose de marche, pieds à plat
-      const h = Math.max(0, cos(s)); m("cuisse" + k, Z, cu * p + c * (.16 + .58 * sin(s))); m("jambe" + k, Z, ja * p - c * (.12 + .95 * h)); m("pied" + k, Z, pi * p + c * (.75 * h - .1)); m("orteils" + k, Z, or * p - c * .7 * h);
-      m("bras" + k, Z, -.12 + .06 * sin(t * 1.3) - .3 * c + .2 * c * sin(s + PI)); m("avantbras" + k, Z, .45 + .35 * c); m("main" + k, Z, -.2 + .1 * sin(t * 1.3 + 1)); } } },
+  eoraptor: { taille: 1, appui: "arriere", vue: [.62, .1, .92], bouge(m, t, a) {      // clic : il se penche et happe des proies au sol. Modèle sculpté gueule ouverte de 0,3
+    const g = geste(a, 5.2), p = 1 - g, k = sin(a * 4.5), v = g * Math.max(0, k), o = g * Math.max(0, .25 - .75 * k), r = .012 * sin(t * 1.9);      // g : tout le geste, v : coups de tête, o : gueule ouverte
+    m("bassin", Z, -.16 * g); m("torse", Z, r - .12 * g - .05 * v);
+    m("machoire", Z, .306 - .27 * o);
+    m("cou1", Z, -.34 * g - .16 * v - r); m("cou2", Z, -.16 * g - .12 * v); m("tete", Z, .2 * g + .14 * v + .08 * regard(t, 2.3, 40) * p);
+    m("cou1", Y, .16 * regard(t, 1.7, 3) * p + .1 * g * sin(a * 1.9)); m("tete", Y, .4 * regard(t, 1.7, 3) * p); m("tete", X, .14 * regard(t, 2.9, 17) * p);
+    for (let i = 1; i < 6; i++) { m("queue" + i, Y, .05 * sin(t * .9 - i * .7) + .06 * g * sin(a * 3 - i * .5)); m("queue" + i, Z, .03 * g); }
+    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("bras" + c, Z, .06 * sin(t * 1.3 + s) - .25 * g); m("avantbras" + c, Z, .06 * sin(t * 1.3 + s + 1) + .25 * g); m("main" + c, Z, .08 * sin(t * 1.3 + s + 2)); } } },
 };
 
 export function decor(K) {

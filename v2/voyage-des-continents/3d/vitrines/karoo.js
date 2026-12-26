@@ -14,9 +14,9 @@ export const milieu = {
 
 export const betes = {
   lystrosaurus,
-  proterosuchus: { taille: 1, vue: [.8, .12, .96], haut: .06, bouge(m, t, a) {      // clic : il lève la tête, ouvre la gueule et balaie l'air de côté. Modèle sculpté gueule ouverte de 0,32
+  proterosuchus: { taille: 1, appui: true, vue: [.8, .12, .84], haut: .06, bouge(m, t, a) {      // clic : il lève la tête, ouvre la gueule et balaie l'air de côté. Modèle sculpté gueule ouverte de 0,3
     const g = geste(a, 3.8), r = .012 * sin(t * 1.1), k = .6 + .4 * sin(a * 4);
-    m("torse", Z, r); m("cou1", Z, -r + .16 * g); m("cou2", Z, .02 * sin(t * .6) + .06 * g); m("tete", Z, .03 * sin(t * .6 - .5) - .04 * g); m("machoire", Z, .33 - .015 * sin(t * 1.1) - .42 * g * k);
+    m("torse", Z, r); m("cou1", Z, -r + .16 * g); m("cou2", Z, .02 * sin(t * .6) + .06 * g); m("tete", Z, .03 * sin(t * .6 - .5) - .04 * g); m("machoire", Z, .306 - .004 * sin(t * 1.1) - .42 * g * k);
     m("cou1", Y, .09 * sin(t * .4) * (1 - g) + .16 * g * sin(a * 2.4)); m("cou2", Y, .08 * sin(t * .4 - .4) * (1 - g) + .14 * g * sin(a * 2.4 - .4)); m("tete", Y, .1 * sin(t * .4 - .8) * (1 - g) + .1 * g * sin(a * 2.4 - .8));
     for (let i = 1; i < 6; i++) m("queue" + i, Y, .07 * sin(t * .7 - i * .6) + .11 * g * sin(a * 2.4 - i * .6));
   } }

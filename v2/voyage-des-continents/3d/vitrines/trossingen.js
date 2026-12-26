@@ -10,15 +10,16 @@ export const milieu = {
   cam: { r: 17.6, az: .02, el: .12, y: 1.9 }, mare: MARE, echelle: ["humain", 1.75, "1,75 m", [-6.2, -.6]],
   decor: ["trossingen/fond", "trossingen/sol"], fond: "trossingen/fond", terre: "trossingen/sol", trame: [6, 4],
   lumiere: { ciel: 0xd2d6de, terre: 0x6a4a46, force: 1, contre: 0xffc890, contreForce: 1.5, spot: 0xffeccf },
-  animaux: { plateosaurus: { p: [.4, -.05, -1.5], cap: .16 }, proganochelys: { p: [3.4, 0, 3.1], cap: PI + .45 } },
+  animaux: { plateosaurus: { p: [.4, 0, -1.5], cap: .16 }, proganochelys: { p: [3.4, 0, 3.1], cap: PI + .45 } },
 };
 
 export const betes = {
   plateosaurus,
-  proganochelys: { taille: 1, vue: [.75, .24, .95], bouge(m, t, a) {      // au clic : elle tend le cou et balance sa massue
+  proganochelys: { taille: 1, appui: true, vue: [.75, .24, .95], bouge(m, t, a) {      // au clic : elle tend le cou, ouvre le bec et balance sa massue ; modèle sculpté bec ouvert de 0,3
     const g = geste(a, 4.2), r = .012 * sin(t * 1.1);
-    m("tronc", Z, r * .5); m("cou", Z, -.08 + .05 * sin(t * .5) + .2 * g); m("cou", Y, .16 * sin(t * .37) * (1 - g) + .22 * g * sin(a * 1.7)); m("tete", Y, .18 * sin(t * .37 - .6) * (1 - g) + .15 * g * sin(a * 1.7 - .5)); m("tete", Z, .05 * sin(t * .7) - .1 * g);
-    for (let i = 1; i < 4; i++) { m("queue" + i, Y, .05 * sin(t * .6 - i * .5) + (.14 + .07 * i) * g * sin(a * 4.2 - i * .55)); m("queue" + i, Z, -.03 * g); } } },
+    m("tronc", Z, r * .5 + .035 * g); m("tronc", X, .02 * g * sin(a * 4.2)); m("cou", Z, .04 * sin(t * .5) + .16 * g); m("cou", Y, .14 * sin(t * .37) * (1 - g) + .2 * g * sin(a * 1.7)); m("tete", Y, .16 * sin(t * .37 - .6) * (1 - g) + .14 * g * sin(a * 1.7 - .5)); m("tete", Z, .04 * sin(t * .7) - .08 * g);
+    m("machoire", Z, .3 - .26 * g * Math.max(0, .2 + .8 * sin(a * 2.4 - .6)));
+    for (let i = 1; i < 4; i++) { m("queue" + i, Y, .05 * sin(t * .6 - i * .5) + (.14 + .07 * i) * g * sin(a * 4.2 - i * .55)); m("queue" + i, Z, -.02 * g); } } },
 };
 
 export function decor(K) {

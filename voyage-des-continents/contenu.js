@@ -677,5 +677,7 @@ const TEXTES = {
   <li><strong>Iguanodon</strong> : Slate Weasel, CC BY-SA 4.0</li>
   <li><strong>Spinosaurus</strong> : P. C. Sereno et al. 2022, CC BY 4.0 ; C. Hendrickx, CC BY-SA 3.0 ; PaleoGeekSquared, CC BY-SA 4.0</li>
   <li><strong>Paralititan</strong> : Steveoc 86, CC BY-SA 4.0 ; Gunnar Bivens, CC BY-SA 4.0</li>
-  <li><strong>Carcharodontosaurus</strong> : Marco Auditore et Carol Abraczinskas (Ibrahim et al. 2020), CC BY 4.0 ; Eotyrannu5, CC BY-SA 4.0 ; Kenneth Carpenter, CC BY-SA 4.0</li></ul>`
+  <li><strong>Carcharodontosaurus</strong> : Marco Auditore et Carol Abraczinskas (Ibrahim et al. 2020), CC BY 4.0 ; Eotyrannu5, CC BY-SA 4.0 ; Kenneth Carpenter, CC BY-SA 4.0</li>
+  <li><strong>Turrilites</strong> : Cangadoba, CC BY-SA 4.0 ; Hectonichus, CC BY-SA 3.0 ; Marie-Lan Taÿ Pamart, domaine public</li>
+  <li><strong>Montsechia</strong> : mesures d'après B. Gomez et al. 2015 (PNAS) ; Luis Fernández García, CC BY-SA 4.0</li></ul>`
 };

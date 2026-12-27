@@ -13,10 +13,10 @@ export const milieu = {
 
 export const betes = {
   gastornis,
-  coryphodon: { taille: 1, vue: [.9, .1, 1.02], bouge(m, t, a) {      // clic : il relève la tête et ouvre la gueule, ce qui dégage ses courtes défenses (modèle sculpté gueule ouverte : + .5 la ferme)
+  coryphodon: { taille: 1, vue: [.9, .1, 1.02], bouge(m, t, a) {      // clic : il relève la tête et ouvre la gueule, ce qui dégage ses courtes défenses (modèle sculpté gueule ouverte : + .16 la ferme)
     const g = geste(a, 3.8), r = 1 - g;
     m("torse", Z, .008 * sin(t * 1.1)); m("cou", Z, .03 * sin(t * .45) - .05 + .14 * g); m("cou", Y, .08 * sin(t * .33) * r); m("tete", Z, .035 * sin(t * .45 - .5) + .16 * g); m("tete", Y, .14 * sin(t * .33 - .5) * r + .12 * g * sin(a * 1.9));
-    m("machoire", Z, .5 - .58 * g + .03 * g * sin(a * 7)); m("queue1", X, .2 * sin(t * 1.3)); m("queue2", X, .25 * sin(t * 1.3 - .7)); } },
+    m("machoire", Z, .16 + .004 * sin(t * .9) - .42 * g + .03 * g * sin(a * 7)); m("queue1", X, .2 * sin(t * 1.3)); m("queue2", X, .25 * sin(t * 1.3 - .7)); } },
 };
 
 export function decor(K) {

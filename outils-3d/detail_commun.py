@@ -63,8 +63,9 @@ def cone(b,d,l,r,cb,aplat=1.,n=7,k=5):                           # base, directi
     for i in range(k-1):q+=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for j in range(n)]
     q+=[((k-1)*n+j,(k-1)*n+(j+1)%n,k*n) for j in range(n)];return v,q
 def mater(n,c,r):m=bpy.data.materials.new(n);m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=r;return m
-def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,grain=(60.,112.),relief=.0026,ombre=.44,iris=(.40,.17,.028),dents=(.70,.60,.42),pupille=(1.,1.),teteuv=1.7,cb=A(-.2,0,0),post=None):
+def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,grain=(60.,112.),relief=.0026,ombre=.44,iris=(.40,.17,.028),dents=(.70,.60,.42),pupille=(1.,1.),teteuv=1.7,cb=A(-.2,0,0),post=None,uvang=.95):
     # peau(V,N,mat) -> couleur, relief, force du grain (écailles ou granulation), part de grain fin ; tete(V) -> vrai sur la tête, qui reçoit plus de détail
+    # uvang : à baisser si une partie très courbe se replie sur elle-même dans la texture (taches)
     # post(V) : remet à l'échelle une tête sculptée plus grande que nature, pour garder ses détails
     T0=time.time();u=s.u;H=s.h;DX=A(dx,0,0);post=post or (lambda v:v);pt=lambda p:post(np.asarray(p,np.float32)[None])[0];s.bones=[(n,pt(a),pt(b),pa,r) for n,a,b,pa,r in s.bones]
     g=openvdb.FloatGrid(9.);g.copyFromArray(s.d);r=g.convertToPolygons(isovalue=0.,adaptivity=0.);P=np.asarray(r[0]);Q=np.asarray(r[-1] if len(r)==3 else r[1])[:,::-1];del g
@@ -114,7 +115,7 @@ def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,
     Lk(mu.outputs[0],bs.inputs['Emission Color']);bs.inputs['Emission Strength'].default_value=1;bs.inputs['Base Color'].default_value=(0,0,0,1)
     bpy.context.view_layer.objects.active=lo;bpy.ops.object.select_all(action='DESELECT');lo.select_set(True);mo=lo.modifiers.new('d','DECIMATE');mo.ratio=tris/(2*len(Q));bpy.ops.object.modifier_apply(modifier='d')
     me=lo.data;nf=len(me.polygons);ce=np.zeros(nf*3,np.float32);me.polygons.foreach_get('center',ce);tf=tete(ce.reshape(-1,3)+DX);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_mode(type='FACE')
-    for k in(tf,~tf):bpy.ops.mesh.select_all(action='DESELECT');bpy.ops.object.mode_set(mode='OBJECT');me.polygons.foreach_set('select',k);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.uv.smart_project(angle_limit=.95,island_margin=.002)
+    for k in(tf,~tf):bpy.ops.mesh.select_all(action='DESELECT');bpy.ops.object.mode_set(mode='OBJECT');me.polygons.foreach_set('select',k);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.uv.smart_project(angle_limit=uvang,island_margin=.002)
     def tout():bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.select_all(action='SELECT')
     tout();bpy.ops.uv.average_islands_scale();bpy.ops.object.mode_set(mode='OBJECT');ul=me.uv_layers[0].data;uv=np.zeros(len(ul)*2,np.float32);ul.foreach_get('uv',uv);uv=uv.reshape(-1,2);lt=np.zeros(nf,np.int32);me.polygons.foreach_get('loop_total',lt);uv[np.repeat(tf,lt)]*=teteuv;ul.foreach_set('uv',uv.ravel())
     bpy.ops.object.mode_set(mode='EDIT');tout();bpy.ops.uv.pack_islands(rotate=True,scale=True,margin=.0018);bpy.ops.object.mode_set(mode='OBJECT')

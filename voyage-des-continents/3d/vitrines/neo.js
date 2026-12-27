@@ -22,7 +22,7 @@ export const betes = {
   daeodon: { taille: 1, vue: [.75, .1, 1], bouge(m, t, a) {
     const g = geste(a, 3.6), r = .012 * sin(t * 1.1);
     m("torse", Z, r); m("cou", Y, .1 * sin(t * .35) * (1 - g)); m("cou", Z, .03 * sin(t * .5) + .12 * g); m("tete", Y, .12 * sin(t * .35 - .5) * (1 - g)); m("tete", Z, .04 * sin(t * .5 - .4) + .2 * g);
-    m("machoire", Z, .3 + .006 * sin(t * .9) - .6 * g - .05 * g * sin(a * 9)); m("queue1", X, .25 * sin(t * 1.3)); m("queue2", X, .3 * sin(t * 1.3 - .6)); } },
+    m("machoire", Z, .22 + .005 * sin(t * .9) - .50 * g - .05 * g * sin(a * 9)); m("queue1", X, .25 * sin(t * 1.3)); m("queue2", X, .3 * sin(t * 1.3 - .6)); } },
   moropus: { taille: 1, vue: [.72, .06, 1.4], haut: .3, bouge(m, t, a) {
     const g = geste(a, 4.6), k = g * (.5 + .5 * sin(a * 2.4 - 1.4));     // il se dresse, puis tire
     m("bassin", Z, .008 * sin(t) + .5 * g); m("torse", Z, .06 * g); m("cou1", Z, .03 * sin(t * .45) - .12 * g); m("cou1", Y, .09 * sin(t * .33) * (1 - g)); m("cou2", Z, .04 * sin(t * .45 - .5) - .08 * g); m("tete", Z, .05 * sin(t * .6) - .16 * g); m("tete", Y, .12 * sin(t * .33 - .5) * (1 - g));

@@ -221,9 +221,9 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 
 **Ichtyosaure** : aileron du dos et queue en croissant connus chez des espèces voisines.
 
-**Archaeopteryx** : 50 cm, la taille maximale. Il bat des ailes : sa capacité à voler est discutée.
+**Archaeopteryx** : 50 cm, la taille maximale. Il bat des ailes : sa capacité à voler est discutée. Modèle refait en décembre 2026 : crâne d'après les dessins de Headden et Conty, une plume par emplacement connu, deux plumes par vertèbre de la queue, deuxième orteil relevé, plumes sur les pattes. Supposés : couleurs (une seule plume étudiée, noir mat), plumes de la tête et du haut du cou, non conservées.
 
-**Rhamphorhynchus** : 1,8 m d'envergure ; losange au bout de la queue, dents vers l'avant.
+**Rhamphorhynchus** : 1,8 m d'envergure, le plus grand connu. Modèle refait en décembre 2026 : os mesurés sur la planche de Stromer (1910), crâne d'après le dessin de Headden, 10 dents en haut et 7 en bas de chaque côté, bout du bec sans dents. Voile de la queue presque triangulaire, comme chez les plus grands (losange chez les moyens, ovale chez les jeunes). Supposés : couleurs, attache de l'aile à la cheville (discutée), membrane entre les pattes, longueur du duvet.
 
 **Spinosaurus** : posture discutée, ici sur deux pattes et le corps bas comme ton image ; queue en pagaie. Daté de −100 à −94 Ma, alors qu'il est rangé en « première partie » du Crétacé.
 

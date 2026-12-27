@@ -43,17 +43,18 @@ def atlas(L,T,pad=4):                                                        # r
         if pose(m):lo=m
         else:hi=m
     return pose(lo),lo
-def fabrique(s,out,T,rough=.5,ao=.9,tn=None,qual=80,ech=1.,bas=0.):         # bas : enfonce le modèle dans le sol ; ech : modèle construit sur une unité, exporté à cette taille
+def fabrique(s,out,T,rough=.5,ao=.9,tn=None,qual=80,ech=1.,bas=0.,pas=.12):         # bas : enfonce le modèle dans le sol ; ech : modèle construit sur une unité, exporté à cette taille ; pas : portée de l'ombre cuite ; une pièce « cache » ne sert que de texture aux autres
     t0=time.time();P=s.p;R,k=atlas([(i,p['f'].L*p['dens'],p['f'].per*p['dens']) for i,p in enumerate(P) if p['ile'] is None],T);C=np.zeros((T,T,3),np.float32);M=np.tile(np.float32([.5,.5,1]),(T,T,1));AL=None;pad=4
     for i,(x,y,w,h) in R.items():
         p=P[i];U,Vv=np.meshgrid((np.arange(-pad,w+pad)+.5)/w,(np.arange(-pad,h+pad)+.5)/h);u=np.clip(U.ravel(),0,1);v=Vv.ravel();X=p['f'](u,v);n=p['f'].normale(u,v);c,r,*al=p['peau'](u,v%1,X,n);c=np.clip(c,0,1).reshape(U.shape+(3,));r=np.asarray(r).reshape(U.shape);G=X.reshape(U.shape+(3,))
         du=np.linalg.norm(np.gradient(G,axis=1),axis=2)+2e-5;dv=np.linalg.norm(np.gradient(G,axis=0),axis=2)+2e-5;gu,gv=[np.clip(g,-1.6,1.6) for g in(np.gradient(r,axis=1)/np.maximum(du,.25/k),np.gradient(r,axis=0)/np.maximum(dv,.25/k))];m=np.stack([-gu,-gv,np.ones_like(gu)],2);m/=np.linalg.norm(m,axis=2,keepdims=True)
         sl=np.s_[y-pad:y+h+pad,x-pad:x+w+pad];C[sl]=c;M[sl]=m*.5+.5
-        if al:                                                               # troisième valeur : opacité (membranes) ; seule la matière 'aile' s'en sert
+        if al:                                                               # troisième valeur : opacité (membranes) ; seules les matières 'aile' et 'poil' s'en servent
             if AL is None:AL=np.ones((T,T),np.float32)
             AL[sl]=np.asarray(al[0]).reshape(U.shape)
     t1=time.time();V,N,UV,F,MA,W=[],[],[],[],[],[];nv0=0
     for i,p in enumerate(P):
+        if p.get('cache'):continue
         x,y,w,h=R[p['ile'] if p['ile'] is not None else i];us=p['u'];nv=p['nv'];U,Q=np.meshgrid(us,np.linspace(0,1,nv+1) if np.isscalar(nv) else np.array(nv,float),indexing='ij');u,v=U.ravel(),Q.ravel();X=p['f'](u,v);n=p['f'].normale(u,v);w_=p['os'] if callable(p['os']) else (lambda u,X,o=p['os']:{o:np.ones(len(u))});g=np.arange(len(u)).reshape(U.shape);q=np.stack([g[:-1,:-1],g[1:,:-1],g[1:,1:],g[:-1,1:]],-1).reshape(-1,4)
         fn=np.cross(X[q[:,1]]-X[q[:,0]],X[q[:,3]]-X[q[:,0]])+np.cross(X[q[:,3]]-X[q[:,2]],X[q[:,1]]-X[q[:,2]]);
         if (fn*n[q].mean(1)).sum()<0:q=q[:,::-1]
@@ -66,15 +67,18 @@ def fabrique(s,out,T,rough=.5,ao=.9,tn=None,qual=80,ech=1.,bas=0.):         # ba
     srgb=lambda c:np.where(c<=.0031308,c*12.92,1.055*np.maximum(c,1e-9)**(1/2.4)-.055)
     AO=bpy.data.images.new('ao',1024,1024);noeuds=[]
     for n in mats:
-        m=mater(n,(1,1,1),{'peau':rough,'oeil':.13}.get(n,.35));me.materials.append(m);a=m.node_tree.nodes.new('ShaderNodeTexImage');a.image=AO;m.node_tree.nodes.active=a;noeuds.append((m,a))
-    me.polygons.foreach_set('material_index',np.array([mats.index(a) for a in MA],np.int32));sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=24;sc.render.bake.margin=6;sc.world=sc.world or bpy.data.worlds.new('w');sc.world.light_settings.distance=.12*ech
+        m=mater(n,(1,1,1),{'peau':rough,'poil':.85,'membrane':.62,'oeil':.13}.get(n,.35));me.materials.append(m);a=m.node_tree.nodes.new('ShaderNodeTexImage');a.image=AO;m.node_tree.nodes.active=a;noeuds.append((m,a))
+    me.polygons.foreach_set('material_index',np.array([mats.index(a) for a in MA],np.int32));sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=24;sc.render.bake.margin=6;sc.world=sc.world or bpy.data.worlds.new('w');sc.world.light_settings.distance=pas*ech
     bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.bake(type='AO');z=np.zeros(1024*1024*4,np.float32);AO.pixels.foreach_get(z);z=z.reshape(1024,1024,4)[:,:,0];r=T//1024;z=np.repeat(np.repeat(z,r,0),r,1)
     for _ in range(2*(r>1)):z=(z+np.roll(z,1,0)+np.roll(z,1,1)+np.roll(z,(1,1),(0,1)))/4
     for i,(x,y,w,h) in R.items():
         if P[i]['ombre']:z[y-pad:y+h+pad,x-pad:x+w+pad]=1-(1-z[y-pad:y+h+pad,x-pad:x+w+pad])*np.asarray(P[i]['ombre'](np.clip((np.arange(-pad,w+pad)+.5)/w,0,1)))[None]
     ic=image(s.nom+'_c',srgb(C*(1-ao*(1-np.clip(z,0,1)))[...,None]),'sRGB',AL);q=1 if not tn or tn>=T else T//tn;im=image(s.nom+'_n',M[::q,::q] if q==1 else M.reshape(T//q,q,T//q,q,3).mean((1,3)),'Non-Color')
     for m,a in noeuds:
-        nt=m.node_tree;b=nt.nodes['Principled BSDF'];a.image=ic;nt.links.new(a.outputs[0],b.inputs['Base Color']);AL is not None and m.name=='aile' and nt.links.new(a.outputs[1],b.inputs['Alpha']);e=nt.nodes.new('ShaderNodeTexImage');e.image=im;w=nt.nodes.new('ShaderNodeNormalMap');nt.links.new(e.outputs[0],w.inputs[1]);nt.links.new(w.outputs[0],b.inputs['Normal'])
+        nt=m.node_tree;b=nt.nodes['Principled BSDF'];a.image=ic;nt.links.new(a.outputs[0],b.inputs['Base Color']);AL is not None and m.name=='aile' and nt.links.new(a.outputs[1],b.inputs['Alpha'])
+        if m.name=='membrane':nt.links.new(a.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.20      # peau fine : elle laisse passer un peu de lumière
+        if AL is not None and m.name=='poil':z_=nt.nodes.new('ShaderNodeMath');z_.operation='GREATER_THAN';z_.inputs[1].default_value=.45;nt.links.new(a.outputs[1],z_.inputs[0]);nt.links.new(z_.outputs[0],b.inputs['Alpha'])      # poils découpés net, sans demi-transparence
+        e=nt.nodes.new('ShaderNodeTexImage');e.image=im;w=nt.nodes.new('ShaderNodeNormalMap');nt.links.new(e.outputs[0],w.inputs[1]);nt.links.new(w.outputs[0],b.inputs['Normal'])
     ar=bpy.data.armatures.new('os');ob=bpy.data.objects.new('squelette',ar);bpy.context.collection.objects.link(ob);bpy.ops.object.select_all(action='DESELECT');bpy.context.view_layer.objects.active=ob;ob.select_set(True);bpy.ops.object.mode_set(mode='EDIT')
     for n,a,b,pa in s.bones:
         e=ar.edit_bones.new(n);e.head=a*ech-A(0,0,bas);e.tail=b*ech-A(0,0,bas)

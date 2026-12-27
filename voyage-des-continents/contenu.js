@@ -665,5 +665,7 @@ const TEXTES = {
   <li><strong>Diplodocus</strong> : Gunnar Bivens, CC BY 3.0</li>
   <li><strong>Brachiosaurus</strong> : Gunnar Bivens, CC BY-SA 4.0</li>
   <li><strong>Stegosaurus</strong> : Fred Wierum, CC BY-SA 4.0</li>
-  <li><strong>Allosaurus</strong> : Scott Hartman, modifié par Chure et Loewen, CC BY 4.0</li></ul>`
+  <li><strong>Allosaurus</strong> : Scott Hartman, modifié par Chure et Loewen, CC BY 4.0</li>
+  <li><strong>Archaeopteryx</strong> : Jaime A. Headden, CC BY 3.0 ; Conty, CC BY 3.0</li>
+  <li><strong>Rhamphorhynchus</strong> : Jaime A. Headden, CC BY 3.0 ; Ernst Stromer, 1910, domaine public</li></ul>`
 };

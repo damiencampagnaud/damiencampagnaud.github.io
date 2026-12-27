@@ -105,7 +105,7 @@ Tu as demandé que chaque animal seul soit montré dans une vitrine avec des esp
 
 **Parc des dinosaures (Parasaurolophus)** : voisins Centrosaurus et Gorgosaurus. Modèles refaits en décembre 2026. Centrosaurus : crâne d'après les photos de Toronto et de New York ; les deux crochets qui retombent vers l'avant et les deux cornes recourbées en haut de la collerette sont maintenant là, car ils se voient sur ces crânes ; les deux ouvertures de la collerette sont cachées sous la peau, et les taches rouges à cet endroit sont un choix. Corps : celui de notre Triceratops, ramené à la silhouette de S. Weasel. Gorgosaurus : silhouette du spécimen NMC 2120 (S. Weasel), crâne AMNH 5336 ; écailles confirmées par une empreinte (Bell et al. 2017, Biology Letters), mais on ne connaît que de petits morceaux de peau. Des choix : couleurs, lèvres qui couvrent les dents, taille exacte de la corne devant l'oeil, étui des cornes. Plantes sans nom d'espèce.
 
-**Gobi (Velociraptor)** : voisins Protoceratops et Pinacosaurus. Quelques arbustes secs supposés (on n'a que des traces de racines). Pinacosaurus : place des plaques approximative, montré adulte alors qu'on a surtout des jeunes. Protoceratops : queue haute et aplatie d'après la planche, pas d'après la recherche.
+**Gobi (Velociraptor)** : voisins Protoceratops et Pinacosaurus. Quelques arbustes secs supposés (on n'a que des traces de racines). Pinacosaurus : place des plaques approximative, montré adulte alors qu'on a surtout des jeunes. Protoceratops, refait en décembre 2026 : queue haute et aplatie d'après les longues épines de ses vertèbres (fossiles photographiés et squelette dessiné, Commons) ; crâne mesuré sur un mâle adulte ; les deux ouvertures de la collerette sont cachées sous la peau, sans preuve directe ; couleurs, dont le bleu de la tête et de la collerette, supposées.
 
 **Ellesmere (Tiktaalik)** : voisin Laccognathus. Sa taille (1,8 m) vient d'une source secondaire ; forme du corps, nageoires, queue, écailles rondes et couleurs supposées d'après des poissons proches ; la tête suit la photo et le dessin du crâne (trois fosses sous la mâchoire). Article d'origine (Downs et coll., 2011) non lu en entier. Ton texte dit « bordées de plantes », mais aucune plante de ce gisement n'est nommée : fond nu. Laissé de côté : Asterolepis (taille et espèce non confirmées).
 
@@ -237,7 +237,7 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 
 **Mosasaure** : 12 m ; queue en croissant déduite d'espèces voisines. Modèle refait le 27 décembre 2026 d'après un squelette et un crâne dessinés (Wikimedia Commons) ; couleurs, plis de la gorge et lèvres qui couvrent les dents supposés.
 
-**Velociraptor** : plumes des bras attestées ; éventail de la queue et plumage du corps déduits de ses proches parents.
+**Velociraptor**, refait en décembre 2026 : plumes de l'avant-bras attestées par leurs attaches sur l'os (Turner, Makovicky et Norell 2007 : six attaches trouvées, environ 14 plumes estimées d'après leur espacement ; lu dans des comptes rendus, pas dans l'article) ; plumes de la main, éventail de la queue et plumage du corps déduits de ses proches parents ; environ 1,9 m, d'après un squelette composite ; couleurs et lèvres supposées.
 
 **Gastornis** : aucune plume connue, plumage et couleurs supposés ; bec sans crochet.
 

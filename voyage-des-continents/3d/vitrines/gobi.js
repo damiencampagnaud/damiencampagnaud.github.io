@@ -15,7 +15,7 @@ export const betes = {
   velociraptor,
   protoceratops: { taille: 1, vue: [.78, .12, .98], bouge(m, t, a) {      // clic : il relève sa collerette, puis donne des coups de bec
     const g = geste(a, 3.6), r = .012 * sin(t * 1.4), c = g * Math.max(0, sin(a * 4.2));
-    m("torse", Z, r - .03 * g); m("cou", Z, .03 * sin(t * .6) - .14 * g + .16 * c); m("cou", Y, .08 * sin(t * .47) * (1 - g)); m("tete", Z, .05 * sin(t * .6 - .5) - .16 * g + .3 * c); m("tete", Y, .14 * sin(t * .47 - .4) * (1 - g) + .14 * g * sin(a * 2.1));
+    m("torse", Z, r - .03 * g); m("cou1", Z, .02 * sin(t * .6) - .05 * g + .08 * c); m("cou2", Z, .02 * sin(t * .6 - .2) - .05 * g + .08 * c); m("cou1", Y, .06 * sin(t * .47) * (1 - g)); m("cou2", Y, .05 * sin(t * .47 - .2) * (1 - g)); m("tete", Z, .04 * sin(t * .6 - .5) - .10 * g + .22 * c); m("machoire", Z, .05 - .012 * (1 + sin(t * 1.3)) * (1 - g) - .30 * c); m("tete", Y, .14 * sin(t * .47 - .4) * (1 - g) + .14 * g * sin(a * 2.1));
     for (let i = 1; i < 4; i++) m("queue" + i, Y, .07 * sin(t * .9 - i * .6) + .1 * g * sin(a * 3.4 - i * .6)); } },
   pinacosaurus: { taille: 1, vue: [.95, .16, 1], bouge(m, t, a) {      // clic : il balance sa massue
     const g = geste(a, 3.4);
@@ -28,7 +28,7 @@ export function decor(K) {
   const vide = (x, z, r) => Object.entries(M.animaux).every(([n, a]) => { const c = cos(a.cap), s = -sin(a.cap), u = Math.max(-demi[n], Math.min(demi[n], (x - a.p[0]) * c + (z - a.p[2]) * s)); return Math.hypot(x - a.p[0] - u * c, z - a.p[2] - u * s) > r; });
   const cherche = (r, ok = () => true) => { const x = alea(-W * .47, W * .47), z = alea(-D * .45, D * .45); return vide(x, z, r) && Math.hypot((x - mx) / rx, (z - mz) / rz) > 1.2 && Math.hypot(x - 5.6, z - 1.4) > .8 && ok(x, z) ? [x, z] : null; };
   roc.material.color.set(0xd9b590);
-  place(40, k => { const q = cherche(.6); return q && [...q, k < 4 ? alea(.16, .3) : alea(.02, .08), .7, .01]; }, roc.geometry, roc.material);
+  place(40, k => { const q = cherche(k < 4 ? 1.5 : .6); return q && [...q, k < 4 ? alea(.16, .3) : alea(.02, .08), .7, .01]; }, roc.geometry, roc.material);
   /* Quelques arbustes bas et secs : on n'a trouvé que des traces de racines, donc très peu de plantes */
   const sec = bouquet(Array.from({ length: 18 }, () => { const a = alea(2 * PI), r = alea(.2); return { o: V(cos(a) * r, -.04, sin(a) * r), a, el: alea(.35, 1.3), l: alea(.7, 1.05), w: alea(.5, .75), chute: alea(-.2, .4), tour: alea(-.5, .5) }; }));
   place(7, () => { const q = cherche(1.1, (x, z) => z < -D * .24 || Math.abs(x) > W * .33); return q && [...q, alea(.35, .6), .8]; }, sec, plante(0x9c9f83, .02, .85, im["qua/saule"]));

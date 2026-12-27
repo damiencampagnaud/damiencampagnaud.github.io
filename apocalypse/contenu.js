@@ -55,8 +55,8 @@ const SCENES = {
     zones: [{ nom: "Le collègue", vers: "s0", forme: "1028,329 1048,320 1067,326 1077,342 1078,367 1100,383 1109,417 1118,453 1116,469 1107,478 1106,492 1103,508 1090,519 1091,534 1093,578 1086,606 1084,638 1067,646 1050,638 1056,606 1046,600 1044,618 1017,624 1004,614 1017,594 1008,556 1009,489 1014,444 989,427 987,404 979,389 1012,384 1026,377 1019,366 1020,355 1027,351" }], precedent: "mission" },
   s0: { type: "dialogue", fond: LABO, perso: true, texte: "Pas le temps de faire les présentations, le temps presse.<br><r>Écoute-moi bien et prends des notes</r>, je n'ai pas envie de me répéter.", precedent: "labo1", suivant: "s1" },
   s1: { type: "dialogue", fond: LABO, perso: true, texte: "Le <c>patient zéro</c>, <r>première</r> personne à avoir été <r>contaminée</r> par l'<r>agent pathogène</r>, a été localisé dans le métro de New York.<br>Des scientifiques ont donc parcouru les rames de métro avec l'objectif de réaliser la liste des <r>bactéries</r> qui y vivent.", precedent: "s0", suivant: "s2" },
-  s2: { type: "dialogue", fond: LABO, perso: true, texte: "Avec des cotons-tiges, les scientifiques ont frotté toutes les surfaces touchées par les 5,5 millions de voyageurs quotidiens : poignées, sièges, barres, tourniquets, etc.<br>Au total, ils comptabilisent <r>637 espèces</r> de <r>bactéries</r>.", precedent: "s1", suivant: "s3" },
-  s3: { type: "dialogue", fond: LABO, perso: true, texte: "La plupart des espèces identifiées ont un impact <r>positif</r> (<r>agents non pathogènes</r>) mais certaines sont à l'origine de <r>maladies</r> (<r>agents pathogènes</r>).", precedent: "s2", suivant: "s4" },
+  s2: { type: "dialogue", fond: LABO, perso: true, texte: "Avec des cotons-tiges, les scientifiques ont frotté toutes les surfaces touchées par les 5,5 millions de voyageurs quotidiens : poignées, sièges, barres, tourniquets, etc.<br>Au total, ils comptabilisent <r>637 espèces</r>, surtout des <r>bactéries</r>.", precedent: "s1", suivant: "s3" },
+  s3: { type: "dialogue", fond: LABO, perso: true, texte: "La plupart des espèces identifiées ont un impact <r>neutre, voire positif</r> (<r>agents non pathogènes</r>) mais certaines sont à l'origine de <r>maladies</r> (<r>agents pathogènes</r>).", precedent: "s2", suivant: "s4" },
   s4: { type: "dialogue", fond: LABO, perso: true, texte: "À l'hôpital, l'équipe médicale a découvert que le <c>patient zéro</c> présentait un <r>agent pathogène inconnu</r> du CDC (Centers for Disease Control and Prevention, que l'on pourrait traduire par : Centres pour le Contrôle et la Prévention des Maladies).", precedent: "s3", suivant: "s5" },
   s5: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: CARACTERISTIQUES, precedent: "s4", suivant: "s6" },
   s6: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, photo: "morsure.jpg", alt: "Photographie d'une morsure à la base du cou", texte: "Il semblerait que le <c>patient zéro</c> ait <r>mordu</r> plusieurs personnels du corps médical avant qu'il ne s'échappe de l'hôpital d'une manière encore inexpliquée.", precedent: "s5", suivant: "s7" },
@@ -66,7 +66,7 @@ const SCENES = {
 
   /* Questions : « bonnes » donne la position des bonnes réponses, en comptant à partir de 0. L'ordre est mélangé à l'écran, sauf avec « fixe ». */
   q1: { type: "question", fond: LABO, perso: true, question: "Qu'est-ce qu'un <c>patient zéro</c> ?", reponses: ["Le premier patient à avoir été guéri de l'agent pathogène", "La première personne à avoir été contaminée par l'agent pathogène"], bonnes: [1], suivant: "q2", faux: "boucle" },
-  q2: { type: "question", fond: LABO, perso: true, question: "Combien d'<r>espèces de bactéries</r> ont été retrouvées dans le métro ?", reponses: ["527", "537", "627", "637"], bonnes: [3], suivant: "q3", faux: "boucle" },
+  q2: { type: "question", fond: LABO, perso: true, question: "Combien d'<r>espèces</r> ont été retrouvées dans le métro ?", reponses: ["527", "537", "627", "637"], bonnes: [3], suivant: "q3", faux: "boucle" },
   q3: { type: "question", fond: LABO, perso: true, question: "Comment appelle-t-on les espèces de bactéries à l'origine de <r>maladies</r> ?", reponses: ["Bactérie Alpha", "Non pathogène", "Pathogène", "Virus"], bonnes: [2], suivant: "q4", faux: "boucle" },
   q4: { type: "question", fond: LABO, perso: true, question: "Comment je m'appelle ?", reponses: ["Damien", "Malik", "Jack", "Arthur"], bonnes: [0, 1, 2, 3], suivant: "loupe", faux: "boucle" },
   loupe: { type: "dialogue", fond: LABO, perso: true, texte: "Loupé ! Mais je ne te l'ai pas dit, donc c'est normal ! Hahaha !<br>Bien, maintenant que je sais que tu es capable de nous aider, nous pouvons passer à la suite des opérations.", suivant: "labo2" },
@@ -136,7 +136,7 @@ const SCENES = {
     legende: `<p>Photographie de la morsure infligée à un personnel médical par le patient zéro</p><p>Cette <r>morsure</r> ressemble très fortement à la tienne.</p>`,
     texte: `<p>Quand une personne malade <r>tousse</r> ou <r>éternue</r>, elle projette dans l'air de <r>fines gouttelettes</r> contenant une multitude de <r>microorganismes pathogènes</r> qui peuvent être inhalés par l'entourage, c'est le mode de transmission le plus courant pour la grippe ou le rhume par exemple.</p>
       <p>La <j>transmission directe</j> de microorganismes pathogènes peut aussi se faire par une poignée de main, des rapports sexuels, le sang ou encore la salive.</p>
-      <p>Elle peut aussi être due à des animaux, des aliments, des objets ou de l'eau contaminée, c'est ce qu'on appelle une <j>transmission indirecte</j>.</p>`, suivant: "danger" },
+      <p>La transmission peut aussi être due à des animaux, des aliments, des objets, de l'eau ou de la terre contaminés, c'est ce qu'on appelle une <j>transmission indirecte</j>.</p>`, suivant: "danger" },
 
   sur1: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Es-tu bien sûr(e) d'avoir <r>TOUT</r> regardé ?<br>Si tu échoues ici, tu mourras et tu ne pourras PAS revenir !", choix: [["Je suis prêt(e) !", "sur2"], ["Non, attends...", "danger"]] },
   sur2: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Je ne le répèterai pas, c'est ta <r>dernière chance</r> pour revenir en arrière.", choix: [["Je suis prêt(e) !", "parti"], ["Non, attends...", "danger"]] },
@@ -152,9 +152,9 @@ const SCENES = {
   i5: { type: "choix-image", titre: "<o>La contamination</o>", images: [["contamination-morsure.png", "Un zombie mord un enfant"], ["infection-zombies.png", "Deux enfants devenus zombies"]], bonnes: [0], suivant: "i6", faux: "mort1" },
   i6: { type: "choix-image", titre: "<v>L'infection</v>", images: [["contamination-morsure.png", "Un zombie mord un enfant"], ["infection-zombies.png", "Deux enfants devenus zombies"]], bonnes: [1], suivant: "synthese", faux: "mort1" },
   synthese: { type: "synthese", images: [["contamination-morsure.png", "Un zombie mord un enfant", "<o>La contamination</o>"], ["infection-zombies.png", "Deux enfants devenus zombies", "<v>L'infection</v>"]],
-    texte: "C'est bien, nous avons une première étape de franchie. Le moment de la <o>contamination</o> est donc la <o>morsure</o> par une personne infectée. L'<v>infection</v> quant à elle est le moment où tu deviens un <v>zombie</v>, tout comme eux...", suivant: "certitude" },
+    texte: "C'est bien, nous avons une première étape de franchie. Le moment de la <o>contamination</o> est donc la <o>morsure</o> par une personne infectée. L'<v>infection</v>, c'est le <c>virus</c> qui se <v>multiplie</v> dans ton corps. Devenir un <v>zombie</v> en est le symptôme...", suivant: "certitude" },
   certitude: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "OK ! Bravo ! C'est donc une certitude que tu as été <o>contaminé</o>...<br>Mais ce n'est pas fini. Tu dois continuer les recherches.<br>Il ne nous reste plus beaucoup de temps. Passons au <j>mode de transmission</j>...", suivant: "masque" },
-  masque: { type: "masque", texte: "Cette vidéo a été obtenue grâce à l'<r>imagerie Schlieren</r> permettant de voir les microparticules dans l'air (ici en bleu/violet). Le but était de voir l'efficacité du masque contre la propagation du <r>coronavirus</r>. C'était un virus apparu il y a fort longtemps.", suivant: "m1" },
+  masque: { type: "masque", texte: "Cette vidéo a été obtenue grâce à l'<r>imagerie Schlieren</r> permettant de voir les mouvements de l'air avec les microparticules (ici en bleu/violet). Le but était de voir l'efficacité du masque contre la propagation du <r>coronavirus</r>. C'était un virus apparu il y a fort longtemps.", suivant: "m1" },
   m1: { type: "question", video: "masque.mp4", question: "Mais alors, lorsqu'une personne malade éternue sur une autre personne, la <j>transmission</j> de la maladie est :", reponses: ["Indirecte", "Directe"], bonnes: [1], fixe: true, suivant: "m2", faux: "mort1" },
   m2: { type: "question", image: "transmission-moustiques.png", alt: "Un enfant se fait piquer par des moustiques, puis il est malade", question: "<j>Mode de transmission</j>", reponses: ["Indirecte", "Directe"], bonnes: [0], fixe: true, suivant: "m3", faux: "mort1" },
   m3: { type: "question", image: "transmission-objet.png", alt: "Un enfant touche une poignée de porte couverte de microbes, puis porte la main à sa bouche", question: "<j>Mode de transmission</j>", reponses: ["Indirecte", "Directe"], bonnes: [0], fixe: true, suivant: "m4", faux: "mort1" },
@@ -168,7 +168,7 @@ const SCENES = {
   mort2: { type: "annonce", teinte: "rouge", titre: "Échec de la mission", texte: "Tu es mort (vivant).<br>Recommence et prends le temps de lire avant de répondre.", boutons: [["Recommencer", "ressusciter"]], boutonsFin: [["Recommencer", "bien-joue"]] }, // boutonsFin : deuxième mort, on reprend juste avant de sortir
   ressusciter: { type: "annonce", teinte: "verte", titre: "Ressusciter", texte: "Tu vas pouvoir revenir à la vie et ne pas perdre ta progression, mais pour réussir on va voir si tu te souviens de tout.<br>Sinon il va falloir tout recommencer ! Attention...", boutons: [["Ressusciter", "r1"]] },
   r1: { type: "question", titre: "Question 1", question: "Le <c>patient zéro</c> est :", reponses: ["La première personne à avoir été contaminée par l'agent pathogène", "La première personne à avoir guéri de l'agent pathogène"], bonnes: [0], suivant: "r2", faux: "perdu" },
-  r2: { type: "memory", titre: "Question 2", texte: "Associe les paires !", paires: 4, suivant: "r3" },
+  r2: { type: "memory", titre: "Question 2", texte: "Associe chaque image à son mot !", paires: 6, suivant: "r3" },
   r3: { type: "question", titre: "Question 3", question: "Je promets de ne <r>RIEN</r> faire au hasard et de faire l'<r>EFFORT</r> de bien lire <r>TOUS</r> les documents avant de répondre ?", reponses: ["Oui !", "Non ?"], bonnes: [0], fixe: true, suivant: "revenu", faux: "perdu" },
   perdu: { type: "annonce", teinte: "rouge", titre: "Dommage", texte: "Sois plus attentif et lis bien <r>tous</r> les documents avant de répondre aux questions !", boutons: [["Recommencer", "bien-joue"]] },
   revenu: { type: "annonce", teinte: "verte", titre: "Ressusciter", texte: "Tu as le droit à une seconde chance.<br>Ne la gaspille pas !", boutons: [["Ressusciter", "danger"]] },
@@ -180,7 +180,7 @@ const SCENES = {
   def3: { type: "trous", titre: "Définitions", texte: "<p><r>Microbiote :</r> ensemble des [microorganismes] qui se trouvent à l'[intérieur] et [sur] notre [corps].</p>", precedent: "def2", suivant: "def4" },
   def4: { type: "trous", titre: "Définitions", texte: "<p><r>Pathogène :</r> [déclenchant] une maladie.</p><p><r>Non pathogène :</r> [ne déclenchant pas] une maladie.</p>", precedent: "def3", suivant: "def5" },
   def5: { type: "trous", titre: "Définitions", texte: "<p><r>Contamination :</r> [entrée] des microorganismes dans l'organisme.</p><p><r>Infection :</r> [multiplication] des microorganismes pathogènes dans l'organisme.</p>", precedent: "def4", suivant: "bilan1" },
-  bilan1: { type: "trous", petit: true, titre: "1. Les microorganismes dans notre environnement", texte: `<p>Les micro-organismes sont des êtres vivants microscopiques : [bactéries, virus, champignons]. Ils sont omniprésents dans l'environnement, y compris sur et à l'intérieur du corps humain ([microbiote]).</p>
+  bilan1: { type: "trous", petit: true, titre: "1. Les microorganismes dans notre environnement", texte: `<p>Les micro-organismes sont des organismes microscopiques : [bactéries, virus, champignons]. Ils sont omniprésents dans l'environnement, y compris sur et à l'intérieur du corps humain ([microbiote]).</p>
       <p>La plupart des micro-organismes hébergés par l'être humain ne sont pas dangereux et nous maintiennent en bonne santé. Certains micro-organismes peuvent entraîner une maladie : ils sont [pathogènes].</p>`, precedent: "def5", suivant: "bilan2" },
   bilan2: { type: "trous", petit: true, titre: "2. La transmission, la contamination et l'infection", texte: `<p>La [transmission] d'un micro-organisme s'effectue [directement] d'un individu à l'autre (toux, rapport sexuel…) ou [indirectement] (aliments, objets contaminés…).</p>
       <p>La peau et les muqueuses sont des barrières naturelles contre les micro-organismes mais ces derniers peuvent cependant franchir ces barrières : c'est la [contamination].</p>
@@ -191,7 +191,7 @@ const SCENES = {
   recap2: { type: "recap", titre: "Définitions", de: ["def4", "def5"], precedent: "recap1", suivant: "recap3" },
   recap3: { type: "recap", petit: true, de: ["bilan1"], precedent: "recap2", suivant: "recap4" },
   recap4: { type: "recap", petit: true, de: ["bilan2"], precedent: "recap3", suivant: "bravo" },
-  memory: { type: "memory", titre: "Match to win", texte: "Associe les paires !", paires: 6, precedent: "bravo", suivant: "bravo" },
+  memory: { type: "memory", titre: "Match to win", texte: "Associe chaque image à son mot !", paires: 10, precedent: "bravo", suivant: "bravo" },
 
   /* « fiche » : questions de la fiche élève concernées. */
   completer: { type: "completer", titre: "Ta fiche est-elle complète ?", texte: "S'il te manque quelque chose, clique sur l'endroit où tu veux retourner.",
@@ -208,12 +208,18 @@ const SCENES = {
     ], precedent: "bravo" },
 };
 
-/* Jeu de paires : « Question 2 » utilise les 4 premières, le bonus les 6. */
+/* Jeu de paires : une carte porte l'image, l'autre le mot. [image, description de l'image, mot].
+   La « Question 2 » de la résurrection utilise les 6 premières, le bonus les 10. Les 6 premières ne parlent que de la première partie :
+   elles ne doivent pas donner les réponses du test que l'élève va refaire (contamination, infection, transmission). */
 const PAIRES = [
-  [["virus-3d.jpg", "Virus"], ["bacteries-3d.jpg", "Bactérie"]],
-  [["division-bacteries.jpg", "Reproduction autonome par division"], ["infection-virus.jpg", "Reproduction par infection d'une cellule"]],
-  [["sain.svg", "Non pathogène"], ["malade.svg", "Pathogène"]],
-  [["infection-zombies.png", "", "Deux enfants devenus zombies"], ["contamination-morsure.png", "", "Un zombie mord un enfant"]],
-  [["infection-plaie.png", "", "Un enfant dont la plaie au genou est gonflée"], ["contamination-chute.png", "", "Un enfant tombe et s'écorche le genou"]],
-  [["infection-fievre.png", "", "Deux enfants malades, avec de la fièvre"], ["contamination-toux.png", "", "Un enfant éternue sur un autre"]],
+  ["virus-3d.jpg", "Microorganismes ronds couverts de petites pointes", "<c>Virus</c>"],
+  ["bacteries-3d.jpg", "Microorganismes en forme de bâtonnets", "<c>Bactérie</c>"],
+  ["division-bacteries.jpg", "Une cellule en donne deux, puis quatre, puis huit", "Reproduction autonome par <r>division</r>"],
+  ["infection-virus.jpg", "De nombreux microorganismes sortent d'une cellule détruite", "Reproduction par <r>infection d'une cellule</r>"],
+  ["sain.svg", "Un visage en bonne santé", "Non pathogène"],
+  ["malade.svg", "Un visage malade, avec de la fièvre", "Pathogène"],
+  ["contamination-chute.png", "Un enfant tombe et s'écorche le genou", "<o>Contamination</o> d'une plaie"],
+  ["infection-plaie.png", "Un enfant dont la plaie au genou est gonflée", "<v>Infection</v> d'une plaie"],
+  ["transmission-morsure.png", "Un zombie mord un enfant, puis ils sont tous les deux zombies", "Transmission <j>directe</j>"],
+  ["transmission-objet.png", "Un enfant touche une poignée de porte couverte de microbes, puis porte la main à sa bouche", "Transmission <j>indirecte</j>"],
 ];

@@ -226,6 +226,25 @@ button.case:not(.pleine)::before{content:"";position:absolute;inset:9px;backgrou
 .trous .message{margin:16px 0 12px;font-size:21px}
 .recap .texte{line-height:1.5}.recap .texte p{margin-bottom:22px}
 
+/* trousse de secours : objets à ranger */
+.trousse{inset:12px 40px;padding:14px 40px;justify-content:space-between}.trousse h1{margin:0;color:var(--rouge);font-size:36px;text-transform:uppercase}
+.trousse .reserve{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%}
+.trousse .carte{display:grid;justify-items:center;gap:1px;padding:8px 8px 10px;height:190px}.trousse img{height:140px;margin:-4px 0 -8px;pointer-events:none}
+.trousse b{font:700 20px/1.2 var(--texte)}.trousse small{font:500 17px/1.2 var(--texte);color:#e4e8ea}
+.groupes{display:grid;grid-template-columns:1.6fr 1.1fr .85fr;gap:14px;width:100%}
+.groupes section{display:flex;flex-direction:column;gap:6px;padding:10px 14px 14px;border-top:5px solid var(--clair);background:#80f3e617}
+.groupes h2{font-size:23px}.groupes p{margin:0;flex:1;font-size:19px;line-height:1.32;text-wrap:balance}
+.places{display:flex;gap:14px;justify-content:center}.trousse .case{flex:0 1 224px;height:152px;display:grid;place-content:center;justify-items:center;padding:4px}
+.trousse .case img{height:104px;margin:-6px 0 -7px}.trousse .case b{font-size:18px}.trousse .case small{font-size:16px}
+/* deuxième temps : choisir l'objet qui traite la morsure, puis celui qui protège la plaie */
+.trousse.choix{justify-content:center;gap:30px}.trousse.choix .reserve{display:none}.trousse.choix h1{font-size:42px}
+.trousse.choix .message{order:1;padding:0;font-size:27px;line-height:1.35}.trousse.choix .groupes{order:2}
+.trousse.choix .case{height:190px;cursor:pointer}.trousse.choix .case img{height:140px}.trousse.choix .message{outline:0}.trousse.choix .groupes section{gap:10px}.trousse.choix:not(.traitee) .case:not(.mauvais,.bon):hover{border-color:var(--jaune);background:#6b5716}
+.trousse section{transition:transform .4s,opacity .4s}.trousse.traitee section:not(.remede){opacity:.38}.trousse.traitee .case{cursor:default}
+.trousse:not(.traitee) .remede{transform:scale(1.02)}.trousse .remede{box-shadow:0 0 0 3px var(--vert);border-top-color:var(--vert);background:#1d3a2c}.trousse.traitee .message{font-size:30px;font-weight:600}.trousse .case.bon{cursor:default}
+.trousse .message{margin:0;font-size:21px}.trousse .bouton{padding-block:10px}
+#scene>.carte.fantome{justify-items:center;align-content:center}#scene>.carte.fantome img{height:110px;margin:-6px 0}#scene>.carte.fantome small{font-weight:500}
+
 /* jeu de paires */
 .page-memory{inset:14px 60px;padding:14px 90px}.page-memory h1{margin:0;font-size:34px;text-transform:uppercase}.page-memory .message{margin:4px 0 12px;font-size:23px}
 .memory{display:grid;gap:14px;width:100%;flex:1;min-height:0;grid-template-columns:repeat(4,1fr)}.memory.p6{grid-template-rows:repeat(3,1fr)}.memory.p10{gap:12px;grid-template:repeat(4,1fr)/repeat(5,1fr)}

@@ -12,12 +12,13 @@ const CLE = "apocalypse";
    ressuscite : l'élève a déjà eu sa seconde chance ; une nouvelle erreur (mort = "fin") ou une résurrection ratée ramène juste avant la sortie du laboratoire ;
    virus : l'élève a trouvé que l'agent inconnu est un virus, l'hologramme ne grésille plus ;
    coffre : le coffre de la voiture est ouvert, il le reste ; notes : l'élève relit un document pour trouver le code, il reviendra au coffre ;
+   soin : la morsure est soignée, on ne le refait pas après une mort ;
    retour : l'élève est revenu compléter sa fiche ; fini : tout est réussi, le sommaire reste accessible partout. */
 const TESTS = { un: ["q1", "q2", "q3", "q4"], deux: ["c1", "c2", "i1", "i2", "i3", "i4", "i5", "i6", "m1", "m2", "m3", "m4", "m5"], vie: ["r1", "r2", "r3"] };
 const MORT = ["mort1", "mort2", "ressusciter", ...TESTS.vie], AVANT_SORTIE = "bien-joue";
 const LIBRES = ["accueil", "avertissement"]; // pages toujours permises
 const CARREFOURS = ["s0", "recherche", "danger", "compris", "bien-joue", "certitude", "bravo"]; // d'où l'on revient au sommaire quand on complète sa fiche
-const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, ressuscite: false, retour: false, notes: false, coffre: false, virus: false, fini: false });
+const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, ressuscite: false, retour: false, notes: false, coffre: false, soin: false, virus: false, fini: false });
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
 const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(partie)); } catch { /* idem */ } };
@@ -41,6 +42,7 @@ function detour(id) {
   if (!partie.mort && MORT.includes(id)) return "accueil";
   if (id === "coffre" && partie.coffre) return "coffre-ouvert";
   if (id === "coffre-ouvert" && !partie.coffre) return "coffre";
+  if (id === "soin" && partie.soin) return "soigne";
   const t = testDe(id);
   return t && TESTS[t].indexOf(id) > partie.suite[t] ? TESTS[t][0] : "";
 }
@@ -127,6 +129,9 @@ const RENDU = {
   trous: (s) => fond(s, "flou") + `<div class="page panneau trous ${s.petit ? "petit" : ""}"><h1>${s.titre}</h1><div class="texte">${s.texte.replace(/\[([^\]]+)\]/g, (m, t) => `<button type="button" class="case" data-attendu="${t}" data-nom="Trou" style="min-width:${Math.max(6, t.length + 2) * .6}em"></button>`)}</div>
     <div class="reserve">${melanger(mots(s.texte)).map((c) => `<button type="button" class="carte" aria-pressed="false">${c}</button>`).join("")}</div>
     <p class="message" role="status">Remplis les blancs avec les bonnes réponses.</p><button type="button" class="bouton fort verifier">Vérifier</button></div>${precedent(s)}${suivant(s)}`,
+  soin: (s) => fond(s, "flou") + `<div class="page panneau trousse"><h1>${s.titre}</h1><div class="reserve">${melanger(s.objets).map(([f, nom, detail, groupe]) => `<button type="button" class="carte" data-vaut="${groupe}" aria-pressed="false"><img src="${img(f)}" alt="" draggable="false"><b>${nom}</b> <small>${detail}</small></button>`).join("")}</div>
+    <div class="groupes">${s.groupes.map((g) => `<section class="${g.cle}"><h2>${g.nom}</h2><p>${g.texte}</p><div class="places">${`<button type="button" class="case" data-attendu="${g.cle}" data-nom="${g.nom}"></button>`.repeat(g.places)}</div></section>`).join("")}</div>
+    <p class="message" role="status">${s.aide}</p><button type="button" class="bouton fort verifier">Vérifier</button></div>${suivant(s)}`,
   recap: (s) => fond(s, "flou") + `<div class="page panneau trous recap ${s.petit ? "petit" : ""}"><h1>${s.titre || SCENES[s.de[0]].titre}</h1><div class="texte">${s.de.map((d) => complet(SCENES[d].texte)).join("")}</div></div>${precedent(s)}${suivant(s)}`,
   memory: (s) => fond(s, "flou") + `<div class="page panneau page-memory"><h1>${s.titre}</h1><p class="message" role="status">${s.texte}</p><div class="memory p${s.paires}">${melanger(PAIRES.slice(0, s.paires).flatMap(([f, alt, mot], i) => [[i, alt, `<img src="${img(f)}" alt="">`, ""], [i, mot.replace(/<[^>]+>/g, ""), `<strong>${mot}</strong>`, "mot"]]))
     .map(([i, nom, contenu, genre]) => `<button type="button" class="memo" data-p="${i}" data-nom="${nom}"><span class="tourne"><span class="dos"><img src="${img("logo-site.svg")}" alt=""></span><span class="face ${genre}">${contenu}</span></span></button>`).join("")}</div></div>${precedent(s)}${suivant(s)}`,
@@ -283,7 +288,7 @@ function etiquettes({ gagne: quandGagne, erreur }) {
   if (recommencer) recommencer.onclick = () => { pose = cases.map(() => null); prise = null; message.innerHTML = aide; message.classList.remove("alerte"); afficher(); };
   verifier.onclick = () => {
     prise = null; afficher();
-    const bons = pose.map((c, i) => c?.textContent === cases[i].dataset.attendu);
+    const bons = pose.map((c, i) => (c?.dataset.vaut ?? c?.textContent) === cases[i].dataset.attendu);
     gagne = bons.every(Boolean); message.classList.toggle("alerte", !gagne);
     if (gagne) { afficher(); verifier.hidden = true; if (recommencer) recommencer.hidden = true; quandGagne(message); return; }
     cases.forEach((b, i) => { if (pose[i]) b.classList.add(bons[i] ? "bon" : "mauvais"); });
@@ -390,6 +395,25 @@ const ACTIONS = {
       if (mot === s.reponse) return aller(s.suivant);
       message.classList.add("alerte"); message.textContent = s.rate; suite.querySelector("input").select();
     };
+  },
+  soin(s) {
+    const fleche = scene.querySelector(".suiv"); fleche.hidden = true;
+    etiquettes({ erreur: s.erreur, gagne: (m) => { // tout est rangé : l'élève répond aux questions en cliquant sur un objet
+      const boite = scene.querySelector(".trousse"), cases = [...boite.querySelectorAll(".case")];
+      let n = 0;
+      const neutre = () => cases.forEach((b) => { if (!b.classList.contains("bon")) b.className = "case pleine"; });
+      const dire = (q) => { boite.querySelector("h1").innerHTML = q.titre; m.innerHTML = q.texte; m.classList.remove("alerte"); };
+      cases.forEach((b) => { b.className = "case pleine"; b.onclick = () => {
+        const q = s.questions[n];
+        if (!q || b.classList.contains("bon")) return;
+        neutre();
+        if (b.querySelector("b").textContent !== q.objet) { b.classList.add("mauvais"); m.innerHTML = q.rate; m.classList.add("alerte"); return; }
+        b.classList.add("bon"); b.closest("section").classList.add("remede"); n++;
+        if (s.questions[n]) { dire(s.questions[n]); m.focus({ preventScroll: true }); return; }
+        dire(s.fini); boite.classList.add("traitee"); partie.soin = true; sauver(); fleche.hidden = false; fleche.focus({ preventScroll: true });
+      }; });
+      boite.classList.add("choix"); dire(s.questions[0]); m.tabIndex = -1; m.focus({ preventScroll: true });
+    } });
   },
   trous(s) {
     const fleche = scene.querySelector(".suiv"); fleche.hidden = true;

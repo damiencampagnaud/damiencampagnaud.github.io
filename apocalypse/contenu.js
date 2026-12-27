@@ -136,7 +136,26 @@ const SCENES = {
   "coffre-ouvert": { type: "lieu", fond: "fond-coffre-ouvert.webp", bas: true, texte: "Bien joué ! Tout est là : les <r>échantillons de sang</r> du <c>patient zéro</c><br>et le <r>carnet de recherche</r>.<br>Prends-les et rentrons vite au laboratoire, il commence à faire sombre.", zones: [], precedent: "dehors", suivant: "nuit" },
   nuit: { type: "lieu", fond: NUIT, texte: "La nuit est déjà tombée et nous n'avons encore croisé personne...<br>Oh attends, j'ai cru entendre quelque chose...", zones: [], precedent: "coffre-ouvert", suivant: "bruit" },
   bruit: { type: "surprise", fond: NUIT, image: "zombie.webp", alt: "Un zombie surgit, le visage en sang", son: "cri.mp3", secondes: 5, suivant: "mordu" },
-  mordu: { type: "dialogue", fond: NUIT, perso: true, grand: true, texte: "Tu as été <r>mordu</r>,<br>retournons vite au labo !", suivant: "urgence" },
+  mordu: { type: "dialogue", fond: NUIT, perso: true, grand: true, texte: "Tu as été <r>mordu</r>,<br>retournons vite au labo !", suivant: "soin" },
+  /* Trousse de secours : chaque objet [image, nom, étiquette, groupe] se range dans la case de son groupe, puis l'élève répond aux `questions` en cliquant sur le bon `objet` (son nom exact). Définitions : celles du cours. */
+  soin: { type: "soin", fond: LABO, titre: "Avec quoi traiter ta morsure ?", aide: "Pour le savoir, range d'abord chaque objet dans la bonne case.", erreur: "Certains objets sont mal rangés. Relis les définitions et les étiquettes.",
+    questions: [
+      { titre: "Avec quoi traiter ta morsure ?", texte: "Tout est bien rangé.<br>Maintenant, clique sur l'objet qui va <r>traiter ta morsure</r>.", objet: "Antiseptique", rate: "Cet objet ne traite pas ta morsure. Relis les définitions." },
+      { titre: "Comment protéger ta plaie ?", texte: "Ta morsure est traitée avec l'<r>antiseptique</r>.<br>Clique sur l'objet à mettre sur la plaie pour <r>éviter une surinfection</r>.", objet: "Compresse stérile", rate: "Cet objet ne se met pas sur la plaie pour la protéger. Relis les étiquettes." },
+    ],
+    fini: { titre: "Ta plaie est soignée !", texte: "<r>Antisepsie</r> : l'antiseptique détruit les micro-organismes.<br><r>Asepsie</r> : la compresse stérile évite la surinfection." },
+    objets: [
+      ["soin-gants.webp", "Gants stériles", "À enfiler avant le soin", "asepsie"],
+      ["soin-compresse.webp", "Compresse stérile", "Couvre et protège la plaie", "asepsie"],
+      ["soin-antiseptique.webp", "Antiseptique", "À appliquer sur la plaie", "antisepsie"],
+      ["soin-antibiotique.webp", "Antibiotique", "Élimine certaines bactéries", "inutile"],
+    ],
+    groupes: [
+      { cle: "asepsie", nom: "Asepsie", places: 2, texte: "Méthode de <r>prévention</r> qui vise à <r>protéger</r> le corps de toute contamination par des micro-organismes." },
+      { cle: "antisepsie", nom: "Antisepsie", places: 1, texte: "Méthode <r>curative</r> qui permet de <r>détruire</r> les micro-organismes qui se sont déposés dans une plaie." },
+      { cle: "inutile", nom: "Sans effet", places: 1, texte: "Ne peut rien faire contre un <c>virus</c>." },
+    ], suivant: "soigne" },
+  soigne: { type: "dialogue", fond: LABO, perso: true, texte: "Bien joué, ta plaie est propre et protégée.<br>Mais l'antiseptique n'agit que <r>dans la plaie</r>...<br>Le <c>virus</c> est peut-être déjà entré dans ton corps.", suivant: "urgence" },
 
   /* ---------- Partie 2 : contamination, infection et transmission ---------- */
   urgence: { type: "dialogue", fond: LABO, perso: true, texte: "Bon, il va falloir agir vite.<br>Heureusement, tu as rapporté les <r>échantillons de sang</r> du <c>patient zéro</c><br>et le <r>carnet de recherche</r>.<br>Mais nous ne sommes pas encore certains du <j>mode de transmission</j> de l'agent pathogène non identifié... Tu cours un grand danger.", suivant: "danger" },

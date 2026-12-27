@@ -58,13 +58,13 @@
 .activite.repliee{grid-column:auto;display:block;padding:0;background:none}
 .activite.repliee :is(.detail,.reduire){display:none}
 .activite.repliee .meta{padding-top:var(--e3)}
-.activite.repliee h3{padding:var(--e3) 0 0;font-size:var(--t3)}
 .activite.repliee>img{transition:box-shadow var(--vite) var(--courbe)}
 .activite.repliee:is(:hover,:focus-within)>img{box-shadow:0 0 0 2px var(--accent)}
-@media (hover:hover){
-  .activite.repliee h3{position:absolute;inset:0 0 auto;aspect-ratio:16/9;padding:0;border-radius:var(--r2);background:color-mix(in oklab,var(--fond) 90%,transparent);opacity:0;transition:opacity var(--vite) var(--courbe)}
-  .activite.repliee:is(:hover,:focus-within) h3{opacity:1}
-  .activite.repliee h3 button{width:100%;height:100%;padding:var(--e3);text-align:center}}
+/* Comme sur l'accueil, le titre se pose sur l'image à la souris et au clavier, et reste caché sur un écran tactile */
+.activite.repliee h3{position:absolute;inset:0 0 auto;aspect-ratio:16/9;padding:0;font-size:var(--t3);border-radius:var(--r2);background:color-mix(in oklab,var(--fond) 90%,transparent);opacity:0;transition:opacity var(--vite) var(--courbe)}
+.activite.repliee h3 button{width:100%;height:100%;padding:var(--e3);text-align:center}
+.activite.repliee h3:has(:focus-visible){opacity:1}
+@media (hover:hover){.activite.repliee:is(:hover,:focus-within) h3{opacity:1}}
 /* L'agrandissement : seules les vignettes bougent, le reste de la page ne clignote pas */
 .anime{view-transition-name:none}
 ::view-transition-group(*){animation-duration:var(--lent);animation-timing-function:var(--courbe)}

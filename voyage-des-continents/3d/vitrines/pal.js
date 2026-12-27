@@ -12,9 +12,9 @@ export const milieu = {
 export const betes = {
   uintatherium: { taille: 1, vue: [.78, .1, 1], haut: .04, bouge(m, t, a) {      // il relève la tête, la secoue, et montre ses canines
     const g = geste(a, 3.8), k = g * sin(a * 7);
-    m("torse", Z, .008 * sin(t * 1.1)); m("cou", Z, .035 * sin(t * .5) - .04 + .16 * g); m("cou", Y, .07 * sin(t * .33) * (1 - g) + .12 * k);
+    m("torse", Z, .008 * sin(t * 1.1)); for (const n of ["cou1", "cou2"]) { m(n, Z, .018 * sin(t * .5) + .09 * g); m(n, Y, .04 * sin(t * .33) * (1 - g) + .06 * k); }
     m("tete", Z, .05 * sin(t * .5 - .6) + .1 * g); m("tete", Y, .1 * sin(t * .33 - .5) * (1 - g) + .2 * g * sin(a * 7 - .5)); m("tete", X, .09 * k);
-    m("machoire", Z, -.02 - .016 * sin(t * 1.7) - .24 * g);
+    m("machoire", Z, .13 - .008 * (1 + sin(t * 1.7)) - .26 * g); for (const [c, s] of [["_G", 1], ["_D", -1]]) m("oreille" + c, Y, s * (.30 * Math.max(0, sin(t * .8 + s) - .85) * 6 * sin(t * 9) - .35 * g));
     m("queue1", X, .16 * sin(t * 1.3)); m("queue2", X, .2 * sin(t * 1.3 - .7)); } },
   orohippus: { taille: 1, vue: [.8, .12, 1.02], bouge(m, t, a) {      // il trotte sur place : les pattes avancent par paires diagonales
     const g = geste(a, 4), w = a * 9.5;

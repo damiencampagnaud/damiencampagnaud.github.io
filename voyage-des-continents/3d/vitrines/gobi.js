@@ -17,10 +17,10 @@ export const betes = {
     const g = geste(a, 3.6), r = .012 * sin(t * 1.4), c = g * Math.max(0, sin(a * 4.2));
     m("torse", Z, r - .03 * g); m("cou1", Z, .02 * sin(t * .6) - .05 * g + .08 * c); m("cou2", Z, .02 * sin(t * .6 - .2) - .05 * g + .08 * c); m("cou1", Y, .06 * sin(t * .47) * (1 - g)); m("cou2", Y, .05 * sin(t * .47 - .2) * (1 - g)); m("tete", Z, .04 * sin(t * .6 - .5) - .10 * g + .22 * c); m("machoire", Z, .05 - .012 * (1 + sin(t * 1.3)) * (1 - g) - .30 * c); m("tete", Y, .14 * sin(t * .47 - .4) * (1 - g) + .14 * g * sin(a * 2.1));
     for (let i = 1; i < 4; i++) m("queue" + i, Y, .07 * sin(t * .9 - i * .6) + .1 * g * sin(a * 3.4 - i * .6)); } },
-  pinacosaurus: { taille: 1, vue: [.95, .16, 1], bouge(m, t, a) {      // clic : il balance sa massue
+  pinacosaurus: { taille: 1, vue: [.90, .15, .97], bouge(m, t, a) {      // clic : il balance sa massue
     const g = geste(a, 3.4);
-    m("torse", Z, .01 * sin(t * 1.1)); m("cou", Y, .08 * sin(t * .4)); m("cou", Z, .03 * sin(t * .55) - .05 * g); m("tete", Y, .1 * sin(t * .4 - .4)); m("tete", Z, .05 * sin(t * .55 - .4));
-    for (const [n, k] of [["queue1", 0], ["queue2", 1], ["massue", 2]]) m(n, Y, .06 * sin(t * .7 - k * .5) + (.26 + .05 * k) * g * sin(a * 4.2 - k * .4)); } },
+    m("torse", Z, .01 * sin(t * 1.1)); m("machoire", Z, .16 - .10 * g); for (const n of ["cou1", "cou2"]) { m(n, Y, .06 * sin(t * .4)); m(n, Z, .02 * sin(t * .55) - .04 * g); } m("tete", Y, .1 * sin(t * .4 - .4)); m("tete", Z, .05 * sin(t * .55 - .4));
+    for (const [n, k] of [["queue1", 0], ["queue2", 1], ["manche", 2]]) m(n, Y, .06 * sin(t * .7 - k * .5) + (.24 + .05 * k) * g * sin(a * 4.2 - k * .4)); } },
 };
 
 export function decor(K) {

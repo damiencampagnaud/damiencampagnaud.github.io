@@ -298,3 +298,17 @@ dialog::backdrop{background:#000b}dialog h2{margin:0 0 14px;text-align:center;fo
 @media(prefers-reduced-motion:reduce){.ancienne{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
 .calme .ancienne{display:none}.calme *,.calme *::before,.calme *::after{animation:none!important;transition:none!important}
 .surgit.doux img{animation:apparait 3s ease-in both!important} /* animations coupées : le zombie apparaît doucement */
+
+/* bonus : course infinie en pixel art (course.js) */
+.ecran-course{inset:0;width:1280px;height:720px;image-rendering:pixelated;touch-action:none}
+.score-course{right:36px;top:22px;margin:0;font:700 25px/1.3 var(--titre);text-align:right;text-shadow:0 2px 0 #000,0 0 8px #000;pointer-events:none}
+.score-course b{display:inline-block;min-width:4.2ch;color:var(--jaune);font-size:38px}.score-course i{font-style:normal}.score-course small{display:block;font-size:17px;color:#d5dade}
+/* décalé à droite : le scientifique, et le zombie qui le mord, restent visibles */
+.menu-course{inset:64px 40px 128px 336px;padding:26px 34px;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;text-align:center;background:linear-gradient(#1c2026,#1c2026) center/calc(100% - 60px) calc(100% - 60px) no-repeat}
+.menu-course h1{margin:0;font-size:38px;text-transform:uppercase;color:var(--rouge)}.menu-course .message{margin:14px 0;font-size:25px;line-height:1.4}
+.fioles{list-style:none;margin:0 auto 22px;padding:0;width:max-content;text-align:left;font-size:20px}.fioles li{display:flex;align-items:center;gap:12px}.fioles canvas{width:33px;height:45px;image-rendering:pixelated}
+.aide-course{margin:18px 0 0;font-size:18px;line-height:1.45;color:#d5dade}.lancer{min-width:220px}.lancer:disabled{opacity:.6;cursor:default}
+.records h2{margin:0 0 14px;font:700 21px/1.3 var(--titre);color:var(--clair)}.records ol{list-style:none;margin:0;padding:0;counter-reset:rang}
+.records li{display:flex;gap:12px;align-items:center;padding:8px 14px;font-size:20px;background:#ffffff12;margin-bottom:5px;counter-increment:rang}.records li::before{content:counter(rang);width:1.2em;color:var(--clair);font-weight:700}
+.records li span{flex:1;text-align:left}.records li.moi{background:#12807499}.records li.vide::before{content:none}.records li.vide{justify-content:center;color:#d5dade}
+.pseudo{margin:14px 0 0;font-size:19px}.pseudo b{color:var(--jaune);white-space:nowrap}.changer{background:none;border:0;padding:10px 16px;font-size:18px;text-decoration:underline;color:#e4e8ea}.changer:hover{color:#fff}

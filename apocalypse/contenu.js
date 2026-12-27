@@ -13,6 +13,7 @@ const CREDITS = [
   { quoi: "Décor de la nuit", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Coffre de la voiture, fermé et ouvert", source: "Images de synthèse 3D créées pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Objets de la trousse de secours", source: "Images de synthèse 3D créées pour cette activité, avec l'aide d'une intelligence artificielle." },
+  { quoi: "Jeu de course", source: "Dessins en pixels, sons et programme créés pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Zombie", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Vidéo du journal télévisé", source: "Zombie Outbreak News Report, <a href='https://www.youtube.com/watch?v=4myB_dEbiSM' target='_blank' rel='noopener'>Silent Studios, YouTube</a>, sous-titres ajoutés." },
   { quoi: "Vidéo du masque (imagerie Schlieren)", source: "© <a href='https://www.lavision.de/en/news/2020/4302/' target='_blank' rel='noopener'>LaVision</a>, 31 mars 2020." },
@@ -233,13 +234,20 @@ const SCENES = {
   bilan2: { type: "trous", petit: true, titre: "2. La transmission, la contamination et l'infection", texte: `<p>La [transmission] d'un micro-organisme s'effectue [directement] d'un individu à l'autre (toux, rapport sexuel…) ou [indirectement] (aliments, objets contaminés…).</p>
       <p>La peau et les muqueuses sont des barrières naturelles contre les micro-organismes mais ces derniers peuvent cependant franchir ces barrières : c'est la [contamination].</p>
       <p>Après la contamination, les micro-organismes pathogènes trouvent dans notre corps les conditions favorables à leur multiplication : c'est l'[infection].</p>`, precedent: "bilan1", suivant: "bravo" },
-  bravo: { type: "annonce", teinte: "verte", titre: "Bravo !", texte: "Tu peux désormais aller aider des camarades.<br>Ou refaire l'activité si tu as loupé quelque chose !", boutons: [["Compléter ma fiche", "completer"], ["Bilan", "recap1"], ["Bonus", "memory"], ["Accueil", "accueil"]] },
+  bravo: { type: "annonce", teinte: "verte", titre: "Bravo !", texte: "Tu peux désormais aller aider des camarades.<br>Ou refaire l'activité si tu as loupé quelque chose !", boutons: [["Compléter ma fiche", "completer"], ["Bilan", "recap1"], ["Bonus : jeu de paires", "memory"], ["Bonus : course", "course"], ["Accueil", "accueil"]] },
   /* Relecture : « de » donne les pages dont on reprend le texte complété. */
   recap1: { type: "recap", titre: "Définitions", de: ["def1", "def2", "def3"], precedent: "bravo", suivant: "recap2" },
   recap2: { type: "recap", titre: "Définitions", de: ["def4", "def5"], precedent: "recap1", suivant: "recap2b" },
   recap2b: { type: "recap", titre: "Définitions", de: ["def6", "def7"], precedent: "recap2", suivant: "recap3" },
   recap3: { type: "recap", petit: true, de: ["bilan1"], precedent: "recap2b", suivant: "recap4" },
   recap4: { type: "recap", petit: true, de: ["bilan2"], precedent: "recap3", suivant: "bravo" },
+  /* Course infinie. Réglages (vitesse, saut, points) et pseudos : en tête de course.js. */
+  course: { type: "course", titre: "Sauve ta peau", texte: "Saute par-dessus les zombies<br>et ramasse les fioles !",
+    fioles: [["sang", "Sang du patient zéro : 10 points"], ["rare", "Échantillon de virus : 50 points"]],
+    bouton: "Jouer", aide: "Pour sauter : Espace, flèche du haut, clic ou doigt.<br>Appuie longtemps pour sauter plus haut.",
+    records: "Records de cet ordinateur", vide: "Aucun record pour l'instant", pseudo: "Ton pseudo :", changer: "En tirer un autre",
+    fin: "Contaminé !", mordu: "Un zombie t'a mordu<br>après", nouveau: "Nouveau record !", rejouer: "Rejouer", pause: "Pause", reprendre: "Reprendre",
+    description: "Jeu de course : un scientifique en combinaison court la nuit et saute par-dessus des zombies.", precedent: "bravo" },
   memory: { type: "memory", titre: "Match to win", texte: "Associe chaque image à son mot !", paires: 10, precedent: "bravo", suivant: "bravo" },
 
   /* « fiche » : questions de la fiche élève concernées. */

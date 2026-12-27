@@ -143,6 +143,12 @@ const RENDU = {
   recap: (s) => fond(s, "flou") + `<div class="page panneau trous recap ${s.petit ? "petit" : ""}"><h1>${s.titre || SCENES[s.de[0]].titre}</h1><div class="texte">${s.de.map((d) => complet(SCENES[d].texte)).join("")}</div></div>${precedent(s)}${suivant(s)}`,
   memory: (s) => fond(s, "flou") + `<div class="page panneau page-memory"><h1>${s.titre}</h1><p class="message" role="status">${s.texte}</p><div class="memory p${s.paires}">${melanger(PAIRES.slice(0, s.paires).flatMap(([f, alt, mot], i) => [[i, alt, `<img src="${img(f)}" alt="">`, ""], [i, mot.replace(/<[^>]+>/g, ""), `<strong>${mot}</strong>`, "mot"]]))
     .map(([i, nom, contenu, genre]) => `<button type="button" class="memo" data-p="${i}" data-nom="${nom}"><span class="tourne"><span class="dos"><img src="${img("logo-site.svg")}" alt=""></span><span class="face ${genre}">${contenu}</span></span></button>`).join("")}</div></div>${precedent(s)}${suivant(s)}`,
+  course: (s) => `<canvas class="ecran-course" role="img" aria-label="${s.description}"></canvas>
+    <p class="score-course" aria-live="off" hidden>Score <b>0</b> <small>Record <i>0</i></small></p>
+    <div class="page panneau menu-course"><div class="jouer"><h1>${s.titre}</h1><p class="message" role="status">${s.texte}</p>
+      <ul class="fioles">${s.fioles.map(([, nom]) => `<li>${nom}</li>`).join("")}</ul>
+      <button type="button" class="bouton fort lancer">${s.bouton}</button><p class="aide-course">${s.aide}</p></div>
+      <div class="records"><h2>${s.records}</h2><ol></ol><p class="pseudo"></p><button type="button" class="changer">${s.changer}</button></div></div>${precedent(s)}`,
   completer: (s) => fond(s, "flou") + `<div class="page panneau completer"><h1>${s.titre}</h1><p>${s.texte}</p><div class="liens">${s.liens.map((l) => `<button type="button" class="reponse lien" data-fiche="${l.vers}"><strong>${l.nom}</strong>${l.detail}<small>${l.fiche}</small></button>`).join("")}</div></div>${precedent(s)}`,
 };
 
@@ -447,6 +453,57 @@ const ACTIONS = {
     });
     nommer(); nettoyer = () => clearTimeout(attente);
   },
+  course(s) {
+    const q = (c) => scene.querySelector(c), menu = q(".menu-course"), canvas = q(".ecran-course"), compteur = q(".score-course"), lancer = q(".lancer"), fleche = q(".prec");
+    let record = 0;
+    s.fioles.forEach(([genre], i) => scene.querySelectorAll(".fioles li")[i].prepend(DESSIN()[genre].cloneNode()));
+    scene.querySelectorAll(".fioles canvas").forEach((c, i) => c.getContext("2d").drawImage(DESSIN()[s.fioles[i][0]], 0, 0));
+    if (!pseudo) tirerPseudo();
+    const tableau = () => {
+      const l = RECORDS.lire(); record = l[0]?.score || 0;
+      q(".records ol").innerHTML = l.map((r) => `<li class="${r.nom === pseudo ? "moi" : ""}"><span></span><b>${r.score}</b></li>`).join("") || `<li class="vide">${s.vide}</li>`;
+      scene.querySelectorAll(".records li span").forEach((e, i) => { e.textContent = l[i].nom; });
+      q(".pseudo").innerHTML = s.pseudo + " <b></b>"; q(".pseudo b").textContent = pseudo;
+    };
+    const montrer = (oui) => { menu.hidden = !oui; compteur.hidden = oui; fleche.hidden = !oui; if (oui) tableau(); };
+    const course = creerCourse(canvas, (quoi, n) => {
+      if (BIPS[quoi] && !muet) bip(BIPS[quoi], quoi === "fin" ? "sawtooth" : "square");
+      if (quoi === "score") { q(".score-course b").textContent = n; q(".score-course i").textContent = Math.max(record, n); }
+      if (quoi === "pause") { q("h1").textContent = s.pause; q(".message").innerHTML = ""; lancer.textContent = s.reprendre; montrer(true); lancer.focus(); }
+      if (quoi === "fin") {
+        const n = course.score(), mieux = n > record, f = course.j.sang + course.j.rares; RECORDS.ajouter(pseudo, n);
+        lancer.disabled = true; // un appui de trop ne doit pas relancer la course tout de suite
+        attente = setTimeout(() => {
+          q(".fioles").hidden = true; q("h1").textContent = s.fin; q(".message").innerHTML = `${s.mordu} <r>${course.metres()}\u00a0mètres</r>.<br>${f} fiole${f > 1 ? "s" : ""} ramassée${f > 1 ? "s" : ""}. Score : <j>${n}</j>${mieux ? `<br><v>${s.nouveau}</v>` : ""}`;
+          lancer.textContent = s.rejouer; montrer(true);
+          attente = setTimeout(() => { lancer.disabled = false; lancer.focus({ preventScroll: true }); }, 450);
+        }, 650);
+      }
+    }, { calme });
+    let attente = 0;
+    const jouer = () => { montrer(false); scene.focus({ preventScroll: true }); if (course.j.etat === "pause") course.reprendre(); else { tableau(); course.demarrer(); } };
+    lancer.onclick = jouer;
+    q(".changer").onclick = () => { const avant = pseudo; tirerPseudo(); if (course.j.etat === "fin") RECORDS.renommer(avant, pseudo); tableau(); };
+    const SAUTS = [" ", "ArrowUp", "Enter"];
+    const touche = (e) => {
+      if (course.j.etat !== "course" || fenetre.open || e.target.closest("footer")) return;
+      if (SAUTS.includes(e.key)) { e.preventDefault(); if (!e.repeat) course.appuyer(); }
+      if (e.key === "Escape") course.pause();
+      if (e.key.startsWith("Arrow")) e.stopPropagation(); // les flèches ne changent pas de page pendant la course
+    };
+    const relache = (e) => { if (SAUTS.includes(e.key)) course.relacher(); };
+    const doigt = (e) => { if (course.j.etat === "course") { e.preventDefault(); course.appuyer(); } }, leve = () => course.relacher();
+    const absent = () => { if (document.hidden) course.pause(); }, pause = () => course.pause();
+    canvas.addEventListener("pointerdown", doigt); canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+    addEventListener("keydown", touche, true); addEventListener("keyup", relache, true); addEventListener("pointerup", leve); addEventListener("pointercancel", leve);
+    document.addEventListener("visibilitychange", absent); addEventListener("blur", pause); document.getElementById("btn-credits").addEventListener("click", pause);
+    nettoyer = () => {
+      course.arreter(); clearTimeout(attente);
+      removeEventListener("keydown", touche, true); removeEventListener("keyup", relache, true); removeEventListener("pointerup", leve); removeEventListener("pointercancel", leve);
+      document.removeEventListener("visibilitychange", absent); removeEventListener("blur", pause); document.getElementById("btn-credits").removeEventListener("click", pause);
+    };
+    tableau();
+  },
   completer() { scene.querySelectorAll("[data-fiche]").forEach((b) => b.onclick = () => { partie.retour = true; sauver(); aller(b.dataset.fiche); }); },
 };
 
@@ -462,7 +519,7 @@ function afficherScene() {
   if (id === "coffre" || id === "completer" || CARREFOURS.includes(id)) partie.notes = false;
   if (id === "bravo") partie.fini = true;
   if (["identifie", AVANT_SORTIE, "danger"].includes(id)) partie.virus = true;
-  if (!["accueil", "avertissement", "perdu"].includes(id)) partie.page = partie.fini ? "completer" : id;
+  if (!["accueil", "avertissement", "perdu", "course"].includes(id)) partie.page = partie.fini ? "completer" : id;
   sauver();
   document.getElementById("btn-accueil").hidden = id === "accueil";
   document.getElementById("btn-liste").hidden = id === "completer" || !partie.fini;

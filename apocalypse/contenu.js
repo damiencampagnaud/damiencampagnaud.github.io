@@ -17,6 +17,7 @@ const CREDITS = [
   { quoi: "Vidéo du masque (imagerie Schlieren)", source: "© <a href='https://www.lavision.de/en/news/2020/4302/' target='_blank' rel='noopener'>LaVision</a>, 31 mars 2020." },
   { quoi: "Bactéries au microscope", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Virus au microscope", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
+  { quoi: "Champignons (levures) au microscope", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Schéma de la division des bactéries", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Animation de la multiplication d'un virus", source: "Film en images de synthèse 3D créé pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Dessins des enfants et des zombies", source: "Images générées par une intelligence artificielle, puis retouchées pour cette activité." },
@@ -106,7 +107,19 @@ const SCENES = {
       ["Structure", "Unicellulaire sans noyau", "Non constitué d'une cellule", "Sans noyau"],
       ["Localisation de l'ADN", "Dans le cytoplasme", "Dans une enveloppe virale", "Dans une enveloppe"],
       ["Reproduction", "Autonome par division", "Par infection d'une cellule (hôte)", "Par infection d'un hôte viable"],
-    ], aide: "Glisse chaque étiquette dans le tableau, ou clique sur l'étiquette puis sur la case.", erreur: "Warning – Error 404 : replacer les informations au bon endroit dans l'ordinateur.", retour: "recherche", suivant: "tableau-fini" },
+    ], aide: "Glisse chaque étiquette dans le tableau, ou clique sur l'étiquette puis sur la case.", erreur: "Warning – Error 404 : replacer les informations au bon endroit dans l'ordinateur.", retour: "recherche", suivant: "comparer" },
+  /* Déduction : comparer, écarter le champignon, écrire la réponse, puis résumé par le scientifique. « correspond » : une ligne par ligne du tableau, dans l'ordre [bactérie, virus].
+     1 = la case peut correspondre à l'agent, 0 = elle ne correspond pas, "?" = juste, mais l'oublier n'est pas compté comme une erreur. */
+  comparer: { type: "enquete", correspond: [[1, 1], [1, 1], ["?", 1], [0, 1]],
+    aide: "À toi de <c>déduire</c> ! Compare chaque case avec la colonne de l'<r>agent non identifié</r>.<br>Clique sur <v>toutes celles qui peuvent lui correspondre</v>.",
+    erreur: "Les cases en rouge ne correspondent pas à l'agent non identifié.", manque: "Il manque au moins une case qui correspond.",
+    juste: "Bien vu ! Un virus n'a pas de cellule, donc pas de noyau. Et le cytoplasme est dans une enveloppe : la membrane.<br>Compte les points communs... Mais n'oublie-t-on personne ?", bouton: "Et un champignon ?", suivant: "champignon" },
+  champignon: { type: "enquete", image: "levures-3d.jpg", colonne: "Champignon", cases: ["Environ 5 µm", "Cellules<br>avec un noyau", "Dans le noyau", "Autonome,<br>par des spores"],
+    aide: "Dans certaines histoires de zombies, le coupable est un <r>champignon</r>. Et ici ?<br>Clique sur <r>tout ce qui ne colle pas</r> avec l'agent non identifié.",
+    manque: "Il reste au moins une différence à trouver.",
+    juste: "Champignon écarté ! Il en existe un qui prend vraiment le contrôle des fourmis,<br>mais il n'infecte pas l'être humain.", question: "L'agent pathogène non identifié est un", reponse: "virus", rate: "Ce n'est pas ça. Relis le tableau.", suivant: "identifie" },
+  identifie: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Un <c>virus</c>, bien sûr ! Ce n'est pas un <r>champignon</r> : il n'a pas de <r>noyau</r>. Ce n'est pas non plus une <r>bactérie</r> : il ne peut pas se reproduire tout seul.<br>Il a besoin d'un <r>hôte</r>.", suivant: "bien-joue" },
+  /* Tableau rempli, seulement pour compléter sa fiche à la fin. */
   "tableau-fini": { type: "tableau", fini: true, bouton: "Agent pathogène non identifié : virus", suivant: "bien-joue" },
   "bien-joue": { type: "lieu", fond: EQUIPE, texte: "Bien joué !<br>Nous savons désormais que l'agent pathogène non identifié est un <c>virus</c>.<br>Rejoins-nous dehors pour la suite des opérations.", zones: [], choix: [["Continuer", "dehors"]] },
 
@@ -116,9 +129,9 @@ const SCENES = {
   coffre: { type: "coffre", fond: "fond-coffre.jpg", texte: "Le coffre est fermé par un code à 4 chiffres. Ils ont laissé une note pour ne pas l'oublier...<br>Tu as appris tout ça au laboratoire !",
     titre: "Note laissée sur le coffre", indices: [
       "Le premier chiffre du nombre d'<r>espèces</r> retrouvées dans le métro de New York",
-      "Le nombre de <r>noyaux</r><br>dans une <c>bactérie</c>",
-      "Le nombre de <c>bactéries</c> pour <r>1 cellule</r> de notre corps",
-      "Le chiffre après la virgule dans la <r>taille</r> de l'agent pathogène, en µm",
+      "Le nombre de <r>noyaux</r> dans une <c>bactérie</c>",
+      "Le nombre de <c>bactéries</c> pour <r>1 cellule</r><br>de notre corps",
+      "Le chiffre après la virgule dans la <r>taille</r><br>de l'<r>agent pathogène non identifié</r>, en µm",
     ], code: "6015", aide: "Règle les 4 chiffres dans l'ordre de la note.", erreur: "Le coffre reste fermé. Relis tes notes : Documents 1 et 2.", secondes: 5, relire: [["Document 1", "s1"], ["Document 2", "doc2b"]], suivant: "coffre-ouvert" },
   "coffre-ouvert": { type: "lieu", fond: "fond-coffre-ouvert.jpg", bas: true, texte: "Bien joué ! Tout est là : les <r>échantillons de sang</r> du <c>patient zéro</c><br>et le <r>carnet de recherche</r>.<br>Prends-les et rentrons vite au laboratoire, il commence à faire sombre.", zones: [], precedent: "dehors", suivant: "nuit" },
   nuit: { type: "lieu", fond: NUIT, texte: "La nuit est déjà tombée et nous n'avons encore croisé personne...<br>Oh attends, j'ai cru entendre quelque chose...", zones: [], precedent: "coffre-ouvert", suivant: "bruit" },

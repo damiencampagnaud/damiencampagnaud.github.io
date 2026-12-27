@@ -117,6 +117,12 @@ const RENDU = {
       `<div class="tableau ${s.fini ? "fini" : ""}"><div class="coin"></div>${t.colonnes.map((c, i) => `<div class="tete ${t.images[i] ? "" : "inconnu"}">${t.images[i] ? `<img src="${img(t.images[i])}" alt="">` : `<i aria-hidden="true"></i>`}<span>${c}</span></div>`).join("")}${t.lignes.map((l, i) => `<div class="ligne">${l[0]}</div>` + l.slice(1).map((c, j) => s.fini ? `<div class="case">${c}</div>` : `<button type="button" class="case" data-attendu="${c}" data-nom="${t.colonnes[j].replace("<br>", " ")}, ${l[0]}"></button>`).join("")).join("")}</div>` +
       (s.fini ? `<div class="commandes"><button type="button" class="bouton fort" data-vers="${retourListe(s.suivant)}">${s.bouton}</button></div>`
         : `<p class="message" role="status">${s.aide}</p><div class="commandes"><button type="button" class="bouton" data-vers="${s.retour}">↩ Retour</button><button type="button" class="bouton recommencer">Tout enlever</button><button type="button" class="bouton fort verifier">Vérification</button><button type="button" class="bouton fort ok" data-vers="${s.suivant}" hidden>Identification</button></div>`); },
+  enquete: (s) => { const t = SCENES.tableau, corr = SCENES.comparer.correspond, n = corr.length; // le tableau rempli, à comparer avec la colonne de l'agent ; « cases » ajoute les champignons
+    const tete = (nom, image, score) => `<div class="tete ${image ? "" : "inconnu"}">${image ? `<img src="${img(image)}" alt="">` : `<i aria-hidden="true"></i>`}<span>${nom}</span>${score == null ? "" : `<b class="score" ${s.cases ? "" : "hidden"}>${score} sur ${n}</b>`}</div>`;
+    const choix = (c, nom, v) => `<button type="button" class="case" aria-pressed="false" data-juste="${v}" aria-label="${(nom + " : " + c).replace(/<br>/g, " ")}">${c}</button>`;
+    return fond(s, "flou") + `<div class="tableau enquete ${s.cases ? "large" : ""}"><div class="coin"></div>${[0, 1].map((j) => tete(t.colonnes[j], t.images[j], corr.filter((l) => l[j]).length)).join("")}${s.cases ? tete(s.colonne, s.image) : ""}${tete(t.colonnes[2])}${t.lignes.map((l, i) => `<div class="ligne">${l[0]}</div>`
+      + [0, 1].map((j) => s.cases ? `<div class="case ${corr[i][j] ? "bon" : "ecarte"}">${l[j + 1]}</div>` : choix(l[j + 1], t.colonnes[j] + ", " + l[0], corr[i][j])).join("") + (s.cases ? choix(s.cases[i], "Champignon, " + l[0], 1) : "") + `<div class="case agent">${l[3]}</div>`).join("")}</div>
+      <p class="message" role="status">${s.aide}</p><div class="commandes"><button type="button" class="bouton fort verifier">Vérifier</button>${s.question ? `<form class="ecrire" novalidate hidden><label>${s.question} <input maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="..."></label><button class="bouton fort">Valider</button></form>` : `<button type="button" class="bouton fort ok" data-vers="${s.suivant}" hidden>${s.bouton}</button>`}</div>`; },
   trous: (s) => fond(s, "flou") + `<div class="page panneau trous ${s.petit ? "petit" : ""}"><h1>${s.titre}</h1><div class="texte">${s.texte.replace(/\[([^\]]+)\]/g, (m, t) => `<button type="button" class="case" data-attendu="${t}" data-nom="Trou" style="min-width:${Math.max(6, t.length + 2) * .6}em"></button>`)}</div>
     <div class="reserve">${melanger(mots(s.texte)).map((c) => `<button type="button" class="carte" aria-pressed="false">${c}</button>`).join("")}</div>
     <p class="message" role="status">Remplis les blancs avec les bonnes réponses.</p><button type="button" class="bouton fort verifier">Vérifier</button></div>${precedent(s)}${suivant(s)}`,
@@ -337,6 +343,24 @@ const ACTIONS = {
   tableau(s) {
     if (s.fini) return;
     etiquettes({ erreur: s.erreur, gagne: (m) => { m.textContent = ""; const b = scene.querySelector(".ok"); b.hidden = false; b.focus({ preventScroll: true }); } });
+  },
+  enquete(s) {
+    const cases = [...scene.querySelectorAll("button.case")], message = scene.querySelector(".message"), verifier = scene.querySelector(".verifier"), suite = scene.querySelector(".ok, .ecrire");
+    cases.forEach((b) => b.onclick = () => { b.classList.remove("mauvais"); b.setAttribute("aria-pressed", b.classList.toggle("choisie")); });
+    verifier.onclick = () => {
+      const pris = (b) => b.classList.contains("choisie"), faux = cases.filter((b) => pris(b) && b.dataset.juste === "0"), manque = cases.some((b) => !pris(b) && b.dataset.juste === "1");
+      message.classList.toggle("alerte", !!faux.length || manque);
+      if (faux.length || manque) { faux.forEach((b) => { b.classList.replace("choisie", "mauvais"); b.setAttribute("aria-pressed", false); }); message.textContent = faux.length ? s.erreur : s.manque; return; }
+      cases.forEach((b) => { b.disabled = true; b.className = "case " + (s.cases || b.dataset.juste === "0" ? "ecarte" : "bon"); });
+      scene.querySelectorAll(".score").forEach((x) => { x.hidden = false; });
+      message.innerHTML = s.juste; verifier.hidden = true; suite.hidden = false; (suite.querySelector("input") || suite).focus({ preventScroll: true });
+    };
+    if (s.question) suite.onsubmit = (e) => { // l'élève écrit lui-même la réponse : majuscules, article et point final sont acceptés
+      e.preventDefault();
+      const mot = suite.querySelector("input").value.toLowerCase().replace(/[^a-zà-ÿ ]/g, "").trim().replace(/^(un|le|des|les) +/, "");
+      if (mot === s.reponse) return aller(s.suivant);
+      message.classList.add("alerte"); message.textContent = s.rate; suite.querySelector("input").select();
+    };
   },
   trous(s) {
     const fleche = scene.querySelector(".suiv"); fleche.hidden = true;

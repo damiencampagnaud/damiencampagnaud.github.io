@@ -246,6 +246,7 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
     const q = new T.Quaternion(), b = new T.Box3().setFromObject(o), dim = b.getSize(V()), mil = b.getCenter(V());
     o.traverse(k => { if (k.isBone) { k.getWorldQuaternion(q); os[k.name] = { k, r: k.quaternion.clone(), i: q.clone().invert(), d: new T.Quaternion() }; } if (k.isMesh) { k.castShadow = k.receiveShadow = true; k.frustumCulled = false; k.userData.bete = n; k.material.envMapIntensity = 1; peaux.push(k); troue(k.material, percee, "bete"); } });
     const ax = V(), dq = new T.Quaternion(), m = (nom, axe, angle) => { const j = os[nom]; if (j) j.d.multiply(dq.setFromAxisAngle(ax.copy(axe).applyQuaternion(j.i), angle)); };
+    m.forme = v => { for (const k of peaux) k.morphTargetInfluences?.fill(v); };      // deuxième forme du modèle (peau de l'aile repliée), de 0 à 1
     const appuis = (B.appui ? PATTES.filter(([h]) => B.appui !== "arriere" || h[0] === "c") : []).map(([h, m, f]) => ({ h: os[h].k, m: os[m].k, f: os[f].k, lieu: os[f].k.getWorldPosition(V()), sens: os[f].i.clone().invert() }));
     const sol = c.p[1] === 0 || !B.vit ? haut(c.p[0], c.p[2]) : 0;
     A[n] = { n, B, c, g, os, appuis, m, peaux, mil, dim, r: dim.length() / 2, clic: -99, ph: alea(9), va: c.tour ? c.tour[2] * 2.1 : 0, pos: V(...c.p).setY(c.p[1] + sol), cap: c.cap || 0, lent: 1, face: 0, percee };

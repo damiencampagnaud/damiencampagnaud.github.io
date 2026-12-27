@@ -1,8 +1,14 @@
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 15, regle: [2, "2 m"], echelle: ["humain", 1.75, "1,75 m"], cap: -.3, y: 1.4 };
-/* Modèle sculpté ailes étalées. Au repos, les bras descendent jusqu'au sol et le grand doigt de l'aile se replie en arrière. */
-export const bete = { taille: 1, vue: [.7, .1, .74], bouge(m, t, a) {        // clic : il se redresse sur ses pattes arrière et déploie ses ailes
-  const g = geste(a, 5.4), f = 1 - g, b = .1 * g * sin(a * 3);
-  m("torse", Z, .008 * sin(t) + .26 * g); m("cou1", Z, .03 * sin(t * .5) - .06 * g); m("cou1", Y, .1 * sin(t * .35)); m("cou2", Z, .03 * sin(t * .5 - .5) - .08 * g); m("cou2", Y, .1 * sin(t * .35 - .5)); m("tete", Y, .12 * sin(t * .35 - .9)); m("tete", Z, .05 * sin(t * .6));
-  for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("humerus" + c, X, s * (-1.52 * f + .12 * g + b)); m("avantbras" + c, X, s * (.04 * f + .05 * g + .6 * b)); m("metacarpe" + c, X, s * -.05 * f); m("doigtaile" + c, Y, s * 2.92 * f); m("doigtaile" + c, X, s * .5 * b); }
+/* Sculpté ailes ouvertes. Aile repliée : axe et angle de chaque os (table écrite par outils-3d/quetzalcoatlus.py), et la peau passe à sa deuxième forme. */
+const REPOS = { aile: [-.956, -.034, -.291, 1.445], avant: [-.068, -.992, -.106, .119], paume: [-.643, .482, .595, .261], doigt1: [-.018, .999, -.04, 2.551], doigt2: [-.495, .855, .154, .02], doigt3: [.64, -.748, -.175, .056] };
+export const bete = { taille: 1, appui: "arriere", vue: [.72, .1, .70], haut: .06, bouge(m, t, a) {        // clic : il se redresse sur ses pattes arrière, déploie ses ailes et bat lentement
+  const g = geste(a, 5.6), f = 1 - g, b = d => .24 * g * g * sin(a * 2.7 - d), r = .012 * sin(t * .9) * f;
+  m("torse", Z, .30 * g + .05 * g * sin(a * 2.7 + 1.6)); m("cou1", Z, r - .10 * g); m("cou2", Z, r - .08 * g); m("cou3", Z, r - .06 * g); m("cou4", Z, r); m("tete", Z, .05 * sin(t * .6) - .06 * g - r * 3);
+  m("cou1", Y, .05 * sin(t * .35)); m("cou2", Y, .07 * sin(t * .35 - .3)); m("cou3", Y, .08 * sin(t * .35 - .6)); m("cou4", Y, .08 * sin(t * .35 - .9)); m("tete", Y, .14 * sin(t * .35 - 1.2)); m("machoire", Z, -.16 * g * Math.max(0, sin(a * 2.2 - 1)));
+  m.forme(f);
+  for (const [c, s] of [["_G", 1], ["_D", -1]]) {
+    m("aile" + c, X, -s * (.30 * g + b(0))); m("avant" + c, X, -s * (.4 * b(.5) - .12 * g)); m("doigt1" + c, X, -s * .5 * b(1)); m("doigt2" + c, X, -s * .4 * b(1.4));
+    for (const [n, [x, y, z, v]] of Object.entries(REPOS)) m(n + c, { x: x * s, y: y * s, z }, v * f);
+  }
 } };

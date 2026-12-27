@@ -52,22 +52,27 @@ def fabrique(s,out,T,rough=.5,ao=.9,tn=None,qual=80,ech=1.,bas=0.,pas=.12):     
         if al:                                                               # troisième valeur : opacité (membranes) ; seules les matières 'aile' et 'poil' s'en servent
             if AL is None:AL=np.ones((T,T),np.float32)
             AL[sl]=np.asarray(al[0]).reshape(U.shape)
-    t1=time.time();V,N,UV,F,MA,W=[],[],[],[],[],[];nv0=0
+    t1=time.time();V,N,UV,F,MA,W,DF=[],[],[],[],[],[],[];nv0=0
     for i,p in enumerate(P):
         if p.get('cache'):continue
-        x,y,w,h=R[p['ile'] if p['ile'] is not None else i];us=p['u'];nv=p['nv'];U,Q=np.meshgrid(us,np.linspace(0,1,nv+1) if np.isscalar(nv) else np.array(nv,float),indexing='ij');u,v=U.ravel(),Q.ravel();X=p['f'](u,v);n=p['f'].normale(u,v);w_=p['os'] if callable(p['os']) else (lambda u,X,o=p['os']:{o:np.ones(len(u))});g=np.arange(len(u)).reshape(U.shape);q=np.stack([g[:-1,:-1],g[1:,:-1],g[1:,1:],g[:-1,1:]],-1).reshape(-1,4)
+        x,y,w,h=R[p['ile'] if p['ile'] is not None else i];us=p['u'];nv=p['nv'];U,Q=np.meshgrid(us,np.linspace(0,1,nv+1) if np.isscalar(nv) else np.array(nv,float),indexing='ij');u,v=U.ravel(),Q.ravel();X=p['f'](u,v);n=p['f'].normale(u,v);w_=(lambda u_,X,o=p.get('os2'),v=v:o(u_,v)) if p.get('os2') else p['os'] if callable(p['os']) else (lambda u,X,o=p['os']:{o:np.ones(len(u))});g=np.arange(len(u)).reshape(U.shape);q=np.stack([g[:-1,:-1],g[1:,:-1],g[1:,1:],g[:-1,1:]],-1).reshape(-1,4)
         fn=np.cross(X[q[:,1]]-X[q[:,0]],X[q[:,3]]-X[q[:,0]])+np.cross(X[q[:,3]]-X[q[:,2]],X[q[:,1]]-X[q[:,2]]);
         if (fn*n[q].mean(1)).sum()<0:q=q[:,::-1]
+        de=X*0.
+        if p.get('repos'):                                                   # deuxième forme de la pièce, une fois les os tournés comme dans s.G : déplacement à appliquer avant les os
+            pw=w_(u,X);som=sum(pw.values());Mo=sum((z/som)[:,None,None]*s.G[b][0] for b,z in pw.items());To=sum((z/som)[:,None]*s.G[b][1] for b,z in pw.items());print('FAIT deuxième forme, plus petit déterminant',round(float(np.abs(np.linalg.det(Mo)).min()),3));de=np.linalg.solve(Mo,(p['repos'](u,v)-To)[...,None])[...,0]-X
         for g_ in((1,-1) if p['sym'] else (1,)):
-            Y=X*[1,g_,1];V.append(Y);N.append(n*[1,g_,1]);UV.append(np.stack([(x+u*w)/T,(y+v*h)/T],1));F.append((q if g_>0 else q[:,::-1])+nv0);MA+=[p['mat']]*len(q);d=w_(u,X)
+            Y=X*[1,g_,1];V.append(Y);DF.append(de*[1,g_,1]);N.append(n*[1,g_,1]);UV.append(np.stack([(x+u*w)/T,(y+v*h)/T],1));F.append((q if g_>0 else q[:,::-1])+nv0);MA+=[p['mat']]*len(q);d=w_(u,X)
             W.append({(b[:-2]+'_D' if g_<0 and b.endswith('_G') else b):(nv0,z) for b,z in d.items()});nv0+=len(u)
     V,N,UV,F=[np.concatenate(z) for z in(V,N,UV,F)];V=V*ech-A(0,0,bas);me=bpy.data.meshes.new(s.nom);me.from_pydata(V.tolist(),[],F.tolist());uv=me.uv_layers.new(name='uv');li=np.zeros(len(me.loops),np.int32);me.loops.foreach_get('vertex_index',li);uv.data.foreach_set('uv',UV[li].astype(np.float32).ravel());me.polygons.foreach_set('use_smooth',np.ones(len(F),bool));me.normals_split_custom_set_from_vertices(N.tolist())
-    [bpy.data.objects.remove(o) for o in list(bpy.data.objects)];o=bpy.data.objects.new(s.nom,me);bpy.context.collection.objects.link(o);mats=sorted(set(MA));ims={}
+    [bpy.data.objects.remove(o) for o in list(bpy.data.objects)];o=bpy.data.objects.new(s.nom,me);bpy.context.collection.objects.link(o);DF=np.concatenate(DF)*ech;forme=bool(np.abs(DF).max()>0)
+    if forme:o.shape_key_add(name='Basis');kr=o.shape_key_add(name='repos');kr.data.foreach_set('co',(V+DF).astype(np.float32).ravel());kr.value=0.
+    mats=sorted(set(MA));ims={}
     def image(n,a,cs,op=None):I=bpy.data.images.new(n,a.shape[1],a.shape[0],alpha=op is not None);I.colorspace_settings.name=cs;I.pixels.foreach_set(np.concatenate([a,np.ones(a.shape[:2]+(1,),np.float32) if op is None else op[...,None]],2).astype(np.float32).ravel());I.pack();return I
     srgb=lambda c:np.where(c<=.0031308,c*12.92,1.055*np.maximum(c,1e-9)**(1/2.4)-.055)
     AO=bpy.data.images.new('ao',1024,1024);noeuds=[]
     for n in mats:
-        m=mater(n,(1,1,1),{'peau':rough,'poil':.85,'membrane':.62,'oeil':.13}.get(n,.35));me.materials.append(m);a=m.node_tree.nodes.new('ShaderNodeTexImage');a.image=AO;m.node_tree.nodes.active=a;noeuds.append((m,a))
+        m=mater(n,(1,1,1),{'peau':rough,'poil':.85,'membrane':.62,'bec':.46,'oeil':.13}.get(n,.35));me.materials.append(m);a=m.node_tree.nodes.new('ShaderNodeTexImage');a.image=AO;m.node_tree.nodes.active=a;noeuds.append((m,a))
     me.polygons.foreach_set('material_index',np.array([mats.index(a) for a in MA],np.int32));sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=24;sc.render.bake.margin=6;sc.world=sc.world or bpy.data.worlds.new('w');sc.world.light_settings.distance=pas*ech
     bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.bake(type='AO');z=np.zeros(1024*1024*4,np.float32);AO.pixels.foreach_get(z);z=z.reshape(1024,1024,4)[:,:,0];r=T//1024;z=np.repeat(np.repeat(z,r,0),r,1)
     for _ in range(2*(r>1)):z=(z+np.roll(z,1,0)+np.roll(z,1,1)+np.roll(z,(1,1),(0,1)))/4
@@ -88,7 +93,7 @@ def fabrique(s,out,T,rough=.5,ao=.9,tn=None,qual=80,ech=1.,bas=0.,pas=.12):     
         for b,(i0,z) in d.items():
             assert b in noms,b;vg=o.vertex_groups.get(b) or o.vertex_groups.new(name=b)
             for j in np.nonzero(z>.004)[0]:vg.add([int(i0+j)],float(z[j]),'REPLACE')
-    o.parent=ob;o.modifiers.new('a','ARMATURE').object=ob;o.select_set(True);bpy.ops.export_scene.gltf(filepath=f'{out}/{s.nom}.glb',use_selection=True,export_format='GLB',export_image_format='WEBP',export_image_quality=qual,export_animations=False,export_yup=True,export_skins=True)
+    o.parent=ob;o.modifiers.new('a','ARMATURE').object=ob;o.select_set(True);bpy.ops.export_scene.gltf(filepath=f'{out}/{s.nom}.glb',use_selection=True,export_format='GLB',export_image_format='WEBP',export_image_quality=qual,export_animations=False,export_yup=True,export_skins=True,export_morph=forme,export_morph_normal=False)
     e=np.ptp(V,axis=0);print('FAIT',s.nom,len(F),'quads',os.path.getsize(f'{out}/{s.nom}.glb')//1024,'Ko, longueur',round(e[0],3),'largeur',round(e[1],3),'densité',round(k),'textures',round(t1-t0),'s, total',round(time.time()-t0),'s')
 def chaine(X,noms):                                                          # poids doux le long d'une suite d'os, d'après une coordonnée croissante
     def w(x):

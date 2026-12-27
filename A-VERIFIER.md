@@ -119,7 +119,7 @@ Tu as demandé que chaque animal seul soit montré dans une vitrine avec des esp
 
 **Alice Springs (Arandaspis)** : voisin Cyrtodonta, un coquillage, dessiné à moitié sorti du sable pour qu'on le voie (il vivait sans doute enfoui). Modèle refait le 26 décembre 2026, contour relevé sur la figure 11G de l'article (Jakobsen et al. 2016) ; couleurs, place exacte du crochet et corps mou entre les valves supposés. Laissé de côté : le trilobite Basilicus, dont ni la taille ni la forme ne sont accessibles.
 
-**Big Bend (Quetzalcoatlus)** : voisin Alamosaurus. Sa taille varie selon les sources : le parc de Big Bend donne environ 21 m pour un adulte et 30 m pour son spécimen, la vitrine montre 26 m. Sa tête, mal connue, est dessinée d'après d'autres sauropodes. Arbres (Javelinoxylon) : seul le bois est décrit, le feuillage est supposé. Laissé de côté : le petit Quetzalcoatlus lawsoni, qui ressemble trop à l'animal du jeu.
+**Big Bend (Quetzalcoatlus)** : voisin Alamosaurus. Sa taille varie selon les sources : le parc de Big Bend donne environ 21 m pour un adulte et 30 m pour son spécimen, la vitrine montre 26 m. Sa tête, mal connue, est dessinée d'après d'autres sauropodes (Nemegtosaurus et Tapuiasaurus). Modèle refait le 27 décembre 2026 d'après le squelette composite de G. S. Paul : plaques osseuses dans la peau attestées (Carrano et D'Emic, 2015), mais leur nombre, leur taille et leur place sont supposés, comme les couleurs et le port du cou. Arbres (Javelinoxylon) : seul le bois est décrit, le feuillage est supposé. Laissé de côté : le petit Quetzalcoatlus lawsoni, qui ressemble trop à l'animal du jeu.
 
 **Maastricht (mosasaure)** : voisins Plioplatecarpus et Allopleuron. Plioplatecarpus : nageoire de la queue d'après son cousin Platecarpus ; 5,5 m d'après des sources secondaires. Allopleuron : tête et nageoires dessinées d'après les tortues marines actuelles, largeur de la carapace estimée. Herbiers marins : l'espèce connue est décrite dans des roches un peu plus récentes. Profondeur de la mer réduite.
 
@@ -233,7 +233,7 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 
 **Parasaurolophus** : 9,5 m, la taille maximale. Il appelle bouche fermée. Modèle refait en décembre 2026 : crâne et crête mesurés sur la planche de Parks (1922) et sur Ostrom, corps d'après la silhouette de S. Weasel et le moulage du squelette de Toronto. La queue et les pieds de ce squelette manquent : ils sont repris de ses cousins. Couleurs (crête orange comprise) et joues : des choix.
 
-**Quetzalcoatlus** : connu seulement par des os de l'aile ; cou, tête et corps déduits d'espèces voisines. Se dresser pour ouvrir les ailes est un geste inventé.
+**Quetzalcoatlus** : connu seulement par des os de l'aile ; cou, tête et corps déduits d'espèces voisines. Se dresser pour ouvrir les ailes est un geste inventé. Modèle refait le 27 décembre 2026 : 10,7 m d'envergure ; proportions prises sur le petit Quetzalcoatlus lawsoni, mieux connu ; forme de la crête, couleurs et étendue du duvet supposées.
 
 **Mosasaure** : 12 m ; queue en croissant déduite d'espèces voisines.
 

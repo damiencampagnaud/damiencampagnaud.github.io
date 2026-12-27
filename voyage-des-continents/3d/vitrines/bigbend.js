@@ -13,11 +13,11 @@ const demi = { quetzalcoatlus: 3, alamosaurus: 11 };   // demi-longueurs, pour g
 
 export const betes = {
   quetzalcoatlus,
-  alamosaurus: { taille: 1, vue: [.76, .06, .98], bouge(m, t, a) {      // clic : il lève son long cou, puis regarde de côté ; la queue balance
-    const g = geste(a, 5.4), r = .02 * sin(t * .35), c = g * sin(a * 1.15);
-    m("torse", Z, .005 * sin(t * .8)); m("cou1", Z, r - .1 + .22 * g); m("cou2", Z, r - .1 + .2 * g); m("cou3", Z, r + .04 * g); m("tete", Z, .05 * sin(t * .5) - .2 * g);
-    m("cou1", Y, .05 * sin(t * .27) + .16 * c); m("cou2", Y, .06 * sin(t * .27 - .5) + .2 * c); m("cou3", Y, .06 * sin(t * .27 - 1) + .22 * c); m("tete", Y, .12 * sin(t * .4) + .14 * c);
-    for (let i = 1; i < 5; i++) m("queue" + i, Y, .055 * sin(t * .55 - i * .6) + .1 * g * sin(a * 1.8 - i * .6)); } },
+  alamosaurus: { taille: 1, appui: true, vue: [.76, .06, .86], bouge(m, t, a) {      // clic : il lève son long cou, regarde de côté et appelle, gueule ouverte ; la queue balance. Modèle sculpté gueule ouverte de 0,22
+    const g = geste(a, 5.4), r = .015 * sin(t * .35), c = g * sin(a * 1.15), o = g * Math.max(0, sin(a * 1.9 - 1.6));
+    m("torse", Z, .006 * sin(t * .8) + .02 * g); m("cou1", Z, r - .03 + .07 * g); m("cou2", Z, r - .03 + .06 * g); m("cou3", Z, r + .03 * g); m("cou4", Z, r); m("tete", Z, .05 * sin(t * .5) - .10 * g + .10 * o); m("machoire", Z, .22 - .24 * o);
+    m("cou1", Y, .05 * sin(t * .27) + .10 * c); m("cou2", Y, .06 * sin(t * .27 - .4) + .13 * c); m("cou3", Y, .06 * sin(t * .27 - .8) + .15 * c); m("cou4", Y, .06 * sin(t * .27 - 1.2) + .15 * c); m("tete", Y, .10 * sin(t * .4) + .12 * c);
+    for (let i = 1; i < 5; i++) m("queue" + i, Y, .05 * sin(t * .55 - i * .6) + .09 * g * sin(a * 1.8 - i * .6)); } },
 };
 
 export function decor(K) {

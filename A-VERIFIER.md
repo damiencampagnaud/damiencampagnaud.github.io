@@ -123,7 +123,7 @@ Tu as demandé que chaque animal seul soit montré dans une vitrine avec des esp
 
 **Maastricht (mosasaure)** : voisins Plioplatecarpus et Allopleuron. Plioplatecarpus : nageoire de la queue d'après son cousin Platecarpus ; 5,5 m d'après des sources secondaires. Modèle refait le 27 décembre 2026 : corps d'après Platecarpus, crâne d'après un moulage de Plioplatecarpus ; taille exacte des palettes et couleurs supposées. Allopleuron : modèle refait le 27 décembre 2026 d'après les squelettes de Bruxelles et de Maastricht et le crâne de Rotterdam. Pas de grandes écailles de corne mais une peau épaisse, comme la tortue luth (étude des os de T. Scheyer, 2007) ; un article de 2013 parle pourtant d'écailles sur la carapace : le point est discuté. Balanes sur la carapace : leurs traces possibles sont décrites (Janssen et al., 2013), leur nombre et leur place sont inventés. Supposés : longueur des palettes, largeur de la carapace, taille de la tête, forme du bec, couleurs. Herbiers marins : l'espèce connue est décrite dans des roches un peu plus récentes. Profondeur de la mer réduite.
 
-**Calvert (mégalodon)** : voisin Squalodon. 3 m est une estimation ancienne ; aileron, nageoires et queue d'après les dauphins actuels. Laissé de côté : Eurhinodelphis, car les fossiles de Calvert portent aujourd'hui un autre nom (Xiphiacetus) et leur taille n'est pas publiée dans une source sûre. Côte boisée au fond : d'après des pollens d'un gisement voisin (Delaware). Profondeur de la mer réduite.
+**Calvert (mégalodon)** : voisin Squalodon. 3 m est une estimation ancienne. Modèle refait : crâne et dents d'après un dessin de fossile de 1912 (Abel) ; front bombé, aileron, nageoires, queue, couleurs et griffures d'après les dauphins actuels. Laissé de côté : Eurhinodelphis, car les fossiles de Calvert portent aujourd'hui un autre nom (Xiphiacetus) et leur taille n'est pas publiée dans une source sûre. Côte boisée au fond : d'après des pollens d'un gisement voisin (Delaware). Profondeur de la mer réduite.
 
 **Île Maurice (dodo)** : voisine une tortue géante, Cylindraspis triserrata. Carapace de 60 à 70 cm d'après un article de 2019 ; les sources ne décrivent pas de la même façon la carapace des deux espèces de l'île, seule celle à carapace basse est montrée. Son régime (herbe, fruits tombés) vient d'une source secondaire ; cou et tête supposés.
 
@@ -247,7 +247,7 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 
 **Dodo** : plutôt rond ; des études récentes le voient plus mince et plus droit.
 
-**Mégalodon** : corps d'après le grand requin blanc, comme ton image ; des travaux récents le voient plus mince. 10,5 m comme ta fiche, d'autres estimations vont bien au-delà. Nageoires, queue et couleurs déduites.
+**Mégalodon** : modèle refait d'après la reconstitution publiée par Cooper et ses collègues en 2020, déduite de cinq requins actuels ; des travaux plus récents le voient plus mince. 10,5 m comme ta fiche, d'autres estimations vont bien au-delà. Seuls les dents, des vertèbres et des écailles sont connus : corps, nageoires, couleurs et cicatrices sont supposés.
 
 **Ardi, Lucy, Little Foot** : pelage, peau et visage inventés, rien de cela ne se fossilise. Les trois partagent le même corps de base avec des proportions différentes. Ardi est montrée presque droite (marche discutée). Lucy : 1,1 m. Little Foot : 1,25 m, jambes un peu plus longues que les bras, à confirmer ; espèce et âge discutés.
 

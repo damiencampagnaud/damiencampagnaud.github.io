@@ -18,7 +18,7 @@ export const betes = {
     m("queue1", X, .16 * sin(t * 1.3)); m("queue2", X, .2 * sin(t * 1.3 - .7)); } },
   orohippus: { taille: 1, vue: [.8, .12, 1.02], bouge(m, t, a) {      // il trotte sur place : les pattes avancent par paires diagonales
     const g = geste(a, 4), w = a * 9.5;
-    m("bassin", Z, .012 * g * sin(w * 2)); m("torse", Z, .01 * sin(t * 1.9)); m("cou", Z, .05 * sin(t * .6) - .03 + g * (.08 + .035 * sin(w * 2 + 1))); m("cou", Y, .1 * sin(t * .37) * (1 - g)); m("tete", Y, .16 * sin(t * .37 - .5) * (1 - g)); m("tete", Z, .06 * sin(t * .8) - .06 * g);
+    m("bassin", Z, .012 * g * sin(w * 2)); m("torse", Z, .01 * sin(t * 1.9)); for (const n of ["cou1", "cou2"]) { m(n, Z, .025 * sin(t * .6) + g * (.04 + .018 * sin(w * 2 + 1))); m(n, Y, .05 * sin(t * .37) * (1 - g)); } m("machoire", Z, -.035 * (1 - g) * Math.max(0, sin(t * .45)) * Math.abs(sin(t * 4.2))); m("tete", Y, .16 * sin(t * .37 - .5) * (1 - g)); m("tete", Z, .06 * sin(t * .8) - .06 * g);
     m("queue1", X, .2 * sin(t * 2.1)); m("queue2", X, .3 * sin(t * 2.1 - .8)); m("queue1", Z, -.4 * g);
     for (const c of ["_G", "_D"]) { const s = c === "_G" ? 0 : PI, av = sin(w + s), ar = sin(w + s + PI), pav = Math.max(0, cos(w + s)), par = Math.max(0, cos(w + s + PI));
       m("epaule" + c, Z, .34 * g * av); m("avantbras" + c, Z, .3 * g * pav); m("canonav" + c, Z, -1.05 * g * pav); m("main" + c, Z, -.6 * g * pav);

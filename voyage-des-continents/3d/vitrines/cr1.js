@@ -8,18 +8,17 @@ export const milieu = {
   cam: { r: 29, az: .02, el: .11, y: 2.95 }, mare: MARE, echelle: ["humain", 1.75, "1,75 m", [-8.6, 3.2]],
   decor: ["cr1/fond", "cr1/sol", "cr1/cycas", "cr1/prele", "tri/araucaria", "rameau", "fronde", "ecorce"], fond: "cr1/fond", terre: "cr1/sol",
   lumiere: { ciel: 0xcfdce4, terre: 0x4c5040, force: 1, contre: 0xfff0d0, contreForce: .8, spot: 0xfff0d8 },
-  animaux: { iguanodon: { p: [-.4, -.07, -1.4], cap: -.3 } },
+  animaux: { iguanodon: { p: [-.4, 0, -1.4], cap: -.3 } },
 };
 
 export const betes = {
-  iguanodon: { taille: 1, vue: [.66, .08, .96], haut: .1, bouge(m, t, a) {
-    const g = geste(a, 5.4), r = .012 * sin(t * 1.05), b = .62 * g, e = g * sin(a * 3.6);      // b : il se dresse, hanches et pieds immobiles ; e : coups d'éperon
-    m("bassin", Z, b); m("torse", Z, r + .12 * g);
-    m("cou1", Z, -r - .22 * g + .04 * sin(t * .45)); m("cou2", Z, -.18 * g + .05 * sin(t * .45 - .6)); m("tete", Z, -.24 * g - .06 + .05 * sin(t * .45 - 1));
-    m("cou1", Y, .07 * sin(t * .31)); m("cou2", Y, .1 * sin(t * .31 - .4)); m("tete", Y, .13 * sin(t * .31 - .8)); m("machoire", Z, -.035 + .035 * sin(t * 3.1) * (sin(t * .5) > 0 ? 1 : 0));      // il mâche par moments
+  iguanodon: { taille: 1, appui: "arriere", vue: [.66, .08, .96], haut: .1, bouge(m, t, a) {      // clic : il se dresse sur ses pattes arrière et donne des coups d'éperon. Modèle sculpté gueule ouverte de 0,3
+    const g = geste(a, 5.4), r = .004 * sin(t * 1.05), b = .55 * g, e = g * sin(a * 3.6);      // b : hauteur du corps dressé ; e : coups d'éperon
+    m("bassin", Z, b); m("torse", Z, r + .10 * g);
+    m("cou1", Z, .04 * sin(t * .45) - .16 * g); m("cou2", Z, .04 * sin(t * .45 - .6) - .16 * g); m("tete", Z, .04 * sin(t * .45 - 1) - .22 * g);
+    m("cou1", Y, .07 * sin(t * .31)); m("cou2", Y, .1 * sin(t * .31 - .4)); m("tete", Y, .13 * sin(t * .31 - .8)); m("machoire", Z, .3 - .03 * Math.max(0, sin(t * 3.1)) * (sin(t * .5) > 0 ? 1 : 0) - .1 * g);      // il mâche par moments
     for (let i = 1; i < 5; i++) { m("queue" + i, Y, .05 * sin(t * .7 - i * .6)); m("queue" + i, Z, -b * [.62, .28, .1, .04][i - 1]); }
-    for (const [k, cu, ja, pi, or] of [["_G", -.12, -.037, -.093, .25], ["_D", .32, -.246, -.074, 0]]) { m("cuisse" + k, Z, cu - b); m("jambe" + k, Z, ja); m("pied" + k, Z, pi); m("orteils" + k, Z, or); }
-    for (const [k, s, ep, av, ma] of [["_G", 1, .15, .13, -.28], ["_D", -1, -.25, .31, -.06]]) { const q = 1 - g, u = s * e; m("epaule" + k, Z, ep * q - r * q - g * .25 + .28 * u); m("avantbras" + k, Z, av * q + g * .75 + .22 * u); m("main" + k, Z, ma * q - g * .8 + .15 * u); } } },
+    for (const [k, s] of [["_G", 1], ["_D", -1]]) { const u = s * e; m("epaule" + k, Z, -r - .10 * g + .28 * u); m("avantbras" + k, Z, .55 * g + .22 * u); m("main" + k, Z, -.35 * g + .15 * u); } } },
 };
 
 export function decor(K) {

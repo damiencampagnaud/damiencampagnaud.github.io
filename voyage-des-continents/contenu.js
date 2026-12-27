@@ -673,5 +673,7 @@ const TEXTES = {
   <li><strong>Ichtyosaure</strong> : Red Natters, CC BY-SA 4.0 ; Gary Todd, CC0</li>
   <li><strong>Asteroceras</strong> : Amgueddfa Cymru – Museum Wales, CC BY-SA 4.0 ; Notafly, CC BY-SA 3.0</li>
   <li><strong>Plésiosaure</strong> : the paleobear, CC BY 2.0 ; MUSE, CC BY-SA 3.0 ; J. Dinkel, domaine public</li>
-  <li><strong>Dimorphodon</strong> : J. A. Headden, CC BY 3.0 ; H. G. Seeley et R. Owen, domaine public</li></ul>`
+  <li><strong>Dimorphodon</strong> : J. A. Headden, CC BY 3.0 ; H. G. Seeley et R. Owen, domaine public</li>
+  <li><strong>Iguanodon</strong> : Slate Weasel, CC BY-SA 4.0</li>
+  <li><strong>Spinosaurus</strong> : P. C. Sereno et al. 2022, CC BY 4.0 ; C. Hendrickx, CC BY-SA 3.0 ; PaleoGeekSquared, CC BY-SA 4.0</li></ul>`
 };

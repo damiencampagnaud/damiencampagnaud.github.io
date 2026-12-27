@@ -121,7 +121,7 @@ Tu as demandé que chaque animal seul soit montré dans une vitrine avec des esp
 
 **Big Bend (Quetzalcoatlus)** : voisin Alamosaurus. Sa taille varie selon les sources : le parc de Big Bend donne environ 21 m pour un adulte et 30 m pour son spécimen, la vitrine montre 26 m. Sa tête, mal connue, est dessinée d'après d'autres sauropodes (Nemegtosaurus et Tapuiasaurus). Modèle refait le 27 décembre 2026 d'après le squelette composite de G. S. Paul : plaques osseuses dans la peau attestées (Carrano et D'Emic, 2015), mais leur nombre, leur taille et leur place sont supposés, comme les couleurs et le port du cou. Arbres (Javelinoxylon) : seul le bois est décrit, le feuillage est supposé. Laissé de côté : le petit Quetzalcoatlus lawsoni, qui ressemble trop à l'animal du jeu.
 
-**Maastricht (mosasaure)** : voisins Plioplatecarpus et Allopleuron. Plioplatecarpus : nageoire de la queue d'après son cousin Platecarpus ; 5,5 m d'après des sources secondaires. Allopleuron : tête et nageoires dessinées d'après les tortues marines actuelles, largeur de la carapace estimée. Herbiers marins : l'espèce connue est décrite dans des roches un peu plus récentes. Profondeur de la mer réduite.
+**Maastricht (mosasaure)** : voisins Plioplatecarpus et Allopleuron. Plioplatecarpus : nageoire de la queue d'après son cousin Platecarpus ; 5,5 m d'après des sources secondaires. Modèle refait le 27 décembre 2026 : corps d'après Platecarpus, crâne d'après un moulage de Plioplatecarpus ; taille exacte des palettes et couleurs supposées. Allopleuron : tête et nageoires dessinées d'après les tortues marines actuelles, largeur de la carapace estimée. Herbiers marins : l'espèce connue est décrite dans des roches un peu plus récentes. Profondeur de la mer réduite.
 
 **Calvert (mégalodon)** : voisin Squalodon. 3 m est une estimation ancienne ; aileron, nageoires et queue d'après les dauphins actuels. Laissé de côté : Eurhinodelphis, car les fossiles de Calvert portent aujourd'hui un autre nom (Xiphiacetus) et leur taille n'est pas publiée dans une source sûre. Côte boisée au fond : d'après des pollens d'un gisement voisin (Delaware). Profondeur de la mer réduite.
 
@@ -235,7 +235,7 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 
 **Quetzalcoatlus** : connu seulement par des os de l'aile ; cou, tête et corps déduits d'espèces voisines. Se dresser pour ouvrir les ailes est un geste inventé. Modèle refait le 27 décembre 2026 : 10,7 m d'envergure ; proportions prises sur le petit Quetzalcoatlus lawsoni, mieux connu ; forme de la crête, couleurs et étendue du duvet supposées.
 
-**Mosasaure** : 12 m ; queue en croissant déduite d'espèces voisines.
+**Mosasaure** : 12 m ; queue en croissant déduite d'espèces voisines. Modèle refait le 27 décembre 2026 d'après un squelette et un crâne dessinés (Wikimedia Commons) ; couleurs, plis de la gorge et lèvres qui couvrent les dents supposés.
 
 **Velociraptor** : plumes des bras attestées ; éventail de la queue et plumage du corps déduits de ses proches parents.
 

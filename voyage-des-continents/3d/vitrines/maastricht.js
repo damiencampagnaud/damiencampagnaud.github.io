@@ -18,11 +18,11 @@ export const milieu = {
 export const betes = {
   mosasaure: { ...mosasaure, vue: [.75, .08, .98] },      // caméra plus basse : elle reste sous la surface
   hoploscaphites: { ...hoploscaphites, taille: .01 },      // sculptée en centimètres
-  plioplatecarpus: { taille: 1, vit: 1, vue: [.75, .2, .98], bouge(m, t, a) {      // clic : de grands coups de ses larges palettes avant
-    const g = geste(a, 4.2), v = t * 1.9, b = d => .16 * sin(t * 1.1 - d) * (1 - g) + .42 * g * sin(a * 3.4 - d);
-    m("cou", Y, .04 * sin(v + 1.2)); m("tete", Y, .06 * sin(v + 1.7) + .16 * g * sin(a * 1.7)); m("torse", Y, .03 * sin(v + .5)); m("torse", Z, .04 * g * sin(a * 3.4 - 1.4));
-    for (let i = 1; i < 5; i++) m("queue" + i, Y, (.07 + .05 * i) * sin(v - i * .7));
-    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("palette1" + c, X, s * (.1 + b(0))); m("palette1" + c, Y, s * .5 * b(1.5)); m("palette2" + c, X, s * (.08 + .6 * b(1.2))); } } },
+  plioplatecarpus: { taille: 1, vit: 1, vue: [.75, .2, .98], bouge(m, t, a) {      // clic : de grands coups de ses larges palettes avant. Modèle sculpté gueule ouverte de 0,28
+    const g = geste(a, 4.2), v = t * 1.9, b = d => .14 * sin(t * 1.1 - d) * (1 - g) + .42 * g * sin(a * 3.4 - d);
+    m("torse", Y, .03 * sin(v + .5)); m("torse", Z, .04 * g * sin(a * 3.4 - 1.4)); m("cou", Y, .04 * sin(v + 1.2)); m("tete", Y, .06 * sin(v + 1.7) + .16 * g * sin(a * 1.7)); m("machoire", Z, .27 - .16 * g * Math.max(0, sin(a * 1.7 - .6)));
+    for (let i = 1; i < 6; i++) m("queue" + i, Y, (.05 + .04 * i) * sin(v - i * .7));
+    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("avant" + c, X, s * (.06 + b(0))); m("avant" + c, Y, s * .5 * b(1.5)); m("avant2" + c, X, s * .6 * b(1.2)); m("arriere" + c, X, s * (.05 + .5 * b(1.8))); } } },
   allopleuron: { taille: 1, vit: 1, vue: [.7, .26, .98], bouge(m, t, a) {      // elle « vole » dans l'eau ; clic : grands battements et la tête qui se lève
     const g = geste(a, 4.4), b = (d, k) => k * (sin(t * 1.5 - d) * (1 - g) + 1.7 * g * sin(a * 3.2 - d));
     for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("avant1" + c, X, s * (.06 + b(0, .3))); m("avant2" + c, X, s * b(.7, .2)); m("avant1" + c, Y, s * b(1.5, .12)); m("arriere" + c, Y, s * .12 * sin(t * .8)); }

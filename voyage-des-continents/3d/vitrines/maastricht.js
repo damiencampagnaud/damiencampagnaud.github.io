@@ -23,10 +23,11 @@ export const betes = {
     m("torse", Y, .03 * sin(v + .5)); m("torse", Z, .04 * g * sin(a * 3.4 - 1.4)); m("cou", Y, .04 * sin(v + 1.2)); m("tete", Y, .06 * sin(v + 1.7) + .16 * g * sin(a * 1.7)); m("machoire", Z, .27 - .16 * g * Math.max(0, sin(a * 1.7 - .6)));
     for (let i = 1; i < 6; i++) m("queue" + i, Y, (.05 + .04 * i) * sin(v - i * .7));
     for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("avant" + c, X, s * (.06 + b(0))); m("avant" + c, Y, s * .5 * b(1.5)); m("avant2" + c, X, s * .6 * b(1.2)); m("arriere" + c, X, s * (.05 + .5 * b(1.8))); } } },
-  allopleuron: { taille: 1, vit: 1, vue: [.7, .26, .98], bouge(m, t, a) {      // elle « vole » dans l'eau ; clic : grands battements et la tête qui se lève
+  allopleuron: { taille: 1, vit: 1, vue: [.7, .46, .88], bouge(m, t, a) {      // elle « vole » dans l'eau ; clic : grands battements et la tête qui se lève
     const g = geste(a, 4.4), b = (d, k) => k * (sin(t * 1.5 - d) * (1 - g) + 1.7 * g * sin(a * 3.2 - d));
     for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("avant1" + c, X, s * (.06 + b(0, .3))); m("avant2" + c, X, s * b(.7, .2)); m("avant1" + c, Y, s * b(1.5, .12)); m("arriere" + c, Y, s * .12 * sin(t * .8)); }
-    m("cou", Z, .05 * sin(t * .6) + .16 * g); m("tete", Z, .04 * sin(t * .6 - .5) + .12 * g); m("tete", Y, .14 * sin(t * .45)); } },
+    m("cou", Z, .05 * sin(t * .6) + .16 * g); m("tete", Z, .04 * sin(t * .6 - .5) + .12 * g); m("tete", Y, .14 * sin(t * .45));
+    m("machoire", Z, .27 - .15 * g * Math.max(0, sin(a * 1.6 - .5))); } },      // modèle sculpté bec ouvert de 0,28
 };
 
 export function decor(K) {

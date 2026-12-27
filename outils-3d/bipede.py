@@ -85,7 +85,7 @@ def peau(s,t,Q,C,o={}):                                          # C : couleurs 
         # tête : dessus sombre, lèvres claires, bande à travers l'oeil
         ex,ey,ez,er=t.ye;lh=np.interp(lx,t.X,t.TO);col=mel(col,CH_,te*g['museau']*ss(.42,.80,lx)*pe);col=mel(col,SO,te*ss(.55,.92,lz/lh+.25*(f2-.5))*.75*pe);col=mel(col,CL,te*ss(.035,-.02,lz)*.75*pe)
         li=ez+(.10*(ex-lx) if 1 else 0)-.18*np.maximum(lx-ex,0);col=mel(col,TA,te*ss(er*1.05,er*.35,np.abs(lz-li))*ss(.86,.70,lx)*ss(.30,.55,np.abs(ly)/np.interp(lx,t.X,t.WI))*pe*.75);col=mel(col,TA,te*np.exp(-(np.hypot((lx-ex)/1.6,lz-ez)/er)**4)*.6*pe)
-        col=mel(col,SO,mb*ss(1.3,2.3,K)*.55);col=mel(col,TA,mb*ss(.58,.64,n(7,3,51))*.5)
+        col=mel(col,SO,mb*ss(1.3,2.3,K)*.55);col=mel(col,TA,mb*ss(.58,.64,n(7,3,51))*.5*g.get('tpatte',1.))
         col*=(.70+.60*f2)[:,None];col=mel(col,FO*1.5,b1*dos*.16*(1-ta));col*=(1-.30*vp)[:,None]
         for (a,b,c,ra),q in((t.nar,.95),(t.ore,.7)):col=mel(col,(.018,.013,.010),np.exp(-(np.sqrt((lx-a)**2+(np.abs(ly)-b)**2+(lz-c)**2)/ra)**4)*pe*q)
         lv=mel(np.broadcast_to(A(.42,.15,.12),(n_,3)),(.13,.03,.028),ss(.40,.18,lx));col=mel(col,lv*(.8+.4*f2)[:,None],ss(.3,.7,gu));col*=(1-.32*np.clip(-dep/(.0062*e),0,1)*(1-te)*pe)[:,None]

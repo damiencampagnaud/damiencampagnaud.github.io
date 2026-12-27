@@ -48,6 +48,7 @@ footer button{background:none;border:0;color:#d5dade;text-decoration:underline;f
 #films{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#22262c}
 #films video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;opacity:0;transition:transform .6s cubic-bezier(.3,0,.2,1)}
 #films .visible{opacity:1}#films .dessus{z-index:1;animation:arrive var(--d) ease-out}@keyframes arrive{from{opacity:0}}#films .zoom{transform:matrix(1.62,0,0,1.62,-148,-299)}
+#films canvas{position:absolute;z-index:2;left:296px;top:205.3px;width:688px;height:225.4px;transform-origin:-296px -205.3px;transition:transform .6s cubic-bezier(.3,0,.2,1)}
 .fond.flou{filter:blur(5px) brightness(.62);transform:scale(1.04)}
 .teinte{inset:0}.teinte.rouge{background:radial-gradient(circle at 50% 40%,#c4000033,#a00000a8)}.teinte.verte{background:radial-gradient(circle at 50% 40%,#00b35a26,#00703c94)}
 .perso{left:127px;top:3px;height:717px}.perso.decale{left:-28px}
@@ -173,7 +174,7 @@ footer button{background:none;border:0;color:#d5dade;text-decoration:underline;f
 .tete{overflow:hidden;align-items:flex-end!important;padding:0 4px 9px!important;border:1px solid #80f3e680;background:#0a1c21;font:700 17px/1.2 var(--titre);text-shadow:0 1px 3px #000,0 0 8px #000}
 .tete:last-of-type,.tete.inconnu{clip-path:polygon(0 0,calc(100% - 27px) 0,100% 27px,100% 100%,0 100%)}
 .tete img,.tete i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tete::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,#06151ae6 88%)}.tete span{position:relative;z-index:1}
-.inconnu i{background:url(images/fond-labo.jpg) 50% 45%/1010px auto}
+.inconnu i{background:url(images/fond-labo.webp) 50% 45%/1010px auto}
 .tableau:not(.fini) .inconnu i{background:repeating-linear-gradient(90deg,#80f3e614 0 1px,transparent 1px 14px),repeating-linear-gradient(0deg,#80f3e614 0 1px,transparent 1px 14px),#0d2a30}
 .tableau:not(.fini) .inconnu i::before{content:"?";position:absolute;inset:0 0 34px;display:grid;place-items:center;font:700 52px/1 var(--titre);color:var(--clair);text-shadow:0 0 14px #80f3e6}
 .tableau:not(.fini) .inconnu i::after{content:"";position:absolute;left:0;right:0;top:0;height:26px;border-bottom:2px solid var(--clair);background:linear-gradient(transparent,#80f3e640);transform:translateY(-32px);animation:scanne 3.6s ease-in-out infinite alternate}@keyframes scanne{from{transform:translateY(-22px)}to{transform:translateY(86px)}}

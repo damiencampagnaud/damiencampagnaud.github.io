@@ -35,7 +35,7 @@ const AVERTISSEMENT = `
 const DROITS = `
   <p><strong>© 2026 Damien Campagnaud. Tous droits réservés.</strong><br>Les textes, les questions, le scénario et le programme de cette activité ne peuvent pas être copiés, modifiés ou republiés sans son autorisation écrite. Les images, les vidéos, les sons et les polices d'autres auteurs gardent leurs propres droits, indiqués ci-dessous.</p>`;
 
-const EQUIPE = "fond-labo-equipe.jpg", LABO = "fond-labo.jpg", DESERT = "fond-desert.jpg", NUIT = "fond-nuit.jpg", VILLE = "fond-ville.jpg";
+const EQUIPE = "fond-labo-equipe.webp", LABO = "fond-labo.webp", DESERT = "fond-desert.webp", NUIT = "fond-nuit.webp", VILLE = "fond-ville.webp";
 const CARACTERISTIQUES = "Les caractéristiques de cet agent pathogène non identifié sont les suivantes : il fait <r>0,5 µm</r>, il ne dispose <r>pas de noyau</r>, l'<r>ADN</r> se trouve <r>dans une enveloppe</r> et il ne peut se reproduire qu'en présence d'un <r>hôte viable</r>.";
 const ENTREE = "L'entrée des micro-organismes dans l'organisme", MULTIPLICATION = "La multiplication des micro-organismes pathogènes dans l'organisme";
 
@@ -47,7 +47,7 @@ const HOLO_CENTRE = "725,347 675,397 605,397 555,347 555,277 605,227 675,227 725
 const SCENES = {
   accueil: { type: "titre", titre: "Apocalypse", auteur: "Campagnaud Damien", college: "Collège Jean Jaurès – Cenon", suivant: "avertissement" },
   avertissement: { type: "avertissement", precedent: "accueil", suivant: "intro" },
-  intro: { type: "video", fichier: "journal.mp4", affiche: "journal.jpg", titre: "Flash spécial : le journal télévisé", precedent: "avertissement", suivant: "mission" },
+  intro: { type: "video", fichier: "journal.mp4", affiche: "journal.webp", titre: "Flash spécial : le journal télévisé", precedent: "avertissement", suivant: "mission" },
   mission: { type: "mission", titre: "Mission", texte: `
       <p>Vous faites partie de l'équipe scientifique du professeur Campagnaud en charge d'identifier la <r>cause</r> d'une nouvelle <r>pandémie mondiale</r> affectant tous les êtres humains.</p>
       <p>Si vous ne savez pas où aller, cherchez ce qui brille dans le décor : c'est cliquable.</p>`, precedent: "intro", suivant: "labo1" },
@@ -61,9 +61,9 @@ const SCENES = {
   s3: { type: "dialogue", fond: LABO, perso: true, texte: "La plupart des espèces identifiées ont un impact <r>neutre, voire positif</r> (<r>agents non pathogènes</r>) mais certaines sont à l'origine de <r>maladies</r> (<r>agents pathogènes</r>).", precedent: "s2", suivant: "s4" },
   s4: { type: "dialogue", fond: LABO, perso: true, texte: "À l'hôpital, l'équipe médicale a découvert que le <c>patient zéro</c> présentait un <r>agent pathogène inconnu</r> du CDC (Centers for Disease Control and Prevention, que l'on pourrait traduire par : Centres pour le Contrôle et la Prévention des Maladies).", precedent: "s3", suivant: "s5" },
   s5: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: CARACTERISTIQUES, precedent: "s4", suivant: "s6" },
-  s6: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, photo: "morsure.jpg", alt: "Photographie d'une morsure à la base du cou", texte: "Il semblerait que le <c>patient zéro</c> ait <r>mordu</r> plusieurs personnels du corps médical avant qu'il ne s'échappe de l'hôpital d'une manière encore inexpliquée.", precedent: "s5", suivant: "s7" },
+  s6: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, photo: "morsure.webp", alt: "Photographie d'une morsure à la base du cou", texte: "Il semblerait que le <c>patient zéro</c> ait <r>mordu</r> plusieurs personnels du corps médical avant qu'il ne s'échappe de l'hôpital d'une manière encore inexpliquée.", precedent: "s5", suivant: "s7" },
   s7: { type: "dialogue", fond: LABO, perso: true, texte: "Ces personnes ont <r>toutes</r> présenté l'<r>agent pathogène inconnu</r> dans leur sang. Elles sont <r>décédées</r> cliniquement peu de temps après mais sont instantanément revenues à la vie.", precedent: "s6", suivant: "compris" },
-  compris: { type: "dialogue", fond: LABO, perso: true, texte: "Est-ce que tu as bien <r>tout</r> compris ? Où dois-je me répéter...", choix: [["Compris !", "pret"], ["Répète...", "s1"]] },
+  compris: { type: "dialogue", fond: LABO, perso: true, texte: "Est-ce que tu as bien <r>tout</r> compris ? Ou dois-je me répéter ?", choix: [["Compris !", "pret"], ["Répète...", "s1"]] },
   pret: { type: "dialogue", fond: LABO, perso: true, texte: "Très bien, dans ce cas réponds à mes questions. Que je sois certain qu'on puisse avancer avec toi.", choix: [["Compris !", "q1"], ["Répète...", "s1"]] },
 
   /* Questions : « bonnes » donne la position des bonnes réponses, en comptant à partir de 0. L'ordre est mélangé à l'écran, sauf avec « fixe ». */
@@ -79,19 +79,19 @@ const SCENES = {
   labo3: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: CARACTERISTIQUES + " Je te conseille de le noter.", precedent: "labo2", suivant: "recherche" },
   recherche: { type: "lieu", fond: LABO, texte: "Nous te laissons la pièce pour faire tes recherches. Sers-toi des <r>ordinateurs</r> sur les côtés pour en apprendre plus sur les <c>bactéries</c> et les <c>virus</c>.<br>Une fois que tu as <r>identifié</r> l'agent pathogène, reviens vers nous.",
     zones: [
-      { nom: "Document 2 : les bactéries", vers: "doc2b", forme: ECRAN_GAUCHE, vignette: "bacteries-3d.jpg" },
-      { nom: "Document 2 : les virus", vers: "doc2v", forme: ECRAN_DROIT, vignette: "virus-3d.jpg" },
+      { nom: "Document 2 : les bactéries", vers: "doc2b", forme: ECRAN_GAUCHE, vignette: "bacteries-3d.webp" },
+      { nom: "Document 2 : les virus", vers: "doc2v", forme: ECRAN_DROIT, vignette: "virus-3d.webp" },
       { nom: "L'agent non identifié", vers: "agent", forme: HOLO_GAUCHE },
       { nom: "L'agent non identifié", vers: "agent", forme: HOLO_DROIT },
       { nom: "Le tableau comparatif", vers: "tableau", forme: HOLO_CENTRE },
     ], precedent: "labo3" },
   agent: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: CARACTERISTIQUES, suivant: "recherche" },
-  doc2b: { type: "document", titre: "Document 2 : les bactéries", image: "bacteries-3d.jpg", alt: "Image en 3D : bactéries en forme de bâtonnets, l'une d'elles en train de se diviser, observées au microscope électronique à balayage",
+  doc2b: { type: "document", titre: "Document 2 : les bactéries", image: "bacteries-3d.webp", alt: "Image en 3D : bactéries en forme de bâtonnets, l'une d'elles en train de se diviser, observées au microscope électronique à balayage",
     legende: `<p>Image en 3D de <c>bactéries</c>, telles qu'on les voit au microscope électronique à balayage</p><p><r>Taille</r> : 0,5 à 15 µm<br>Organismes <r>unicellulaires sans noyau</r><br><r>ADN</r> directement dans le cytoplasme<br><r>Reproduction</r> autonome par division</p>`,
     texte: `<p>Dans et sur notre corps, on dénombre 1 cellule qui nous est propre pour <r>1 bactérie</r>. Autrement dit, <r>environ la moitié</r> des cellules de notre corps ne nous appartiennent pas !</p>
-      <p>L'ensemble de ces microorganismes s'appelle le <r>microbiote</r>. Ces bactéries jouent un rôle fondamental dans le fonctionnement de notre organisme (protection, digestion par exemple).</p>
-      <p>Certains microorganismes sont utilisés pour notre <r>alimentation</r>. La fabrication du yaourt nécessite la présence de bactéries afin de transformer le lait en yaourt. La fabrication du pain nécessite la présence de levures (champignons microscopiques).</p>`, suivant: "recherche" },
-  doc2v: { type: "document", titre: "Document 2 : les virus", image: "virus-3d.jpg", alt: "Image en 3D : virus de forme arrondie, couverts de petites pointes, observés au microscope électronique à balayage",
+      <p>L'ensemble de ces micro-organismes s'appelle le <r>microbiote</r>. Ces bactéries jouent un rôle fondamental dans le fonctionnement de notre organisme (protection, digestion par exemple).</p>
+      <p>Certains micro-organismes sont utilisés pour notre <r>alimentation</r>. La fabrication du yaourt nécessite la présence de bactéries afin de transformer le lait en yaourt. La fabrication du pain nécessite la présence de levures (champignons microscopiques).</p>`, suivant: "recherche" },
+  doc2v: { type: "document", titre: "Document 2 : les virus", image: "virus-3d.webp", alt: "Image en 3D : virus de forme arrondie, couverts de petites pointes, observés au microscope électronique à balayage",
     legende: `<p>Image en 3D de <c>virus</c>, tels qu'on les voit au microscope électronique à balayage</p><p><r>Taille</r> : 0,01 à 0,5 µm<br>Organismes <r>non constitués d'une cellule</r><br><r>ADN</r> dans une enveloppe virale<br><r>Reproduction</r> par infection d'une cellule</p>`,
     /* Film 3D : `noms` = [texte, position en % depuis la gauche et le haut, seconde d'apparition, seconde de disparition], puis, si le nom se déplace : [position d'arrivée, seconde d'arrivée].
        `etapes` = [texte, début, fin, seconde montrée quand les animations sont coupées]. */
@@ -101,7 +101,7 @@ const SCENES = {
     texte: `<p>Les <r>virus</r> sont <r>incapables</r> de se reproduire seuls, ils ont besoin d'un <r>hôte</r>. Lorsqu'un virus pénètre dans une cellule, il s'y multiplie puis sort en détruisant la cellule : c'est l'<r>infection</r>.</p>
       <p>Chaque cellule <r>infectée</r> libère des milliers de virus dans le corps, chacun pouvant pénétrer dans une nouvelle cellule.</p>`, suivant: "recherche" },
   tableau: { type: "tableau", colonnes: ["Bactérie", "Virus", "Agent pathogène<br>non identifié"],
-    images: ["bacteries-3d.jpg", "virus-3d.jpg"], // en tête des colonnes ; l'agent inconnu reste caché tant que le tableau n'est pas juste
+    images: ["bacteries-3d.webp", "virus-3d.webp"], // en tête des colonnes ; l'agent inconnu reste caché tant que le tableau n'est pas juste
     lignes: [
       ["Taille", "0,5 à 15 µm", "0,01 à 0,5 µm", "0,5 µm"],
       ["Structure", "Unicellulaire sans noyau", "Non constitué d'une cellule", "Sans noyau"],
@@ -114,7 +114,7 @@ const SCENES = {
     aide: "À toi de <c>déduire</c> ! Compare chaque case avec la colonne de l'<r>agent non identifié</r>.<br>Clique sur <v>toutes celles qui peuvent lui correspondre</v>.",
     erreur: "Les cases en rouge ne correspondent pas à l'agent non identifié.", manque: "Il manque au moins une case qui correspond.",
     juste: "Bien vu ! Un virus n'a pas de cellule, donc pas de noyau. Et le cytoplasme est dans une enveloppe : la membrane.<br>Compte les points communs... Mais n'oublie-t-on personne ?", bouton: "Et un champignon ?", suivant: "champignon" },
-  champignon: { type: "enquete", image: "levures-3d.jpg", colonne: "Champignon", cases: ["Environ 5 µm", "Cellules<br>avec un noyau", "Dans le noyau", "Autonome,<br>par des spores"],
+  champignon: { type: "enquete", image: "levures-3d.webp", colonne: "Champignon", cases: ["Environ 5 µm", "Cellules<br>avec un noyau", "Dans le noyau", "Autonome,<br>par des spores"],
     aide: "Dans certaines histoires de zombies, le coupable est un <r>champignon</r>. Et ici ?<br>Clique sur <r>tout ce qui ne colle pas</r> avec l'agent non identifié.",
     manque: "Il reste au moins une différence à trouver.",
     juste: "Champignon écarté ! Il en existe un qui prend vraiment le contrôle des fourmis,<br>mais il n'infecte pas l'être humain.", question: "L'agent pathogène non identifié est un", reponse: "virus", rate: "Ce n'est pas ça. Relis le tableau.", suivant: "identifie" },
@@ -126,65 +126,65 @@ const SCENES = {
   dehors: { type: "lieu", fond: DESERT, texte: "Pour étudier le <j>mode de transmission</j> de ce <c>virus</c> et créer un vaccin, il nous faut des échantillons de sang du <c>patient zéro</c> et un carnet de recherche. Une autre équipe les a laissés dans le coffre de sa <r>voiture</r>. Va les chercher, mais reste près de moi : la nuit ne va pas tarder à tomber et il reste pas mal de danger dehors.",
     zones: [{ nom: "La voiture de l'autre équipe", vers: "coffre", forme: "478,495 522,457 552,423 664,420 681,450 699,455 703,480 691,503 672,512 630,513 625,530 608,530 600,515 533,517 533,528 513,528 500,515 481,510" }] },
   /* Énigme du coffre : « code » suit l'ordre des indices. Après une erreur, on dit seulement quels documents relire (« relire »). */
-  coffre: { type: "coffre", fond: "fond-coffre.jpg", texte: "Le coffre est fermé par un code à 4 chiffres. Ils ont laissé une note pour ne pas l'oublier...<br>Tu as appris tout ça au laboratoire !",
+  coffre: { type: "coffre", fond: "fond-coffre.webp", texte: "Le coffre est fermé par un code à 4 chiffres. Ils ont laissé une note pour ne pas l'oublier...<br>Tu as appris tout ça au laboratoire !",
     titre: "Note laissée sur le coffre", indices: [
       "Le premier chiffre du nombre d'<r>espèces</r> retrouvées dans le métro de New York",
       "Le nombre de <r>noyaux</r> dans une <c>bactérie</c>",
       "Le nombre de <c>bactéries</c> pour <r>1 cellule</r><br>de notre corps",
       "Le chiffre après la virgule dans la <r>taille</r><br>de l'<r>agent pathogène non identifié</r>, en µm",
     ], code: "6015", aide: "Règle les 4 chiffres dans l'ordre de la note.", erreur: "Le coffre reste fermé. Relis tes notes : Documents 1 et 2.", secondes: 5, relire: [["Document 1", "s1"], ["Document 2", "doc2b"]], suivant: "coffre-ouvert" },
-  "coffre-ouvert": { type: "lieu", fond: "fond-coffre-ouvert.jpg", bas: true, texte: "Bien joué ! Tout est là : les <r>échantillons de sang</r> du <c>patient zéro</c><br>et le <r>carnet de recherche</r>.<br>Prends-les et rentrons vite au laboratoire, il commence à faire sombre.", zones: [], precedent: "dehors", suivant: "nuit" },
+  "coffre-ouvert": { type: "lieu", fond: "fond-coffre-ouvert.webp", bas: true, texte: "Bien joué ! Tout est là : les <r>échantillons de sang</r> du <c>patient zéro</c><br>et le <r>carnet de recherche</r>.<br>Prends-les et rentrons vite au laboratoire, il commence à faire sombre.", zones: [], precedent: "dehors", suivant: "nuit" },
   nuit: { type: "lieu", fond: NUIT, texte: "La nuit est déjà tombée et nous n'avons encore croisé personne...<br>Oh attends, j'ai cru entendre quelque chose...", zones: [], precedent: "coffre-ouvert", suivant: "bruit" },
-  bruit: { type: "surprise", fond: NUIT, image: "zombie.jpg", alt: "Un zombie surgit, le visage en sang", son: "cri.mp3", secondes: 5, suivant: "mordu" },
+  bruit: { type: "surprise", fond: NUIT, image: "zombie.webp", alt: "Un zombie surgit, le visage en sang", son: "cri.mp3", secondes: 5, suivant: "mordu" },
   mordu: { type: "dialogue", fond: NUIT, perso: true, grand: true, texte: "Tu as été <r>mordu</r>,<br>retournons vite au labo !", suivant: "urgence" },
 
   /* ---------- Partie 2 : contamination, infection et transmission ---------- */
-  urgence: { type: "dialogue", fond: LABO, perso: true, texte: "Bon, il va falloir agir vite.<br>Nous ne sommes pas encore certains du <j>mode de transmission</j> de l'agent pathogène non identifié... Tu cours un grand danger.", suivant: "danger" },
+  urgence: { type: "dialogue", fond: LABO, perso: true, texte: "Bon, il va falloir agir vite.<br>Heureusement, tu as rapporté les <r>échantillons de sang</r> du <c>patient zéro</c><br>et le <r>carnet de recherche</r>.<br>Mais nous ne sommes pas encore certains du <j>mode de transmission</j> de l'agent pathogène non identifié... Tu cours un grand danger.", suivant: "danger" },
   danger: { type: "lieu", fond: LABO, texte: "Comme la dernière fois, nous laissons le laboratoire à ton entière disposition. Les <r>ordinateurs</r> sur les côtés te permettront de mieux comprendre le <j>mode de transmission</j> de l'agent pathogène. Mets-toi vite au travail. Si tu veux survivre...",
     zones: [
       { nom: "Document 3 : contamination et infection", vers: "doc3", forme: ECRAN_DROIT },
-      { nom: "Document 4 : modes de transmission", vers: "doc4", forme: ECRAN_GAUCHE, vignette: "morsure.jpg" },
+      { nom: "Document 4 : modes de transmission", vers: "doc4", forme: ECRAN_GAUCHE, vignette: "morsure.webp" },
       { nom: "Ce que l'on sait du virus", vers: "info-virus", forme: HOLO_GAUCHE },
       { nom: "Ce que l'on sait du virus", vers: "info-virus", forme: HOLO_DROIT },
       { nom: "Je suis prêt(e)", vers: "sur1", forme: HOLO_CENTRE },
     ] },
   "info-virus": { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Pour l'instant, voici ce que nous savons sur cet agent pathogène non identifié : il fait <r>0,5 µm</r>, il ne dispose <r>pas de noyau</r>, l'<r>ADN</r> se trouve <r>dans une enveloppe</r> et il ne peut se reproduire qu'en présence d'un <r>hôte viable</r>. C'est donc un <c>virus</c>. Tu dois absolument définir son <j>mode de transmission</j> pour savoir si tu as une chance de survie.", suivant: "danger" },
   doc3: { type: "document", titre: "Document 3 : contamination et infection",
-    gauche: `<p>La <r>peau</r> et les <r>muqueuses</r> (couches de cellules qui tapissent les cavités de l'organisme communiquant avec l'extérieur : bouche, intestin, etc.) sont des <r>barrières naturelles</r> qui empêchent l'entrée des microorganismes dans le corps.</p>
-      <p>La peau est une barrière efficace, mais la moindre piqûre ou égratignure devient une porte d'entrée pour les microorganismes.</p>
-      <p>Lorsque les microorganismes sont <o>entrés</o> dans notre corps, c'est la <o>contamination</o>.</p>`,
-    texte: `<p>Une fois à l'intérieur du corps, le <r>microorganisme pathogène</r> va se <v>multiplier</v> : c'est l'<v>infection</v>.</p>
+    gauche: `<p>La <r>peau</r> et les <r>muqueuses</r> (couches de cellules qui tapissent les cavités de l'organisme communiquant avec l'extérieur : bouche, intestin, etc.) sont des <r>barrières naturelles</r> qui empêchent l'entrée des micro-organismes dans le corps.</p>
+      <p>La peau est une barrière efficace, mais la moindre piqûre ou égratignure devient une porte d'entrée pour les micro-organismes.</p>
+      <p>Lorsque les micro-organismes sont <o>entrés</o> dans notre corps, c'est la <o>contamination</o>.</p>`,
+    texte: `<p>Une fois à l'intérieur du corps, le <r>micro-organisme pathogène</r> va se <v>multiplier</v> : c'est l'<v>infection</v>.</p>
       <p>Précédemment, nous avons vu que les <c>bactéries</c> se reproduisent de manière autonome par <r>division</r> à l'intérieur du corps.</p>
-      <p>Au contraire, les <c>virus</c> sont incapables de se reproduire seuls, ils ont besoin d'un <r>hôte</r>. Lorsqu'un virus pénètre dans une cellule, il s'y multiplie puis sort en détruisant la cellule. Chaque <r>cellule infectée</r> libère des milliers de virus dans le corps, chacun d'entre eux pouvant pénétrer dans une nouvelle cellule à leur tour.</p>`, suivant: "danger" },
-  doc4: { type: "document", titre: "Document 4 : modes de transmission", image: "morsure.jpg", alt: "Photographie d'une morsure à la base du cou",
+      <p>Au contraire, les <c>virus</c> sont incapables de se reproduire seuls, ils ont besoin d'un <r>hôte</r>. Lorsqu'un virus pénètre dans une cellule, il s'y multiplie puis sort en détruisant la cellule. Chaque <r>cellule infectée</r> libère des milliers de virus dans le corps, chacun d'entre eux pouvant pénétrer dans une nouvelle cellule à son tour.</p>`, suivant: "danger" },
+  doc4: { type: "document", titre: "Document 4 : modes de transmission", image: "morsure.webp", alt: "Photographie d'une morsure à la base du cou",
     legende: `<p>Photographie de la morsure infligée à un personnel médical par le patient zéro</p><p>Cette <r>morsure</r> ressemble très fortement à la tienne.</p>`,
-    texte: `<p>Quand une personne malade <r>tousse</r> ou <r>éternue</r>, elle projette dans l'air de <r>fines gouttelettes</r> contenant une multitude de <r>microorganismes pathogènes</r> qui peuvent être inhalés par l'entourage, c'est le mode de transmission le plus courant pour la grippe ou le rhume par exemple.</p>
-      <p>La <j>transmission directe</j> de microorganismes pathogènes peut aussi se faire par une poignée de main, des rapports sexuels, le sang ou encore la salive.</p>
+    texte: `<p>Quand une personne malade <r>tousse</r> ou <r>éternue</r>, elle projette dans l'air de <r>fines gouttelettes</r> contenant une multitude de <r>micro-organismes pathogènes</r> qui peuvent être inhalés par l'entourage, c'est le mode de <j>transmission directe</j> le plus courant pour la grippe ou le rhume par exemple.</p>
+      <p>La <j>transmission directe</j> de micro-organismes pathogènes peut aussi se faire par une poignée de main, des rapports sexuels, le sang ou encore la salive.</p>
       <p>La transmission peut aussi être due à des animaux, des aliments, des objets, de l'eau ou de la terre contaminés, c'est ce qu'on appelle une <j>transmission indirecte</j>.</p>`, suivant: "danger" },
 
   sur1: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Es-tu bien sûr(e) d'avoir <r>TOUT</r> regardé ?<br>Si tu échoues ici, tu mourras et tu ne pourras PAS revenir !", choix: [["Je suis prêt(e) !", "sur2"], ["Non, attends...", "danger"]] },
   sur2: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Je ne le répèterai pas, c'est ta <r>dernière chance</r> pour revenir en arrière.", choix: [["Je suis prêt(e) !", "parti"], ["Non, attends...", "danger"]] },
   parti: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Bon, eh bien c'est parti... On n'a plus le choix de toute façon.<br>Bonne chance à toi...", suivant: "isoler" },
-  isoler: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "L'ordinateur a commencé à isoler le <c>virus</c> pour étudier son <j>mode de transmission</j>. En attendant, il faut que tu lui fournisses les informations concernant la <o>contamination</o> et l'<v>infection</v>. On reprend tout ce que l'on a vu depuis le début...", suivant: "c1" },
+  isoler: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "L'ordinateur a commencé à isoler le <c>virus</c> dans les <r>échantillons de sang</r> que tu as rapportés, pour étudier son <j>mode de transmission</j>. En attendant, il faut que tu lui fournisses les informations concernant la <o>contamination</o> et l'<v>infection</v>. On reprend tout ce que l'on a vu depuis le début...", suivant: "c1" },
   c1: { type: "question", fond: EQUIPE, zoom: true, perso: true, question: "Ok c'est parti ! Je vais t'aider à rentrer les informations, contente-toi de répondre à mes questions. Concernant la <o>contamination</o>, c'est :", reponses: [MULTIPLICATION, ENTREE], bonnes: [1], suivant: "c2", faux: "mort1" },
   c2: { type: "question", fond: EQUIPE, zoom: true, perso: true, question: "Très bien, donc l'<v>infection</v> c'est :", reponses: [MULTIPLICATION, ENTREE], bonnes: [0], suivant: "images", faux: "mort1" },
   images: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "C'est bien, on avance... L'ordinateur va te présenter des images, il faut que tu associes les termes <o>contamination</o> et <v>infection</v> en fonction de l'image. Bonne chance !", suivant: "i1" },
-  i1: { type: "choix-image", titre: "<o>La contamination</o>", images: [["contamination-toux.png", "Un enfant éternue sur un autre"], ["infection-fievre.png", "Deux enfants malades, avec de la fièvre"]], bonnes: [0], suivant: "i2", faux: "mort1" },
-  i2: { type: "choix-image", titre: "<v>L'infection</v>", images: [["contamination-toux.png", "Un enfant éternue sur un autre"], ["infection-fievre.png", "Deux enfants malades, avec de la fièvre"]], bonnes: [1], suivant: "i3", faux: "mort1" },
-  i3: { type: "choix-image", titre: "<o>La contamination</o>", images: [["contamination-chute.png", "Un enfant tombe et s'écorche le genou"], ["infection-plaie.png", "Un enfant dont la plaie au genou est gonflée"]], bonnes: [0], suivant: "i4", faux: "mort1" },
-  i4: { type: "choix-image", titre: "<v>L'infection</v>", images: [["contamination-chute.png", "Un enfant tombe et s'écorche le genou"], ["infection-plaie.png", "Un enfant dont la plaie au genou est gonflée"]], bonnes: [1], suivant: "i5", faux: "mort1" },
-  i5: { type: "choix-image", titre: "<o>La contamination</o>", images: [["contamination-morsure.png", "Un zombie mord un enfant"], ["infection-zombies.png", "Deux enfants devenus zombies"]], bonnes: [0], suivant: "i6", faux: "mort1" },
-  i6: { type: "choix-image", titre: "<v>L'infection</v>", images: [["contamination-morsure.png", "Un zombie mord un enfant"], ["infection-zombies.png", "Deux enfants devenus zombies"]], bonnes: [1], suivant: "synthese", faux: "mort1" },
-  synthese: { type: "synthese", images: [["contamination-morsure.png", "Un zombie mord un enfant", "<o>La contamination</o>"], ["infection-zombies.png", "Deux enfants devenus zombies", "<v>L'infection</v>"]],
+  i1: { type: "choix-image", titre: "<o>La contamination</o>", images: [["contamination-toux.webp", "Un enfant éternue sur un autre"], ["infection-fievre.webp", "Deux enfants malades, avec de la fièvre"]], bonnes: [0], suivant: "i2", faux: "mort1" },
+  i2: { type: "choix-image", titre: "<v>L'infection</v>", images: [["contamination-toux.webp", "Un enfant éternue sur un autre"], ["infection-fievre.webp", "Deux enfants malades, avec de la fièvre"]], bonnes: [1], suivant: "i3", faux: "mort1" },
+  i3: { type: "choix-image", titre: "<o>La contamination</o>", images: [["contamination-chute.webp", "Un enfant tombe et s'écorche le genou"], ["infection-plaie.webp", "Un enfant dont la plaie au genou est gonflée"]], bonnes: [0], suivant: "i4", faux: "mort1" },
+  i4: { type: "choix-image", titre: "<v>L'infection</v>", images: [["contamination-chute.webp", "Un enfant tombe et s'écorche le genou"], ["infection-plaie.webp", "Un enfant dont la plaie au genou est gonflée"]], bonnes: [1], suivant: "i5", faux: "mort1" },
+  i5: { type: "choix-image", titre: "<o>La contamination</o>", images: [["contamination-morsure.webp", "Un zombie mord un enfant"], ["infection-zombies.webp", "Deux enfants devenus zombies"]], bonnes: [0], suivant: "i6", faux: "mort1" },
+  i6: { type: "choix-image", titre: "<v>L'infection</v>", images: [["contamination-morsure.webp", "Un zombie mord un enfant"], ["infection-zombies.webp", "Deux enfants devenus zombies"]], bonnes: [1], suivant: "synthese", faux: "mort1" },
+  synthese: { type: "synthese", images: [["contamination-morsure.webp", "Un zombie mord un enfant", "<o>La contamination</o>"], ["infection-zombies.webp", "Deux enfants devenus zombies", "<v>L'infection</v>"]],
     texte: "C'est bien, nous avons une première étape de franchie. Le moment de la <o>contamination</o> est donc la <o>morsure</o> par une personne infectée. L'<v>infection</v>, c'est le <c>virus</c> qui se <v>multiplie</v> dans ton corps. Devenir un <v>zombie</v> en est le symptôme...", suivant: "certitude" },
   certitude: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "OK ! Bravo ! C'est donc une certitude que tu as été <o>contaminé</o>...<br>Mais ce n'est pas fini. Tu dois continuer les recherches.<br>Il ne nous reste plus beaucoup de temps. Passons au <j>mode de transmission</j>...", suivant: "masque" },
   masque: { type: "masque", texte: "Cette vidéo a été obtenue grâce à l'<r>imagerie Schlieren</r> permettant de voir les mouvements de l'air avec les microparticules (ici en bleu/violet). Le but était de voir l'efficacité du masque contre la propagation du <r>coronavirus</r>. C'était un virus apparu il y a fort longtemps.", suivant: "m1" },
   m1: { type: "question", video: "masque.mp4", question: "Mais alors, lorsqu'une personne malade éternue sur une autre personne, la <j>transmission</j> de la maladie est :", reponses: ["Indirecte", "Directe"], bonnes: [1], fixe: true, suivant: "m2", faux: "mort1" },
-  m2: { type: "question", image: "transmission-moustiques.png", alt: "Un enfant se fait piquer par des moustiques, puis il est malade", question: "<j>Mode de transmission</j>", reponses: ["Indirecte", "Directe"], bonnes: [0], fixe: true, suivant: "m3", faux: "mort1" },
-  m3: { type: "question", image: "transmission-objet.png", alt: "Un enfant touche une poignée de porte couverte de microbes, puis porte la main à sa bouche", question: "<j>Mode de transmission</j>", reponses: ["Indirecte", "Directe"], bonnes: [0], fixe: true, suivant: "m4", faux: "mort1" },
-  m4: { type: "question", image: "transmission-chute.png", alt: "Un enfant tombe et s'écorche le genou, puis sa plaie gonfle", question: "<j>Mode de transmission</j>", reponses: ["Indirecte", "Directe"], bonnes: [0], fixe: true, suivant: "m5", faux: "mort1" },
-  m5: { type: "question", image: "transmission-morsure.png", alt: "Un zombie mord un enfant, puis ils sont tous les deux zombies", question: "<j>Mode de transmission</j>", reponses: ["Indirecte", "Directe"], bonnes: [1], fixe: true, suivant: "gagne1", faux: "mort1" },
-  gagne1: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Bien, tu as terminé toutes les recherches. Et grâce à toi, nous avons pu identifier le <c>virus</c> responsable de cette pandémie mondiale ainsi que son <j>mode de transmission</j>. Grâce à toi, nous allons pouvoir continuer les recherches pour créer un vaccin contre cette maladie.", suivant: "gagne2" },
+  m2: { type: "question", image: "transmission-moustiques.webp", alt: "Un enfant se fait piquer par des moustiques, puis il est malade", question: "<j>Mode de transmission</j>", reponses: ["Indirecte", "Directe"], bonnes: [0], fixe: true, suivant: "m3", faux: "mort1" },
+  m3: { type: "question", image: "transmission-objet.webp", alt: "Un enfant touche une poignée de porte couverte de microbes, puis porte la main à sa bouche", question: "<j>Mode de transmission</j>", reponses: ["Indirecte", "Directe"], bonnes: [0], fixe: true, suivant: "m4", faux: "mort1" },
+  m4: { type: "question", image: "transmission-chute.webp", alt: "Un enfant tombe et s'écorche le genou, puis sa plaie gonfle", question: "<j>Mode de transmission</j>", reponses: ["Indirecte", "Directe"], bonnes: [0], fixe: true, suivant: "m5", faux: "mort1" },
+  m5: { type: "question", image: "transmission-morsure.webp", alt: "Un zombie mord un enfant, puis ils sont tous les deux zombies", question: "<j>Mode de transmission</j>", reponses: ["Indirecte", "Directe"], bonnes: [1], fixe: true, suivant: "gagne1", faux: "mort1" },
+  gagne1: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Bien, tu as terminé toutes les recherches. Et grâce à toi, nous avons pu identifier le <c>virus</c> responsable de cette pandémie mondiale ainsi que son <j>mode de transmission</j>. Avec les <r>échantillons de sang</r> et le <r>carnet de recherche</r> que tu as rapportés, nous allons pouvoir continuer les recherches pour créer un vaccin contre cette maladie.", suivant: "gagne2" },
   gagne2: { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Malheureusement te concernant, l'<v>infection</v> est trop avancée pour pouvoir te sauver... Je suis vraiment désolé.<br>Je vais tenter une dernière chose pour que tu puisses t'en sortir.", suivant: "victoire" },
 
   /* ---------- Une erreur dans la partie 2 : mort, puis résurrection ---------- */
@@ -201,10 +201,10 @@ const SCENES = {
   victoire: { type: "annonce", teinte: "verte", titre: "Victoire", texte: "Malheureusement, tu es mort (vivant).<br>Nous n'avons rien pu faire pour te sauver.<br>Pour t'en sortir il faut noter le... <r>BILAN</r> (et les <r>définitions</r>) !", boutons: [["Bilan", "def1"]] },
   def1: { type: "trous", titre: "Définitions", texte: "<p><r>Bactérie :</r> être vivant [unicellulaire] sans [noyau] qui se reproduit de manière [autonome] par [division].</p>", suivant: "def2" },
   def2: { type: "trous", titre: "Définitions", texte: "<p><r>Virus :</r> organisme sans [cellule] possédant de l'[ADN] ou de l'<r>ARN</r> et qui ne peut se reproduire que dans les [cellules] d'un [être vivant].</p>", precedent: "def1", suivant: "def3" },
-  def3: { type: "trous", titre: "Définitions", texte: "<p><r>Microbiote :</r> ensemble des [microorganismes] qui se trouvent à l'[intérieur] et [sur] notre [corps].</p>", precedent: "def2", suivant: "def4" },
-  def4: { type: "trous", titre: "Définitions", texte: "<p><r>Pathogène :</r> [déclenchant] une maladie.</p><p><r>Non pathogène :</r> [ne déclenchant pas] une maladie.</p>", precedent: "def3", suivant: "def5" },
-  def5: { type: "trous", titre: "Définitions", texte: "<p><r>Contamination :</r> [entrée] des microorganismes dans l'organisme.</p><p><r>Infection :</r> [multiplication] des microorganismes pathogènes dans l'organisme.</p>", precedent: "def4", suivant: "bilan1" },
-  bilan1: { type: "trous", petit: true, titre: "1. Les microorganismes dans notre environnement", texte: `<p>Les micro-organismes sont des organismes microscopiques : [bactéries, virus, champignons]. Ils sont omniprésents dans l'environnement, y compris sur et à l'intérieur du corps humain ([microbiote]).</p>
+  def3: { type: "trous", titre: "Définitions", texte: "<p><r>Microbiote :</r> ensemble des [micro-organismes] qui se trouvent à l'[intérieur] et [sur] notre [corps].</p>", precedent: "def2", suivant: "def4" },
+  def4: { type: "trous", titre: "Définitions", texte: "<p><r>Pathogène :</r> [pouvant déclencher] une maladie.</p><p><r>Non pathogène :</r> [ne déclenchant pas] une maladie.</p>", precedent: "def3", suivant: "def5" },
+  def5: { type: "trous", titre: "Définitions", texte: "<p><r>Contamination :</r> [entrée] des micro-organismes dans l'organisme.</p><p><r>Infection :</r> [multiplication] des micro-organismes pathogènes dans l'organisme.</p>", precedent: "def4", suivant: "bilan1" },
+  bilan1: { type: "trous", petit: true, titre: "1. Les micro-organismes dans notre environnement", texte: `<p>Les micro-organismes sont des organismes microscopiques : [bactéries, virus, champignons]. Ils sont omniprésents dans l'environnement, y compris sur et à l'intérieur du corps humain ([microbiote]).</p>
       <p>La plupart des micro-organismes hébergés par l'être humain ne sont pas dangereux et nous maintiennent en bonne santé. Certains micro-organismes peuvent entraîner une maladie : ils sont [pathogènes].</p>`, precedent: "def5", suivant: "bilan2" },
   bilan2: { type: "trous", petit: true, titre: "2. La transmission, la contamination et l'infection", texte: `<p>La [transmission] d'un micro-organisme s'effectue [directement] d'un individu à l'autre (toux, rapport sexuel…) ou [indirectement] (aliments, objets contaminés…).</p>
       <p>La peau et les muqueuses sont des barrières naturelles contre les micro-organismes mais ces derniers peuvent cependant franchir ces barrières : c'est la [contamination].</p>
@@ -236,14 +236,14 @@ const SCENES = {
    La « Question 2 » de la résurrection utilise les 6 premières, le bonus les 10. Les 6 premières ne parlent que de la première partie :
    elles ne doivent pas donner les réponses du test que l'élève va refaire (contamination, infection, transmission). */
 const PAIRES = [
-  ["virus-3d.jpg", "Microorganismes ronds couverts de petites pointes", "<c>Virus</c>"],
-  ["bacteries-3d.jpg", "Microorganismes en forme de bâtonnets", "<c>Bactérie</c>"],
-  ["division-bacteries.jpg", "Une cellule en donne deux, puis quatre, puis huit", "Reproduction autonome par <r>division</r>"],
-  ["infection-virus.jpg", "De nombreux microorganismes sortent d'une cellule détruite", "Reproduction par <r>infection d'une cellule</r>"],
+  ["virus-3d.webp", "Micro-organismes ronds couverts de petites pointes", "<c>Virus</c>"],
+  ["bacteries-3d.webp", "Micro-organismes en forme de bâtonnets", "<c>Bactérie</c>"],
+  ["division-bacteries.webp", "Une cellule en donne deux, puis quatre, puis huit", "Reproduction autonome par <r>division</r>"],
+  ["infection-virus.webp", "De nombreux micro-organismes sortent d'une cellule détruite", "Reproduction par <r>infection d'une cellule</r>"],
   ["sain.svg", "Un visage en bonne santé", "Non pathogène"],
   ["malade.svg", "Un visage malade, avec de la fièvre", "Pathogène"],
-  ["contamination-chute.png", "Un enfant tombe et s'écorche le genou", "<o>Contamination</o> d'une plaie"],
-  ["infection-plaie.png", "Un enfant dont la plaie au genou est gonflée", "<v>Infection</v> d'une plaie"],
-  ["transmission-morsure.png", "Un zombie mord un enfant, puis ils sont tous les deux zombies", "Transmission <j>directe</j>"],
-  ["transmission-objet.png", "Un enfant touche une poignée de porte couverte de microbes, puis porte la main à sa bouche", "Transmission <j>indirecte</j>"],
+  ["contamination-chute.webp", "Un enfant tombe et s'écorche le genou", "<o>Contamination</o> d'une plaie"],
+  ["infection-plaie.webp", "Un enfant dont la plaie au genou est gonflée", "<v>Infection</v> d'une plaie"],
+  ["transmission-morsure.webp", "Un zombie mord un enfant, puis ils sont tous les deux zombies", "Transmission <j>directe</j>"],
+  ["transmission-objet.webp", "Un enfant touche une poignée de porte couverte de microbes, puis porte la main à sa bouche", "Transmission <j>indirecte</j>"],
 ];

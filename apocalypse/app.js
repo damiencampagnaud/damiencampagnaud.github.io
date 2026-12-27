@@ -10,13 +10,14 @@ const CLE = "apocalypse";
 /* Chaque test se fait d'une traite. « suite » : questions réussies d'affilée dans chaque test.
    attente : erreur au premier test, les 10 secondes doivent s'écouler ; mort : erreur au deuxième test, il faut réussir la résurrection ;
    ressuscite : l'élève a déjà eu sa seconde chance ; une nouvelle erreur (mort = "fin") ou une résurrection ratée ramène juste avant la sortie du laboratoire ;
+   virus : l'élève a trouvé que l'agent inconnu est un virus, l'hologramme ne grésille plus ;
    coffre : le coffre de la voiture est ouvert, il le reste ; notes : l'élève relit un document pour trouver le code, il reviendra au coffre ;
    retour : l'élève est revenu compléter sa fiche ; fini : tout est réussi, le sommaire reste accessible partout. */
 const TESTS = { un: ["q1", "q2", "q3", "q4"], deux: ["c1", "c2", "i1", "i2", "i3", "i4", "i5", "i6", "m1", "m2", "m3", "m4", "m5"], vie: ["r1", "r2", "r3"] };
 const MORT = ["mort1", "mort2", "ressusciter", ...TESTS.vie], AVANT_SORTIE = "bien-joue";
 const LIBRES = ["accueil", "avertissement"]; // pages toujours permises
 const CARREFOURS = ["s0", "recherche", "danger", "compris", "bien-joue", "certitude", "bravo"]; // d'où l'on revient au sommaire quand on complète sa fiche
-const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, ressuscite: false, retour: false, notes: false, coffre: false, fini: false });
+const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, ressuscite: false, retour: false, notes: false, coffre: false, virus: false, fini: false });
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
 const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(partie)); } catch { /* idem */ } };
@@ -50,7 +51,7 @@ const SANS_TYPO = ["type", "fond", "image", "schema", "vignette", "photo", "vers
 (function soigner(o) {
   for (const k in o) {
     if (SANS_TYPO.includes(k)) continue;
-    if (typeof o[k] === "string") { if (/[ '’-]/.test(o[k]) && !/\.(jpg|png|mp4)$/.test(o[k])) o[k] = typo(o[k]); } else if (o[k] && typeof o[k] === "object") soigner(o[k]);
+    if (typeof o[k] === "string") { if (/[ '’-]/.test(o[k]) && !/\.(webp|jpg|png|mp4)$/.test(o[k])) o[k] = typo(o[k]); } else if (o[k] && typeof o[k] === "object") soigner(o[k]);
   }
 })(SCENES);
 for (const [id, s] of Object.entries(SCENES)) s.id = id;
@@ -66,8 +67,8 @@ const fond = (s, cls = "") => `<img class="fond ${s.zoom ? "zoom" : ""} ${cls}" 
 const melanger = (t) => { t = [...t]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
 const boutons = (liste) => liste?.length ? `<div class="choix">${liste.map(([t, v]) => `<button type="button" class="bouton" data-vers="${versPage(v)}">${t}</button>`).join("")}</div>` : "";
 const bandeau = (s, cls = "") => `<div class="bandeau panneau ${cls} ${s.grand ? "grand" : ""}">${precedent(s)}<div class="dit"><p>${s.texte}</p>${boutons(s.choix)}</div>${suivant(s)}</div>`;
-const scientifique = (s) => s.perso ? `<img class="perso ${s.zoom ? "decale" : ""}" src="${img("scientifique.png")}" alt="Scientifique en combinaison de protection">` : "";
-const masqueVideo = `<video class="boucle-video" src="video/masque.mp4" poster="${img("masque.jpg")}" loop muted playsinline aria-label="Deux personnes de profil qui soufflent. Sans masque, l'air part loin devant la personne. Avec un masque, il reste près de son visage."></video>`;
+const scientifique = (s) => s.perso ? `<img class="perso ${s.zoom ? "decale" : ""}" src="${img("scientifique.webp")}" alt="Scientifique en combinaison de protection">` : "";
+const masqueVideo = `<video class="boucle-video" src="video/masque.mp4" poster="${img("masque.webp")}" loop muted playsinline aria-label="Deux personnes de profil qui soufflent. Sans masque, l'air part loin devant la personne. Avec un masque, il reste près de son visage."></video>`;
 
 /* rectangle qui entoure un contour « x,y x,y … » */
 function contour(points) {
@@ -139,6 +140,33 @@ const son = new Audio();
 addEventListener("click", () => { son.src = "sons/minuteur.mp3"; son.muted = true; son.play().catch(() => {}).then(() => { son.pause(); son.muted = false; }); }, { once: true, capture: true });
 const jouer = (f) => { if (muet) return; son.src = "sons/" + f; son.play().catch(() => {}); };
 let nettoyer = null; // arrête minuteurs et écouteurs quand on quitte la page
+/* tant que le virus n'est pas identifié, l'hologramme se dérègle : tremblements, puis parfois une extinction. Un calque posé sur le film montre l'image éteinte ou des bandes décalées ; jamais plus de trois éclats par seconde. */
+const HOLOS = [[343.5, 113.5, 98], [28.5, 193.5, 27], [658.5, 193.5, 27]]; // centre et rayon, dans le calque
+const toile = document.createElement("canvas"), eteint = new Image(); toile.width = 1032; toile.height = 338;
+let deregle = false;
+function brouiller(force, lumiere) {
+  const c = toile.getContext("2d"), v = film, k = v.videoWidth / 1280; c.setTransform(1.5, 0, 0, 1.5, 0, 0); c.clearRect(0, 0, 688, 225.4);
+  for (const [x, y, r] of HOLOS) {
+    c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip();
+    for (let h = y - r; force && h < y + r;) { const e = r * (.04 + Math.random() * .16), d = Math.random() < .55 ? (Math.random() - .5) * force * r * .5 : 0; if (d) c.drawImage(v, (296 + x - r) * k, (205.3 + h) * k, 2 * r * k, e * k, x - r + d, h, 2 * r, e); h += e; }
+    c.globalAlpha = 1 - lumiere; c.drawImage(eteint, 0, 0, 688, 225.4);
+    c.globalAlpha = .28 * force; c.fillStyle = "#04161c"; for (let h = y - r; h < y + r; h += 4) c.fillRect(x - r, h, 2 * r, 1.6);
+    c.restore();
+  }
+}
+async function gresiller() {
+  const actif = () => film?.src.includes("labo-") && !partie.virus && !calme(), attendre = (s) => new Promise((f) => setTimeout(f, s * 1000)), hasard = (a, b) => a + Math.random() * (b - a);
+  if (deregle || !actif()) return;
+  deregle = true; eteint.src ||= img("labo-holo-eteint.webp"); films.append(toile);
+  const etapes = async (liste) => { for (const [force, lumiere, s] of liste) { if (!actif()) return; if (film.readyState > 1 && eteint.complete) brouiller(force, lumiere); await attendre(s); } };
+  const trembler = (n) => etapes(Array.from({ length: n }, () => [hasard(.4, 1), hasard(.78, .92), .05]));
+  while (actif()) {
+    await etapes([[0, 1, hasard(2, 4.5)]]);
+    await trembler(hasard(5, 11) | 0);
+    if (Math.random() < .6) { await etapes([[1, .5, .06], [.8, .2, .06], [0, 0, hasard(.7, 1.8)], [1, .3, .09], [.6, .12, .3], [1, .6, .08]]); await trembler(7); }
+  }
+  toile.remove(); deregle = false;
+}
 function calme() { return document.documentElement.classList.contains("calme") || matchMedia("(prefers-reduced-motion:reduce)").matches; }
 
 /* laboratoire et extérieurs animés : un film en boucle passe sous la page et continue d'une page à l'autre. L'image fixe reste affichée tant qu'il ne tourne pas, et quand les animations sont coupées. */
@@ -148,12 +176,13 @@ let film = null; // celui de la page affichée
 function animerLabo() {
   const fixe = scene.querySelector(":scope > .fond"), nom = fixe && !fixe.classList.contains("flou") && !calme() && !navigator.connection?.saveData && FILMS[fixe.getAttribute("src").split("/").pop()];
   const avant = film, v = nom ? (lecteurs[nom] ??= Object.assign(document.createElement("video"), { src: "video/" + nom, muted: true, loop: true, playsInline: true, preload: "auto", disablePictureInPicture: true })) : null;
-  film = v;
+  film = v; if (v) gresiller();
   const surFilm = (oui) => { scene.classList.toggle("film", oui); fixe?.classList.toggle("animee", oui); };
   const ranger = () => setTimeout(() => Object.values(lecteurs).forEach((x) => { if (x !== film) { x.pause(); x.className = ""; } }), 700);
   if (!v) { surFilm(false); ranger(); return; }
   if (!v.isConnected) films.append(v);
   const zoom = fixe.classList.contains("zoom"), memeLieu = avant?.src.includes("labo-") && v.src.includes("labo-");
+  toile.className = zoom ? "zoom" : "";
   if (v === avant) { v.classList.toggle("zoom", zoom); surFilm(!v.paused); if (!v.paused) return; }
   else if (memeLieu) { avant.classList.toggle("zoom", zoom); surFilm(true); v.currentTime = avant.currentTime; } // le virus garde la même position quand l'équipe entre ou sort
   else { surFilm(false); v.currentTime = 0; } // autre lieu : l'image fixe, qui est la première du film, attend qu'il démarre
@@ -265,7 +294,7 @@ function etiquettes({ gagne: quandGagne, erreur }) {
 
 /* ---------- comportements ---------- */
 const repondre = (s) => scene.querySelectorAll(".reponse").forEach((b) => b.onclick = () => { const bon = s.bonnes.includes(+b.dataset.r); noter(s.id, bon); aller(bon ? s.suivant : s.faux); });
-const filmInfection = (f) => `<div class="infection"><div class="ecran"><video class="boucle-video" src="video/${f.fichier}.mp4" poster="${img(f.fichier + ".jpg")}" muted loop playsinline disablepictureinpicture preload="${calme() ? "none" : "auto"}" aria-label="${f.alt}"></video>
+const filmInfection = (f) => `<div class="infection"><div class="ecran"><video class="boucle-video" src="video/${f.fichier}.mp4" poster="${img(f.fichier + ".webp")}" muted loop playsinline disablepictureinpicture preload="${calme() ? "none" : "auto"}" aria-label="${f.alt}"></video>
   ${f.noms.map(([t, x, y]) => `<span class="nom-film" style="left:${x}%;top:${y}%" aria-hidden="true">${t}</span>`).join("")}
   <button type="button" class="agrandir" aria-label="Agrandir l'animation" aria-pressed="false"></button></div>
   <div class="etapes">${f.etapes.map(([t], i) => `<button type="button" class="etape"><b>${i + 1}</b>${t}</button>`).join("")}</div></div>`;
@@ -399,6 +428,7 @@ function afficherScene() {
   if (["completer", "accueil", "bravo"].includes(id)) partie.retour = false;
   if (id === "coffre" || id === "completer" || CARREFOURS.includes(id)) partie.notes = false;
   if (id === "bravo") partie.fini = true;
+  if (["identifie", AVANT_SORTIE, "danger"].includes(id)) partie.virus = true;
   if (!["accueil", "avertissement", "perdu"].includes(id)) partie.page = partie.fini ? "completer" : id;
   sauver();
   document.getElementById("btn-accueil").hidden = id === "accueil";

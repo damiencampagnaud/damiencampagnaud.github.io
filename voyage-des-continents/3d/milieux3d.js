@@ -45,10 +45,11 @@ const BETES = {
     m("torse", Z, .006 * sin(t * 1.1) - .03 * g); m("cou1", Z, .02 * sin(t * .5) - .16 * g + .10 * k); m("cou2", Z, .02 * sin(t * .5 - .4) - .14 * g + .14 * k); m("tete", Z, .03 * sin(t * .5 - .8) - .12 * g + .24 * k);
     m("cou1", Y, .04 * sin(t * .4)); m("cou2", Y, .05 * sin(t * .4 - .3)); m("tete", Y, .07 * sin(t * .4 - .6) + .12 * g * sin(a * 1.45)); m("machoire", Z, .16 - .06 * (1 - g) * Math.max(0, sin(t * 2.4)) * Math.max(0, sin(t * .21)));      // il mâche par moments
     for (let i = 1; i < 4; i++) m("queue" + i, Y, .07 * sin(t * .7 - i * .6) + .08 * g * sin(a * 3 - i * .5)); } },
-  ankylosaurus: { taille: 1, vue: [.95, .16, 1.02], bouge(m, t, a) {
-    const g = geste(a, 3.4), k = sin(a * 4.2);
-    m("torse", Z, .01 * sin(t * 1.1)); m("tete", Z, .06 * sin(t * .55) - .05); m("tete", Y, .16 * sin(t * .4));
-    m("queue1", Y, .08 * sin(t * .7) + .34 * g * k); m("queue2", Y, .1 * sin(t * .7 - .5) + .42 * g * sin(a * 4.2 - .4)); m("massue", Y, .1 * sin(t * .7 - 1) + .4 * g * sin(a * 4.2 - .8)); } }
+  ankylosaurus: { taille: 1, appui: true, vue: [.82, .16, 1.0], bouge(m, t, a) {      // au clic : il balance sa massue ; le bout de la queue reste raide, comme un manche ; modèle sculpté bec ouvert de 0,16
+    const g = geste(a, 3.8), k = sin(a * 3.6);
+    m("torse", Z, .006 * sin(t * 1.1)); m("cou1", Z, .02 * sin(t * .5) - .03); m("cou2", Z, .02 * sin(t * .5 - .4)); m("tete", Z, .03 * sin(t * .5 - .8)); m("cou1", Y, .05 * sin(t * .4) * (1 - g)); m("cou2", Y, .06 * sin(t * .4 - .3) * (1 - g)); m("tete", Y, .08 * sin(t * .4 - .6) * (1 - g));
+    m("machoire", Z, .18 - .07 * (1 - g) * Math.max(0, sin(t * 2.4)) * Math.max(0, sin(t * .21)));      // il mâche par moments
+    m("queue1", Y, .07 * sin(t * .7) + .30 * g * k); m("queue2", Y, .08 * sin(t * .7 - .5) + .34 * g * sin(a * 3.6 - .4)); m("manche", Y, .04 * sin(t * .7 - .8) + .12 * g * sin(a * 3.6 - .7)); } }
 };
 
 /* Pattes posées : le corps bouge, le pied reste où il est au repos, le coude et le genou se plient (appui: true, ou "arriere" pour les animaux sur deux pattes ; os bras, avantbras, main, cuisse, jambe, pied) ; trop loin du sol, la patte se tend et suit */

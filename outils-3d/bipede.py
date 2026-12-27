@@ -1,15 +1,16 @@
 # Dinosaures sur deux pattes : tête (dans ses propres unités, 1 = longueur du crâne), pattes, mains et peau. S'utilise avec detail_commun.py.
 from detail_commun import *
 class Loupe:                                                     # la tête est sculptée k fois trop grande puis réduite : elle garde ses détails sur un grand corps
-    def __init__(s,cw,cs,k,xa,xb):s.cw,s.cs,s.k,s.xa,s.xb=A(*cw),A(*cs),k,xa,xb
-    def __call__(s,V):w=ss(s.xa,s.xb,V[:,0])[:,None];return V*(1-w)+w*(s.cw+(V-s.cs)/s.k)
+    def __init__(s,cw,cs,k,xa,xb,sens=(1,0,0)):s.cw,s.cs,s.k,s.xa,s.xb,s.v=A(*cw),A(*cs),k,xa,xb,A(*sens)      # sens : le long du cou ; xa, xb : où commence et finit le passage
+    def w(s,V):return ss(s.xa,s.xb,V@s.v)
+    def __call__(s,V):w=s.w(V)[:,None];return V*(1-w)+w*(s.cw+(V-s.cs)/s.k)
     def inv(s,q):                                                # point voulu -> point à sculpter, et grossissement à cet endroit
-        q=A(*q);a,b=q[0]-3*abs(s.cs[0]-s.cw[0])-s.xb+s.xa,q[0]+(s.xb-s.xa)*2+3*abs(s.cs[0]-s.cw[0])
+        q=A(*q);a,b=0.,1.;e=lambda w:(1-w)+w/s.k;p=lambda w:(q-w*(s.cw-s.cs/s.k))/e(w)
         for _ in range(50):
             m=(a+b)/2
-            if s(A(m,0,0)[None])[0,0]<q[0]:a=m
+            if float(s.w(p(m)[None])[0])>=m:a=m
             else:b=m
-        w=float(ss(s.xa,s.xb,np.array([a]))[0]);e=(1-w)+w/s.k;return (q-w*(s.cw-s.cs/s.k))/e,1/e
+        return p(a),1/e(a)
 class Tete:
     def __init__(t,s,o,L,pente,an,charn):t.s,t.o,t.L,t.c,t.n,t.an,t.h=s,A(*o),L,math.cos(pente),math.sin(pente),an,charn;t.R=np.array([[t.c,0,t.n],[0,1,0],[-t.n,0,t.c]])
     def j(t,x,z):x0,z0=t.h;c,n=math.cos(-t.an),math.sin(-t.an);return x0+(x-x0)*c-(z-z0)*n,z0+(x-x0)*n+(z-z0)*c       # gueule fermée -> gueule ouverte
@@ -91,5 +92,5 @@ def peau(s,t,Q,C,o={}):                                          # C : couleurs 
         return col,dep,np.clip(.8*co+.8*mb+.5*te,0,1)*pe,np.clip(.8*te+.35*mb,0,1)
     return f
 def cou_vrai(s,LO,cou,xa,xb,xf,k=.05,l=.82):                     # cou mesuré à sa vraie taille à travers la loupe : pas de bourrelet là où la tête grossit ; il s'efface après xf
-    i0,i1=np.searchsorted(s.ax[0],(xa,xb));X=[q.ravel() for q in np.meshgrid(s.ax[0][i0:i1],s.ax[1],s.ax[2],indexing='ij')];q=LO(np.stack(X,1).astype(np.float32));g=1+(LO.k-1)*ss(LO.xa,LO.xb,X[0]);xs,zs,rs=zip(*cou);r=np.interp(q[:,0],xs,rs)
+    i0,i1=np.searchsorted(s.ax[0],(xa,xb));X=[q.ravel() for q in np.meshgrid(s.ax[0][i0:i1],s.ax[1],s.ax[2],indexing='ij')];q=LO(np.stack(X,1).astype(np.float32));g=1+(LO.k-1)*LO.w(np.stack(X,1));xs,zs,rs=zip(*cou);r=np.interp(q[:,0],xs,rs)
     d=(np.hypot(q[:,1]/l,q[:,2]-np.interp(q[:,0],xs,zs))-r)*l*g+.75*np.maximum(X[0]-xf,0)+.75*np.maximum(xs[0]-X[0],0);s.mix((slice(i0,i1),slice(None),slice(None)),d.astype(np.float32).reshape(i1-i0,len(s.ax[1]),len(s.ax[2])),k,CHAIR)

@@ -35,12 +35,12 @@ export const betes = {
     m("machoire", Z, .10 + .004 * sin(t * .9)); m("queue1", X, .3 * sin(t * 1.7)); m("queue2", X, .3 * sin(t * 1.7 - .7)); } },
   parahippus: { taille: 1, vue: [.75, .1, 1.04], bouge(m, t, a) {
     const g = geste(a, 3.8), p = g * Math.max(0, sin(a * 5)), h = g * sin(a * 6.5);
-    m("torse", Z, .008 * sin(t * 1.3)); m("cou1", Z, .05 * sin(t * .5) - .12 + .24 * g); m("cou1", Y, .1 * sin(t * .37)); m("cou2", Z, .04 * sin(t * .5 - .5) + .1 * h); m("tete", Z, .05 * sin(t * .8) - .1 * g + .22 * h); m("tete", Y, .12 * sin(t * .37 - .5));
+    m("machoire", Z, .10 + .004 * sin(t * .9) - .10 * g * (.5 + .5 * sin(a * 9))); m("torse", Z, .008 * sin(t * 1.3)); m("cou1", Z, .05 * sin(t * .5) - .12 + .24 * g); m("cou1", Y, .1 * sin(t * .37)); m("cou2", Z, .04 * sin(t * .5 - .5) + .1 * h); m("tete", Z, .05 * sin(t * .8) - .1 * g + .22 * h); m("tete", Y, .12 * sin(t * .37 - .5));
     m("epaule_G", Z, .72 * p + .1 * g); m("avantbras_G", Z, .1 * p); m("main_G", Z, -1.3 * p - .15 * g); m("doigts_G", Z, -.4 * p);
     m("queue1", X, .22 * sin(t * 1.9)); m("queue2", X, .25 * sin(t * 1.9 - .8)); } },
   oxydactylus: { taille: 1, vue: [.75, .06, 1.2], haut: .16, bouge(m, t, a) {
     const g = geste(a, 4);
-    m("torse", Z, .006 * sin(t * 1.1)); m("cou1", Z, .03 * sin(t * .42) - .2 + .42 * g); m("cou1", Y, .1 * sin(t * .3)); m("cou2", Z, .03 * sin(t * .42 - .5) - .06 + .12 * g); m("cou3", Z, .1 * g); m("cou3", Y, .1 * sin(t * .3 - .5)); m("tete", Z, .05 * sin(t * .55) + .2 - .3 * g); m("tete", Y, .16 * sin(t * .3 - .8) + .25 * g * sin(a * 1.8));
+    m("machoire", Z, .10 + .004 * sin(t * .9)); m("torse", Z, .006 * sin(t * 1.1)); m("cou1", Z, .03 * sin(t * .42) - .2 + .42 * g); m("cou1", Y, .1 * sin(t * .3)); m("cou2", Z, .03 * sin(t * .42 - .5) - .06 + .12 * g); m("cou3", Z, .1 * g); m("cou3", Y, .1 * sin(t * .3 - .5)); m("tete", Z, .05 * sin(t * .55) + .2 - .3 * g); m("tete", Y, .16 * sin(t * .3 - .8) + .25 * g * sin(a * 1.8));
     m("queue1", X, .25 * sin(t * 1.5)); } },
 };
 

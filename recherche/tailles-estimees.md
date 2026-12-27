@@ -32,7 +32,8 @@ Règle : « page ouverte » = lue pour de vrai. « Extrait de recherche » = vu 
 - **Taille estimée : environ 75 cm au garrot** (76,2 cm).
 - Mesure : hauteur au garrot, O. wyomingensis, formation de Harrison (Wyoming, pas Agate).
 - Source : légende de photo d'un squelette de musée, James St. John, https://www.flickr.com/photos/jsjgeology/32312306045
-- Confiance : faible (légende de photo, un seul spécimen, unité « inches » déduite de la conversion).
+- Confiance : faible (légende de photo, un seul spécimen, unité « inches » déduite de la conversion). La même page précise que ce squelette est peut-être un jeune *O. campestris*.
+- **Mieux (décembre 2026) : environ 1,4 m au garrot pour O. longipes**, calculé en additionnant les os de la patte avant mesurés par Peterson 1904, *Osteology of Oxydactylus*, Annals of the Carnegie Museum 2, p. 461 : omoplate 28,8 cm, humérus 31,5 cm, radius et ulna 44 cm, métacarpe 34,5 cm. Texte libre : https://archive.org/stream/annalsofcarnegie02carn/annalsofcarnegie02carn_djvu.txt . Calcul maison, pas une hauteur publiée.
 
 ## A6. Sahelanthropus tchadensis
 - **Taille estimée : 105 à 120 cm** (stature, d'après le crâne et les dents) : https://fr.wikipedia.org/wiki/Sahelanthropus_tchadensis (cite Brunet et al. 2004 et un dossier de presse du CNRS).

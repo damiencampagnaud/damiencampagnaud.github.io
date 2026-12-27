@@ -375,7 +375,7 @@ const ESPECES = {
     txt: "Un petit rhinocéros qui vivait en grands troupeaux. Les mâles avaient deux cornes côte à côte sur le nez." },
   parahippus: { nom: "Parahippus", sci: "Parahippus, un cheval à trois doigts", age: "−24 à −17 Ma", taille: "≈ 1 m de haut au garrot", max: 1, sens: "haut", cf: "Geekgecko, CC BY 4.0", cr: "National Park Service, domaine public",
     txt: "Plus grand qu'Orohippus, avec trois doigts et des dents plus résistantes, utiles pour brouter dans des paysages plus ouverts." },
-  oxydactylus: { nom: "Oxydactylus", sci: "Oxydactylus, un chameau à long cou", age: "−28,4 à −13,7 Ma", taille: "taille estimée : ≈ 75 cm au garrot", max: .75, sens: "haut", cf: "Jonathan Chen, CC BY-SA 4.0", cr: "R. Bruce Horsfall, 1913, domaine public",
+  oxydactylus: { nom: "Oxydactylus", sci: "Oxydactylus, un chameau à long cou", age: "−28,4 à −13,7 Ma", taille: "taille estimée : ≈ 1,4 m au garrot", max: 1.4, sens: "haut", cf: "Jonathan Chen, CC BY-SA 4.0", cr: "R. Bruce Horsfall, 1913, domaine public",
     txt: "Un chameau… en Amérique ! C'est là que les camélidés sont apparus. Ils ont ensuite gagné l'Asie, l'Afrique et l'Amérique du Sud, où vivent les lamas." },
   megalodon: { nom: "Mégalodon", sci: "Otodus megalodon", age: "−23 à −3,6 Ma", taille: "souvent ≈ 10,5 m, jusqu'à 18 m de long", max: 10.5, sens: "long", cf: "Kate W, CC BY 2.0", cr: "EvolutionIncarnate, CC0",
     txt: "Un requin géant aux dents de plus de 15 cm. Son squelette de cartilage se conserve mal : on connaît surtout ses dents, donc sa taille reste une estimation." },

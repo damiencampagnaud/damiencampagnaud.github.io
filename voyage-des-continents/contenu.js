@@ -667,5 +667,7 @@ const TEXTES = {
   <li><strong>Stegosaurus</strong> : Fred Wierum, CC BY-SA 4.0</li>
   <li><strong>Allosaurus</strong> : Scott Hartman, modifié par Chure et Loewen, CC BY 4.0</li>
   <li><strong>Archaeopteryx</strong> : Jaime A. Headden, CC BY 3.0 ; Conty, CC BY 3.0</li>
-  <li><strong>Rhamphorhynchus</strong> : Jaime A. Headden, CC BY 3.0 ; Ernst Stromer, 1910, domaine public</li></ul>`
+  <li><strong>Rhamphorhynchus</strong> : Jaime A. Headden, CC BY 3.0 ; Ernst Stromer, 1910, domaine public</li>
+  <li><strong>Compsognathus</strong> : MatthiasKabel, CC BY 2.5</li>
+  <li><strong>Mesolimulus</strong> : Daderot, CC0</li></ul>`
 };

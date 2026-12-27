@@ -67,7 +67,7 @@ def peau(s,t,Q,C,o={}):                                          # C : couleurs 
         for a,b in zip(Q[:-1],Q[1:]):                            # place le long du corps, hauteur relative (0 ventre, 1 dos)
             v=(b-a)[[0,2]];l=float(np.linalg.norm(v))+1e-9;v/=l;q=(x-a[0])*v[0]+(z-a[2])*v[1];tt=np.clip(q/l,0,1);r=a[3]+tt*(b[3]-a[3]);dx,dz=x-a[0]-tt*l*v[0],z-a[2]-tt*l*v[1];d=np.hypot(dx,dz)/r;m=d<bd;bd=np.where(m,d,bd);h=np.where(m,.5+.5*(dz*v[0]-dx*v[1])/r,h);arc=np.where(m,L+tt*l,arc);L+=l
         lx,ly,lz=t.loc(V);te=ss(.0,.10,lx)*ss(-.6,-.4,lz);h=np.clip(h,0,1.15);fr=arc/L;cou=ss(g['c0'],g['c0']+.04,fr)*(1-te)
-        f1,f2,f3=n(6,4,1),n(17,3,5),n(2.2,3,3);pat,pat2=ss(.42,.6,n(5,2,21)),ss(.4,.62,n(9,2,33));mb=ss(1.75,1.15,D)*ss(.30,.75,np.where(K<1,K,1));ex_=ss(1.12,1.40,bd)*(1-te)*(z<np.interp(x,Q[:,0],Q[:,2]));K=np.where(ex_>mb,2.4,np.where(mb>.05,K,0));mb=np.maximum(mb,ex_);co=(1-mb)*(1-te)*pe
+        f1,f2,f3=n(6,4,1),n(17,3,5),n(2.2,3,3);pat,pat2=ss(.42,.6,n(5,2,21)),ss(.4,.62,n(9,2,33));mb=ss(1.75,1.15,D)*ss(.30,.75,np.where(K<1,K,1));ex_=ss(1.12,1.40,bd)*(1-te)*(z<np.interp(x,Q[:,0],Q[:,2]));K=np.where(mb>.05,K,0);K=K+(2.4-K)*np.clip(1-mb,0,1)*ex_;mb=np.maximum(mb,ex_);co=(1-mb)*(1-te)*pe
         dep=np.zeros(n_,np.float32);e=u*g['plis']
         dep-=.0085*e*pli((arc/u+.05*f1)/g['cou'])*cou*(.35+.65*pat)*pe*ss(1.05,.75,h)                                         # plis du cou
         dep-=.0070*e*pli((AT/u+.05*f1)/.045)*ss(.13,.18,AT/u)*ss(.40,.26,AT/u)*(.25+.75*pat)*ss(.98,.7,h)*(1-te)               # aisselles, aine

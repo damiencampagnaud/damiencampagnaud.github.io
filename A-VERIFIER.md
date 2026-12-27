@@ -99,7 +99,7 @@ Tu as demandé que chaque animal seul soit montré dans une vitrine avec des esp
 
 **Lyme Regis (ichtyosaure)** : voisins Plesiosaurus et Dimorphodon. La profondeur de l'eau (≈ 3 m) est réduite pour tenir dans la vitrine ; la côte au loin est supposée. Plesiosaurus sans nageoire au bout de la queue (non confirmée). Dimorphodon : duvet supposé, pas de voile au bout de la queue. Les lis de mer (Pentacrinites) sur le bois flotté et les coquilles sont du décor, sans étiquette.
 
-**Solnhofen (Archaeopteryx et Rhamphorhynchus)** : voisins Compsognathus et Mesolimulus. Compsognathus montré sans plumes, avec deux doigts griffus. Mesolimulus : nombre d'épines sur les côtés à vérifier sur une photo. Plantes : formes générales de conifères bas et de bennettitales. Lagune très peu profonde pour voir la limule.
+**Solnhofen (Archaeopteryx et Rhamphorhynchus)** : voisins Compsognathus et Mesolimulus. Plantes : formes générales de conifères bas et de bennettitales. Lagune très peu profonde pour voir la limule.
 
 **Bahariya (Spinosaurus)** : voisins Paralititan et Carcharodontosaurus. Paralititan : tête, cou, queue et longueur (26 m) supposés d'après d'autres sauropodes, on n'a qu'une petite partie du squelette. Carcharodontosaurus : bras supposés d'après des dinosaures proches. Ton texte parle de « végétation de type mangrove » : c'est débattu ; la vitrine montre des fourrés de la fougère Weichselia.
 
@@ -224,6 +224,10 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 **Archaeopteryx** : 50 cm, la taille maximale. Il bat des ailes : sa capacité à voler est discutée. Modèle refait en décembre 2026 : crâne d'après les dessins de Headden et Conty, une plume par emplacement connu, deux plumes par vertèbre de la queue, deuxième orteil relevé, plumes sur les pattes. Supposés : couleurs (une seule plume étudiée, noir mat), plumes de la tête et du haut du cou, non conservées.
 
 **Rhamphorhynchus** : 1,8 m d'envergure, le plus grand connu. Modèle refait en décembre 2026 : os mesurés sur la planche de Stromer (1910), crâne d'après le dessin de Headden, 10 dents en haut et 7 en bas de chaque côté, bout du bec sans dents. Voile de la queue presque triangulaire, comme chez les plus grands (losange chez les moyens, ovale chez les jeunes). Supposés : couleurs, attache de l'aile à la cheville (discutée), membrane entre les pattes, longueur du duvet.
+
+**Compsognathus** : 84 cm de long, la taille du fossile de Bavière (un jeune). Modèle refait en décembre 2026 : proportions relevées sur le squelette monté de Munich ; 3 dents à l'avant puis 15 en haut, 18 en bas de chaque côté ; deux grands doigts griffus et un troisième réduit, sans griffe. Supposés : couleurs, lèvres, taille des écailles, coup de tête vers le sol. Montré sans plumes, car aucune n'a été retrouvée sur cette espèce ; des cousins proches en portaient.
+
+**Mesolimulus** : 18 cm avec l'aiguillon. Modèle refait en décembre 2026 : contours, aiguillon et épines (six de chaque côté) relevés sur deux fossiles du musée de Berlin. Supposés : couleurs, hauteur du dos (les fossiles sont aplatis), yeux et pattes, repris des limules actuelles.
 
 **Spinosaurus** : posture discutée, ici sur deux pattes et le corps bas comme ton image ; queue en pagaie. Daté de −100 à −94 Ma, alors qu'il est rangé en « première partie » du Crétacé.
 

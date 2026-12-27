@@ -19,17 +19,17 @@ const regard = (t, d, n) => { const k = Math.floor(t / d), u = Math.min(1, (t / 
 
 export const betes = {
   archaeopteryx, rhamphorhynchus,
-  compsognathus: { taille: 1, vue: [.7, .12, .95], bouge(m, t, a) {      // au clic : il court, le corps tendu et la queue en balancier
-    const c = geste(a, 4), p = 1 - c, f = a * 14, r = .015 * sin(t * 2);
-    m("bassin", Z, -.05 * c + .04 * c * sin(f * 2)); m("torse", Z, r); m("cou1", Z, -r - .28 * c); m("cou2", Z, -.05 * c); m("tete", Z, .3 * c + .1 * regard(t, 2.3, 40) * p);
-    m("cou1", Y, .16 * regard(t, 1.8, 3) * p); m("tete", Y, .45 * regard(t, 1.8, 3) * p); m("tete", X, .15 * regard(t, 2.9, 17) * p);
-    for (let i = 1; i < 5; i++) { m("queue" + i, Y, .05 * sin(t * .9 - i * .7) + .1 * c * sin(f - i * .5)); m("queue" + i, Z, .02 * sin(t * .7 - i * .5)); }
-    for (const [k, s, cu, ja, pi, or] of [["_G", f, .22, -.1, -.12, 0], ["_D", f + PI, -.14, -.06, .02, .18]]) {      // au repos : un pied devant l'autre, à plat
-      const h = Math.max(0, cos(s)); m("cuisse" + k, Z, cu * p + c * (.12 + .55 * sin(s))); m("jambe" + k, Z, ja * p - c * (.1 + .9 * h)); m("pied" + k, Z, pi * p + c * (.7 * h - .05)); m("orteils" + k, Z, or * p - c * .6 * h);
-      m("bras" + k, Z, .06 * sin(t * 1.3) - .15 * c + .15 * c * sin(s + PI)); m("avantbras" + k, Z, .2 + .3 * c); m("main" + k, Z, .08 * sin(t * 1.3 + 1)); } } },
-  mesolimulus: { taille: 1, vue: [.75, .42, .95], bouge(m, t, a) {      // presque immobile ; au clic : ses derniers pas, l'aiguillon qui se relève
-    const g = geste(a, 4.4); m("abdomen", Z, .03 * sin(t * .5) + .16 * g * sin(a * 2.4)); m("dard1", Z, -.04 + .03 * sin(t * .5 - .6) - .28 * g * (.6 + .4 * sin(a * 2.4))); m("dard1", Y, .05 * sin(t * .4) + .2 * g * sin(a * 1.8)); m("tronc", Z, .03 * g * sin(a * 4.8));
-    for (let i = 0; i < 5; i++) for (const [c, s] of [["_G", 1], ["_D", -1]]) m("patte" + i + c, Y, s * (.03 + .3 * g) * sin(t * .8 * (1 - g) + a * 5 * g - i * 1.2 + (s > 0 ? 0 : PI))); } },
+  compsognathus: { taille: 64, appui: "arriere", vue: [.62, .1, .92], bouge(m, t, a) {      // clic : il se fige, penche la tête, puis plonge et happe une proie. Modèle sculpté gueule ouverte de 0,3
+    const g = geste(a, 4.6), p = 1 - g, r = .015 * sin(t * 2), h = Math.max(0, 1 - Math.abs(a - 2.5) / .75), v = g * h * h * (3 - 2 * h), o = g * Math.max(0, 1 - Math.abs(a - 2.15) / .5), q = g * (1 - v);      // h, v : la détente ; o : gueule ouverte ; q : l'affût
+    m("bassin", Z, .05 * q - .34 * v); m("torse", Z, r - .20 * v);
+    m("machoire", Z, .306 - .25 * o);
+    m("cou1", Z, .10 * q - .62 * v - r); m("cou2", Z, .06 * q - .30 * v); m("tete", Z, .72 * v - .06 * q + .08 * regard(t, 2.3, 40) * p);
+    m("cou1", Y, .16 * regard(t, 1.8, 3) * p); m("tete", Y, .45 * regard(t, 1.8, 3) * p); m("tete", X, .15 * regard(t, 2.9, 17) * p + .32 * q * sin(a * 2.2));
+    for (let i = 1; i < 6; i++) { m("queue" + i, Y, .05 * sin(t * .9 - i * .7) + .07 * g * sin(a * 3 - i * .5)); m("queue" + i, Z, .02 * sin(t * .7 - i * .5) + .05 * v); }
+    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("bras" + c, Z, .06 * sin(t * 1.3 + s) + .5 * v); m("avantbras" + c, Z, .06 * sin(t * 1.3 + s + 1) + .2 * v); m("main" + c, Z, .08 * sin(t * 1.3 + s + 2)); } } },
+  mesolimulus: { taille: 1, vue: [.75, .42, .95], bouge(m, t, a) {      // presque immobile ; clic : ses derniers pas, l'aiguillon qui se relève
+    const g = geste(a, 4.4); m("abdomen", Z, .02 * sin(t * .5) + .10 * g * sin(a * 2.4)); m("dard1", Z, .02 * sin(t * .5 - .6) - .26 * g * (.6 + .4 * sin(a * 2.4))); m("dard2", Z, -.05 * g); m("dard1", Y, .05 * sin(t * .4) + .2 * g * sin(a * 1.8)); m("tronc", Z, .02 * g * (1 + sin(a * 4.8)));
+    for (let i = 0; i < 5; i++) for (const [c, s] of [["_G", 1], ["_D", -1]]) m("patte" + i + c, Y, s * (.03 + .24 * g) * sin(t * .8 * (1 - g) + a * 5 * g - i * 1.2 + (s > 0 ? 0 : PI))); } },
 };
 
 export function decor(K) {

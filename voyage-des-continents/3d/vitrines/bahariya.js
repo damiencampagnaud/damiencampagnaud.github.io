@@ -13,17 +13,19 @@ const demi = { spinosaurus: 6, paralititan: 11, carcharodontosaurus: 5.4 };   //
 
 export const betes = {
   spinosaurus,
-  paralititan: { taille: 1, vue: [.76, .06, .98], bouge(m, t, a) {      // clic : il baisse son long cou vers les fougères, puis le relève
-    const g = geste(a, 5.2), r = .025 * sin(t * .35);
-    m("torse", Z, .005 * sin(t * .8)); m("cou1", Z, r - .3 * g); m("cou2", Z, r - .34 * g); m("cou3", Z, r - .3 * g); m("tete", Z, -.18 + .05 * sin(t * .5) + .3 * g + .05 * g * sin(a * 5));
-    m("cou1", Y, .05 * sin(t * .27)); m("cou2", Y, .06 * sin(t * .27 - .5)); m("cou3", Y, .06 * sin(t * .27 - 1)); m("tete", Y, .12 * sin(t * .4));
-    for (let i = 1; i < 5; i++) m("queue" + i, Y, .055 * sin(t * .55 - i * .6) + .06 * g * sin(a * 1.8 - i * .6)); } },
-  carcharodontosaurus: { taille: 1, vue: [.72, .08, .98], haut: .05, bouge(m, t, a) {      // clic : il ouvre grand la gueule
-    const g = geste(a, 3.4), r = .016 * sin(t * 1.15);
-    m("torse", Z, r + .05 * g); m("cou", Z, -r + .12 * g); m("cou", Y, .12 * sin(t * .37) * (1 - g)); m("tete", Y, .16 * sin(t * .37 - .5) * (1 - g)); m("tete", Z, .04 * sin(t * .55) + .1 * g + .018 * g * sin(a * 32));
-    m("machoire", Z, .17 - .44 * g + .02 * sin(t * 1.15));
-    for (let i = 1; i < 5; i++) m("queue" + i, Y, .06 * sin(t * .75 - i * .6) + .08 * g * sin(a * 2.8 - i * .6));
-    for (const c of ["_G", "_D"]) { m("bras" + c, Z, .06 * sin(t * 1.3) + .14 * g); m("main" + c, Z, .06 * sin(t * 1.3 - .6)); } } },
+  paralititan: { taille: 1, appui: true, vue: [.76, .06, .98], haut: .05, bouge(m, t, a) {      // au clic : il baisse son long cou, puis le relève ; modèle sculpté gueule ouverte de 0,22
+    const g = geste(a, 5.6), r = .02 * sin(t * .35);
+    m("torse", Z, .004 * sin(t * .8)); for (const [i, k] of [[1, .36], [2, .38], [3, .30], [4, .08]]) { m("cou" + i, Z, r - k * g); m("cou" + i, Y, .04 * sin(t * .27 - i * .35)); }
+    m("tete", Z, .05 * sin(t * .5) + .12 * g); m("tete", Y, .12 * sin(t * .4)); m("machoire", Z, .22 - .14 * g * Math.max(0, sin(a * 5)));
+    for (let i = 1; i < 5; i++) m("queue" + i, Y, .055 * sin(t * .55 - i * .6) + .06 * g * sin(a * 1.8 - i * .6));
+  } },
+  carcharodontosaurus: { taille: 1, appui: "arriere", vue: [.72, .08, .98], haut: .05, bouge(m, t, a) {      // au clic : il ouvre grand la gueule ; modèle sculpté gueule ouverte de 0,3
+    const g = geste(a, 3.4), r = .012 * sin(t * 1.15), k = .016 * g * sin(a * 32);
+    m("bassin", Z, .05 * g); m("torse", Z, r + .04 * g); m("cou1", Z, -r + .08 * g); m("cou2", Z, .02 * sin(t * .55) + .06 * g); m("cou1", Y, .07 * sin(t * .37) * (1 - g)); m("cou2", Y, .08 * sin(t * .37 - .3) * (1 - g));
+    m("tete", Y, .15 * sin(t * .37 - .6) * (1 - g)); m("tete", Z, .04 * sin(t * .55) + .06 * g + k); m("machoire", Z, .305 - .58 * g + k);
+    for (let i = 1; i < 5; i++) { m("queue" + i, Y, .055 * sin(t * .75 - i * .6) + .08 * g * sin(a * 2.8 - i * .6)); m("queue" + i, Z, -.012 * g); }
+    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("bras" + c, Z, .05 * sin(t * 1.3 + s) + .14 * g); m("avantbras" + c, Z, .04 * sin(t * 1.3 - .5 + s) + .1 * g); m("main" + c, Z, .06 * sin(t * 1.3 - 1 + s) - .15 * g); }
+  } },
 };
 
 export function decor(K) {

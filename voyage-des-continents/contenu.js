@@ -675,5 +675,7 @@ const TEXTES = {
   <li><strong>Plésiosaure</strong> : the paleobear, CC BY 2.0 ; MUSE, CC BY-SA 3.0 ; J. Dinkel, domaine public</li>
   <li><strong>Dimorphodon</strong> : J. A. Headden, CC BY 3.0 ; H. G. Seeley et R. Owen, domaine public</li>
   <li><strong>Iguanodon</strong> : Slate Weasel, CC BY-SA 4.0</li>
-  <li><strong>Spinosaurus</strong> : P. C. Sereno et al. 2022, CC BY 4.0 ; C. Hendrickx, CC BY-SA 3.0 ; PaleoGeekSquared, CC BY-SA 4.0</li></ul>`
+  <li><strong>Spinosaurus</strong> : P. C. Sereno et al. 2022, CC BY 4.0 ; C. Hendrickx, CC BY-SA 3.0 ; PaleoGeekSquared, CC BY-SA 4.0</li>
+  <li><strong>Paralititan</strong> : Steveoc 86, CC BY-SA 4.0 ; Gunnar Bivens, CC BY-SA 4.0</li>
+  <li><strong>Carcharodontosaurus</strong> : Marco Auditore et Carol Abraczinskas (Ibrahim et al. 2020), CC BY 4.0 ; Eotyrannu5, CC BY-SA 4.0 ; Kenneth Carpenter, CC BY-SA 4.0</li></ul>`
 };

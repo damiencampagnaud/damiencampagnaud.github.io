@@ -11,6 +11,7 @@ const CREDITS = [
   { quoi: "Décor de la ville abandonnée", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Décor du désert", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Décor de la nuit", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
+  { quoi: "Coffre de la voiture, fermé et ouvert", source: "Images de synthèse 3D créées pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Zombie", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Vidéo du journal télévisé", source: "Zombie Outbreak News Report, <a href='https://www.youtube.com/watch?v=4myB_dEbiSM' target='_blank' rel='noopener'>Silent Studios, YouTube</a>, sous-titres ajoutés." },
   { quoi: "Vidéo du masque (imagerie Schlieren)", source: "© <a href='https://www.lavision.de/en/news/2020/4302/' target='_blank' rel='noopener'>LaVision</a>, 31 mars 2020." },
@@ -109,8 +110,18 @@ const SCENES = {
   "tableau-fini": { type: "tableau", fini: true, bouton: "Agent pathogène non identifié : virus", suivant: "bien-joue" },
   "bien-joue": { type: "lieu", fond: EQUIPE, texte: "Bien joué !<br>Nous savons désormais que l'agent pathogène non identifié est un <c>virus</c>.<br>Rejoins-nous dehors pour la suite des opérations.", zones: [], choix: [["Continuer", "dehors"]] },
 
-  dehors: { type: "lieu", fond: DESERT, texte: "Nous devons désormais capturer un infecté pour pouvoir étudier le <j>mode de transmission</j> de ce nouveau <c>virus</c>. Mais reste quand même près de moi, la nuit ne va pas tarder à tomber et il reste pas mal de danger dehors.", zones: [], suivant: "nuit" },
-  nuit: { type: "lieu", fond: NUIT, texte: "La nuit est déjà tombée et nous n'avons encore croisé personne...<br>Oh attends, j'ai cru entendre quelque chose...", zones: [], precedent: "dehors", suivant: "bruit" },
+  dehors: { type: "lieu", fond: DESERT, texte: "Pour étudier le <j>mode de transmission</j> de ce <c>virus</c> et créer un vaccin, il nous faut des échantillons de sang du <c>patient zéro</c> et un carnet de recherche. Une autre équipe les a laissés dans le coffre de sa <r>voiture</r>. Va les chercher, mais reste près de moi : la nuit ne va pas tarder à tomber et il reste pas mal de danger dehors.",
+    zones: [{ nom: "La voiture de l'autre équipe", vers: "coffre", forme: "478,495 522,457 552,423 664,420 681,450 699,455 703,480 691,503 672,512 630,513 625,530 608,530 600,515 533,517 533,528 513,528 500,515 481,510" }] },
+  /* Énigme du coffre : « code » suit l'ordre des indices. Après une erreur, on dit seulement quels documents relire (« relire »). */
+  coffre: { type: "coffre", fond: "fond-coffre.jpg", texte: "Le coffre est fermé par un code à 4 chiffres. Ils ont laissé une note pour ne pas l'oublier...<br>Tu as appris tout ça au laboratoire !",
+    titre: "Note laissée sur le coffre", indices: [
+      "Le premier chiffre du nombre d'<r>espèces</r> retrouvées dans le métro de New York",
+      "Le nombre de <r>noyaux</r><br>dans une <c>bactérie</c>",
+      "Le nombre de <c>bactéries</c> pour <r>1 cellule</r> de notre corps",
+      "Le chiffre après la virgule dans la <r>taille</r> de l'agent pathogène, en µm",
+    ], code: "6015", aide: "Règle les 4 chiffres dans l'ordre de la note.", erreur: "Le coffre reste fermé. Relis tes notes : Documents 1 et 2.", secondes: 5, relire: [["Document 1", "s1"], ["Document 2", "doc2b"]], suivant: "coffre-ouvert" },
+  "coffre-ouvert": { type: "lieu", fond: "fond-coffre-ouvert.jpg", bas: true, texte: "Bien joué ! Tout est là : les <r>échantillons de sang</r> du <c>patient zéro</c><br>et le <r>carnet de recherche</r>.<br>Prends-les et rentrons vite au laboratoire, il commence à faire sombre.", zones: [], precedent: "dehors", suivant: "nuit" },
+  nuit: { type: "lieu", fond: NUIT, texte: "La nuit est déjà tombée et nous n'avons encore croisé personne...<br>Oh attends, j'ai cru entendre quelque chose...", zones: [], precedent: "coffre-ouvert", suivant: "bruit" },
   bruit: { type: "surprise", fond: NUIT, image: "zombie.jpg", alt: "Un zombie surgit, le visage en sang", son: "cri.mp3", secondes: 5, suivant: "mordu" },
   mordu: { type: "dialogue", fond: NUIT, perso: true, grand: true, texte: "Tu as été <r>mordu</r>,<br>retournons vite au labo !", suivant: "urgence" },
 

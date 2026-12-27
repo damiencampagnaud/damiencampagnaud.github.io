@@ -13,6 +13,10 @@ Pour envoyer les élèves à une page précise, ajouter son nom à l'adresse, pa
 
 Pour ralentir ou accélérer les animations, changer la valeur de `--d` dans `style.css`.
 
+## L'énigme du coffre
+
+Page `coffre` dans `contenu.js` : quatre indices tirés de la première partie, et leur réponse dans `code`. Après une erreur, le bouton se bloque 5 secondes et l'élève peut relire les documents, puis revenir au coffre. Une fois ouvert, le coffre le reste, même si l'élève meurt plus tard.
+
 ## Les deux tests
 
 - Premier test (`q1` à `q4`) : une erreur fait attendre 10 secondes, puis reprendre les explications.

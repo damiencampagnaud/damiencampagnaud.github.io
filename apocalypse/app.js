@@ -10,12 +10,13 @@ const CLE = "apocalypse";
 /* Chaque test se fait d'une traite. « suite » : questions réussies d'affilée dans chaque test.
    attente : erreur au premier test, les 10 secondes doivent s'écouler ; mort : erreur au deuxième test, il faut réussir la résurrection ;
    ressuscite : l'élève a déjà eu sa seconde chance ; une nouvelle erreur (mort = "fin") ou une résurrection ratée ramène juste avant la sortie du laboratoire ;
+   coffre : le coffre de la voiture est ouvert, il le reste ; notes : l'élève relit un document pour trouver le code, il reviendra au coffre ;
    retour : l'élève est revenu compléter sa fiche ; fini : tout est réussi, le sommaire reste accessible partout. */
 const TESTS = { un: ["q1", "q2", "q3", "q4"], deux: ["c1", "c2", "i1", "i2", "i3", "i4", "i5", "i6", "m1", "m2", "m3", "m4", "m5"], vie: ["r1", "r2", "r3"] };
 const MORT = ["mort1", "mort2", "ressusciter", ...TESTS.vie], AVANT_SORTIE = "bien-joue";
 const LIBRES = ["accueil", "avertissement"]; // pages toujours permises
 const CARREFOURS = ["s0", "recherche", "danger", "compris", "bien-joue", "certitude", "bravo"]; // d'où l'on revient au sommaire quand on complète sa fiche
-const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, ressuscite: false, retour: false, fini: false });
+const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, ressuscite: false, retour: false, notes: false, coffre: false, fini: false });
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
 const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(partie)); } catch { /* idem */ } };
@@ -37,6 +38,8 @@ function detour(id) {
   if (partie.attente) return id === "boucle" ? "" : "boucle";
   if (partie.mort && !(partie.mort === "fin" ? MORT.slice(0, 2) : MORT).includes(id)) return "mort1";
   if (!partie.mort && MORT.includes(id)) return "accueil";
+  if (id === "coffre" && partie.coffre) return "coffre-ouvert";
+  if (id === "coffre-ouvert" && !partie.coffre) return "coffre";
   const t = testDe(id);
   return t && TESTS[t].indexOf(id) > partie.suite[t] ? TESTS[t][0] : "";
 }
@@ -56,7 +59,7 @@ const versPage = (v) => v.replace(/\u2060/g, "");
 
 /* ---------- petits composants ---------- */
 const FLECHE = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M19 32h25M34 21l11 11-11 11"/></svg>`;
-const retourListe = (v) => partie.retour && CARREFOURS.includes(v) ? "completer" : v;
+const retourListe = (v) => !CARREFOURS.includes(v) ? v : partie.retour ? "completer" : partie.notes ? "coffre" : v;
 const suivant = (s) => s.suivant ? `<button type="button" class="fleche suiv" data-vers="${retourListe(s.suivant)}" aria-label="Page suivante">${FLECHE}</button>` : "";
 const precedent = (s) => s.precedent ? `<button type="button" class="fleche prec" data-vers="${retourListe(s.precedent)}" aria-label="Page précédente">${FLECHE}</button>` : "";
 const fond = (s, cls = "") => `<img class="fond ${s.zoom ? "zoom" : ""} ${cls}" src="${img(s.fond || LABO)}" alt="">` + (s.teinte ? `<div class="teinte ${s.teinte}"></div>` : "");
@@ -91,7 +94,10 @@ const RENDU = {
   video: (s) => `<img class="fond flou" src="${img(VILLE)}" alt=""><div class="page panneau lecteur"><video controls preload="metadata" playsinline poster="${img(s.affiche)}" src="video/${s.fichier}" aria-label="${s.titre}"></video></div>${precedent(s)}${suivant(s)}`,
   mission: (s) => `<img class="fond flou" src="${img(VILLE)}" alt=""><div class="page panneau mission"><h1>${s.titre}</h1>${s.texte}</div>${precedent(s)}${suivant(s)}`,
   dialogue: (s) => fond(s) + scientifique(s) + (s.photo ? `<img class="photo" src="${img(s.photo)}" alt="${s.alt}">` : "") + bandeau(s),
-  lieu: (s) => fond(s) + (s.zones.some((z) => z.forme === HOLO_CENTRE) ? `<div class="halo"></div>` : "") + s.zones.map(zone).join("") + bandeau(s, "haut"),
+  lieu: (s) => fond(s) + (s.zones.some((z) => z.forme === HOLO_CENTRE) ? `<div class="halo"></div>` : "") + s.zones.map(zone).join("") + bandeau(s, s.bas ? "" : "haut"),
+  coffre: (s) => fond(s) + bandeau({ texte: s.texte }, "haut") + `<div class="digicode panneau"><h2>${s.titre}</h2><ol>${s.indices.map((t) => `<li><span>${t}</span></li>`).join("")}</ol>
+    <div class="roues" role="group" aria-label="Code à ${s.code.length} chiffres">${[...s.code].map((c, i) => `<div class="roue"><button type="button" tabindex="-1" aria-hidden="true" data-pas="1">▲</button><b role="spinbutton" tabindex="0" aria-label="Chiffre ${i + 1}" aria-valuemin="0" aria-valuemax="9"></b><button type="button" tabindex="-1" aria-hidden="true" data-pas="-1">▼</button></div>`).join("")}</div>
+    <p class="message" role="status">${s.aide}</p><div class="relire" hidden>${s.relire.map(([t, v]) => `<button type="button" class="bouton" data-notes="${v}">${t}</button>`).join("")}</div><button type="button" class="bouton fort verifier">Ouvrir le coffre</button></div>`,
   surprise: (s) => fond(s) + `<div class="surgit" hidden><img src="${img(s.image)}" alt="${s.alt}"></div>${suivant(s)}`,
   minuteur: (s) => fond(s) + scientifique(s) + `<div class="chrono panneau"><strong role="timer">00:${String(s.secondes).padStart(2, "0")}</strong><i><em></em></i></div>` + bandeau(s),
   question: (s) => {
@@ -277,10 +283,32 @@ function suivreFilm(f) {
   maj(); lancerBoucle();
 }
 const lancerBoucle = () => { const v = scene.querySelector(".boucle-video"); if (v && !calme()) v.play().catch(() => {}); };
+let codeRegle = [0, 0, 0, 0]; // chiffres réglés sur le coffre, gardés quand l'élève va relire un document
 const ACTIONS = {
-  titre() { const b = scene.querySelector(".neuve"); if (b) b.onclick = () => { partie = vierge(); sauver(); aller("avertissement"); }; },
+  titre() { const b = scene.querySelector(".neuve"); if (b) b.onclick = () => { partie = vierge(); codeRegle = [0, 0, 0, 0]; sauver(); aller("avertissement"); }; },
   video() { const v = scene.querySelector("video"); v.muted = muet; },
   lieu() { scene.querySelectorAll(".zone").forEach((b) => b.onclick = () => { const v = b.dataset.zone; if (!partie.vues.includes(v)) { partie.vues.push(v); sauver(); } aller(v); }); },
+  coffre(s) {
+    const roues = [...scene.querySelectorAll(".roue b")], message = scene.querySelector(".message"), ouvrir = scene.querySelector(".verifier");
+    const tourner = (i, n) => { codeRegle[i] = (n + 10) % 10; roues[i].textContent = codeRegle[i]; roues[i].setAttribute("aria-valuenow", codeRegle[i]); };
+    roues.forEach((r, i) => {
+      tourner(i, codeRegle[i]);
+      r.parentNode.querySelectorAll("button").forEach((b) => b.onclick = () => tourner(i, codeRegle[i] + +b.dataset.pas));
+      r.onkeydown = (e) => { const pas = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+        if (pas) tourner(i, codeRegle[i] + pas); else if (/^[0-9]$/.test(e.key)) { tourner(i, +e.key); (roues[i + 1] || ouvrir).focus(); } else return;
+        e.preventDefault(); };
+    });
+    scene.querySelectorAll("[data-notes]").forEach((b) => b.onclick = () => { partie.notes = true; sauver(); aller(b.dataset.notes); });
+    let attente;
+    ouvrir.onclick = () => {
+      if (codeRegle.join("") === s.code) { partie.coffre = true; sauver(); aller(s.suivant); return; }
+      message.textContent = s.erreur; message.classList.add("alerte"); scene.querySelector(".relire").hidden = false;
+      let reste = s.secondes; const texte = ouvrir.textContent; ouvrir.disabled = true; // courte attente : on relit, on n'essaie pas au hasard
+      const dire = () => { ouvrir.textContent = `Bloqué ${reste} s`; }; dire();
+      attente = setInterval(() => { if (--reste) return dire(); clearInterval(attente); ouvrir.disabled = false; ouvrir.textContent = texte; }, 1000);
+    };
+    nettoyer = () => clearInterval(attente);
+  },
   question(s) { repondre(s); lancerBoucle(); },
   "choix-image": repondre,
   masque: lancerBoucle,
@@ -345,6 +373,7 @@ function afficherScene() {
   if (ailleurs) { location.replace("#" + ailleurs); return; }
   if (nettoyer) { nettoyer(); nettoyer = null; }
   if (["completer", "accueil", "bravo"].includes(id)) partie.retour = false;
+  if (id === "coffre" || id === "completer" || CARREFOURS.includes(id)) partie.notes = false;
   if (id === "bravo") partie.fini = true;
   if (!["accueil", "avertissement", "perdu"].includes(id)) partie.page = partie.fini ? "completer" : id;
   sauver();
@@ -366,11 +395,11 @@ function afficherScene() {
   scene.innerHTML = RENDU[s.type](s);
   ACTIONS[s.type]?.(s);
   animerLabo();
-  if (["dialogue", "minuteur", "lieu"].includes(s.type)) parler(id);
+  if (["dialogue", "minuteur", "lieu", "coffre"].includes(s.type)) parler(id);
   if (temps != null && souffle()) souffle().currentTime = temps;
   if (avant && s.type !== "surprise") { scene.append(ancienne); setTimeout(() => ancienne.remove(), 700); }
   scene.focus({ preventScroll: true });
-  [s.suivant, s.faux].forEach((v) => { const n = SCENES[v]; [n?.fond, n?.image].forEach((f) => { if (f) new Image().src = img(f); }); });
+  [s.suivant, s.faux, ...(s.zones || []).map((z) => z.vers)].forEach((v) => { const n = SCENES[v]; [n?.fond, n?.image].forEach((f) => { if (f) new Image().src = img(f); }); });
 }
 function aller(id) { if (location.hash === "#" + id) afficherScene(); else location.hash = id; }
 function ouvrir(html) { document.getElementById("fenetre-contenu").innerHTML = html; fenetre.showModal(); }

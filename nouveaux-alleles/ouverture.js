@@ -1,5 +1,5 @@
 /* Écran d'ouverture : le logo de Damien se construit, la coquille s'enroule vers le D, puis l'activité apparaît en fondu.
-   Même fichier dans nouveaux-alleles/, apocalypse/ et v2/voyage-des-continents/ : corriger les trois ensemble.
+   Même fichier dans nouveaux-alleles/, apocalypse/ et voyage-des-continents/ : corriger les trois ensemble.
    Réglages sur la balise <script> : data-logo (adn, virus ou patte), data-titre, data-calme (clé du bouton « Animations »).
    Un clic ou une touche passe tout de suite au fondu. Il ne se montre pas quand on recharge une page au milieu de l'activité. */
 (() => {

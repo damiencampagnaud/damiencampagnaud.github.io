@@ -1,35 +1,37 @@
-title: Damien CAMPAGNAUD
-description: Créations Genially et ressources en SVT
+title: Damien Campagnaud
+description: Enquêtes, escape games et voyages dans le temps en SVT, de la 6e à la 3e
 url: "https://damiencampagnaud.github.io"
 lang: fr
-theme: jekyll-theme-cayman
 plugins:
-  - jekyll-feed
   - jekyll-sitemap
 
-# Niveaux affichés (dans cet ordre) sur la page Ressources
-niveaux: ["6ème", "5ème", "4ème", "3ème"]
+# Le site est en HTML simple : GitHub le recopie tel quel et fabrique seulement le plan du site (sitemap.xml).
 
-collections:
-  genially:
-    output: true
-    permalink: /genially/:name/
-  publications:
-    output: true
-    permalink: /publications/:name/
-
-defaults:
-  - scope: { type: genially }
-    values: { layout: item }
-  - scope: { type: publications }
-    values: { layout: item }
-
-# Notes et outils de travail de la v2 : gardés dans le dépôt, mais pas mis en ligne
+# Notes et outils de travail : gardés dans le dépôt, mais pas mis en ligne
 exclude:
-  - v2/CLAUDE.md
-  - v2/A-VERIFIER.md
-  - v2/servir.py
-  - v2/systeme/DESIGN.md
-  - v2/recherche
-  - v2/outils-3d
-  - v2/outils-test
+  - README.md
+  - LICENSE
+  - CLAUDE.md
+  - A-VERIFIER.md
+  - servir.py
+  - systeme/DESIGN.md
+  - recherche
+  - outils-3d
+  - outils-test
+
+# Pages en ligne mais absentes du plan du site : renvois des anciennes adresses et pages de travail
+defaults:
+  - scope: { path: "v2" }
+    values: { sitemap: false }
+  - scope: { path: "genially" }
+    values: { sitemap: false }
+  - scope: { path: "publications/creationdusite" }
+    values: { sitemap: false }
+  - scope: { path: "publications/explodingplanet" }
+    values: { sitemap: false }
+  - scope: { path: "modele" }
+    values: { sitemap: false }
+  - scope: { path: "systeme" }
+    values: { sitemap: false }
+  - scope: { path: "voyage-des-continents/essai.html" }
+    values: { sitemap: false }

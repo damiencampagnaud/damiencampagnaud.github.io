@@ -75,7 +75,7 @@ La version complète est dans `systeme/DESIGN.md`, la version vivante dans `syst
 | Avancer, reculer | `.etape`, `.etape.avant` |
 | Barre du haut | `.barre`, `.marque`, `.logo` |
 | Frise à l'échelle | `.frise` (`--de`, `--l` en %) |
-| Ligne ADN et séisme, sous le titre des pages du site | `.ligne` (accueil), `.ligne.fine` (autres pages, plus petite) ; dans `accueil/pages.css`, animée par `accueil/ligne.js` |
+| Ligne ADN et séisme, sous le titre des pages du site | `.ligne` (accueil), `.ligne.fine` (autres pages, plus petite), suivie de la mention `.mots`, dont le « et » reste centré sous le point ; dans `accueil/pages.css`, animée par `accueil/ligne.js` |
 | Vignettes de Ressources, un clic les agrandit | `.activites` > `.activite` (`pages.css`, `pages.js`). `/ressources/#apocalypse` ouvre directement une fiche |
 | Fenêtre | `dialog`, `.corps`, `.pied`, `.fermer` |
 | Quiz | `.rep`, `.retour` |

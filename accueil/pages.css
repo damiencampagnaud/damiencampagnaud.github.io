@@ -15,8 +15,10 @@
 .ligne::before{content:"";position:absolute;inset:0;background:var(--accent);-webkit-mask:url(images/ligne-adn-seisme.svg) center/auto 100% no-repeat;mask:url(images/ligne-adn-seisme.svg) center/auto 100% no-repeat}
 .ligne::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--encre);box-shadow:0 0 0 3px var(--fond)}
 @keyframes trace{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.mots{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:var(--e2) var(--marge) 0;font-weight:600}
+/* « et » est centré sous le point qui sépare l'ADN du séisme */
+.mots{display:grid;grid-template-columns:1fr auto 1fr;gap:.28em;padding:var(--e2) var(--marge) 0;font-weight:600}
 .mots span:first-child{text-align:right}
+.fine+.mots{padding-top:var(--e1);font-size:var(--t1);font-weight:400;color:var(--doux)}   /* plus discrète sur les autres pages */
 .barre nav [aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--accent)}
 .contenu{padding:var(--e6) var(--marge) var(--e8)}
 :is(.contenu,.fiche) p{max-width:52ch}   /* environ 70 caractères par ligne dans cette police */

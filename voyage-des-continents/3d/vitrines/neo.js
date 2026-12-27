@@ -27,11 +27,12 @@ export const betes = {
     const g = geste(a, 4.6), k = g * (.5 + .5 * sin(a * 2.4 - 1.4));     // il se dresse, puis tire
     m("bassin", Z, .008 * sin(t) + .5 * g); m("torse", Z, .06 * g); m("cou1", Z, .03 * sin(t * .45) - .12 * g); m("cou1", Y, .09 * sin(t * .33) * (1 - g)); m("cou2", Z, .04 * sin(t * .45 - .5) - .08 * g); m("tete", Z, .05 * sin(t * .6) - .16 * g); m("tete", Y, .12 * sin(t * .33 - .5) * (1 - g));
     for (const c of COTES) { const d = c === "_G" ? 1 : .72; m("cuisse" + c, Z, -.5 * g); m("epaule" + c, Z, g * (.75 * d - .22 * k)); m("avantbras" + c, Z, g * (.55 * d - .2 * k)); m("main" + c, Z, -g * (.35 + .3 * k)); m("griffes" + c, Z, -g * .35); }
+    m("machoire", Z, .10 + .004 * sin(t * .9) - g * (.06 + .06 * sin(a * 9)));
     m("queue1", Y, .2 * sin(t * .9)); if (rameau) rameau.rotation.z = .012 * sin(t * .9) + .3 * k; } },
   menoceras: { taille: 1, vue: [.7, .12, 1.02], bouge(m, t, a) {
     const g = geste(a, 3.6), h = sin(a * 3.4);
     m("torse", Z, .01 * sin(t * 1.3)); m("cou", Z, .03 * sin(t * .5) - .34 * g); m("tete", Z, .04 * sin(t * .7) - .3 * g + .16 * g * Math.max(0, h)); m("cou", Y, .1 * sin(t * .4) * (1 - g)); m("tete", Y, .14 * sin(t * .4 - .5) * (1 - g) + .14 * g * h);
-    m("queue1", X, .3 * sin(t * 1.7)); m("queue2", X, .3 * sin(t * 1.7 - .7)); } },
+    m("machoire", Z, .10 + .004 * sin(t * .9)); m("queue1", X, .3 * sin(t * 1.7)); m("queue2", X, .3 * sin(t * 1.7 - .7)); } },
   parahippus: { taille: 1, vue: [.75, .1, 1.04], bouge(m, t, a) {
     const g = geste(a, 3.8), p = g * Math.max(0, sin(a * 5)), h = g * sin(a * 6.5);
     m("torse", Z, .008 * sin(t * 1.3)); m("cou1", Z, .05 * sin(t * .5) - .12 + .24 * g); m("cou1", Y, .1 * sin(t * .37)); m("cou2", Z, .04 * sin(t * .5 - .5) + .1 * h); m("tete", Z, .05 * sin(t * .8) - .1 * g + .22 * h); m("tete", Y, .12 * sin(t * .37 - .5));

@@ -669,5 +669,7 @@ const TEXTES = {
   <li><strong>Archaeopteryx</strong> : Jaime A. Headden, CC BY 3.0 ; Conty, CC BY 3.0</li>
   <li><strong>Rhamphorhynchus</strong> : Jaime A. Headden, CC BY 3.0 ; Ernst Stromer, 1910, domaine public</li>
   <li><strong>Compsognathus</strong> : MatthiasKabel, CC BY 2.5</li>
-  <li><strong>Mesolimulus</strong> : Daderot, CC0</li></ul>`
+  <li><strong>Mesolimulus</strong> : Daderot, CC0</li>
+  <li><strong>Ichtyosaure</strong> : Red Natters, CC BY-SA 4.0 ; Gary Todd, CC0</li>
+  <li><strong>Asteroceras</strong> : Amgueddfa Cymru – Museum Wales, CC BY-SA 4.0 ; Notafly, CC BY-SA 3.0</li></ul>`
 };

@@ -175,7 +175,7 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 - Carbonifère : Goniatites crenistria, région de Bowland (Angleterre), jusqu'à 7 cm. Position approximative. La page de la photo porte l'ancien nom, Glyphioceras. Fossiles d'environ 335 millions d'années, carte de 300.
 - Permien : Paratirolites kittli, mont Baghuk (Iran), ≈ 13 cm. Fossiles de −254 à −252 Ma, carte de −280.
 - Trias : Ceratites nodosus, Gottwollshausen (Allemagne), 13 à 17 cm. Modèle refait en décembre 2026 d'après des photos de fossiles (13,5 cm, 12 gros noeuds par tour, nombre estimé sur photo) ; couleurs de la coquille et corps supposés. Fossiles de −241 à −237 Ma, carte de −220.
-- Jurassique : Asteroceras obtusum, dans la vitrine de Lyme Regis. Taille estimée (≈ 10 cm) d'après des fossiles en vente, sans source scientifique.
+- Jurassique : Asteroceras obtusum, dans la vitrine de Lyme Regis. Taille estimée (≈ 10 cm) d'après des fossiles en vente, sans source scientifique. Modèle refait en décembre 2026 : tours, 23 grosses côtes par tour et crête entre deux sillons relevés sur des fossiles du musée du Pays de Galles et sur celui de Sowerby. Supposés : corps, dix bras, yeux et toutes les couleurs.
 - Crétacé, milieu : Turrilites costatus, Rouen. Taille estimée (≈ 11 cm), une seule source, Wikipédia. Carrière exacte inconnue.
 - Crétacé, fin : Hoploscaphites constrictus, dans la vitrine de Maastricht, 3 à 5 cm. La photo montre une espèce voisine des États-Unis. Quelques individus ont peut-être survécu très peu de temps à la crise : la fiche ne le dit pas.
 - Erbenoceras refait en décembre 2026 : section du tour, bord extérieur plat et côtes penchées lus sur les morceaux de l'espèce figurés par Klug 2007 (fig. 4) ; enroulement, hauteur du tour et nombre de côtes (54 par tour) lus sur la photo de la fiche, dont l'espèce n'est pas précisée. Supposés : corps, dix bras, yeux, entonnoir, couleurs, dessins de la coquille.
@@ -219,7 +219,7 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 
 **Plateosaurus** : 10 m, le haut de ta fourchette, sur deux pattes. Modèle refait en décembre 2026 d'après la silhouette, les squelettes montés et le crâne de l'holotype (Commons) ; paumes face à face, grande griffe au pouce, 5 et 25 dents en haut, 24 en bas. Supposés : peau, couleurs, lèvres, forme de l'oreille.
 
-**Ichtyosaure** : aileron du dos et queue en croissant connus chez des espèces voisines.
+**Ichtyosaure** : 2 m de long. Modèle refait en décembre 2026 : silhouette et crâne relevés sur un squelette dessiné d'un jeune, tête et nageoires avant ajustées sur l'adulte de Lyme Regis du musée de Londres ; os de la queue plié dans le lobe du bas. Aileron du dos, queue en croissant et dos sombre à ventre clair connus chez une espèce voisine (Stenopterygius). Supposés : teintes exactes, lèvres, couleur des yeux.
 
 **Archaeopteryx** : 50 cm, la taille maximale. Il bat des ailes : sa capacité à voler est discutée. Modèle refait en décembre 2026 : crâne d'après les dessins de Headden et Conty, une plume par emplacement connu, deux plumes par vertèbre de la queue, deuxième orteil relevé, plumes sur les pattes. Supposés : couleurs (une seule plume étudiée, noir mat), plumes de la tête et du haut du cou, non conservées.
 

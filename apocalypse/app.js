@@ -129,9 +129,17 @@ const RENDU = {
   trous: (s) => fond(s, "flou") + `<div class="page panneau trous ${s.petit ? "petit" : ""}"><h1>${s.titre}</h1><div class="texte">${s.texte.replace(/\[([^\]]+)\]/g, (m, t) => `<button type="button" class="case" data-attendu="${t}" data-nom="Trou" style="min-width:${Math.max(6, t.length + 2) * .6}em"></button>`)}</div>
     <div class="reserve">${melanger(mots(s.texte)).map((c) => `<button type="button" class="carte" aria-pressed="false">${c}</button>`).join("")}</div>
     <p class="message" role="status">Remplis les blancs avec les bonnes réponses.</p><button type="button" class="bouton fort verifier">Vérifier</button></div>${precedent(s)}${suivant(s)}`,
-  soin: (s) => fond(s, "flou") + `<div class="page panneau trousse"><h1>${s.titre}</h1><div class="reserve">${melanger(s.objets).map(([f, nom, detail, groupe]) => `<button type="button" class="carte" data-vaut="${groupe}" aria-pressed="false"><img src="${img(f)}" alt="" draggable="false"><b>${nom}</b> <small>${detail}</small></button>`).join("")}</div>
-    <div class="groupes">${s.groupes.map((g) => `<section class="${g.cle}"><h2>${g.nom}</h2><p>${g.texte}</p><div class="places">${`<button type="button" class="case" data-attendu="${g.cle}" data-nom="${g.nom}"></button>`.repeat(g.places)}</div></section>`).join("")}</div>
-    <p class="message" role="status">${s.aide}</p><button type="button" class="bouton fort verifier">Vérifier</button></div>${suivant(s)}`,
+  soin(s) { // avec « de » : le soin déjà terminé, à relire
+    const vu = s.de && SCENES[s.de], t = vu || s;
+    const objet = ([f, nom, detail]) => `<img src="${img(f)}" alt="" draggable="false"><b>${nom}</b> <small>${detail}</small>`;
+    const utile = (o) => t.questions.some((q) => q.objet === o[1]);
+    const cases = (g) => vu ? t.objets.filter((o) => o[3] === g.cle).map((o) => `<div class="case pleine ${utile(o) ? "bon" : ""}">${objet(o)}</div>`).join("")
+      : `<button type="button" class="case" data-attendu="${g.cle}" data-nom="${g.nom}"></button>`.repeat(g.places);
+    return fond(t, "flou") + `<div class="page panneau trousse ${vu ? "choix traitee" : ""}"><h1>${vu ? t.fini.titre : t.titre}</h1>`
+      + (vu ? "" : `<div class="reserve">${melanger(t.objets).map((o) => `<button type="button" class="carte" data-vaut="${o[3]}" aria-pressed="false">${objet(o)}</button>`).join("")}</div>`)
+      + `<div class="groupes">${t.groupes.map((g) => `<section class="${g.cle} ${vu && t.objets.some((o) => o[3] === g.cle && utile(o)) ? "remede" : ""}"><h2>${g.nom}</h2><p>${g.texte}</p><div class="places">${cases(g)}</div></section>`).join("")}</div>
+      <p class="message" role="status">${vu ? t.fini.texte : t.aide}</p>${vu ? "" : `<button type="button" class="bouton fort verifier">Vérifier</button>`}</div>${suivant(s)}`;
+  },
   recap: (s) => fond(s, "flou") + `<div class="page panneau trous recap ${s.petit ? "petit" : ""}"><h1>${s.titre || SCENES[s.de[0]].titre}</h1><div class="texte">${s.de.map((d) => complet(SCENES[d].texte)).join("")}</div></div>${precedent(s)}${suivant(s)}`,
   memory: (s) => fond(s, "flou") + `<div class="page panneau page-memory"><h1>${s.titre}</h1><p class="message" role="status">${s.texte}</p><div class="memory p${s.paires}">${melanger(PAIRES.slice(0, s.paires).flatMap(([f, alt, mot], i) => [[i, alt, `<img src="${img(f)}" alt="">`, ""], [i, mot.replace(/<[^>]+>/g, ""), `<strong>${mot}</strong>`, "mot"]]))
     .map(([i, nom, contenu, genre]) => `<button type="button" class="memo" data-p="${i}" data-nom="${nom}"><span class="tourne"><span class="dos"><img src="${img("logo-site.svg")}" alt=""></span><span class="face ${genre}">${contenu}</span></span></button>`).join("")}</div></div>${precedent(s)}${suivant(s)}`,
@@ -397,6 +405,7 @@ const ACTIONS = {
     };
   },
   soin(s) {
+    if (s.de) return;
     const fleche = scene.querySelector(".suiv"); fleche.hidden = true;
     etiquettes({ erreur: s.erreur, gagne: (m) => { // tout est rangé : l'élève répond aux questions en cliquant sur un objet
       const boite = scene.querySelector(".trousse"), cases = [...boite.querySelectorAll(".case")];

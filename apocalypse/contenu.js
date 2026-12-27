@@ -12,6 +12,7 @@ const CREDITS = [
   { quoi: "Décor du désert", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Décor de la nuit", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Coffre de la voiture, fermé et ouvert", source: "Images de synthèse 3D créées pour cette activité, avec l'aide d'une intelligence artificielle." },
+  { quoi: "Objets de la trousse de secours", source: "Images de synthèse 3D créées pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Zombie", source: "Image de synthèse 3D créée pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Vidéo du journal télévisé", source: "Zombie Outbreak News Report, <a href='https://www.youtube.com/watch?v=4myB_dEbiSM' target='_blank' rel='noopener'>Silent Studios, YouTube</a>, sous-titres ajoutés." },
   { quoi: "Vidéo du masque (imagerie Schlieren)", source: "© <a href='https://www.lavision.de/en/news/2020/4302/' target='_blank' rel='noopener'>LaVision</a>, 31 mars 2020." },
@@ -155,10 +156,12 @@ const SCENES = {
       { cle: "antisepsie", nom: "Antisepsie", places: 1, texte: "Méthode <r>curative</r> qui permet de <r>détruire</r> les micro-organismes qui se sont déposés dans une plaie." },
       { cle: "inutile", nom: "Sans effet", places: 1, texte: "Ne peut rien faire contre un <c>virus</c>." },
     ], suivant: "soigne" },
+  /* Soin terminé, seulement pour compléter ses définitions à la fin. */
+  "soin-fini": { type: "soin", de: "soin", suivant: "danger" },
   soigne: { type: "dialogue", fond: LABO, perso: true, texte: "Bien joué, ta plaie est propre et protégée.<br>Mais l'antiseptique n'agit que <r>dans la plaie</r>...<br>Le <c>virus</c> est peut-être déjà entré dans ton corps.", suivant: "urgence" },
 
   /* ---------- Partie 2 : contamination, infection et transmission ---------- */
-  urgence: { type: "dialogue", fond: LABO, perso: true, texte: "Bon, il va falloir agir vite.<br>Heureusement, tu as rapporté les <r>échantillons de sang</r> du <c>patient zéro</c><br>et le <r>carnet de recherche</r>.<br>Mais nous ne sommes pas encore certains du <j>mode de transmission</j> de l'agent pathogène non identifié... Tu cours un grand danger.", suivant: "danger" },
+  urgence: { type: "dialogue", fond: LABO, perso: true, texte: "Bon, il va falloir agir vite.<br>Heureusement, tu as rapporté les <r>échantillons de sang</r> du <c>patient zéro</c><br>et le <r>carnet de recherche</r>.<br>Mais nous ne sommes pas encore certains du <j>mode de transmission</j> du <c>virus</c>... Tu cours un grand danger.", suivant: "danger" },
   danger: { type: "lieu", fond: LABO, texte: "Comme la dernière fois, nous laissons le laboratoire à ton entière disposition. Les <r>ordinateurs</r> sur les côtés te permettront de mieux comprendre le <j>mode de transmission</j> de l'agent pathogène. Mets-toi vite au travail. Si tu veux survivre...",
     zones: [
       { nom: "Document 3 : contamination et infection", vers: "doc3", forme: ECRAN_DROIT },
@@ -167,7 +170,7 @@ const SCENES = {
       { nom: "Ce que l'on sait du virus", vers: "info-virus", forme: HOLO_DROIT },
       { nom: "Je suis prêt(e)", vers: "sur1", forme: HOLO_CENTRE },
     ] },
-  "info-virus": { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Pour l'instant, voici ce que nous savons sur cet agent pathogène non identifié : il fait <r>0,5 µm</r>, il ne dispose <r>pas de noyau</r>, l'<r>ADN</r> se trouve <r>dans une enveloppe</r> et il ne peut se reproduire qu'en présence d'un <r>hôte viable</r>. C'est donc un <c>virus</c>. Tu dois absolument définir son <j>mode de transmission</j> pour savoir si tu as une chance de survie.", suivant: "danger" },
+  "info-virus": { type: "dialogue", fond: EQUIPE, zoom: true, perso: true, texte: "Pour l'instant, voici ce que nous savons sur cet agent pathogène : il fait <r>0,5 µm</r>, il ne dispose <r>pas de noyau</r>, l'<r>ADN</r> se trouve <r>dans une enveloppe</r> et il ne peut se reproduire qu'en présence d'un <r>hôte viable</r>. C'est donc un <c>virus</c>. Tu dois absolument définir son <j>mode de transmission</j> pour savoir si tu as une chance de survie.", suivant: "danger" },
   doc3: { type: "document", titre: "Document 3 : contamination et infection",
     gauche: `<p>La <r>peau</r> et les <r>muqueuses</r> (couches de cellules qui tapissent les cavités de l'organisme communiquant avec l'extérieur : bouche, intestin, etc.) sont des <r>barrières naturelles</r> qui empêchent l'entrée des micro-organismes dans le corps.</p>
       <p>La peau est une barrière efficace, mais la moindre piqûre ou égratignure devient une porte d'entrée pour les micro-organismes.</p>
@@ -222,17 +225,20 @@ const SCENES = {
   def2: { type: "trous", titre: "Définitions", texte: "<p><r>Virus :</r> organisme sans [cellule] possédant de l'[ADN] ou de l'<r>ARN</r> et qui ne peut se reproduire que dans les [cellules] d'un [être vivant].</p>", precedent: "def1", suivant: "def3" },
   def3: { type: "trous", titre: "Définitions", texte: "<p><r>Microbiote :</r> ensemble des [micro-organismes] qui se trouvent à l'[intérieur] et [sur] notre [corps].</p>", precedent: "def2", suivant: "def4" },
   def4: { type: "trous", titre: "Définitions", texte: "<p><r>Pathogène :</r> [pouvant déclencher] une maladie.</p><p><r>Non pathogène :</r> [ne déclenchant pas] une maladie.</p>", precedent: "def3", suivant: "def5" },
-  def5: { type: "trous", titre: "Définitions", texte: "<p><r>Contamination :</r> [entrée] des micro-organismes dans l'organisme.</p><p><r>Infection :</r> [multiplication] des micro-organismes pathogènes dans l'organisme.</p>", precedent: "def4", suivant: "bilan1" },
+  def5: { type: "trous", titre: "Définitions", texte: "<p><r>Contamination :</r> [entrée] des micro-organismes dans l'organisme.</p><p><r>Infection :</r> [multiplication] des micro-organismes pathogènes dans l'organisme.</p>", precedent: "def4", suivant: "def6" },
+  def6: { type: "trous", titre: "Définitions", texte: "<p><r>Asepsie :</r> méthode de [prévention] qui vise à [protéger] le corps de toute contamination par des micro-organismes.</p><p><r>Antisepsie :</r> méthode [curative] qui permet de [détruire] les micro-organismes qui se sont déposés dans une plaie.</p>", precedent: "def5", suivant: "def7" },
+  def7: { type: "trous", titre: "Définitions", texte: "<p><r>Épidémie :</r> [augmentation rapide] d'une maladie<br>en un lieu donné sur un moment donné.</p><p><r>Pandémie :</r> [épidémie] présente<br>sur une large zone géographique [internationale].</p>", precedent: "def6", suivant: "bilan1" },
   bilan1: { type: "trous", petit: true, titre: "1. Les micro-organismes dans notre environnement", texte: `<p>Les micro-organismes sont des organismes microscopiques : [bactéries, virus, champignons]. Ils sont omniprésents dans l'environnement, y compris sur et à l'intérieur du corps humain ([microbiote]).</p>
-      <p>La plupart des micro-organismes hébergés par l'être humain ne sont pas dangereux et nous maintiennent en bonne santé. Certains micro-organismes peuvent entraîner une maladie : ils sont [pathogènes].</p>`, precedent: "def5", suivant: "bilan2" },
+      <p>La plupart des micro-organismes hébergés par l'être humain ne sont pas dangereux et nous maintiennent en bonne santé. Certains micro-organismes peuvent entraîner une maladie : ils sont [pathogènes].</p>`, precedent: "def7", suivant: "bilan2" },
   bilan2: { type: "trous", petit: true, titre: "2. La transmission, la contamination et l'infection", texte: `<p>La [transmission] d'un micro-organisme s'effectue [directement] d'un individu à l'autre (toux, rapport sexuel…) ou [indirectement] (aliments, objets contaminés…).</p>
       <p>La peau et les muqueuses sont des barrières naturelles contre les micro-organismes mais ces derniers peuvent cependant franchir ces barrières : c'est la [contamination].</p>
       <p>Après la contamination, les micro-organismes pathogènes trouvent dans notre corps les conditions favorables à leur multiplication : c'est l'[infection].</p>`, precedent: "bilan1", suivant: "bravo" },
   bravo: { type: "annonce", teinte: "verte", titre: "Bravo !", texte: "Tu peux désormais aller aider des camarades.<br>Ou refaire l'activité si tu as loupé quelque chose !", boutons: [["Compléter ma fiche", "completer"], ["Bilan", "recap1"], ["Bonus", "memory"], ["Accueil", "accueil"]] },
   /* Relecture : « de » donne les pages dont on reprend le texte complété. */
   recap1: { type: "recap", titre: "Définitions", de: ["def1", "def2", "def3"], precedent: "bravo", suivant: "recap2" },
-  recap2: { type: "recap", titre: "Définitions", de: ["def4", "def5"], precedent: "recap1", suivant: "recap3" },
-  recap3: { type: "recap", petit: true, de: ["bilan1"], precedent: "recap2", suivant: "recap4" },
+  recap2: { type: "recap", titre: "Définitions", de: ["def4", "def5"], precedent: "recap1", suivant: "recap2b" },
+  recap2b: { type: "recap", titre: "Définitions", de: ["def6", "def7"], precedent: "recap2", suivant: "recap3" },
+  recap3: { type: "recap", petit: true, de: ["bilan1"], precedent: "recap2b", suivant: "recap4" },
   recap4: { type: "recap", petit: true, de: ["bilan2"], precedent: "recap3", suivant: "bravo" },
   memory: { type: "memory", titre: "Match to win", texte: "Associe chaque image à son mot !", paires: 10, precedent: "bravo", suivant: "bravo" },
 
@@ -243,6 +249,7 @@ const SCENES = {
       { nom: "Document 2", detail: "Les bactéries", fiche: "Questions 1, 2 et 3", vers: "doc2b" },
       { nom: "Document 2", detail: "Les virus", fiche: "Questions 1 et 4", vers: "doc2v" },
       { nom: "Tableau", detail: "Bactérie, virus et agent inconnu", fiche: "Question 1 et 2e feuille", vers: "tableau-fini" },
+      { nom: "Soin", detail: "L'asepsie et l'antisepsie", fiche: "Cahier", vers: "soin-fini" },
       { nom: "Document 3", detail: "La contamination et l'infection", fiche: "Question 4", vers: "doc3" },
       { nom: "Morsure", detail: "Le moment et les symptômes", fiche: "Question 4", vers: "synthese" },
       { nom: "Document 4", detail: "Les modes de transmission", fiche: "Question 5", vers: "doc4" },

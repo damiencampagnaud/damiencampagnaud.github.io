@@ -260,9 +260,9 @@ button.case:not(.pleine)::before{content:"";position:absolute;inset:9px;backgrou
 .trouvee{cursor:default}.trouvee .face{border-color:#4caf3a;box-shadow:0 0 0 3px var(--vert)}
 
 /* sommaire */
-.completer{padding-inline:80px}.completer h1{margin-bottom:8px}.completer>p{margin:0 0 18px;font-size:23px}
-.liens{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
-.lien{font-size:21px;line-height:1.35;min-height:132px}.lien strong{display:block;font:700 25px/1.3 var(--titre);color:var(--clair)}.lien small{display:block;font-size:18px;color:#e4e8ea}
+.completer{padding-inline:44px}.completer h1{margin-bottom:8px}.completer>p{margin:0 0 18px;font-size:23px}
+.liens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;width:100%}
+.lien{font-size:21px;line-height:1.35;min-height:190px;padding-inline:10px;text-wrap:balance}.lien strong{display:block;margin-bottom:6px;font:700 23px/1.3 var(--titre);color:var(--clair)}.lien small{display:block;margin-top:6px;font-size:17px;color:#e4e8ea}
 
 /* fenêtre des crédits */
 dialog{border:0;border-radius:6px;padding:26px 34px;max-width:min(820px,92vw);max-height:90vh;overflow:auto;color:#222;line-height:1.5;user-select:text}

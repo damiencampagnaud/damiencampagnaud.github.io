@@ -63,6 +63,23 @@ def cone(b,d,l,r,cb,aplat=1.,n=7,k=5):                           # base, directi
     for i in range(k-1):q+=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for j in range(n)]
     q+=[((k-1)*n+j,(k-1)*n+(j+1)%n,k*n) for j in range(n)];return v,q
 def mater(n,c,r):m=bpy.data.materials.new(n);m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=r;return m
+def voisins(W,bones,me):                                          # un point ne suit que les os de sa partie du corps : une main près de la cuisse ne s'y accroche pas
+    n=len(W);E=np.zeros(len(me.edges)*2,np.int32);me.edges.foreach_get('vertices',E);a,b=E.reshape(-1,2).T;d=W.argmax(1);l=np.arange(n);m=d[a]==d[b];i,j=a[m],b[m]
+    while True:                                                    # morceaux d'un seul tenant de même os principal
+        o=l.copy();np.minimum.at(l,i,l[j]);np.minimum.at(l,j,l[i]);l=l[l]
+        if (o==l).all():break
+    c=np.bincount(l,minlength=n);f=d.copy()
+    for k in range(len(bones)):
+        q=np.where(d==k)[0]
+        if len(q):f[q[l[q]!=l[q][c[l[q]].argmax()]]]=-1            # hors du plus grand morceau : à rendre au voisin
+    while True:
+        o=(f<0).sum();p=(f[a]<0)&(f[b]>=0);f[a[p]]=f[b[p]];p=(f[b]<0)&(f[a]>=0);f[b[p]]=f[a[p]]
+        if (f<0).sum()==o:break
+    f=np.where(f<0,d,f);N=[x[0] for x in bones];K=len(N);D=np.full((K,K),99);np.fill_diagonal(D,0)
+    for k,x in enumerate(bones):
+        if x[3]:g=N.index(x[3]);D[k,g]=D[g,k]=1
+    for k in range(K):D=np.minimum(D,D[:,k:k+1]+D[k:k+1])
+    return np.where(D[f]<=2,W,0)
 def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,grain=(60.,112.),relief=.0026,ombre=.44,iris=(.40,.17,.028),dents=(.70,.60,.42),pupille=(1.,1.),teteuv=1.7,cb=A(-.2,0,0),post=None,uvang=.95):
     # peau(V,N,mat) -> couleur, relief, force du grain (écailles ou granulation), part de grain fin ; tete(V) -> vrai sur la tête, qui reçoit plus de détail
     # uvang : à baisser si une partie très courbe se replie sur elle-même dans la texture (taches)
@@ -129,7 +146,7 @@ def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,
         if pa:e.parent=ar.edit_bones[pa]
     bpy.ops.object.mode_set(mode='OBJECT');v=np.zeros(len(lo.data.vertices)*3,np.float32);lo.data.vertices.foreach_get('co',v);v=v.reshape(-1,3)+DX;W=[]
     for n,a,b,pa,r_ in s.bones:q=b-a;t=np.clip(((v-a)@q)/(q@q),0,1);W.append(np.maximum(np.linalg.norm(v-a-t[:,None]*q,axis=1)/r_,.35)**-7.)
-    W=np.array(W).T;th=np.sort(W,1)[:,-4:-3];W=np.where(W>=th,W,0);W/=W.sum(1,keepdims=True)
+    W=voisins(np.array(W).T,s.bones,lo.data);th=np.sort(W,1)[:,-4:-3];W=np.where(W>=th,W,0);W/=W.sum(1,keepdims=True)
     for j,bn in enumerate(s.bones):
         vg=lo.vertex_groups.new(name=bn[0])
         for k in np.nonzero(W[:,j]>.004)[0]:vg.add([int(k)],float(W[k,j]),'REPLACE')

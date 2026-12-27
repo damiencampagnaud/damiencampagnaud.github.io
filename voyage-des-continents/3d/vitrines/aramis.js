@@ -17,16 +17,15 @@ const demi = { ardi: .1, kuseracolobus: 1.5 };
 export const betes = {
   ardi,
   kuseracolobus: { taille: 1, vue: [.75, .08, .95], bouge(m, t, a) {      // clic : il tend la main devant lui et balance la queue
-    const g = geste(a, 4), r = 1 - g, b = g * (.6 + .4 * sin(a * 2.6));
+    const g = geste(a, 4), r = 1 - g, b = g * (.78 + .22 * sin(a * 2.6));
     m("torse", Z, .01 * sin(t * 1.4)); m("cou", Y, .14 * sin(t * .4) * r); m("tete", Y, .24 * sin(t * .4 - .4) * r + .3 * g * sin(a * 1.8)); m("tete", Z, .05 * sin(t * .6) - .12 * g); m("tete", X, .06 * sin(t * .33));
     m("bras_G", Z, .95 * b); m("avantbras_G", Z, .35 * g - .5 * (g - b)); m("main_G", Z, -.5 * g);
     for (let i = 1; i < 5; i++) { m("queue" + i, Y, .08 * sin(t * .9 - i * .6) + .16 * g * sin(a * 2.8 - i * .6)); m("queue" + i, Z, .03 * sin(t * .7 - i * .5)); } } },
 };
 
 export function decor(K) {
-  const { T, V, W, D, scene, images: im, lus, haut, place, plante, bouquet, touffe, roc, alea, toile, garde, spot } = K, trouve = chercher(K, demi);
+  const { T, V, W, D, scene, images: im, haut, place, plante, bouquet, touffe, roc, alea, toile, garde, spot } = K, trouve = chercher(K, demi);
   const fond = (x, z) => z < -D * .22 || Math.abs(x) > W * .42, bois = ecorce(K, im["neo/ecorce"], 0xd2c6b4), vert = plante(0x9db07c, .04, .75, im["neo/branche"]);
-  lus.kuseracolobus.traverse(o => { if (o.isMesh && o.material.map) o.material.color.set(0xc6d2e2); });      // pelage moins roux
   /* Figuiers et micocouliers */
   arbres(K, [[-2.5, -1.5, 3.6, .15], [-.7, -1.85, 3.9, .13], [1.6, -1.8, 3.7, .16], [2.95, -.9, 3.2, .11]], bois, vert);
   const bu = bouquet(Array.from({ length: 22 }, () => { const a = alea(2 * PI), r = alea(.3); return { o: V(cos(a) * r, alea(.3), sin(a) * r), a, el: alea(.2, 1.35), l: alea(.5, .9), w: alea(.45, .8), chute: alea(.2, .8), tour: alea(-.7, .7) }; }));

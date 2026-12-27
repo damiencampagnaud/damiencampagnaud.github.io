@@ -34,15 +34,17 @@ const BETES = {
     for (let i = 0; i < 7; i++) for (const c of ["_G", "_D"]) { const s = c === "_G" ? 1 : -1; const w = a * 4.6 + i * .9 + (s > 0 ? 0 : PI), l = Math.max(0, cos(w)); m("patte" + i + c, Z, .02 * sin(t + i) + g * .24 * sin(w)); m("patte" + i + "b" + c, Z, -.5 * g * l); m("patte" + i + "b" + c, X, -s * .22 * g * l); m("epine" + i + c, X, s * (.03 * sin(t + i) + .22 * g * sin(a * 5 + i * .6))); }
     m("cou", Y, .22 * sin(t * .6)); m("tete", Z, -.18 + .16 * sin(t * .8)); for (let j = 0; j < 3; j++) for (const c of ["_G", "_D"]) { m("tentacule" + j + c, Z, v * .6 * sin(t * 1.4 + j)); m("tentacule" + j + "b" + c, Z, v * .9 * sin(t * 1.4 + j - .9)); } } },
   pikaia: { taille: 5, vue: [1.15, .14, 1], vit: 1.5, bouge(m, t, a) { const g = geste(a, 2.6); for (let i = 0; i < 7; i++) m("corps" + i, Y, (.1 + .035 * i) * (1 + .7 * g) * sin(t * (3.4 + 3 * (g > .4)) - i * .85)); } },
-  trex: { taille: 1, vue: [.72, .1, .98], haut: .06, bouge(m, t, a) {
-    const g = geste(a, 3.2), r = .02 * sin(t * 1.2);
-    m("torse", Z, r + .1 * g); m("cou", Z, -r + .16 * g); m("cou", Y, .16 * sin(t * .37) * (1 - g)); m("tete", Y, .2 * sin(t * .37 - .5) * (1 - g)); m("tete", Z, .06 * sin(t * .6) + .1 * g + .02 * g * sin(a * 34));
-    m("machoire", Z, .2 - .26 * g + .025 * sin(t * 1.2)); for (let i = 1; i < 5; i++) m("queue" + i, Y, .07 * sin(t * .8 - i * .6) + .1 * g * sin(a * 3 - i * .6));
-    for (const c of ["_G", "_D"]) m("bras" + c, Z, .1 * sin(t * 1.4)); } },
-  triceratops: { taille: 1, vue: [.7, .1, 1.05], bouge(m, t, a) {
-    const g = geste(a, 3.6), r = .012 * sin(t * 1.1);
-    m("torse", Z, r - .05 * g); m("cou", Z, -.05 * sin(t * .5) - .22 * g); m("tete", Z, .05 * sin(t * .5) - .16 * g + .3 * g * Math.max(0, sin(a * 2.6))); m("tete", Y, .13 * sin(t * .43) + .22 * g * sin(a * 2.6));
-    for (let i = 1; i < 4; i++) m("queue" + i, Y, .09 * sin(t * .9 - i * .7)); for (const c of ["_G", "_D"]) m("epaule" + c, Z, -.05 * g); } },
+  trex: { taille: 1, appui: "arriere", vue: [.72, .08, .98], haut: .05, bouge(m, t, a) {      // au clic : il ouvre grand la gueule ; modèle sculpté gueule ouverte de 0,3
+    const g = geste(a, 3.4), r = .012 * sin(t * 1.1), k = .016 * g * sin(a * 32);
+    m("bassin", Z, .05 * g); m("torse", Z, r + .04 * g); m("cou1", Z, -r + .08 * g); m("cou2", Z, .02 * sin(t * .55) + .07 * g); m("cou1", Y, .07 * sin(t * .37) * (1 - g)); m("cou2", Y, .08 * sin(t * .37 - .3) * (1 - g));
+    m("tete", Y, .15 * sin(t * .37 - .6) * (1 - g)); m("tete", Z, .04 * sin(t * .55) + .08 * g + k); m("machoire", Z, .305 - .52 * g + k);
+    for (let i = 1; i < 5; i++) { m("queue" + i, Y, .055 * sin(t * .75 - i * .6) + .08 * g * sin(a * 2.8 - i * .6)); m("queue" + i, Z, -.012 * g); }
+    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("bras" + c, Z, .05 * sin(t * 1.3 + s) + .12 * g); m("avantbras" + c, Z, .04 * sin(t * 1.3 - .5 + s) + .1 * g); } } },
+  triceratops: { taille: 1, appui: true, vue: [.72, .12, 1.0], bouge(m, t, a) {      // au clic : il baisse la tête et donne deux coups de cornes ; modèle sculpté bec ouvert de 0,16
+    const g = geste(a, 3.8), k = g * Math.max(0, sin(a * 2.9));
+    m("torse", Z, .006 * sin(t * 1.1) - .03 * g); m("cou1", Z, .02 * sin(t * .5) - .16 * g + .10 * k); m("cou2", Z, .02 * sin(t * .5 - .4) - .14 * g + .14 * k); m("tete", Z, .03 * sin(t * .5 - .8) - .12 * g + .24 * k);
+    m("cou1", Y, .04 * sin(t * .4)); m("cou2", Y, .05 * sin(t * .4 - .3)); m("tete", Y, .07 * sin(t * .4 - .6) + .12 * g * sin(a * 1.45)); m("machoire", Z, .16 - .06 * (1 - g) * Math.max(0, sin(t * 2.4)) * Math.max(0, sin(t * .21)));      // il mâche par moments
+    for (let i = 1; i < 4; i++) m("queue" + i, Y, .07 * sin(t * .7 - i * .6) + .08 * g * sin(a * 3 - i * .5)); } },
   ankylosaurus: { taille: 1, vue: [.95, .16, 1.02], bouge(m, t, a) {
     const g = geste(a, 3.4), k = sin(a * 4.2);
     m("torse", Z, .01 * sin(t * 1.1)); m("tete", Z, .06 * sin(t * .55) - .05); m("tete", Y, .16 * sin(t * .4));

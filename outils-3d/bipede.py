@@ -80,7 +80,7 @@ def peau(s,t,Q,C,o={}):                                          # C : couleurs 
         col=np.broadcast_to(FO,(n_,3)).copy();col=mel(col,SO,ss(.50,.98,h+.45*(f3-.5))*.80*(1-te)*(1-mb*.6));col=mel(col,CH_,co*np.exp(-((h-.50+.30*(f1-.5))/.17)**2)*.55*ss(.35,.6,n(3.,3,9)))
         col=mel(col,CL,ss(.34,.06,h+.28*(f1-.5))*.90*(1-mb*.85)*(1-te))
         ta=ss(.57,.64,n(5.5,3,43)+.05*(h-.5))*ss(.35,.62,h)*(1-te)*(1-mb*.7);col=mel(col,TA,ta*.62)
-        if g['bande']:w=.5+.5*np.cos(2*np.pi*(arc/u+.10*(f1-.5))/g['bande']);ba=ss(.62,.88,w+.8*(n(5,4,41)-.5))*ss(.28,.6,h)*ss(g['c1']+.08,g['c1']-.05,fr);col=mel(col,TA,ba*.70*(1-mb))
+        if g['bande']:w=.5+.5*np.cos(2*np.pi*(arc/u+.10*(f1-.5))/g['bande']);ba=ss(.62,.88,w+.8*(n(5,4,41)-.5))*ss(.28,.6,h)*ss(g.get('bfin',g['c1'])+.08,g.get('bfin',g['c1'])-.05,fr);col=mel(col,TA,ba*.70*(1-mb))
         # tête : dessus sombre, lèvres claires, bande à travers l'oeil
         ex,ey,ez,er=t.ye;lh=np.interp(lx,t.X,t.TO);col=mel(col,CH_,te*g['museau']*ss(.42,.80,lx)*pe);col=mel(col,SO,te*ss(.55,.92,lz/lh+.25*(f2-.5))*.75*pe);col=mel(col,CL,te*ss(.035,-.02,lz)*.75*pe)
         li=ez+(.10*(ex-lx) if 1 else 0)-.18*np.maximum(lx-ex,0);col=mel(col,TA,te*ss(er*1.05,er*.35,np.abs(lz-li))*ss(.86,.70,lx)*ss(.30,.55,np.abs(ly)/np.interp(lx,t.X,t.WI))*pe*.75);col=mel(col,TA,te*np.exp(-(np.hypot((lx-ex)/1.6,lz-ez)/er)**4)*.6*pe)

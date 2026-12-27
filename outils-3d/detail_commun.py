@@ -70,7 +70,7 @@ def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,
     g=openvdb.FloatGrid(9.);g.copyFromArray(s.d);r=g.convertToPolygons(isovalue=0.,adaptivity=0.);P=np.asarray(r[0]);Q=np.asarray(r[-1] if len(r)==3 else r[1])[:,::-1];del g
     V=(P*H+s.o).astype(np.float32);mat=np.clip(lit(s.c,P),0,1);N=np.stack([lit(s.d,P+A(*(1.5*(j==i) for j in range(3))))-lit(s.d,P-A(*(1.5*(j==i) for j in range(3)))) for i in range(3)],1);N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9
     tm=max(s.n)*H;oc=np.zeros(len(V),np.float32)
-    for j,t in enumerate((.006,.014,.03,.06)):oc+=(t*tm-np.minimum(t*tm,lit(s.d,P+N*t*tm/H)))/(t*tm)*(.32,.28,.22,.18)[j]
+    for j,t in enumerate((.006,.014,.03,.06)):q=P+N*t*tm/H;oc+=(t*tm-np.minimum(t*tm,lit(s.d,q)+H*np.linalg.norm(q-np.clip(q,0,A(*s.n)-1),axis=1)))/(t*tm)*(.32,.28,.22,.18)[j]      # hors de la grille : pas d'ombre
     ao=1-.78*np.clip(oc,0,1);s.c=s.d=None;col,dep,ec,fin=peau(V,N,mat);col=np.clip(col,0,1)*ao[:,None]**1.05
     def mesh(n,v,q):
         m=bpy.data.meshes.new(n);m.vertices.add(len(v));m.vertices.foreach_set('co',v.astype(np.float32).ravel());m.loops.add(q.size);m.loops.foreach_set('vertex_index',q.ravel().astype(np.int32));m.polygons.add(len(q));m.polygons.foreach_set('loop_start',np.arange(0,q.size,q.shape[1],dtype=np.int32));m.update();m.validate();o=bpy.data.objects.new(n,m);bpy.context.collection.objects.link(o);m.polygons.foreach_set('use_smooth',np.ones(len(m.polygons),bool));return o

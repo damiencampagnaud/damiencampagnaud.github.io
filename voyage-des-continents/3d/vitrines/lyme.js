@@ -17,16 +17,16 @@ export const milieu = {
 export const betes = {
   ichtyosaure,
   asteroceras: { ...asteroceras, taille: .01 },      // sculptée en centimètres
-  plesiosaurus: { taille: 1, vue: [.7, .16, .98], vit: 1, bouge(m, t, a) {      // il « vole » sous l'eau avec ses quatre nageoires ; au clic : grands coups de nageoires et le cou qui balaie
-    const g = geste(a, 4.4), v = t * 1.5, b = (d, k) => k * (sin(v - d) * (1 - g) + 1.5 * g * sin(a * 3.6 - d));
-    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("avant" + c, X, s * (.22 + b(0, .3))); m("avant2" + c, X, s * b(.7, .16)); m("avant" + c, Y, s * b(1.5, .1)); m("arriere" + c, X, s * (.2 + b(2.2, .28))); }
-    m("torse", Z, b(1.6, .015));
-    for (let i = 1; i < 4; i++) { m("cou" + i, Y, .05 * sin(t * .45 - i * .5) * (1 - g) + .24 * g * sin(a * 1.9 - i * .35)); m("cou" + i, Z, .025 * sin(t * .6 - i * .6)); }
+  plesiosaurus: { taille: 1, vue: [.7, .16, .98], vit: 1, bouge(m, t, a) {      // il « vole » sous l'eau avec ses quatre nageoires ; au clic : grands coups de nageoires, le cou qui balaie, puis il happe un poisson. Modèle sculpté gueule ouverte de 0,24
+    const g = geste(a, 4.4), h = Math.max(0, 1 - Math.abs(a - 2.6) / .6), k = g * h * h * (3 - 2 * h), v = t * 1.5, b = (d, k) => k * (sin(v - d) * (1 - g) + 1.5 * g * sin(a * 3.6 - d));
+    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("avant" + c, X, s * (.12 + b(0, .3))); m("avant2" + c, X, s * b(.7, .16)); m("avant" + c, Y, s * b(1.5, .1)); m("arriere" + c, X, s * (.12 + b(2.2, .28))); m("arriere2" + c, X, s * b(2.9, .14)); }
+    m("torse", Z, b(1.6, .015)); m("machoire", Z, .246 - .27 * k);
+    for (let i = 1; i < 4; i++) { m("cou" + i, Y, .05 * sin(t * .45 - i * .5) * (1 - g) + .15 * g * sin(a * 1.9 - i * .35)); m("cou" + i, Z, .025 * sin(t * .6 - i * .6)); }
     m("tete", Y, .1 * sin(t * .45 - 2) + .15 * g * sin(a * 1.9 - 1.6)); for (let i = 1; i < 3; i++) m("queue" + i, Y, .06 * sin(t * .9 - i * .6)); } },
-  dimorphodon: { taille: 1, vue: [.85, .2, .86], vit: 1, bouge(m, t, a) {      // ailes courtes : battements rapides ; au clic : il claque des mâchoires
-    const g = geste(a, 3.8), b = d => .36 * sin(t * 5 - d) * (1 - g) + g * .6 * sin(a * 8 - d), k = Math.abs(cos(a * 3.6));
-    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("aile" + c, X, s * (.12 + b(0))); m("avant" + c, X, s * .45 * b(.5)); m("doigt1" + c, X, s * .45 * b(1)); m("doigt2" + c, X, s * .35 * b(1.5)); m("patte" + c, Z, .04 * sin(t * 5 - 1)); }
-    m("torse", Z, .03 * sin(t * 5 + 1.6)); m("cou", Z, -.04 + .1 * g); m("tete", Z, .04 * sin(t * .8) + .06 * g); m("tete", Y, .14 * sin(t * .6)); m("machoire", Z, .3 - .02 * sin(t * .9) - .3 * g * (1 - k));
+  dimorphodon: { taille: .01, vue: [.85, .2, .86], vit: 1, bouge(m, t, a) {      // sculpté en centimètres. Ailes courtes : battements rapides ; au clic : il bat plus fort et claque deux fois des mâchoires
+    const g = geste(a, 3.8), o = g * Math.max(0, sin(a * 4.2 - 2.2)), b = d => .28 * sin(t * 5 - d) * (1 - g) + g * .5 * sin(a * 8 - d);
+    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("aile" + c, X, s * (.10 + b(0))); m("avant" + c, X, s * .40 * b(.5)); m("doigt1" + c, X, s * .42 * b(1)); m("doigt2" + c, X, s * .30 * b(1.4)); m("doigt3" + c, X, s * .26 * b(1.8)); m("patte" + c, X, s * .06 * sin(t * 1.7)); }
+    m("torse", Z, .03 * sin(t * 5 + 1.6)); m("cou", Z, .05 - .06 * o); m("cou2", Z, .02 - .04 * o); m("tete", Z, -.05 + .04 * sin(t * .8) + .12 * o); m("cou2", Y, .08 * sin(t * .6 + .4)); m("tete", Y, .12 * sin(t * .6)); m("machoire", Z, -.36 * o);
     for (let i = 1; i < 4; i++) m("queue" + i, Z, .025 * sin(t * 5 - i * .7)); } },
 };
 

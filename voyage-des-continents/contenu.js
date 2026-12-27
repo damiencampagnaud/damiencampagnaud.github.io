@@ -671,5 +671,7 @@ const TEXTES = {
   <li><strong>Compsognathus</strong> : MatthiasKabel, CC BY 2.5</li>
   <li><strong>Mesolimulus</strong> : Daderot, CC0</li>
   <li><strong>Ichtyosaure</strong> : Red Natters, CC BY-SA 4.0 ; Gary Todd, CC0</li>
-  <li><strong>Asteroceras</strong> : Amgueddfa Cymru – Museum Wales, CC BY-SA 4.0 ; Notafly, CC BY-SA 3.0</li></ul>`
+  <li><strong>Asteroceras</strong> : Amgueddfa Cymru – Museum Wales, CC BY-SA 4.0 ; Notafly, CC BY-SA 3.0</li>
+  <li><strong>Plésiosaure</strong> : the paleobear, CC BY 2.0 ; MUSE, CC BY-SA 3.0 ; J. Dinkel, domaine public</li>
+  <li><strong>Dimorphodon</strong> : J. A. Headden, CC BY 3.0 ; H. G. Seeley et R. Owen, domaine public</li></ul>`
 };

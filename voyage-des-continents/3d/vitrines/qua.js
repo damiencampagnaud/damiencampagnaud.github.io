@@ -10,7 +10,7 @@ export const milieu = {
 };
 
 export const betes = {
-  mammouth: { taille: 1, vue: [.8, .08, 1.1], haut: .02, bouge(m, t, a) {      // il lève la trompe et balance ses défenses
+  mammouth: { taille: 1, vue: [.8, .08, .98], haut: .02, bouge(m, t, a) {      // il lève la trompe et balance ses défenses
     const g = geste(a, 4.6), b = sin(a * 2.3), r = 1 - g;
     m("torse", Z, .008 * sin(t * .9)); m("cou", Z, .02 * sin(t * .4) + .05 * g); m("cou", Y, .05 * sin(t * .3) * r + .1 * g * b);
     m("tete", Z, .03 * sin(t * .4 - .5) + .12 * g); m("tete", Y, .07 * sin(t * .3 - .5) * r + .2 * g * b); m("tete", X, .05 * g * b);

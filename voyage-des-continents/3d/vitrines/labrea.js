@@ -13,7 +13,7 @@ export const milieu = {
 
 export const betes = {
   smilodon,
-  columbi: { taille: 1, vue: [.8, .07, 1.05], haut: .02, bouge(m, t, a) {      // clic : il lève la trompe et balance ses défenses
+  columbi: { taille: 1, vue: [.8, .07, .94], haut: .02, bouge(m, t, a) {      // clic : il lève la trompe et balance ses défenses
     const g = geste(a, 4.6), b = sin(a * 2.3), r = 1 - g;
     m("torse", Z, .006 * sin(t * .9)); m("cou", Z, .015 * sin(t * .4) + .04 * g); m("cou", Y, .05 * sin(t * .3) * r + .08 * g * b); m("tete", Z, .025 * sin(t * .4 - .5) + .12 * g); m("tete", Y, .06 * sin(t * .3 - .5) * r + .16 * g * b);
     m("trompe1", Z, .04 * sin(t * .7) + .5 * g); m("trompe2", Z, .06 * sin(t * .7 - .6) + .6 * g); m("trompe3", Z, .08 * sin(t * .7 - 1.2) + g * (.6 + .1 * sin(a * 3))); m("trompe4", Z, .12 * sin(t * .7 - 1.8) + g * (.5 + .2 * sin(a * 3 - .6)));

@@ -49,3 +49,43 @@ def touffes(s,t,sens,poids,amp,f=130,l=9):                        # mèches scul
     B=np.argwhere(np.abs(s.d)<amp*2.2);T=tuple(B.T)
     for i in range(0,len(B),400000):
         q=tuple(c[i:i+400000] for c in T);V=(B[i:i+400000]*s.h+s.o).astype(np.float32);p=reperes_p(s,t,V,None,np.clip(s.c[q],0,1));s.d[q]-=(amp*poids(p)*(meches_p(p,sens(p),f,l)-.40)*1.6).astype(np.float32)
+def tete_h(s,o,mus=0.,joue=0.):                                   # tête d'australopithèque : petit crâne, face large et plate, bouche en avant ; 0 = trou de l'oreille ; mus : avancée de la bouche, joue : largeur des pommettes
+    t=Tete(s,o,1.,.02,0,(0,0));m=mus
+    t.el((-.012,0,.018),(.075,.057,.052),k=.02);t.el((-.044,0,.002),(.044,.052,.042),k=.02);t.ch([(-.04,0,-.03,.042,1.05),(.00,0,-.045,.038,1.1),(.040,0,-.052,.026,1.35)],k=.03)
+    t.ch([(.030,0,.000,.048,1.10),(.052,0,-.022,.036,1.22),(.070+m*.5,0,-.040,.0250,1.46),(.081+m,0,-.050,.0185,1.62)],k=.022)
+    t.ch([(.026,-.063,.012,.0085),(.050,-.049,.0275,.0105),(.0665,-.026,.0335,.0112),(.0685,0,.0310,.0098),(.0665,.026,.0335,.0112),(.050,.049,.0275,.0105),(.026,.063,.012,.0085)],k=.011,n=5)
+    for y in(1,-1):
+        t.ch([(.066,y*.032,-.018,.0130),(.050,y*(.053+joue),-.014,.0138),(.018,y*(.064+joue),-.008,.0100)],k=.016);t.ch([(.004,y*.050,-.030,.018),(.020,y*.048,-.062,.0165),(.050,y*.033,-.078,.0145),(.073+m*.6,y*.014,-.083,.0125)],k=.022);t.ch([(.022,y*.050,-.028,.017),(.042,y*.044,-.047,.014)],k=.022)
+    t.el((.075+m*.6,0,-.080),(.013,.018,.013),k=.012);oeil(s,t,.0565,.0275,.0095,.0126,ouvre=.52)
+    t.ch([(.064,0,.018,.0072),(.0700,0,.002,.0078),(.0785,0,-.013,.0096)],NU,k=.012);t.el((.0835+m*.5,0,-.0180),(.0085,.0120,.0070),NU,k=.006)
+    for y in(1,-1):t.el((.0790+m*.5,y*.0125,-.0215),(.0085,.0082,.0066),NU,k=.005)
+    for y in(1,-1):t.el((.0890+m*.5,y*.0088,-.0245),(.0070,.0043,.0034),NU,k=.002,cut=True)
+    LV=[(.070+m*.4,.0390),(.088+m*.8,.0305),(.1025+m,.0165),(.1070+m,0)];lv=[(x,-w) for x,w in LV]+[(x,w) for x,w in LV[-2::-1]]
+    t.ch([(x-.0075,w*.94,-.0455,.0118) for x,w in lv],NU,k=.010,n=5);t.ch([(x-.0095,w*.92,-.0645,.0110) for x,w in lv],NU,k=.010,n=5);t.ch([(x-.0033,w*.97,-.0513,.0049) for x,w in lv],NU,k=.004,n=5);t.ch([(x-.0050,w*.96,-.0588,.0052) for x,w in lv],NU,k=.004,n=5)
+    LV[0]=tuple(.62*a+.38*b for a,b in zip(*LV[:2]));lv=[(x,-w) for x,w in LV]+[(x,w) for x,w in LV[-2::-1]];t.ch([(x+.0022,w*1.05,-.0552+.0025*(abs(w)/.037)**2,.0029) for x,w in lv],NU,k=.0028,n=8,cut=True);pavillon(s,t,-.004,.0610,.002,.0225,.0155);t.mus=m;return t
+def pied_h(s,X,Y,leve=0.):                                       # pied humain, gros orteil aligné, voûte ; X,Y : cheville ; leve : talon décollé (angle) ; -> cheville
+    y=np.sign(Y);b0,c,n=A(X+.090,0,.012),math.cos(leve),math.sin(leve)
+    def w(x,dy,z):
+        q=A(x,Y+dy,z);u=q-b0
+        return tuple(b0*A(1,0,1)+A(u[0]*c+u[2]*n,q[1],-u[0]*n+u[2]*c)) if u[0]<0 else tuple(q)
+    s.chain([(*w(X-.032,0,.027),.0250,1.02),(*w(X+.004,0,.043),.0285,1.05),(*w(X+.045,-y*.001,.0365),.0205,1.50),(*w(X+.078,y*.002,.0230),.0158,2.10),(*w(X+.096,y*.003,.0175),.0125,2.40)],k=.016)
+    for o,l,r in((-.0225,.040,.0122),(-.0045,.038,.0088),(.0085,.034,.0084),(.0200,.029,.0080),(.0300,.023,.0076)):
+        b=A(X+.094-max(0,o)*.28,Y+y*(o+.003),.0140);q=[b,b+A(l*.45,y*o*.08,.0035),b+A(l*.80,y*o*.12,-.0010),b+A(l,y*o*.12,-.0045)];s.chain([(*q[0],r*1.10),(*q[1],r),(*q[2],r*1.02),(*q[3],r*.86)],NU,k=.0035,n=4);s.ell(tuple(q[3]+A(-.0010,0,r*.72)),(r*.62,r*.60,r*.28),ONGLE,k=.0008)
+    s.chain([(*w(X-.030,0,.0120),.0118,1.8),(*w(X+.03,y*.012,.0115),.0105,1.4)],NU,k=.008);s.chain([(*w(X+.078,y*.002,.0112),.0108,3.0),(X+.100,Y+y*.003,.0110,.0104,3.0)],NU,k=.008);return A(*w(X,0,.058))
+def pelage_h(s,t,C,Z=1.,xb=.13,amp=.0062,f=135,torse=.42):        # poils, peau et visage d'un hominidé ; C : fond, reflet, sombre, peau, peau claire ; Z : taille / 1,20 m ; xb : au-delà, c'est le bras ; torse : peau visible sur le ventre
+    PO1,PO2,SO,PE,PC=[A(*c) for c in C];NO=A(.012,.008,.007);m=t.mus
+    tet=lambda p:ss(-.081,-.051,p.lz-.15*p.lx);br=lambda p:ss(xb,xb+.02,p.ay+.02*(p.f1-.5))*ss(1.02,.98,p.z/Z)*ss(.44,.50,p.z/Z)
+    def sens(p):te=tet(p);return [((-.18,0,-1),0),((-.25,0,-1),br(p)),((-.75,0,-.65),te*ss(-.02,.05,p.lz)*ss(.05,.03,p.lx)),((-.45,0,-1),te*ss(-.01,-.05,p.lz)),((.3,0,-1),ss(.32,.22,p.z/Z))]
+    def nue(p):return np.clip(np.maximum.reduce([visage_nu(p,.028,.049,.068,-.022)*tet(p),ss(.35,.75,p.co+.35*(p.f2-.5)),ss(.030,.018,p.z)*ss(1.6,1.2,p.d['pied'])]),0,1)
+    touffes(s,t,sens,lambda p:(1-nue(p))*(1-ss(.2,.5,p.on))*(.45+.55*ss(.10,.30,p.z))*(1-.62*tet(p)),amp,f,14)
+    def peau(V,N,mat):
+        n_=len(V);p=reperes_p(s,t,V,N,mat);d=p.d;f1,f2,f3=p.f1,p.f2,p.f3;x,z=p.x,p.z/Z;te=tet(p);mn=ss(1.3,.9,d['main']);st=.50*meches_p(p,sens(p),f,14)+.50*meches_p(p,sens(p),2*f,16);al=np.abs(p.ly)
+        fa=visage_nu(p,.028,.049,.068,-.022)*te;ti=ss(.060,.030,p.ay+.02*(f1-.5))*ss(.60,.70,z)*ss(.98,.88,z)*ss(.045,.070,x)*torse;pa=mn*ss(.15,.55,-np.sign(p.y)*N[:,1]);nu=np.maximum(nue(p),pa);on=ss(.45,.6,p.on)
+        c=mel(np.broadcast_to(PO1,(n_,3)),SO,ss(.42,.70,f1+.25*ss(.02,-.08,x)*ss(.7,.9,z))*.55);c=mel(c,SO,ss(.30,.10,z)*.40);c=mel(c,PO2,ss(.50,.86,st+.10*(f1-.5))*.72);c=mel(c,SO,ss(.40,.18,st)*.62);c=mel(c,PO2*.85,te*ss(.075,.045,p.ay)*ss(-.02,-.06,p.lz)*.35)
+        k=mel(np.broadcast_to(PE,(n_,3)),PC,ss(.35,.75,f1)*.45);ex,ey,ez,er=t.ye;e=np.sqrt(((al-ey)/1.5)**2+((p.lz-ez)/1.15)**2)/er;k=mel(k,PE*.42,fa*np.exp(-(e/1.05)**4)*.75);k=mel(k,PC*1.10,fa*ss(-.030,-.060,p.lz)*.45);k=mel(k,PC*.95,fa*np.exp(-((p.lx-.082)**2+p.ly**2+(p.lz+.016)**2)/.012**2)*.25);k=mel(k,PE*.55,ss(.05,.02,p.z)*.5);k=mel(k,PC*.9,pa*.55)
+        k=mel(k,PC*A(1.05,.80,.78),fa*np.exp(-((p.lz+.055)/.0095)**2)*ss(.042,.034,al)*(p.lx>.072)*.45);li=np.exp(-((p.lz+.0552-.0025*(al/.037)**2)/.0016)**2)*ss(.0385,.0365,al)*(p.lx>.066)*te;k=mel(k,NO,li*.95);na=np.exp(-(((al-.0088)/.0044)**2+((p.lz+.0245)/.0036)**2)**2)*(p.lx>.078)*te;k=mel(k,NO,na*.95)
+        h=np.hypot(al-ey,(p.lz-ez)*1.2);h0=np.hypot(al-ey,p.lz-ez);ri=pli((p.lz+.25*al+.004*f1)/.0065,.20)*fa*ss(.040,.055,p.lz)*.5+pli((h+.002*f2)/.0052,.20)*fa*ss(.012,.016,h0)*ss(.030,.020,h0)*(p.lz<ez+.004)*.8+pli((p.lx*.4+p.lz)/.008,.18)*fa*ss(.034,.044,al)*ss(-.03,-.05,p.lz)*.4;ph=pli((x*.3+z)/.0075,.16)*mn*nu*(1-pa)*.35
+        k=k*(.80+.26*f2+.22*f3)[:,None]*(1-.30*np.clip(ri+ph,0,1))[:,None];cl=mel(np.broadcast_to(A(.215,.150,.110),(n_,3)),PE,f1*.5)
+        ti=ti*(1-nu);c=mel(c,k,ti);c=c*(.62+.76*st)[:,None]*(.86+.28*f2)[:,None];c=mel(c,k,nu);c=mel(c,cl,on);po=(1-nu)*(1-on)*(1-.65*ti)
+        dep=po*(amp*(st-.5)*(1-.35*te)+.0030*(f1-.5))+.0016*po-.0011*(ri+ph)*nu+.0004*(f3-.5)*nu;return c,dep.astype(np.float32),(.10*po+.16*nu)*(1-on),np.ones(n_)
+    return peau

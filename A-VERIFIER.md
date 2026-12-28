@@ -137,7 +137,7 @@ Tu as demandé que chaque animal seul soit montré dans une vitrine avec des esp
 
 **La Brea (Smilodon)** : voisins le loup terrible et le mammouth de Colomb (un modèle à part, plus grand et presque sans poils : la quantité de poils n'est pas connue). Mammouth de Colomb refait en décembre 2026 d'après le squelette DMNH 1359 dessiné par Asier Larramendi et des photos de crânes, à 4 m au garrot ; oreilles, plis et couleur de la peau supposés. Loup terrible refait en décembre 2026 d'après le squelette publié par Merriam (La Brea) et ses planches du crâne : pelage, couleurs, oreilles et queue touffue supposés (aucune peau conservée) ; pattes redressées par rapport au squelette monté, trop fléchi, pour garder les 97 cm au garrot de la fiche. Les feuilles mortes sur l'asphalte sont un détail non confirmé. Les dates de la fiche Smilodon couvrent toute l'espèce ; les fossiles de La Brea datent de la fin du Pléistocène.
 
-**Rivière Santa Fe (Titanis)** : voisins Glyptotherium et Nannippus. Le texte du gisement ne dit plus « plaine herbeuse » : le milieu est inconnu et aucune plante n'est signalée, la rive nue de la vitrine est un choix neutre. Âge précisé : 2,6 à 2,3 millions d'années. Nannippus : masse de 59,6 kg d'après une synthèse de 2022 ; la hauteur du modèle (≈ 0,9 m au garrot) en est déduite. Glyptotherium : nombre de plaques approché ; G. arizonae est peut-être la même espèce que G. texanum.
+**Rivière Santa Fe (Titanis)** : voisins Glyptotherium et Nannippus. Le texte du gisement ne dit plus « plaine herbeuse » : le milieu est inconnu et aucune plante n'est signalée, la rive nue de la vitrine est un choix neutre. Âge précisé : 2,6 à 2,3 millions d'années. Nannippus : masse de 59,6 kg d'après une synthèse de 2022 ; la hauteur du modèle (≈ 0,9 m au garrot) en est déduite. Glyptotherium : nombre de plaques approché ; G. arizonae est peut-être la même espèce que G. texanum. Modèle refait en décembre 2026 : carapace de 1 800 plaques, 2,15 m du nez au bout de la queue ; dessin des plaques, bord, casque et queue d'après les fossiles, mais nez, oreilles, peau et couleurs supposés.
 
 ## Fossiles ajoutés au jeu (fiches)
 
@@ -243,7 +243,7 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 
 **Smilodon** : modèle refait en décembre 2026 d'après un squelette de La Brea vu de profil (AMNH) et des photos du crâne ; il mesure 1 m au garrot, et ses canines dépassent d'environ 15 cm. Pelage tacheté d'après ton image, le vrai est inconnu ; oreilles, moustaches et lèvres supposées (on ne sait pas si les lèvres couvraient une partie des canines). La gueule s'ouvre à 55°, sans doute bien moins que le vrai.
 
-**Titanis** : connu par des restes partiels. Rangé au Quaternaire alors que ses dates (−5 à −1,8 Ma) sont surtout du Néogène.
+**Titanis** : connu par des restes partiels. Modèle refait en décembre 2026 sur le squelette de son proche parent Phorusrhacos : 1,75 m de haut, crâne de 54 cm (estimé entre 36 et 56 cm). Plumage, peau bleue de la face et couleurs sont supposés, l'usage de l'aile est discuté. Rangé au Quaternaire alors que ses dates (−5 à −1,8 Ma) sont surtout du Néogène.
 
 **Dodo** : plutôt rond ; des études récentes le voient plus mince et plus droit.
 

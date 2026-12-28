@@ -20,26 +20,26 @@ class Tete:
     def loc(t,V):return ((V-t.o)@t.R/t.L).T
     def ch(t,P,col=CHAIR,k=.03,n=5,cut=False,bas=False):t.s.chain([(*t.w(*p[:3],bas),p[3]*t.L,*p[4:]) for p in P],col,k*t.L,n,cut)
     def el(t,c,r,col=CHAIR,k=.03,cut=False):t.s.ell(tuple(t.w(*c)),tuple(q*t.L for q in r),col,k*t.L,t.R,cut)
-    def machoires(t,X,TO,WI,LI,J):                               # profils : dessus, demi-largeur, bord des lèvres ; J : mâchoire du bas (x, haut, bas, demi-largeur)
-        t.X,t.TO,t.WI,t.LI=X,TO,WI,LI;f=lambda P:lambda x:float(np.interp(x,X,P));lw,lz=f(WI),f(LI);JX,JT,JB,JW=zip(*J);jt=lambda x:float(np.interp(x,JX,JT));jw=lambda x:float(np.interp(x,JX,JW));t.lw,t.lz,t.jt,t.jw=lw,lz,jt,jw;D=(1,-1);av=[.20,.26]+[x for x in X if x>.29]
-        t.ch([(x,0,(a+b+.014)/2,(a-b-.014)/2,w*.93/((a-b-.014)/2)) for x,a,w,b in zip(X,TO,WI,LI)],k=.036,n=6)
+    def machoires(t,X,TO,WI,LI,J,e=1.,c=.20,bl=lambda x:1.):      # profils : dessus, demi-largeur, bord des lèvres ; J : mâchoire du bas (x, haut, bas, demi-largeur) ; e : épaisseur des lèvres ; c : coin de la gueule ; bl : resserre la lèvre du bas
+        t.X,t.TO,t.WI,t.LI=X,TO,WI,LI;f=lambda P:lambda x:float(np.interp(x,X,P));lw,lz=f(WI),f(LI);JX,JT,JB,JW=zip(*J);jt=lambda x:float(np.interp(x,JX,JT));jw=lambda x:float(np.interp(x,JX,JW));t.lw,t.lz,t.jt,t.jw=lw,lz,jt,jw;D=(1,-1);u=lambda x:c+(x-.2)*(1-c)/.8;av=[c,u(.26)]+[x for x in X if x>u(.29)]
+        t.ch([(x,0,(a+b+.014*e)/2,(a-b-.014*e)/2,w*.93/((a-b-.014*e)/2)) for x,a,w,b in zip(X,TO,WI,LI)],k=.036*e,n=6)
         for y in D:
-            t.ch([(x,y*w*.88,b+.030,.030*(w/.12)**.4) for x,w,b in zip(X[1:],WI[1:],LI[1:])],k=.028);t.ch([(x,y*lw(x)*.90,lz(x)+.0085,.0148) for x in av],k=.012);t.ch([(x,y*lw(x)*.78,lz(x)+.030+.34*lw(x),.30*lw(x)) for x in(.24,.36,.50,.65,.80,.90)],k=.035)
-        x1=X[-1];w1=WI[-1];t.ch([(x1-.012,w1*.80,lz(x1)+.0095,.0148),(x1+.006,w1*.42,lz(x1)+.010,.0148),(x1+.010,0,lz(x1)+.010,.0148),(x1+.006,-w1*.42,lz(x1)+.010,.0148),(x1-.012,-w1*.80,lz(x1)+.0095,.0148)],k=.012)
-        t.ch([(x,0,lz(x)+.008,.019,lw(x)*.76/.019) for x in av],GUEULE,.013)
-        t.ch([(x,0,(a+b)/2,(a-b)/2,2*w*.95/(a-b)) for x,a,b,w in J],k=.03,n=6,bas=True)
+            t.ch([(x,y*w*.88,b+.030*e,.030*e*(w/.12)**.4) for x,w,b in zip(X[1:],WI[1:],LI[1:])],k=.028*e);t.ch([(x,y*lw(x)*.90,lz(x)+.0085*e,.0148*e) for x in av],k=.012*e);t.ch([(x,y*lw(x)*.78,lz(x)+.030*e+.34*lw(x),.30*lw(x)) for x in map(u,(.24,.36,.50,.65,.80,.90))],k=.035*e)
+        x1=X[-1];w1=WI[-1];b1=bl(x1);t.ch([(x1-.012*e,w1*.80,lz(x1)+.0095*e,.0148*e),(x1+.006*e,w1*.42,lz(x1)+.010*e,.0148*e),(x1+.010*e,0,lz(x1)+.010*e,.0148*e),(x1+.006*e,-w1*.42,lz(x1)+.010*e,.0148*e),(x1-.012*e,-w1*.80,lz(x1)+.0095*e,.0148*e)],k=.012*e)
+        t.ch([(x,0,lz(x)+.008*e,.019*e,lw(x)*.76/(.019*e)) for x in av],GUEULE,.013*e)
+        t.ch([(x,0,(a+b)/2,(a-b)/2,2*w*.95/(a-b)) for x,a,b,w in J],k=.03*e,n=6,bas=True)
         for y in D:
-            t.ch([(x,y*lw(x)*.86,lz(x)-.0195+.014*float(ss(.56,.40,np.array([x]))[0]),.0148) for x in av if x<x1-.03]+[(x1-.022,y*w1*.80,lz(x1)-.0192,.0147),(x1-.012,y*w1*.42,lz(x1)-.0190,.0145),(x1-.007,0,lz(x1)-.0190,.0145)],k=.014,bas=True)
-            t.ch([(x,y*lw(x)*.78,jt(x)-.006,.0195) for x in av if x<x1-.03],k=.018,bas=True)
-        y0=x1-.03;t.ch([(x,0,jt(x)-.002,.0140,jw(x)*.78/.0140) for x in av if x<y0],GUEULE,.012,bas=True)
-        t.ch([(.28,0,jt(.28)+.010,.040,1.9),(.50,0,jt(.5)+.008,.032,1.9),(.70,0,jt(.7)+.006,.024,1.8),(.82,0,jt(.82)+.004,.013,1.7)],GUEULE,.022,bas=True)      # langue
-        a,b=t.h;q=t.j(.26,-.045);t.ch([(.15,0,(b*.5-.02),.050,2.0),((.30+q[0])/2,0,(-.01+q[1])/2,.034,3.0)],GUEULE,.03)
-    def oeil(t,x,y,z,r):                                         # orbite creusée, deux paupières, globe
-        t.ye=(x,y,z,r);s=t.s
+            t.ch([(x,y*lw(x)*.86*bl(x),lz(x)-.0195*e+.014*e*float(ss(u(.56),u(.40),np.array([x]))[0]),.0148*e) for x in av if x<x1-.03*e]+[(x1-.022*e,y*w1*.80*b1,lz(x1)-.0192*e,.0147*e),(x1-.012*e,y*w1*.42*b1,lz(x1)-.0190*e,.0145*e),(x1-.007*e,0,lz(x1)-.0190*e,.0145*e)],k=.014*e,bas=True)
+            t.ch([(x,y*lw(x)*.78*bl(x),jt(x)-.006*e,.0195*e) for x in av if x<x1-.03*e],k=.018*e,bas=True)
+        y0=x1-.03*e;t.ch([(x,0,jt(x)-.002*e,.0140*e,jw(x)*.78/(.0140*e)) for x in av if x<y0],GUEULE,.012*e,bas=True)
+        t.ch([(u(x),0,jt(u(x))+h*e,r*e,l) for x,h,r,l in((.28,.010,.040,1.9),(.50,.008,.032,1.9),(.70,.006,.024,1.8),(.82,.004,.013,1.7))],GUEULE,.022*e,bas=True)      # langue
+        a,b=t.h;q=t.j(u(.26),lz(c)+.017 if c!=.20 else -.045);t.ch([(u(.15),0,(b*.5-.02) if c==.20 else (lz(c)-.02*e),.050*e,2.0),((u(.30)+q[0])/2,0,(-.01+q[1])/2 if c==.20 else (lz(c)+q[1])/2,.034*e,3.0)],GUEULE,.03*e)
+    def oeil(t,x,y,z,r,cap=0.):                                  # orbite creusée, deux paupières, globe ; cap : angle vers l'avant (félins, canidés)
+        t.ye=(x,y,z,r);s=t.s;co,si=math.cos(cap),math.sin(cap);p=lambda g,a,b,c:(x+(a*co+b*si)*r,g*(y+(b*co-a*si)*r),z+(c*(.52 if c>.5 else .84)-.20*a if cap and abs(a)<2 and b>-1.1 else c)*r)
         for g in(1,-1):
-            t.el((x,g*y,z),(1.34*r,1.05*r,1.12*r),k=.45*r,cut=True)
-            t.ch([(x+a*r,g*(y+b*r),z+c*r,d*r) for a,b,c,d in((-1.36,-.64,.18,.32),(-.79,-.50,.80,.45),(.18,-.60,.95,.45),(1.24,-1.00,.38,.32))],k=.36*r);t.ch([(x+a*r,g*(y+b*r),z+c*r,d*r) for a,b,c,d in((-1.36,-.60,-.18,.31),(-.79,-.42,-.86,.38),(.18,-.54,-.97,.38),(1.24,-.98,-.42,.31))],k=.36*r)
-            s.yeux.append((t.w(x-.02*r,g*(y-1.40*r),z+.02*r),r*t.L,A(.12,g*1.,.12)))
+            t.el((x,g*y,z),(1.34*r,1.05*r,1.12*r) if not cap else (1.20*r,1.20*r,1.12*r),k=.45*r,cut=True)
+            t.ch([(*p(g,a,b,c),d*r) for a,b,c,d in((-1.36,-.64,.18,.32),(-.79,-.50,.80,.45),(.18,-.60,.95,.45),(1.24,-1.00,.38,.32))],k=.36*r);t.ch([(*p(g,a,b,c),d*r) for a,b,c,d in((-1.36,-.60,-.18,.31),(-.79,-.42,-.86,.38),(.18,-.54,-.97,.38),(1.24,-.98,-.42,.31))],k=.36*r)
+            s.yeux.append((t.w(*p(g,-.02,-1.40 if not cap else -1.16,.02)),r*t.L*(1.22 if cap else 1.),A(.12*co+si,g*(co-.12*si),.12) if not cap else A(math.sin(cap+.30),g*math.cos(cap+.30),.08)))
     def dents(t,haut,bas,l,r,graine=11):                         # haut, bas : positions en x, de l'avant vers l'arrière ; l : longueur ; feuilles plates sans planche
         R0=np.random.default_rng(graine);e=lambda i,n:(1-.40*(i/max(1,n))**1.5)
         for g in(1,-1):

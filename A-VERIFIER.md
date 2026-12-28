@@ -135,7 +135,7 @@ Tu as demandé que chaque animal seul soit montré dans une vitrine avec des esp
 
 **Meudon (Gastornis)** : voisin Coryphodon. Taille du genre (2,5 m de long), mesurée surtout dans d'autres régions. Refait en décembre 2026 : silhouette et pattes mesurées sur le squelette du musée de New York (Coryphodon américain), crâne sur celui du Field Museum ; pelage ras, oreilles, nez et couleurs supposés. Le texte du gisement est corrigé : basse plaine avec rivières, deltas et eaux saumâtres, forêt le long des cours d'eau, arbre à ambre. Les arbres à feuilles larges sont génériques. La fiche de Gastornis dit « Paléocène » alors que le gisement de Meudon date du début de l'Éocène : à toi de voir. Laissé de côté : Palaeonictis.
 
-**La Brea (Smilodon)** : voisins le loup terrible et le mammouth de Colomb (un modèle à part, plus grand et presque sans poils : la quantité de poils n'est pas connue). Loup : couleur, oreilles et queue supposées. Les feuilles mortes sur l'asphalte sont un détail non confirmé. Les dates de la fiche Smilodon couvrent toute l'espèce ; les fossiles de La Brea datent de la fin du Pléistocène.
+**La Brea (Smilodon)** : voisins le loup terrible et le mammouth de Colomb (un modèle à part, plus grand et presque sans poils : la quantité de poils n'est pas connue). Loup terrible refait en décembre 2026 d'après le squelette publié par Merriam (La Brea) et ses planches du crâne : pelage, couleurs, oreilles et queue touffue supposés (aucune peau conservée) ; pattes redressées par rapport au squelette monté, trop fléchi, pour garder les 97 cm au garrot de la fiche. Les feuilles mortes sur l'asphalte sont un détail non confirmé. Les dates de la fiche Smilodon couvrent toute l'espèce ; les fossiles de La Brea datent de la fin du Pléistocène.
 
 **Rivière Santa Fe (Titanis)** : voisins Glyptotherium et Nannippus. Le texte du gisement ne dit plus « plaine herbeuse » : le milieu est inconnu et aucune plante n'est signalée, la rive nue de la vitrine est un choix neutre. Âge précisé : 2,6 à 2,3 millions d'années. Nannippus : masse de 59,6 kg d'après une synthèse de 2022 ; la hauteur du modèle (≈ 0,9 m au garrot) en est déduite. Glyptotherium : nombre de plaques approché ; G. arizonae est peut-être la même espèce que G. texanum.
 
@@ -241,7 +241,7 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 
 **Gastornis**, refait en décembre 2026 : proportions d'après le squelette du musée de New York (Diatryma gigantea, une espèce américaine que beaucoup de chercheurs rangent dans Gastornis), crâne mesuré de profil, bec sans crochet, ailes minuscules ; aucune plume connue avec certitude : plumage, peau nue bleutée de la face et couleurs supposés.
 
-**Smilodon** : pelage tacheté d'après ton image, le vrai est inconnu. La gueule s'ouvre à 55°, sans doute bien moins que le vrai.
+**Smilodon** : modèle refait en décembre 2026 d'après un squelette de La Brea vu de profil (AMNH) et des photos du crâne ; il mesure 1 m au garrot, et ses canines dépassent d'environ 15 cm. Pelage tacheté d'après ton image, le vrai est inconnu ; oreilles, moustaches et lèvres supposées (on ne sait pas si les lèvres couvraient une partie des canines). La gueule s'ouvre à 55°, sans doute bien moins que le vrai.
 
 **Titanis** : connu par des restes partiels. Rangé au Quaternaire alors que ses dates (−5 à −1,8 Ma) sont surtout du Néogène.
 

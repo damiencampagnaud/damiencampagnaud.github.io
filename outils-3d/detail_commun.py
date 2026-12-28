@@ -80,8 +80,8 @@ def voisins(W,bones,me):                                          # un point ne 
         if x[3]:g=N.index(x[3]);D[k,g]=D[g,k]=1
     for k in range(K):D=np.minimum(D,D[:,k:k+1]+D[k:k+1])
     return np.where(D[f]<=2,W,0)
-def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,grain=(60.,112.),relief=.0026,ombre=.44,iris=(.40,.17,.028),dents=(.70,.60,.42),pupille=(1.,1.),teteuv=1.7,cb=A(-.2,0,0),post=None,uvang=.95):
-    # peau(V,N,mat) -> couleur, relief, force du grain (écailles ou granulation), part de grain fin ; tete(V) -> vrai sur la tête, qui reçoit plus de détail
+def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,grain=(60.,112.),relief=.0026,ombre=.44,iris=(.40,.17,.028),dents=(.70,.60,.42),pupille=(1.,1.),teteuv=1.7,cb=A(-.2,0,0),post=None,uvang=.95,poil=(230.,.42,.0016)):
+    # peau(V,N,mat) -> couleur, relief, force du grain (écailles ou granulation), part de grain fin, et pour un pelage (sens du poil, poids de chaque sens) ; tete(V) -> vrai sur la tête, qui reçoit plus de détail
     # uvang : à baisser si une partie très courbe se replie sur elle-même dans la texture (taches)
     # post(V) : remet à l'échelle une tête sculptée plus grande que nature, pour garder ses détails
     T0=time.time();u=s.u;H=s.h;DX=A(dx,0,0);post=post or (lambda v:v);pt=lambda p:post(np.asarray(p,np.float32)[None])[0];s.bones=[(n,pt(a),pt(b),pa,r) for n,a,b,pa,r in s.bones]
@@ -89,7 +89,7 @@ def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,
     V=(P*H+s.o).astype(np.float32);mat=np.clip(lit(s.c,P),0,1);N=np.stack([lit(s.d,P+A(*(1.5*(j==i) for j in range(3))))-lit(s.d,P-A(*(1.5*(j==i) for j in range(3)))) for i in range(3)],1);N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9
     tm=max(s.n)*H;oc=np.zeros(len(V),np.float32)
     for j,t in enumerate((.006,.014,.03,.06)):q=P+N*t*tm/H;oc+=(t*tm-np.minimum(t*tm,lit(s.d,q)+H*np.linalg.norm(q-np.clip(q,0,A(*s.n)-1),axis=1)))/(t*tm)*(.32,.28,.22,.18)[j]      # hors de la grille : pas d'ombre
-    ao=1-.78*np.clip(oc,0,1);s.c=s.d=None;col,dep,ec,fin=peau(V,N,mat);col=np.clip(col,0,1)*ao[:,None]**1.05
+    ao=1-.78*np.clip(oc,0,1);s.c=s.d=None;col,dep,ec,fin,*po=peau(V,N,mat);col=np.clip(col,0,1)*ao[:,None]**1.05
     def mesh(n,v,q):
         m=bpy.data.meshes.new(n);m.vertices.add(len(v));m.vertices.foreach_set('co',v.astype(np.float32).ravel());m.loops.add(q.size);m.loops.foreach_set('vertex_index',q.ravel().astype(np.int32));m.polygons.add(len(q));m.polygons.foreach_set('loop_start',np.arange(0,q.size,q.shape[1],dtype=np.int32));m.update();m.validate();o=bpy.data.objects.new(n,m);bpy.context.collection.objects.link(o);m.polygons.foreach_set('use_smooth',np.ones(len(m.polygons),bool));return o
     HD=post(V+N*dep[:,None])-DX;V=post(V)-DX;hi=mesh('hi',V,Q);nr=np.zeros(len(V)*3,np.float32);hi.data.vertices.foreach_get('normal',nr)
@@ -112,7 +112,16 @@ def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,
     def vor(sc_):n=nd('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE');n.inputs['Scale'].default_value=sc_/u;n.inputs['Randomness'].default_value=.85;Lk(co,n.inputs['Vector']);return mt('SMOOTH_MIN',mt('MULTIPLY',n.outputs['Distance'],4.),1.,.4)
     g1,g2=vor(grain[0]),vor(grain[1]);gr=mt('ADD',mt('MULTIPLY',g1,mt('SUBTRACT',1.,F_)),mt('MULTIPLY',g2,F_));no=nd('ShaderNodeTexNoise');no.inputs['Scale'].default_value=170./u;no.inputs['Detail'].default_value=3;Lk(co,no.inputs['Vector'])
     hh=mt('ADD',mt('MULTIPLY',mt('MULTIPLY',gr,E_),relief*u),mt('MULTIPLY',no.outputs[0],.0008*u));bu=nd('ShaderNodeBump');bu.inputs['Distance'].default_value=1.;bu.inputs['Strength'].default_value=1.;Lk(hh,bu.inputs['Height']);Lk(bu.outputs[0],bs.inputs['Normal'])
-    omb=mt('SUBTRACT',1.,mt('MULTIPLY',mt('MULTIPLY',mt('SUBTRACT',1.,gr),E_),ombre));mu=nd('ShaderNodeVectorMath',operation='SCALE');Lk(cm.outputs[0],mu.inputs[0]);Lk(omb,mu.inputs['Scale']);hi.data.materials.append(mh);parts=[]
+    omb=mt('SUBTRACT',1.,mt('MULTIPLY',mt('MULTIPLY',mt('SUBTRACT',1.,gr),E_),ombre))
+    if po:                                                       # poils fins dessinés dans la texture : bruit étiré dans le sens du poil
+        D,Wp=po[0];cr=None
+        for j,d in enumerate(D):
+            if j%3==0:
+                w3=np.zeros((len(V),4),np.float32);w3[:,3]=1;w3[:,:min(3,len(D)-j)]=Wp[:,j:j+3];hi.data.color_attributes.new(f'w{j}','FLOAT_COLOR','POINT').data.foreach_set('color',w3.ravel());at=nd('ShaderNodeVertexColor',layer_name=f'w{j}');sw=nd('ShaderNodeSeparateColor');Lk(at.outputs[0],sw.inputs[0])
+            d=A(*d)/np.linalg.norm(d);do=nd('ShaderNodeVectorMath',operation='DOT_PRODUCT');Lk(co,do.inputs[0]);do.inputs[1].default_value=d;sc_=nd('ShaderNodeVectorMath',operation='SCALE');sc_.inputs[0].default_value=d;Lk(mt('MULTIPLY',do.outputs['Value'],.93),sc_.inputs['Scale']);su=nd('ShaderNodeVectorMath',operation='SUBTRACT');Lk(co,su.inputs[0]);Lk(sc_.outputs[0],su.inputs[1])
+            tn_=nd('ShaderNodeTexNoise');tn_.inputs['Scale'].default_value=poil[0];tn_.inputs['Detail'].default_value=2.;Lk(su.outputs[0],tn_.inputs['Vector']);v=mt('MULTIPLY',mt('MINIMUM',mt('MAXIMUM',mt('MULTIPLY_ADD',tn_.outputs[0],-3.2,2.1),0.),1.),sw.outputs[j%3]);cr=v if cr is None else mt('ADD',cr,v)
+        omb=mt('MULTIPLY',omb,mt('SUBTRACT',1.,mt('MULTIPLY',cr,poil[1])));Lk(mt('SUBTRACT',hh,mt('MULTIPLY',cr,poil[2])),bu.inputs['Height'])
+    mu=nd('ShaderNodeVectorMath',operation='SCALE');Lk(cm.outputs[0],mu.inputs[0]);Lk(omb,mu.inputs['Scale']);hi.data.materials.append(mh);parts=[]
     def groupe(n,L,m):
         if not L:return
         v,q,vg=[],[],{}

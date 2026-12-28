@@ -19,19 +19,19 @@ export const betes = {
     m("trompe1", Z, .04 * sin(t * .7) + .5 * g); m("trompe2", Z, .06 * sin(t * .7 - .6) + .6 * g); m("trompe3", Z, .08 * sin(t * .7 - 1.2) + g * (.6 + .1 * sin(a * 3))); m("trompe4", Z, .12 * sin(t * .7 - 1.8) + g * (.5 + .2 * sin(a * 3 - .6)));
     m("trompe1", X, .03 * sin(t * .5)); m("trompe3", X, .06 * sin(t * .5 - .9)); m("queue1", X, .1 * sin(t * 1.1)); m("queue2", X, .16 * sin(t * 1.1 - .7));
     for (const c of ["_G", "_D"]) m("oreille" + c, Y, (c === "_G" ? 1 : -1) * .1 * sin(t * .8)); } },
-  aenocyon: { taille: 1, vue: [.95, .08, 1.02], haut: .03, bouge(m, t, a) {      // clic : il baisse la tête et montre les dents (modèle sculpté gueule ouverte : + .52 la ferme)
+  aenocyon: { taille: 1, vue: [.95, .08, 1.02], haut: .03, bouge(m, t, a) {      // clic : il baisse la tête et montre les dents (modèle sculpté gueule entrouverte : + .135 la ferme)
     const g = geste(a, 3.6), r = 1 - g;
     m("torse", Z, .008 * sin(t * 1.6) - .03 * g); m("cou", Z, .03 * sin(t * .5) - .22 * g); m("cou", Y, .1 * sin(t * .37) * r); m("tete", Z, .04 * sin(t * .6) + .16 * g + .012 * g * sin(a * 32)); m("tete", Y, .22 * sin(t * .37 - .5) * r + .12 * g * sin(a * 2));
-    m("machoire", Z, .52 - .6 * g - .02 * g * sin(a * 9)); m("queue1", Y, .16 * sin(t * 1.2) * r); m("queue2", Y, .2 * sin(t * 1.2 - .7) * r); m("queue1", Z, -.25 * g);
+    m("machoire", Z, .135 - .485 * g - .02 * g * sin(a * 9)); m("queue1", Y, .16 * sin(t * 1.2) * r); m("queue2", Y, .2 * sin(t * 1.2 - .7) * r); m("queue1", Z, -.25 * g);
     for (const c of ["_G", "_D"]) m("oreille" + c, Z, .35 * g + .05 * sin(t * .9)); } },
 };
 
 export function decor(K) {
-  const { T, V, M, W, D, scene, images: im, lus, haut, place, plante, bouquet, feuillage, piece, troue, percer, alea } = K, [mx, mz, rx, rz] = M.mare;
+  const { T, V, M, W, D, scene, images: im, haut, place, plante, bouquet, feuillage, piece, troue, percer, alea } = K, [mx, mz, rx, rz] = M.mare;
   const vide = corps(M, { smilodon: .9, columbi: 3.2, aenocyon: .9 }), bitume = (x, z) => Math.hypot((x - mx) / rx, (z - mz) / rz);
   const cherche = (r, ok = () => true) => { const x = alea(-W * .48, W * .48), z = alea(-D * .47, D * .47); return vide(x, z, r) && bitume(x, z) > 1.3 && Math.hypot(x - 6.6, z - 5.4) > .9 && Math.hypot(x + 7.9, z - .7) > 1.1 && ok(x, z) ? [x, z] : null; }, cotes = (x, z) => z < -D * .24 || Math.abs(x) > W * .43;
 
-  etale(K); lus.aenocyon.traverse(o => { if (o.isMesh && o.material.map) o.material.color.set(0xd2dbe6); });      // pelage un peu moins roux
+  etale(K);
 
   /* Chênes verts de Californie, bas et larges */
   arbres(K, [[-8.4, -5.4, 5.6, .9], [7.2, -5.6, 6, .85], [1.6, -6.3, 5, .8]], { ecorce: im["neo/ecorce"], bois: 0xe0d8cc, feuille: plante(0xf4f6dc, .012, .75, im["labrea/chene"]), taille: .8 });

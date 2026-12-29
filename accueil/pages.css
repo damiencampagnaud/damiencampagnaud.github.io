@@ -82,7 +82,8 @@
 .loge{fill:var(--encre);stroke:transparent;stroke-width:20;pointer-events:all;cursor:pointer;   /* le contour invisible agrandit la zone à toucher */
   transform-origin:131.8px 114.3px;transition:fill var(--lent) var(--courbe),transform var(--lent) var(--courbe)}
 .loge.ici{fill:var(--d);transform:scale(1.07)}
-.loge:focus-visible{outline:none;stroke:var(--foyer);stroke-width:5}
+.loge{-webkit-tap-highlight-color:transparent}.loge:focus{outline:none}   /* pas de carré au clic ni au toucher */
+.loge:focus-visible{stroke:var(--foyer);stroke-width:5}
 .loges .lettre{fill:var(--d);transition:fill var(--lent) var(--courbe)}
 .symbole{fill:var(--fond)}.symbole *{transform-origin:5px 0}
 .symbole .trait{fill:none;stroke:var(--fond);stroke-linecap:round;stroke-linejoin:round}.symbole .creux{stroke:var(--d)}.symbole .plat{stroke-linecap:butt}

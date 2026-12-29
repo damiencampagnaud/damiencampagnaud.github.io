@@ -26,9 +26,9 @@
   .actions{justify-content:center}
   .instant{position:absolute;left:50%;bottom:var(--e4);translate:-50% 0;z-index:1;padding:var(--e2) var(--e5);border-radius:var(--r1);background:var(--ombre-carte);text-align:center}
   /* La fiche glisse à droite : la carte reste visible */
-  dialog:has(.fiche,.paysage){width:min(560px,46vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:var(--r3) 0 0 var(--r3)}
-  dialog:has(.fiche,.paysage)::backdrop{background:oklch(.13 .025 220/.35)}
-  dialog:has(.fiche,.paysage)[open]{animation-name:glisse}
+  dialog:has(.fiche,.paysage,.fouille){width:min(560px,46vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:var(--r3) 0 0 var(--r3)}
+  dialog:has(.fiche,.paysage,.fouille)::backdrop{background:oklch(.13 .025 220/.35)}
+  dialog:has(.fiche,.paysage,.fouille)[open]{animation-name:glisse}
   .trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio figure:last-child{grid-column:1/-1}
   .trio .cadre{height:clamp(130px,22dvh,220px)}
   .lieu,.contexte{grid-template-columns:1fr;gap:var(--e2)}
@@ -47,7 +47,7 @@ dialog:has(.vitrine) .fermer{position:absolute;right:var(--e5);top:var(--e4);mar
 .verre,.verre canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .verre canvas{cursor:grab}
 .vitrine>header{position:absolute;left:var(--e5);top:var(--e4);pointer-events:none;padding:var(--e2) var(--e4);border-radius:var(--r1);background:var(--ombre-carte)}
-.vitrine>header h2{padding:0;font-size:var(--t5)}.vitrine>header p{font-size:18px}
+.vitrine>header h2{padding:0;font-size:var(--t5)}.vitrine>header p{font-size:18px}.vitrine>header .note{max-width:44ch;margin-top:var(--e1);font-size:16px;line-height:1.4;color:var(--doux)}.vitrine:has(.cartel3d:not([hidden]))>header .note{display:none}@media(max-height:480px){.vitrine>header .note{max-width:78ch;margin:0;font-size:14px;line-height:1.3}}
 .reperes3d{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity var(--lent) var(--courbe)}.reperes3d.loin{opacity:0}
 .reperes3d:not(.loin) .repere3d{pointer-events:auto}
 .repere3d{position:absolute;left:0;top:0;display:grid;justify-items:center;padding:0;border:0;background:none;color:var(--encre);translate:-50% -100%;will-change:transform}
@@ -61,7 +61,7 @@ dialog:has(.vitrine) .fermer{position:absolute;right:var(--e5);top:var(--e4);mar
 .cartel3d details>*+*{margin-top:var(--e3)}.cartel3d small{display:block}.cartel3d details>.btn{display:flex;width:fit-content}.cartel3d summary{display:flex;min-height:0;font:inherit;text-decoration:none;pointer-events:none}
 .cartel3d p{font-size:17px}.mesures{display:flex;flex-wrap:wrap;gap:var(--e2)}.cartel3d small{font-size:var(--t1);line-height:1.4;color:var(--doux)}
 .bornes{position:absolute;left:50%;bottom:var(--e5);translate:-50% 0;display:flex;gap:var(--e2);max-width:calc(100% - 2*var(--e5));padding:var(--e2);border-radius:var(--r3);background:var(--ombre-carte);overflow-x:auto;scrollbar-width:none}
-.bornes .btn{flex:none;white-space:nowrap}.bornes span{flex:none;width:1px;margin:6px var(--e1);background:var(--bord-fort)}
+.bornes .btn{flex:none;white-space:nowrap;padding-inline:13px}.bornes span{flex:none;width:1px;margin:6px var(--e1);background:var(--bord-fort)}
 .montage{position:absolute;inset:0;display:grid;place-content:center;gap:var(--e3);background:var(--fond);text-align:center}.montage .progression{width:240px}.montage i{--v:0;transition:width var(--lent) var(--courbe)}
 @media (max-width:760px){
   .vitrine>header{left:var(--e3);top:var(--e3);max-width:calc(100% - 84px)}.vitrine>header h2{font-size:26px}dialog:has(.vitrine) .fermer{right:var(--e3);top:var(--e3)}
@@ -115,3 +115,7 @@ body.classe{--t1:16px;--t2:19px;--t3:23px}.classe #monde{font-size:19px;max-widt
 #carte.encrise #fils circle{fill:var(--alerte)}#carte.encrise #fils line{stroke:var(--alerte)}
 @media (max-width:900px),(max-height:520px){.recit{position:static;translate:none;width:auto;max-height:none;margin:var(--e4) var(--e2) 0;padding:var(--e4)}}
 .frise .reperes i:last-child{display:none}
+/* Téléphone : bouton sur une ligne, légende des extinctions sous les dates, et accueil en deux colonnes quand il est couché */
+.vuecarte .btn{white-space:nowrap}
+@media (max-width:900px),(max-height:520px){.frise:not(.verticale) .leg{position:sticky;left:0;width:fit-content;white-space:nowrap}}
+@media (max-height:520px) and (min-width:640px){#accueil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center}#accueil .hero.rond{width:min(92%,calc(100dvh - 90px));left:4%}#accueil .intro{grid-column:2;grid-row:1;padding-block:var(--e2)}#accueil .hero{grid-column:1;grid-row:1}#accueil .instant{grid-column:1;grid-row:1;align-self:end;justify-self:center;padding:0 0 var(--e5);z-index:1}#accueil .intro{gap:var(--e3)}}

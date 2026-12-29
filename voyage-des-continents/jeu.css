@@ -38,10 +38,9 @@ h1,.corps h2,#date,.instant b,.lettre,.lettres span,.valeur,.saisie,.saisie inpu
 #points,#fils{transition:opacity .25s var(--courbe)}
 .voyage #points,.voyage #fils{opacity:0}.suivi #points{opacity:1}
 .site{position:absolute;display:grid;justify-items:center;padding:0;border:0;background:none;translate:-50% -50%;z-index:1;transition:left var(--d,.9s) ease-in-out,top var(--d,.9s) ease-in-out}
-.site img,.site i{width:clamp(52px,8cqw,104px);aspect-ratio:1.45;object-fit:cover;object-position:50% 25%;background:var(--plaque);border:3px solid var(--plaque);border-radius:var(--r1);box-shadow:0 1px 3px oklch(.2 .04 240/.5)}
+.site img{width:clamp(52px,8cqw,104px);aspect-ratio:1.45;object-fit:cover;object-position:50% 25%;background:var(--plaque);border:3px solid var(--plaque);border-radius:var(--r1);box-shadow:0 1px 3px oklch(.2 .04 240/.5)}
 .site span{display:flex;align-items:center;gap:4px;margin-top:-8px;padding:2px 7px;border-radius:max(3px,calc(var(--r1) - 4px));background:var(--plaque);color:var(--encre-plaque);font-size:clamp(12px,1.35cqw,16px);font-weight:600;line-height:1.25;white-space:nowrap}
-.site.eco :is(img,i){width:clamp(46px,6.6cqw,88px);aspect-ratio:1;border-radius:50%;object-position:50% 50%;border-color:var(--eco)}
-.site.eco i{background:var(--creux)}
+.site.eco img{width:clamp(56px,11cqw,150px);aspect-ratio:1;border-radius:50%;object-position:50% 50%;border-color:var(--eco);filter:brightness(1.3)}
 .site.eco span{background:var(--eco);color:#FBFCFB}
 .site.vu span::after{content:"";width:1em;height:1em;background:currentColor;-webkit-mask:var(--m-valide) center/contain no-repeat;mask:var(--m-valide) center/contain no-repeat}
 .site.vu:not(.eco) span{color:#1F6B3B}
@@ -50,8 +49,6 @@ h1,.corps h2,#date,.instant b,.lettre,.lettres span,.valeur,.saisie,.saisie inpu
 .point{position:absolute;translate:-50% -50%;width:max(16px,1.7cqw);aspect-ratio:1;padding:0;border:2px solid #FBFCFB;border-radius:50%;box-shadow:0 0 0 1px oklch(.2 .04 240/.6)}
 .point::after{content:"";position:absolute;inset:-8px}
 .point:hover{z-index:4;outline:3px solid var(--foyer)}
-#note{position:absolute;left:50%;bottom:9%;max-width:70%;padding:8px 16px;border-radius:var(--r1);background:var(--encre);color:var(--fond);font-weight:600;text-align:center;translate:-50% 0;z-index:3}
-#note:empty{display:none}
 
 /* ---------- Commandes ---------- */
 .outils{display:flex;gap:var(--e2)}
@@ -104,7 +101,7 @@ h1,.corps h2,#date,.instant b,.lettre,.lettres span,.valeur,.saisie,.saisie inpu
   #liste button{padding:4px 4px 8px;border:1px solid var(--bord-fort);border-radius:var(--r1);background:var(--carte);color:var(--encre);font-size:var(--t1);font-weight:600;line-height:1.2}
   #liste img{width:100%;height:64px;margin-bottom:6px;object-fit:contain;background:var(--plaque);border-radius:max(3px,calc(var(--r1) - 4px))}
   #liste .eco{border-color:var(--eco)}#liste .eco img{object-fit:cover}
-  .site img,.site i{width:clamp(30px,10cqw,80px);border-width:2px}.site.eco :is(img,i){width:clamp(28px,8cqw,64px)}
+  .site img{width:clamp(30px,10cqw,80px);border-width:2px}.site.eco img{width:clamp(44px,11.5cqw,96px)}
   .site::after{content:"";position:absolute;inset:-4px}
   .site span{display:none}
   .commandes{order:5;position:sticky;bottom:0;z-index:4;margin-top:auto;display:grid;grid-template:"outils outils" auto "recule avance" auto/1fr 1fr;gap:var(--e2);padding:var(--e2) var(--e4) max(var(--e3),env(safe-area-inset-bottom));background:var(--fond);border-top:1px solid var(--bord-fort)}

@@ -33,23 +33,7 @@ const BETES = {
     const g = geste(a, 4), v = .22 + g * .9;
     for (let i = 0; i < 7; i++) for (const c of ["_G", "_D"]) { const s = c === "_G" ? 1 : -1; const w = a * 4.6 + i * .9 + (s > 0 ? 0 : PI), l = Math.max(0, cos(w)); m("patte" + i + c, Z, .02 * sin(t + i) + g * .24 * sin(w)); m("patte" + i + "b" + c, Z, -.5 * g * l); m("patte" + i + "b" + c, X, -s * .22 * g * l); m("epine" + i + c, X, s * (.03 * sin(t + i) + .22 * g * sin(a * 5 + i * .6))); }
     m("cou", Y, .22 * sin(t * .6)); m("tete", Z, -.18 + .16 * sin(t * .8)); for (let j = 0; j < 3; j++) for (const c of ["_G", "_D"]) { m("tentacule" + j + c, Z, v * .6 * sin(t * 1.4 + j)); m("tentacule" + j + "b" + c, Z, v * .9 * sin(t * 1.4 + j - .9)); } } },
-  pikaia: { taille: 5, vue: [1.15, .14, 1], vit: 1.5, bouge(m, t, a) { const g = geste(a, 2.6); for (let i = 0; i < 7; i++) m("corps" + i, Y, (.1 + .035 * i) * (1 + .7 * g) * sin(t * (3.4 + 3 * (g > .4)) - i * .85)); } },
-  trex: { taille: 1, appui: "arriere", vue: [.72, .08, .98], haut: .05, bouge(m, t, a) {      // au clic : il ouvre grand la gueule ; modèle sculpté gueule ouverte de 0,3
-    const g = geste(a, 3.4), r = .012 * sin(t * 1.1), k = .016 * g * sin(a * 32);
-    m("bassin", Z, .05 * g); m("torse", Z, r + .04 * g); m("cou1", Z, -r + .08 * g); m("cou2", Z, .02 * sin(t * .55) + .07 * g); m("cou1", Y, .07 * sin(t * .37) * (1 - g)); m("cou2", Y, .08 * sin(t * .37 - .3) * (1 - g));
-    m("tete", Y, .15 * sin(t * .37 - .6) * (1 - g)); m("tete", Z, .04 * sin(t * .55) + .08 * g + k); m("machoire", Z, .305 - .52 * g + k);
-    for (let i = 1; i < 5; i++) { m("queue" + i, Y, .055 * sin(t * .75 - i * .6) + .08 * g * sin(a * 2.8 - i * .6)); m("queue" + i, Z, -.012 * g); }
-    for (const [c, s] of [["_G", 1], ["_D", -1]]) { m("bras" + c, Z, .05 * sin(t * 1.3 + s) + .12 * g); m("avantbras" + c, Z, .04 * sin(t * 1.3 - .5 + s) + .1 * g); } } },
-  triceratops: { taille: 1, appui: true, vue: [.72, .12, 1.0], bouge(m, t, a) {      // au clic : il baisse la tête et donne deux coups de cornes ; modèle sculpté bec ouvert de 0,16
-    const g = geste(a, 3.8), k = g * Math.max(0, sin(a * 2.9));
-    m("torse", Z, .006 * sin(t * 1.1) - .03 * g); m("cou1", Z, .02 * sin(t * .5) - .16 * g + .10 * k); m("cou2", Z, .02 * sin(t * .5 - .4) - .14 * g + .14 * k); m("tete", Z, .03 * sin(t * .5 - .8) - .12 * g + .24 * k);
-    m("cou1", Y, .04 * sin(t * .4)); m("cou2", Y, .05 * sin(t * .4 - .3)); m("tete", Y, .07 * sin(t * .4 - .6) + .12 * g * sin(a * 1.45)); m("machoire", Z, .16 - .06 * (1 - g) * Math.max(0, sin(t * 2.4)) * Math.max(0, sin(t * .21)));      // il mâche par moments
-    for (let i = 1; i < 4; i++) m("queue" + i, Y, .07 * sin(t * .7 - i * .6) + .08 * g * sin(a * 3 - i * .5)); } },
-  ankylosaurus: { taille: 1, appui: true, vue: [.82, .16, 1.0], bouge(m, t, a) {      // au clic : il balance sa massue ; le bout de la queue reste raide, comme un manche ; modèle sculpté bec ouvert de 0,16
-    const g = geste(a, 3.8), k = sin(a * 3.6);
-    m("torse", Z, .006 * sin(t * 1.1)); m("cou1", Z, .02 * sin(t * .5) - .03); m("cou2", Z, .02 * sin(t * .5 - .4)); m("tete", Z, .03 * sin(t * .5 - .8)); m("cou1", Y, .05 * sin(t * .4) * (1 - g)); m("cou2", Y, .06 * sin(t * .4 - .3) * (1 - g)); m("tete", Y, .08 * sin(t * .4 - .6) * (1 - g));
-    m("machoire", Z, .18 - .07 * (1 - g) * Math.max(0, sin(t * 2.4)) * Math.max(0, sin(t * .21)));      // il mâche par moments
-    m("queue1", Y, .07 * sin(t * .7) + .30 * g * k); m("queue2", Y, .08 * sin(t * .7 - .5) + .34 * g * sin(a * 3.6 - .4)); m("manche", Y, .04 * sin(t * .7 - .8) + .12 * g * sin(a * 3.6 - .7)); } }
+  pikaia: { taille: 5, vue: [1.15, .14, 1], vit: 1.5, bouge(m, t, a) { const g = geste(a, 2.6); for (let i = 0; i < 7; i++) m("corps" + i, Y, (.1 + .035 * i) * (1 + .7 * g) * sin(t * (3.4 + 3 * (g > .4)) - i * .85)); } }
 };
 
 /* Pattes posées : le corps bouge, le pied reste où il est au repos, le coude et le genou se plient (appui: true, ou "arriere" pour les animaux sur deux pattes ; os bras, avantbras, main, cuisse, jambe, pied) ; trop loin du sol, la patte se tend et suit */
@@ -67,10 +51,7 @@ export const MILIEUX = {
   cam: { u: 1, large: 112, prof: 74, eau: true, regle: [10, "10 cm"], brume: [0x0a3a4a, .0052], sol: [0x8f8463, 0x5f6350], cam: { r: 116, az: 0, el: .19, y: 12 }, echelle: ["main", 18, "18 cm", [-36, 30]],
     animaux: { anomalocaris: { p: [2, 31, -8], tour: [27, 11, .12] }, opabinia: { p: [-23, 8.5, 21], tour: [5, 3, -.2], cap: .5 }, hallucigenia: { p: [13, 1.02, 25], cap: 2.75 }, pikaia: { p: [33, 13, 17], tour: [7, 5, .42] },
       /* Schistes de Wheeler (Utah), réunis ici aux schistes de Burgess */
-      trilobite: { p: [-5, 0, 27], cap: .45 }, asaphiscus: { p: [31, 0, 27], cap: 2.8 }, gogia: { p: [1, 0, 13], cap: .4 } } },
-  cr2: { large: 31, prof: 21, regle: [5, "5 m"], brume: [0x7f8a83, .0135], sol: [0xffffff, 0xb9b2a4], cam: { r: 31, az: .02, el: .13, y: 3.2 }, mare: [1.6, 6.6, 4.4, 2.3], echelle: ["humain", 1.75, "1,75 m", [-10.6, 8.9]],
-    decor: ["fond-cretace", "sol", "ecorce", "fronde", "feuilles", "palme", "rameau"], fond: "fond-cretace", terre: "sol",
-    animaux: { trex: { p: [-4.6, 0, -2.6], cap: -.42 }, triceratops: { p: [6.4, 0, .8], cap: 3.5 }, ankylosaurus: { p: [-7, 0, 5.2], cap: .2 } } }
+      trilobite: { p: [-5, 0, 27], cap: .45 }, asaphiscus: { p: [31, 0, 27], cap: 2.8 }, gogia: { p: [1, 0, 13], cap: .4 } } }
 };
 
 /* Un arbre passe entre la caméra et l'animal choisi : il s'ouvre au lieu de cacher la vue */
@@ -149,9 +130,9 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
     scene.environment = garde(p.fromScene(s, .04).texture); scene.environmentIntensity = .75; p.dispose(); }
 
   /* Sol et coupe des couches */
-  const debout = Object.values(M.animaux).filter(a => !a.tour).map(a => ({ x: a.p[0], z: a.p[2], r: W * (M.eau ? .035 : .13) }));
+  const debout = Object.values(M.animaux).filter(a => !a.tour).map(a => ({ x: a.p[0], z: a.p[2], r: a.plat || W * (M.eau ? .035 : .13) }));
   const bordure = (x, z) => clamp(Math.min(W / 2 - Math.abs(x), D / 2 - Math.abs(z)) / (W * .05), 0, 1);
-  const haut = (x, z) => { let y = brut(x, z); for (const d of debout) { d.y ??= brut(d.x, d.z); y = lerp(d.y * bordure(x, z), y, T.MathUtils.smoothstep(Math.hypot(x - d.x, z - d.z), d.r, d.r * 2)); } return y; };   // le sol s'aplanit sous les pattes
+  const haut = (x, z) => { let y = brut(x, z); for (const d of debout) { d.y ??= brut(d.x, d.z); y = lerp(d.y * bordure(x, z), y, T.MathUtils.smoothstep(Math.hypot(x - d.x, z - d.z), d.r, d.r * 2)); } return y + (M.forme ? M.forme(x, z) : 0); };   // le sol s'aplanit sous les pattes
   const brut = (x, z) => { const l = M.eau ? 8 : 3.4; return (relief(x * l / W * 3 + 9, z * l / W * 3 + 4) - .5) * W * (M.relief ?? (M.eau ? .05 : .03)) * bordure(x, z) + clamp((-z - D * .22) / D, 0, 1) * W * .1 - (M.mare ? Math.pow(clamp(1.25 - Math.hypot((x - M.mare[0]) / M.mare[2], (z - M.mare[1]) / M.mare[3]) + .3 * (br(x * .9, z * .9) - .5), 0, 1), .8) * W * .022 : 0); };
   { const g = new T.PlaneGeometry(W, D, 220, 150); g.rotateX(-PI / 2); const p = g.attributes.position, c = [], A = new T.Color(M.sol[0]), B = new T.Color(M.sol[1]), k = new T.Color();
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, haut(x, z)); const n = relief(x * 14 / W + 3, z * 14 / W); k.copy(A).lerp(B, clamp((n - .3) * 1.7 + .5 * (br(x * 60 / W, z * 60 / W) - .5), 0, 1)).multiplyScalar(.62 + .5 * br(x * 90 / W, z * 90 / W) + .3 * br(x * 260 / W, z * 260 / W)); c.push(k.r, k.g, k.b); }
@@ -175,7 +156,7 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
 
   /* Fond peint, courbé comme dans un diorama */
   if (M.fond) { const f = images[M.fond], r = W * 1.02, H = W * 2.85, h = PI * r / 2 * 9 / 16; f.wrapS = f.wrapT = T.MirroredRepeatWrapping; f.repeat.set(4, H / h); f.offset.set(.5, -(H / h - 1) / 2);
-    const m = new T.Mesh(new T.CylinderGeometry(r, r, H, 96, 1, true), new T.MeshBasicMaterial({ map: f, side: T.BackSide, fog: false, toneMapped: false, color: 0xe6e6e6 })); m.position.set(0, M.cam.y + h * .13, W * .42); scene.add(m); scene.background = new T.Color(0x20261f);
+    const m = new T.Mesh(new T.CylinderGeometry(r, r, H, 96, 1, true), new T.MeshBasicMaterial({ map: f, side: T.BackSide, fog: false, toneMapped: false, color: M.teinte ?? 0xe6e6e6 })); m.position.set(0, M.cam.y + h * .13, W * .42); scene.add(m); scene.background = new T.Color(0x20261f);
     { const sol = new T.Mesh(new T.CylinderGeometry(r, r, .02, 64), new T.MeshBasicMaterial({ color: 0x1b211c, fog: false })); sol.position.set(0, -W * .085, W * .42); scene.add(sol); }      // le plancher de la salle, autour du socle
     const p = new T.PMREMGenerator(rendu), s2 = new T.Scene(), c = m.clone(); c.position.set(0, h * .13, 0); s2.add(c); scene.environment = garde(p.fromScene(s2, .02, .1, W * 6).texture); scene.environmentIntensity = .8; p.dispose(); rendu.toneMappingExposure = 1.12; } else
   { const f = garde(toile(2048, 1024, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h), S = M.eau ? ["#4fc0c4", "#1c7c8c", "#0b4153", "#072a36"] : M.salle ? ["#0b1516", "#12211f", "#1a2c29", "#0d1a1a"] : ["#1b2c3b", "#46525a", "#b0764b", "#d99a5b"]; S.forEach((c, i) => g.addColorStop(M.eau ? [0, .22, .6, 1][i] : [0, .3, .56, .68][i], c)); x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -208,27 +189,6 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
     /* D'autres individus de Wheeler : Elrathia y est de loin l'animal le plus abondant */
     const E = [[-13, 31, .5], [3, 32, .62], [-14, 22, .45], [20, 31, .55], [23, 20, .42]], G = [[5.5, 9.5, .8], [-3.5, 9, .95], [10, 8, .6], [-6, 13.5, .7]];
     place(E.length, k => E[k], ...fige(K, "trilobite")); place(G.length, k => G[k], ...fige(K, "gogia"));
-  } else {
-    place(24, k => { const q = bord(3.6)(); return q && [q[0], q[1], k < 5 ? alea(.7, 1.3) : alea(.12, .4), .75, .05]; }, roc.geometry, roc.material);
-    const mare = (x, z, k = 1.15) => Math.hypot((x - M.mare[0]) / M.mare[2], (z - M.mare[1]) / M.mare[3]) < k, sec = (r, a) => () => { const q = bord(r, a)(); return q && !mare(...q) ? q : null; }, im = images;
-    const fr = touffe(11, 1, .3, [.7, 1.15], 1.5), fr2 = touffe(8, 1, .32, [.5, 1.2], 1.3), mf = plante(0xbac79a, .05, .7, im.fronde);
-    place(120, () => { const q = sec(3)(); return q && [q[0], q[1], alea(.6, 1.35)]; }, fr, mf); place(90, () => { const q = sec(3.4, .3)(); return q && [q[0], q[1], alea(.9, 2)]; }, fr2, plante(0xa9bd8c, .05, .7, im.fronde));
-    place(46, k => { const a = alea(2 * PI), d = alea(1.02, 1.3), x = M.mare[0] + cos(a) * M.mare[2] * d, z = M.mare[1] + sin(a) * M.mare[3] * d; return libre(x, z, 2.2) && z < D * .47 ? [x, z, alea(.3, .6)] : null; }, fr2, mf);
-    const bu = bouquet(Array.from({ length: 26 }, () => { const a = alea(2 * PI), r = alea(.35); return { o: O(cos(a) * r, alea(.35), sin(a) * r), a, el: alea(.25, 1.35), l: alea(.65, 1.05), w: alea(.65, .95), chute: alea(.2, .8), tour: alea(-.7, .7) }; }));
-    place(30, () => { const q = sec(3.8, .02)(); return q && [q[0], q[1], alea(1, 1.9)]; }, bu, plante(0x9ca688, .03, .5, im.feuilles)); place(8, () => { const q = sec(4.4, .46)(); return q && Math.abs(q[0]) > W * .3 ? [q[0], q[1], alea(.7, 1.1)] : null; }, bu, plante(0x9ca688, .03, .5, im.feuilles));
-    const pa = bouquet(Array.from({ length: 13 }, (_, i) => ({ o: O(0, .15, 0), a: i * 2.4 + alea(-.2, .2), el: alea(.35, 1.35), l: alea(1.4, 1.9), w: alea(1.2, 1.6), chute: alea(.5, 1.1), tour: alea(-.3, .3) })));
-    place(11, k => { const x = (k % 2 ? 1 : -1) * alea(W * .16, W * .46), z = alea(-D * .4, -D * .02); return libre(x, z, 4.2) && !mare(x, z) ? [x, z, alea(.8, 1.35)] : null; }, pa, plante(0x8d9a72, .02, .6, im.palme));
-    /* Conifères : troncs à contreforts, vraie écorce, rameaux qui retombent */
-    const tronc = new T.CylinderGeometry(.34, .5, 22, 40, 60, true), forme = (y, a) => 1 + .05 * sin(a * 11 + sin(y * .5)) + (.55 + .75 * Math.max(0, sin(a * 5 + 1))) * Math.exp(-y * .95) * 1.25 + .05 * br(a * 4 + 20, y * 1.4);
-    { const p = tronc.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) + 11, z = p.getZ(i), k = forme(y, Math.atan2(z, x)); p.setXYZ(i, x * k, y - .15, z * k); } tronc.computeVertexNormals(); }
-    im.ecorce.wrapS = im.ecorce.wrapT = T.RepeatWrapping; im.ecorce.repeat.set(2, 9); const me = troue(new T.MeshStandardMaterial({ map: im.ecorce, bumpMap: im.ecorce, bumpScale: 6, roughness: .95 }), percer, "roc"), pieds = [];
-    place(17, k => { const x = k % 3 ? alea(W * .19, W * .47) : -alea(W * .2, W * .47), z = alea(-D * .47, -D * .17); if (pieds.some(p => Math.hypot(p[0] - x, p[1] - z) < 2.1) || !libre(x, z, 3.4)) return null; const e = alea(.75, 1.5); pieds.push([x, z, e]); return [x, z, e]; }, tronc, me);
-    const br2 = bouquet(Array.from({ length: 9 }, (_, i) => { const s = (i + 1) / 9; return { o: O(s * 2.3, -.25 * s * s, 0), a: (i % 2 ? 1 : -1) * alea(.5, 1.3), el: alea(-.9, -.1), l: alea(1.1, 1.7), w: alea(.6, .9), chute: alea(.3, .8), tour: alea(-.6, .6), pend: true }; }));
-    { const n = pieds.length * 13, m = new T.InstancedMesh(br2, plante(0xaebd8a, .012, .75, im.rameau), n), o = new T.Object3D(); for (let i = 0; i < n; i++) { const [x, z] = pieds[i % pieds.length], y = alea(5.2, 15), a = alea(2 * PI); o.position.set(x + cos(a) * .3, haut(x, z) + y, z + sin(a) * .3); o.rotation.set(0, -a, alea(-.15, .12)); o.scale.setScalar(alea(.9, 1.7)); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, new T.Color().setHSL(0, 0, alea(.55, 1))); } m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); }
-    { const g = tronc.clone(); g.scale(1.25, .4, 1.25); const b = new T.Mesh(g, me); b.position.set(15, .42, 7.9); b.rotation.set(0, .16, 1.55); b.castShadow = b.receiveShadow = true; scene.add(b); }   // tronc couché
-    mare(M.mare[0], M.mare[1], M.mare[2] * 1.25, M.mare[3] * 1.25);
-    /* Lumière tachetée, comme à travers le feuillage */
-    spot.map = garde(toile(512, 512, (x, w) => { x.fillStyle = "#fff"; x.fillRect(0, 0, w, w); x.filter = "blur(5px)"; for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(40,46,40,${alea(.12, .4)})`; x.beginPath(); x.ellipse(alea(w), alea(w), alea(8, 34), alea(4, 15), alea(6), 0, 7); x.fill(); } }));
   }
 
   /* Poussière dans la lumière, ou particules de l'eau */
@@ -240,18 +200,24 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
     for (let i = 0; i < (M.eau ? 9 : 5); i++) { const m = new T.Mesh(new T.PlaneGeometry(W * alea(.05, .14), W * .8), new T.MeshBasicMaterial({ map: g, transparent: true, opacity: M.eau ? .16 : .1, depthWrite: false, blending: T.AdditiveBlending, color: M.eau ? 0xa6fff0 : 0xffc88a, fog: false, side: T.DoubleSide })); m.position.set(alea(-W * .45, W * .45), W * .34, alea(-D * .4, D * .1)); m.rotation.z = M.eau ? alea(-.3, -.1) : alea(.25, .5); m.userData.o = m.material.opacity; m.userData.p = alea(6); m.name = "rayon"; scene.add(m); } }
 
   /* Les animaux */
-  const A = {}, points = document.createElement("div"); points.className = "reperes3d"; boite.append(points);
+  const A = {}, bande = [], points = document.createElement("div"); points.className = "reperes3d"; boite.append(points);
   for (const [n, c] of Object.entries(M.animaux)) {
     const B = BETES[n], g = new T.Group(), o = lus[n], os = {}, peaux = [], percee = { ...percer, uP: { value: 0 }, uR: { value: 1 } }; o.scale.setScalar(B.taille || 1); g.add(o); scene.add(g); o.updateMatrixWorld(true);
     const q = new T.Quaternion(), b = new T.Box3().setFromObject(o), dim = b.getSize(V()), mil = b.getCenter(V());
     o.traverse(k => { if (k.isBone) { k.getWorldQuaternion(q); os[k.name] = { k, r: k.quaternion.clone(), i: q.clone().invert(), d: new T.Quaternion() }; } if (k.isMesh) { k.castShadow = k.receiveShadow = true; k.frustumCulled = false; k.userData.bete = n; k.material.envMapIntensity = 1; peaux.push(k); troue(k.material, percee, "bete"); } });
-    const ax = V(), dq = new T.Quaternion(), m = (nom, axe, angle) => { const j = os[nom]; if (j) j.d.multiply(dq.setFromAxisAngle(ax.copy(axe).applyQuaternion(j.i), angle)); };
+    const ax = V(), dq = new T.Quaternion(), plie = os => (nom, axe, angle) => { const j = os[nom]; if (j) j.d.multiply(dq.setFromAxisAngle(ax.copy(axe).applyQuaternion(j.i), angle)); }, m = plie(os);
     m.forme = v => { for (const k of peaux) k.morphTargetInfluences?.fill(v); };      // deuxième forme du modèle (peau de l'aile repliée), de 0 à 1
     const appuis = (B.appui ? PATTES.filter(([h]) => B.appui !== "arriere" || h[0] === "c") : []).map(([h, m, f]) => ({ h: os[h].k, m: os[m].k, f: os[f].k, lieu: os[f].k.getWorldPosition(V()), sens: os[f].i.clone().invert() }));
     const sol = c.p[1] === 0 || !B.vit ? haut(c.p[0], c.p[2]) : 0;
     A[n] = { n, B, c, g, os, appuis, m, peaux, mil, dim, r: dim.length() / 2, clic: -99, ph: alea(9), va: c.tour ? c.tour[2] * 2.1 : 0, pos: V(...c.p).setY(c.p[1] + sol), cap: c.cap || 0, lent: 1, face: 0, percee };
     g.position.copy(A[n].pos); g.rotation.y = A[n].cap;
-    const e = document.createElement("button"); e.className = "repere3d"; e.type = "button"; e.innerHTML = `<i></i><span>${noms[n]}</span>`; e.onclick = () => choisit(n); points.append(e); A[n].e = e; A[n].o = points.appendChild(document.createElement("i")); A[n].o.className = "loupe3d"; }
+    const e = document.createElement("button"); e.className = "repere3d"; e.type = "button"; e.innerHTML = `<i></i><span>${noms[n]}</span>`; e.onclick = () => choisit(n); points.append(e); A[n].e = e; A[n].o = points.appendChild(document.createElement("i")); A[n].o.className = "loupe3d";
+    /* D'autres individus qui bougent aussi (banc, petit) : p s'ajoute à la place de l'animal, ph décale la nage. Ils partagent son nom, son clic et sa peau */
+    for (const { p, ph = 0, k = 1, cap = 0, tour } of c.copies || []) { const g2 = new T.Group(), o2 = o.clone(), par = {}, os2 = {}; g2.add(o2); scene.add(g2);
+      o2.traverse(j => { if (j.isBone) { par[j.name] = j; os2[j.name] = { ...os[j.name], k: j, d: new T.Quaternion() }; } });
+      o2.traverse(j => { if (j.isSkinnedMesh) { const S = j.skeleton; j.bind(new S.constructor(S.bones.map(b => par[b.name]), S.boneInverses), j.bindMatrix); peaux.push(j); } });
+      const x = c.p[0] + p[0], z = c.p[2] + p[2], a = A[n]; g2.scale.setScalar(k); g2.position.set(x, c.p[1] + p[1] + (B.vit ? sol : haut(x, z)), z); g2.rotation.y = a.cap + cap;
+      bande.push({ ...a, chef: a, g: g2, os: os2, m: plie(os2), c: { ...c, tour: tour || c.tour }, appuis: [], peaux: [], r: a.r * k, ph: a.ph + ph, dec: ph * 7, pos: g2.position.clone() }); } }
 
   /* Repère d'échelle : une maquette d'humain ou de main à la taille réelle, et sa mesure écrite au-dessus */
   let mesure = null; if (M.echelle) { const [genre, taille, texte, [x, z], clarte = M.eau ? 1 : 1.6] = M.echelle, o = lus[genre];      // clarte : plus clair en forêt pour bien ressortir, plus sombre sur du sable blanc
@@ -290,10 +256,10 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
     const brut = ms - (dernier ?? ms), dt = Math.min(.05, brut / 1000); dernier = ms; if (!w || !h) return;
     allege(brut, ms);
     const fixe = calme.matches; if (!fixe) temps.value += dt; const t = temps.value, k = neuf || fixe ? 1 : 1 - Math.exp(-dt * 2.6);
-    for (const a of Object.values(A)) { const { c, g, B } = a; a.clic += dt; a.lent = lerp(a.lent, vise === a.n ? 0 : 1, neuf ? 1 : 1 - Math.exp(-dt * 2));
+    for (const a of [...Object.values(A), ...bande]) { const { c, g, B } = a; if (a.chef) { a.clic = a.chef.clic - Math.abs(a.dec) * .05; a.face = a.chef.face; } else a.clic += dt; a.lent = lerp(a.lent, vise === a.n ? 0 : 1, neuf ? 1 : 1 - Math.exp(-dt * 2));
       if (c.tour && !fixe) { a.ph += dt * a.va * a.lent; const [rx, rz] = c.tour, s = Math.sign(a.va); g.position.set(a.pos.x + rx * sin(a.ph), a.pos.y + a.r * .16 * sin(t * .7 + a.pos.x), a.pos.z + rz * cos(a.ph)); const y0 = Math.atan2(rz * sin(a.ph) * s, rx * cos(a.ph) * s), e = Math.atan2(sin(a.face - y0), cos(a.face - y0)); g.rotation.set(0, y0 + e * (1 - a.lent), 0);      // choisi, il se tourne vers le visiteur
         g.rotateX(.1 * sin(a.ph * 2) - s * .12); g.rotateZ(.06 * sin(t * .6)); }
-      for (const j of Object.values(a.os)) j.d.identity(); B.bouge(a.m, fixe ? .6 : t + a.pos.x, fixe ? -1 : a.clic); for (const j of Object.values(a.os)) j.k.quaternion.copy(j.r).multiply(j.d); for (const q of a.appuis) campe(g, q);
+      for (const j of Object.values(a.os)) j.d.identity(); B.bouge(a.m, (fixe ? .6 : t + a.pos.x) + (a.dec || 0), fixe ? -1 : a.clic); for (const j of Object.values(a.os)) j.k.quaternion.copy(j.r).multiply(j.d); for (const q of a.appuis) campe(g, q);
       for (const p of a.peaux) { p.material.emissive.setHex(M.eau ? 0x2fb8b0 : 0xffb070); p.material.emissiveIntensity = lerp(p.material.emissiveIntensity, survol === a.n && !vise ? .1 : 0, .2); } }
     if (!fixe) { for (const f of animes) f(t); poussiere.position.set(sin(t * .13) * W * .012, sin(t * .09) * W * .01, cos(t * .11) * W * .012); scene.traverse(o => { if (o.name === "rayon") o.material.opacity = o.userData.o * (.65 + .35 * sin(t * .5 + o.userData.p)); }); }
     if (!doigts.size && Math.abs(vaz) + Math.abs(vel) > .0004) { tourne(); const f = fixe ? 0 : Math.exp(-dt * 4.5); vaz *= f; vel *= f; }

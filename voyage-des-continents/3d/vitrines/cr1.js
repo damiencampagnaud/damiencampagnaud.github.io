@@ -1,17 +1,20 @@
-/* Crétacé inférieur, Bernissart (Belgique) : Iguanodon au bord d'un marais. Unité : le mètre. */
+/* Crétacé inférieur, lacs d'Europe : Iguanodon au bord d'un marais (Bernissart, Belgique) et Montsechia sous l'eau (Montsec, Espagne). Unité : le mètre. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
+import { bete as montsechia } from "../especes3d/montsechia.js";
+import { fige, trouble } from "./mer_commun.js";
 
 const MARE = [8.6, 6.4, 6.2, 2.9];
 
 export const milieu = {
   large: 31, prof: 21, eau: false, regle: [5, "5 m"], brume: [0x9aa6a6, .012], sol: [0xffffff, 0xbdb9aa],
-  cam: { r: 29, az: .02, el: .11, y: 2.95 }, mare: MARE, echelle: ["humain", 1.75, "1,75 m", [-8.6, 3.2]],
+  cam: { r: 29, az: .02, el: .11, y: 2.95 }, mare: MARE, echelle: ["humain", 1.75, "1,75 m", [7.2, .6]],
   decor: ["cr1/fond", "cr1/sol", "cr1/cycas", "cr1/prele", "tri/araucaria", "rameau", "fronde", "ecorce"], fond: "cr1/fond", terre: "cr1/sol",
   lumiere: { ciel: 0xcfdce4, terre: 0x4c5040, force: 1, contre: 0xfff0d0, contreForce: .8, spot: 0xfff0d8 },
-  animaux: { iguanodon: { p: [-.4, 0, -1.4], cap: -.3 } },
+  animaux: { iguanodon: { p: [-.4, 0, -1.4], cap: -.3 }, montsechia: { p: [6.6, .01, 7.3], cap: .2, plat: .7 } },
 };
 
 export const betes = {
+  montsechia: { ...montsechia, taille: .01 },
   iguanodon: { taille: 1, appui: "arriere", vue: [.66, .08, .96], haut: .1, bouge(m, t, a) {      // clic : il se dresse sur ses pattes arrière et donne des coups d'éperon. Modèle sculpté gueule ouverte de 0,3
     const g = geste(a, 5.4), r = .004 * sin(t * 1.05), b = .55 * g, e = g * sin(a * 3.6);      // b : hauteur du corps dressé ; e : coups d'éperon
     m("bassin", Z, b); m("torse", Z, r + .10 * g);
@@ -23,7 +26,7 @@ export const betes = {
 
 export function decor(K) {
   const { T, V, W, D, scene, images: im, haut, place, plante, bouquet, touffe, piece, troue, percer, alea, libre, bord, br, toile, garde, spot } = K, R = (a, b) => alea(a, b);
-  const mare = (x, z, k = 1.15) => Math.hypot((x - MARE[0]) / MARE[2], (z - MARE[1]) / MARE[3]) < k, sec = (r, a) => () => { const q = bord(r, a)(); return q && !mare(...q) && Math.hypot(q[0] + 8.6, q[1] - 3.2) > 1.6 ? q : null; };
+  const mare = (x, z, k = 1.15) => Math.hypot((x - MARE[0]) / MARE[2], (z - MARE[1]) / MARE[3]) < k, sec = (r, a) => () => { const q = bord(r, a)(); return q && !mare(...q) && Math.hypot(q[0] - 7.2, q[1] - .6) > 1.6 ? q : null; };
   const roc = piece("rocher"); place(16, k => { const q = sec(4)(); return q && [q[0], q[1], k < 4 ? R(.6, 1.1) : R(.12, .35), .7, .05]; }, roc.geometry, roc.material);
 
   /* Fougères, prêles au bord de l'eau */
@@ -48,6 +51,13 @@ export function decor(K) {
   { const c = troue(new T.MeshStandardMaterial({ color: 0x7a624a, roughness: .95 }), percer, "roc"), b = new T.Mesh(new T.CylinderGeometry(.36, .48, 7, 28), [me, c, c]); b.position.set(-10.4, haut(-10.4, 7.6) + .3, 7.6); b.rotation.set(0, -.14, PI / 2 + .01); b.castShadow = b.receiveShadow = true; scene.add(b); }      // tronc couché
 
   /* Marais */
-  { const e = K.mare(MARE[0], MARE[1], MARE[2] * 1.3, MARE[3] * 1.3); e.position.y += W * .004; e.material.bumpScale = .35; }
+  { const e = K.mare(MARE[0], MARE[1], MARE[2] * 1.3, MARE[3] * 1.3); e.position.y += .22; e.material.bumpScale = .35; e.material.opacity = .72; troue(e.material, percer, "mare");
+    /* Sous la surface : une eau verte et trouble autour de Montsechia, et d'autres rameaux */
+    const y = e.position.y, f = haut(6.6, 7.3), v = new T.Mesh(new T.CylinderGeometry(1.3, 1.3, y - f + .3, 40, 1, true), new T.MeshBasicMaterial({ color: 0x2c4636, side: T.BackSide, fog: false })); v.position.set(6.6, (y + f - .32) / 2, 7.3); scene.add(v);
+    const P = []; place(14, () => { const a = R(0, 6.3), d = R(.3, 1.2), q = [6.6 + cos(a) * d, 7.3 + sin(a) * d]; if (q[1] > 7.35 && d < 1 || P.some(p => Math.hypot(p[0] - q[0], p[1] - q[1]) < .26)) return null; P.push(q); return [...q, R(.007, .0125)]; }, ...fige(K, "montsechia"));      // le modèle est en centimètres
+    const w = new T.Mesh(new T.PlaneGeometry(2.6, 2.6), new T.MeshBasicMaterial({ color: 0x48664c, fog: false })); w.rotation.x = PI / 2; w.position.set(6.6, y - .012, 7.3); scene.add(w);      // la surface vue d'en dessous
+    trouble(K, 6.6, 7.3, f - .1, y - .015, [.45, .7, .95], 0x3c5c44);
+    const g = new T.PlaneGeometry(2.6, 2.6, 30, 30); g.rotateX(-PI / 2); { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + 6.6, z = p.getZ(i) + 7.3; p.setXYZ(i, x, haut(x, z) + .012 * (br(x * 9, z * 9) + 1) - .1 * (Math.hypot(x - 6.6, z - 7.3) > 1.25), z); } g.computeVertexNormals(); }
+    const b = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0x4d5238, roughness: 1 })); b.receiveShadow = true; scene.add(b); }      // la vase
   spot.map = garde(toile(512, 512, (x, w) => { x.fillStyle = "#fff"; x.fillRect(0, 0, w, w); x.filter = "blur(6px)"; for (let i = 0; i < 170; i++) { x.fillStyle = `rgba(44,52,48,${R(.1, .32)})`; x.beginPath(); x.ellipse(R(0, w), R(0, w), R(8, 34), R(4, 15), R(0, 6), 0, 7); x.fill(); } }));      // lumière tachetée
 }

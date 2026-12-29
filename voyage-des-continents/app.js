@@ -4,8 +4,10 @@
 const $ = id => document.getElementById(id);
 const CLE = "voyage-continents-2", DEBUT = 541, calme = matchMedia("(prefers-reduced-motion:reduce)");
 const per = id => PERIODES.find(p => p.id === id);
+const especesDe = e => [...new Set(e.gisements.flatMap(g => GISEMENTS[g].especes))];
 const etapeDe = g => ETAPES.find(e => e.gisements.includes(g));
-const LIEU = {}; for (const g in GISEMENTS) GISEMENTS[g].especes.forEach(x => { LIEU[x] = g; });   // espèce -> gisement
+const LIEU = {}; for (const g in GISEMENTS) GISEMENTS[g].especes.forEach(x => { LIEU[x] ??= g; });   // espèce -> son premier gisement (Mesosaurus en a deux)
+const VUES = {}; ETAPES.forEach(e => (e.vitrines || []).forEach(v => { VUES[v.id] = { v, e }; }));   // identifiant de vitrine -> vitrine, étape
 const fichier = age => "cartes/" + String(age).replace(".", "_") + ".webp";
 const dodo = ms => new Promise(r => setTimeout(r, ms));
 const melange = t => { const a = t.map((x, i) => i); do for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } while (a.length > 2 && a.every((x, i) => x === i)); return a; };
@@ -16,7 +18,7 @@ const vignette = e => ESPECES[e].sansR && ESPECES[e].sansF ? "especes/sans-image
 /* Espaces insécables devant la ponctuation française, pour tous les textes de contenu.js */
 { const net = t => t.replace(/ ([:;!?»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (?=(\d{3}|Ma|ans|cm|km|m)\b)/g, "$1\u00a0");
   const passe = o => { for (const k in o) typeof o[k] === "string" ? o[k] = net(o[k]) : o[k] && typeof o[k] === "object" && passe(o[k]); };
-  [ETAPES, GISEMENTS, ESPECES, COMPAGNONS, QUIZ, ENIGMES, MOT_FINAL, TEXTES, EXTINCTIONS].forEach(passe); }
+  [ETAPES, GISEMENTS, ESPECES, QUIZ, ENIGMES, MOT_FINAL, TEXTES, EXTINCTIONS].forEach(passe); }
 
 /* ---------- Progression (reste dans le navigateur) ---------- */
 const neuf = () => ({ i: 0, max: 0, plat: false, aide: false, passe: [], vus: [], sites: [], enigmes: [], quiz: [], fini: false });
@@ -173,20 +175,20 @@ async function deplace(i, j, max, pendant) {         // de l'étape i à l'étap
 
 async function voyage(i) {
   if (enRoute) return; quitteCrise(); enRoute = true; dlg.open && dlg.close();
-  const de = auPresent ? ETAPES.length - 1 : etat.i; auPresent = false; $("note").textContent = ""; bloque(true);
+  const de = auPresent ? ETAPES.length - 1 : etat.i; auPresent = false; bloque(true);
   await deplace(de, i, 6);
   enRoute = false; arrive(i);
 }
 const bloque = b => ["recule", "avance", "present", "contours", "quiz"].forEach(x => { $(x).disabled = b; });
 
 function arrive(i) {
-  etat.i = i; etat.max = Math.max(etat.max, i); ajoute("passe", i); garde(); auPresent = false; bloque(false);
+  etat.i = i; etat.max = Math.max(etat.max, i); ajoute("passe", i); garde(); auPresent = fouilles = false; bloque(false);
   const e = ETAPES[i], p = per(e.periode); teinte(e);
   $("ere").textContent = e.final ? "Fin du voyage" : p.ere;
   $("periode").innerHTML = e.nom + (e.precision ? ` <small>${e.precision}</small>` : "");
   $("date").textContent = dateTxt(e.carte); curseur(e.carte);
   $("c1").src = fichier(e.carte); $("c1").alt = `Planisphère : position des continents, ${dateTxt(e.carte)}`; $("c2").style.opacity = 0;
-  $("monde").textContent = e.monde; $("note").textContent = "";
+  $("monde").textContent = e.monde;
   const av = ETAPES[i - 1], ap = ETAPES[i + 1];
   $("recule").hidden = !av; $("avance").hidden = !ap && !e.final;
   if (av) $("recule").innerHTML = `<i class="ic ic-gauche"></i><span><small>Reculer dans le temps</small>${av.nom}, ${dateTxt(av.carte)}</span>`;
@@ -199,7 +201,7 @@ function arrive(i) {
     b.classList.toggle("ici", b.dataset.p === e.periode);
     const k = ETAPES.findIndex(x => x.periode === b.dataset.p); b.classList.toggle("ferme", !L_(b.dataset.p)); });
   marqueurs(); majTraits(); majInfos();
-  if (VITRINES[e.id]) setTimeout(() => import("./3d/milieux3d.js").then(m => m.precharge(e.id)).catch(() => {}), 1500);     // la vitrine se charge en avance
+  if (!e.final) setTimeout(() => import("./3d/milieux3d.js").then(m => m.precharge(e.id)).catch(() => {}), 1500);     // la vitrine se charge en avance
 }
 const L_ = p => ETAPES.some((e, k) => e.periode === p && ouvert(k));
 function majInfos() {
@@ -207,17 +209,17 @@ function majInfos() {
   $("compte").textContent = `${etat.vus.length}/${n}`;
   $("quiz").firstElementChild.className = "ic ic-" + (etat.quiz.includes(e.id) ? "valide" : "quiz");
   /* Sur la frise : un trait qui avance avec les espèces vues, une coche quand l'énigme est résolue */
-  document.querySelectorAll(".bandes button").forEach(b => { const E = ETAPES.filter(x => x.periode === b.dataset.p && !x.final), l = E.flatMap(x => x.gisements.flatMap(g => GISEMENTS[g].especes)), v = l.filter(x => etat.vus.includes(x)).length, ok = E.some(x => ENIGMES[x.id]) && E.every(x => !ENIGMES[x.id] || etat.enigmes.includes(x.id)), s = v > 1 ? "s" : "";
+  document.querySelectorAll(".bandes button").forEach(b => { const E = ETAPES.filter(x => x.periode === b.dataset.p && !x.final), l = E.flatMap(especesDe), v = l.filter(x => etat.vus.includes(x)).length, ok = E.some(x => ENIGMES[x.id]) && E.every(x => !ENIGMES[x.id] || etat.enigmes.includes(x.id)), s = v > 1 ? "s" : "";
     b.style.setProperty("--vu", l.length ? v / l.length : 0); b.classList.toggle("resolu", ok); b.title = `${per(b.dataset.p).nom} : ${v} espèce${s} vue${s} sur ${l.length}${ok ? ", énigme résolue" : ""}. Clique pour y aller`; });
   $("progres").innerHTML = cases(); $("progres").setAttribute("aria-label", `Lettres gagnées : ${etat.enigmes.length} sur ${Object.keys(ENIGMES).length}`);
-  document.querySelectorAll(".site").forEach(b => b.classList.toggle("vu", etat.vus.includes(b.dataset.x) || etat.sites.includes(b.dataset.x)));
+  document.querySelectorAll(".site").forEach(b => b.classList.toggle("vu", b.dataset.x[0] === "@" ? etat.sites.includes(b.dataset.x) : GISEMENTS[b.dataset.x].especes.every(x => etat.vus.includes(x))));
 }
-/* Une vignette par espèce, plus une vignette verte « Écosystème » (identifiant @étape) */
 /* ---------- Le globe : les mêmes cartes, enroulées sur une sphère ---------- */
 let rond = null, G3;
+const fin = g => GEO.fin[g] || GEO.fin[GISEMENTS[g].especes[0]];      // le point d'un gisement sur la carte finale
 const reperes = () => { const e = ETAPES[etat.i];
-  return [...document.querySelectorAll("#points [data-x]")].map(el => { const x = el.dataset.x; if (e.final) return { el, px: GEO.fin[x], point: true };
-    const g = lieuDe(e, x) || e.gisements[0], s = GEO.sites[g]; return { el, px: auPresent ? s.a : s.p, eco: x[0] === "@", groupe: g }; }); };
+  return [...document.querySelectorAll("#points [data-x]")].map(el => { const x = el.dataset.x; if (e.final) return { el, px: fin(x), point: true };
+    const g = lieuDe(x), s = GEO.sites[g]; return { el, px: auPresent ? s.a : s.p, eco: x[0] === "@", groupe: g }; }); };
 async function bascule(b) {
   if (b && !rond) { try { G3 ||= await import("./3d/globe3d.js"); $("carte").classList.add("rond");
       rond = G3.globe($("carte"), { images: () => [$("filmA"), $("filmR")].find(v => v.classList.contains("on")) || $("c1"), trait: () => traits && $("trait"), points: $("points"), fils: $("fils"), revers: $("revers"), dit: l => { $("lecture").textContent = l === null ? "" : `Sous le curseur : ${latTxt(l)}`; } }); rond.poser(crise !== null ? causes() : reperes()); }
@@ -227,48 +229,59 @@ async function bascule(b) {
   if (etat.plat !== !rond) { etat.plat = !rond; garde(); }      // le choix est gardé pour la prochaine visite
 }
 $("vglobe").onclick = () => bascule(true); $("vplat").onclick = () => bascule(false); $("centre").onclick = () => rond && rond.centre();
-const lieuDe = (e, x) => x[0] === "@" ? e.ecosysteme.lieu : LIEU[x];
-const vignettes = e => [...e.gisements.flatMap(g => GISEMENTS[g].especes), "@" + e.id];
-function place(x) {
-  const e = ETAPES[etat.i], g = lieuDe(e, x), B = GEO.bulles[x], b = auPresent ? B.slice(2) : B.slice(0, 2);
-  if (!g) return { b };
-  const s = GEO.sites[g], q = auPresent ? s.a : s.p, d = Math.hypot(b[0] - q[0], b[1] - q[1]) || 1;
-  const r = vignettes(e).filter(y => lieuDe(e, y) === g).length > 1 ? 15 : 0;      // plusieurs fossiles au même endroit : points voisins
-  return { b, q: [q[0] + (b[0] - q[0]) / d * r, q[1] + (b[1] - q[1]) / d * r] };
+/* Carte ancienne : un repère vert par écosystème (@vitrine). « Et aujourd'hui ? » : un repère par gisement */
+let fouilles = false;
+const reperesDe = e => fouilles ? e.gisements : e.vitrines.map(v => "@" + v.id);
+const lieuDe = x => x[0] === "@" ? VUES[x.slice(1)].v.lieu : x;
+const nomDe = x => x[0] === "@" ? VUES[x.slice(1)].v.nom : GISEMENTS[x].pays.replace(/ \(.*/, "");
+const imageDe = x => x[0] === "@" ? `milieux/v-${x.slice(1)}.webp` : vignette(GISEMENTS[x].especes[0]);
+const montreRepere = x => x[0] === "@" ? ecosysteme(x.slice(1)) : gisement(x);
+/* À plat : chaque image essaie les places autour de son point et garde la meilleure : près de lui, sans toucher une autre image, cacher un point ni croiser un fil */
+function places() {
+  const L = reperesDe(ETAPES[etat.i]), eco = !fouilles, h = eco ? 176 : 116, l = L.map(x => Math.max(eco ? 150 : 124, nomDe(x).length * 12 + 10));
+  const Q = L.map(x => { const s = GEO.sites[lieuDe(x)]; return auPresent ? s.a : s.p; }), B = [], cote = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+  const croise = (a, b, c, d) => cote(a, b, c) !== cote(a, b, d) && cote(c, d, a) !== cote(c, d, b), dans = (b, i, p, m = 10) => Math.abs(b[0] - p[0]) < l[i] / 2 + m && Math.abs(b[1] - p[1]) < h / 2 + m;
+  const choix = Q.map((q, i) => { const C = []; for (let r = 0; r < 5; r++) for (let k = 0; k < 24; k++) { const a = k / 12 * Math.PI, c = Math.cos(a), t = Math.sin(a), d = Math.min((l[i] / 2) / Math.abs(c), (h / 2) / Math.abs(t)) + 14 + r * 26, b = [q[0] + c * d, q[1] + t * d];
+    if (b[0] > l[i] / 2 && b[0] < 1200 - l[i] / 2 && b[1] > h / 2 + 4 && b[1] < 596 - h / 2) C.push({ b, prix: d + 40 * t + 150 * Math.max(0, Math.hypot((b[0] - 600) / 600, (b[1] - 300) / 300) - .8) }); } return C; });
+  const gene = (i, b) => Q.reduce((s, q, j) => { if (j === i) return s; const o = B[j]; if (dans(b, i, q)) s += 300; if (!o) return s;
+    if (Math.abs(b[0] - o[0]) < (l[i] + l[j]) / 2 + 6 && Math.abs(b[1] - o[1]) < h + 6) s += 3000; if (dans(o, j, Q[i])) s += 300; return croise(Q[i], b, q, o) ? s + 400 : s; }, 0);
+  for (let t = 0; t < 8; t++) Q.forEach((q, i) => { let m = 1e9; for (const c of choix[i]) { const p = c.prix + gene(i, c.b); if (p < m) { m = p; B[i] = c.b; } } });
+  return Object.fromEntries(L.map((x, i) => [x, { b: B[i], q: Q[i] }]));
 }
-function fils() { if (rond) return; const P = vignettes(ETAPES[etat.i]).map(x => [x, place(x)]).filter(([, p]) => p.q);
+function fils() { if (rond) return; const P = Object.entries(places());
   $("fils").innerHTML = P.map(([, { q, b }]) => `<line x1="${b[0]}" y1="${b[1]}" x2="${q[0]}" y2="${q[1]}"/>`).join("") + P.map(([x, { q }]) => `<circle cx="${q[0]}" cy="${q[1]}" r="8"${x[0] === "@" ? ' class="eco"' : ""}/>`).join(""); }
 function marqueurs() {
   const e = ETAPES[etat.i], z = $("points");
   if (e.final) {
     $("fils").innerHTML = ""; $("liste").innerHTML = "";
-    z.innerHTML = Object.keys(GEO.fin).map(x => { const s = GEO.fin[x], g = LIEU[x], p = per(etapeDe(g).periode), t = `${ESPECES[x].nom}, ${GISEMENTS[g].pays} (${p.nom})`; return `<button class="point" data-x="${x}" title="${t}" aria-label="${t}" style="left:${s[0] / 12}%;top:${s[1] / 6}%;background:${p.couleur}"></button>`; }).join("");
+    z.innerHTML = Object.keys(GISEMENTS).map(x => { const G = GISEMENTS[x], s = fin(x), p = per(etapeDe(x).periode), t = `${G.nom}, ${G.pays} (${p.nom})`; return `<button class="point" data-x="${x}" title="${t}" aria-label="${t}" style="left:${s[0] / 12}%;top:${s[1] / 6}%;background:${p.couleur}"></button>`; }).join("");
   } else {
-    const V = vignettes(e), nom = x => x[0] === "@" ? "Écosystème" : ESPECES[x].nom;
-    z.innerHTML = V.map(x => { const { b } = place(x), eco = x[0] === "@", im = eco ? e.ecosysteme.image : vignette(x);
-      return `<button class="site${eco ? " eco" : ""}" data-x="${x}" style="left:${b[0] / 12}%;top:${b[1] / 6}%">${im ? `<img src="${im}" alt="">` : `<i aria-hidden="true"></i>`}<span>${nom(x)}</span></button>`; }).join("");
-    $("liste").innerHTML = V.map(x => { const im = x[0] === "@" ? e.ecosysteme.image : vignette(x); return `<button class="${x[0] === "@" ? "eco" : ""}" data-x="${x}">${im ? `<img src="${im}" alt="">` : ""}${nom(x)}</button>`; }).join("");
+    const V = reperesDe(e), P = places();
+    z.innerHTML = V.map(x => { const { b } = P[x]; return `<button class="site${x[0] === "@" ? " eco" : ""}" data-x="${x}" style="left:${b[0] / 12}%;top:${b[1] / 6}%"><img src="${imageDe(x)}" alt=""><span>${nomDe(x)}</span></button>`; }).join("");
+    $("liste").innerHTML = V.map(x => `<button class="${x[0] === "@" ? "eco" : ""}" data-x="${x}"><img src="${imageDe(x)}" alt="">${nomDe(x)}</button>`).join("");
     fils();
   }
   rond && rond.poser(reperes());
-  document.querySelectorAll("#points [data-x],#liste [data-x]").forEach(b => b.onclick = () => b.dataset.x[0] === "@" ? ecosysteme(e) : espece(b.dataset.x));
+  document.querySelectorAll("#points [data-x],#liste [data-x]").forEach(b => b.onclick = () => montreRepere(b.dataset.x));
 }
 $("contours").onclick = () => { traits = !traits; $("contours").setAttribute("aria-pressed", traits); majTraits(); };
 $("present").onclick = async () => {
   if (enRoute) return; enRoute = true; bloque(true);
   const e = ETAPES[etat.i], vers = !auPresent;
-  $("fils").style.opacity = 0; $("note").textContent = "";
-  const fin = ETAPES.length - 1; auPresent = vers;
+  $("fils").style.opacity = 0;
+  const fin = ETAPES.length - 1; if (vers) { fouilles = true; marqueurs(); }      // les gisements prennent leur place ancienne, puis voyagent
+  auPresent = vers;
   await deplace(vers ? etat.i : fin, vers ? fin : etat.i, 4.5, d => {
     if (rond) { $("carte").classList.add("suivi"); return rond.poser(reperes(), d); }
     $("points").style.setProperty("--d", d + "s"); $("carte").classList.add("suivi");     // les vignettes suivent les continents
-    document.querySelectorAll(".site").forEach(b => { const q = place(b.dataset.x).b; b.style.left = q[0] / 12 + "%"; b.style.top = q[1] / 6 + "%"; }); });
+    const P = places(); document.querySelectorAll(".site").forEach(b => { const q = P[b.dataset.x].b; b.style.left = q[0] / 12 + "%"; b.style.top = q[1] / 6 + "%"; }); });
   await dodo(calme.matches ? 0 : 150); $("carte").classList.remove("suivi");
+  if (!vers) { fouilles = false; marqueurs(); }
   enRoute = false; bloque(false); $("contours").disabled = !vers && e.carte > 300;
-  fils(); $("fils").style.opacity = ""; majTraits();
+  fils(); majInfos(); $("fils").style.opacity = ""; majTraits();
   $("present").setAttribute("aria-pressed", vers); $("present").lastElementChild.textContent = vers ? "Retour à " + dateTxt(e.carte) : "Et aujourd'hui ?";
   $("date").textContent = vers ? "Aujourd'hui" : dateTxt(e.carte); curseur(vers ? 0 : e.carte);
-  $("note").textContent = vers ? "Voici où l'on trouve ces fossiles aujourd'hui." : "";
+  $("monde").textContent = vers ? "Voici où l'on trouve les fossiles aujourd'hui. Clique sur un lieu pour ouvrir leurs fiches." : e.monde;
 };
 $("recule").onclick = () => voyage(etat.i - 1);
 $("avance").onclick = () => { const e = ETAPES[etat.i]; if (e.final) return final(); prof() || etat.enigmes.includes(e.id) ? voyage(etat.i + 1) : enigme(e); };
@@ -294,28 +307,33 @@ const nomPer = e => `<span class="per" style="--pc:${lisible(per(e.periode).coul
 function feuille(x) {
   const E = ESPECES[x], g = LIEU[x], G = GISEMENTS[g], s = GEO.sites[g], e = etapeDe(g); ajoute("vus", x);
   const im = (k, nom, cr, abs) => `<figure><div class="cadre">${abs ? `<p>${k === "f" ? "Photo du fossile" : "Reconstitution"} bientôt disponible</p>` : `<img src="especes/${x}-${k}.webp" alt="${nom}, ${E.nom}">`}</div><figcaption><strong>${nom}</strong>${abs ? "" : "<br>" + cr}</figcaption></figure>`;
-  return `<div class="fiche"><header><h2>${E.nom}</h2><em>${E.sci}</em><span class="age">${E.age}</span></header><div class="trio">${im("f", "Fossile", E.cf, E.sansF)}${im("r", "Reconstitution", E.cr, E.sansR)}<figure><div class="cadre">${echelle(E)}</div><figcaption><strong>${E.max == null ? "Taille" : E.taille}</strong></figcaption></figure></div><p class="txt">${E.txt}</p></div>
+  return `<div class="fiche"><header><h2>${E.nom}</h2><em>${E.sci}</em><span class="age">${E.age}</span></header><div class="trio">${im("f", "Fossile", E.cf, E.sansF)}${im("r", "Reconstitution", E.cr, E.sansR)}<figure><div class="cadre">${echelle(E)}</div><figcaption><strong>${E.max == null ? (/ kg/.test(E.taille) ? "Masse" : "Taille") : E.taille}</strong></figcaption></figure></div><p class="txt">${E.txt}</p></div>
     <div class="lieu"><div><h3>Son milieu de vie</h3><p>${G.milieu}</p></div><div><h3>Où l'a-t-on trouvé ?</h3><p>${G.nom}</p><div class="ou"><p>Aujourd'hui<b>${G.pays}</b>${latTxt(Math.round(s.lat))}</p><p>Sur la carte, ${dateTxt(e.carte)}<b>${latTxt(s.latp)}</b></p></div></div></div>`;
+}
+const album = l => `<div class="album">${l.map(x => `<button data-x="${x}"><img src="${vignette(x)}" alt="">${ESPECES[x].nom}</button>`).join("")}</div>`;
+const brancheAlbum = () => corps.querySelectorAll(".album [data-x]").forEach(b => { b.onclick = () => espece(b.dataset.x); });
+/* Un gisement : ses fossiles, ou directement la fiche s'il n'y en a qu'un */
+function gisement(g) {
+  const G = GISEMENTS[g]; if (G.especes.length === 1) return espece(G.especes[0]);
+  teinte(etapeDe(g)); fenetre(`<div class="fouille"><h2>${G.nom}</h2><p>${G.pays}</p><h3>Fossiles trouvés ici</h3>${album(G.especes)}<h3>Leur milieu de vie</h3><p>${G.milieu}</p></div>`); brancheAlbum();
 }
 function espece(x) {
   const E = ESPECES[x], g = LIEU[x], e = etapeDe(g); teinte(e);
+  const dedans = e.vitrines.find(v => VITRINES[v.id]?.includes(x)), v = dedans || e.vitrines.find(v => v.lieu === g), voisins = GISEMENTS[g].especes.length > 1;
   fenetre(feuille(x) + `
-    <div class="pied"><button class="btn" id="vers3d" hidden>Voir l'animal en 3D</button><button class="btn blanc" id="versEco">${!lente && VITRINES[e.id]?.includes(x) ? "Voir l'animal en 3D" : "Voir l'écosystème de l'époque"}</button></div>`);
-  $("versEco").onclick = () => ecosysteme(e, x);
-  /* Les espèces d'un autre gisement ont la vitrine de leur gisement : 3d/vitrines/<gisement>.js. À défaut, leur modèle seul sur un socle */
-  if (!lente && !VITRINES[e.id]?.includes(x) && !SANS3D.includes(x)) { const montre = (texte, seul) => { const b = $("vers3d"); if (b && corps.querySelector(".fiche h2")?.textContent === E.nom) { b.textContent = texte; b.hidden = false; b.onclick = () => vitrine(e, x, !seul, seul || ""); } };      // ici « seul » porte le nom de la vitrine du gisement, ou rien pour le socle
-    const dans = "Voir l'animal dans son milieu"; import(`./3d/vitrines/${g}.js`).then(() => montre(dans, g), () => import(`./3d/especes3d/${x}.js`).then(() => montre("Voir l'animal en 3D"), () => {})); }
+    <div class="pied"><button class="btn" id="vers3d" ${v ? "" : "hidden"}>${dedans && !lente ? "Voir l'animal dans son milieu" : "Voir l'écosystème de l'époque"}</button>${voisins ? `<button class="btn blanc" id="versLieu">Les autres fossiles de ce lieu</button>` : ""}</div>`);
+  if (voisins) $("versLieu").onclick = () => gisement(g);
+  $("vers3d").onclick = () => ecosysteme(v.id, x);
 }
 /* Vitrine en 3D : l'écosystème entier en plein écran, un clic sur un animal ouvre son cartel.
    Sans vitrine pour cette période, ou sans 3D sur l'ordinateur, on garde l'illustration. */
-const VITRINES = { cam: ["anomalocaris", "opabinia", "hallucigenia", "pikaia", "trilobite", "asaphiscus", "gogia"], cr2: ["trex", "triceratops", "ankylosaurus"] };
+const VITRINES = { cam: ["anomalocaris", "opabinia", "hallucigenia", "pikaia", "trilobite", "asaphiscus", "gogia"] };
 /* Qui mange qui : seulement ce que disent déjà les fiches de contenu.js */
 const LIENS = { cr2: { mange: [["trex", "triceratops"]], plantes: ["triceratops", "ankylosaurus"], texte: "Certains os de Triceratops portent des traces de dents de T. rex : il en mangeait. Triceratops et Ankylosaurus sont des herbivores : ils mangent des plantes." } };
-/* Les autres vitrines se déclarent toutes seules : un fichier 3d/vitrines/<étape>.js suffit */
-const vitrinesPretes = Promise.allSettled(ETAPES.filter(e => e.ecosysteme && !VITRINES[e.id]).map(e => import(`./3d/vitrines/${e.id}.js`).then(m => { VITRINES[e.id] = Object.keys(m.milieu.animaux); })));
-const fiche = x => ESPECES[x] || COMPAGNONS[x] || { nom: x, sci: x, age: "", taille: "", txt: "" };      // sans fiche : le cartel montre le nom du fichier, à corriger dans contenu.js
+/* Les animaux des autres vitrines sont lus dans leur fichier 3d/vitrines/<vitrine>.js */
+const animaux = async id => VITRINES[id] ||= Object.keys((await import(`./3d/vitrines/${id}.js`)).milieu.animaux);
+Object.keys(VUES).forEach(id => animaux(id).catch(() => {}));
 const SUPPOSES = ["qianodus", "ozarkodina", "iowagnathus"];      // connus par leurs dents ou les pièces de leur bouche : le corps du modèle est supposé
-const SANS3D = ["toumai", "haramiyida"];      // connus par trop peu de restes pour être modélisés
 /* Depuis une vitrine, la fiche s'ouvre par-dessus : la vitrine reste en place derrière */
 const fossile = $("fossile");
 function surVitrine(x) {
@@ -328,43 +346,44 @@ let vitrine3d = null, choisi = "", lente = false;   // lente : cet appareil ne s
 /* Échap revient d'abord à la vue d'ensemble, puis ferme */
 dlg.addEventListener("cancel", e => { if (vitrine3d && choisi) { e.preventDefault(); corps.querySelector('.bornes [data-v=""]').click(); } });
 dlg.addEventListener("close", () => { if (vitrine3d) { vitrine3d.ferme(); vitrine3d = null; } });
-async function vitrine(e, debut, seul, site) {      // seul : un animal sur son socle, sans son milieu ; site : la vitrine d'un gisement et non celle de l'étape
+async function vitrine(e, debut, seul, site) {      // seul : un animal sur son socle, sans son milieu ; site : l'identifiant de la vitrine
   teinte(e);
-  const G = GISEMENTS[site], C = e.ecosysteme, B = seul ? [debut] : site ? Object.keys((await import(`./3d/vitrines/${site}.js`)).milieu.animaux) : VITRINES[e.id];
-  const lieux = [...new Set(B.map(x => LIEU[x]).filter(Boolean))];
-  const M = seul ? {} : site ? { "@milieu": ["Le milieu", G.milieu] } : { "@climat": ["Climat", C.climat], "@mer": ["Dans l'eau", C.mer], "@terre": ["Sur terre", C.terre] };
-  const Lk = !seul && !site && LIENS[e.id]; if (Lk) M["@liens"] = ["Qui mange qui ?", Lk.texte];
+  const V = VUES[site]?.v, G = GISEMENTS[V?.lieu], C = e.ecosysteme, B = seul ? [debut] : await animaux(site);
+  const M = seul ? {} : site !== e.id ? { "@milieu": ["Le milieu", G.milieu] } : { "@climat": ["Climat", C.climat], "@mer": ["Dans l'eau", C.mer], "@terre": ["Sur terre", C.terre] };
+  const Lk = !seul && LIENS[site]; if (Lk) M["@liens"] = ["Qui mange qui ?", Lk.texte];
   fenetre(`<div class="vitrine"><div class="verre" id="verre"></div>
-    <header><h2>${nomPer(e)}</h2><p>${seul ? "Modèle seul, sans son milieu" : site ? `${G.nom}, ${G.pays}` : "Le monde " + dateTxt(e.carte).replace("−", "il y a ") + (lieux.length > 1 ? `<br>Animaux de ${lieux.length} gisements : ${lieux.map(g => GISEMENTS[g].nom).join(" et ")}` : "")}</p></header>
+    <header><h2>${nomPer(e)}</h2><p>${seul ? "Modèle seul, sans son milieu" : V.titre + (site === e.id ? ", " + dateTxt(e.carte).replace("−", "il y a ") : "")}</p>${V?.note && !seul ? `<p class="note">${V.note}</p>` : ""}</header>
     <div class="montage" id="montage"><p role="status">On installe la vitrine</p><div class="progression"><i></i></div></div>
     <aside class="cartel3d" id="cartel" aria-live="polite" hidden></aside>
-    <nav class="bornes" aria-label="Que veux-tu voir ?"><button class="btn blanc" data-v="" aria-pressed="true"><i class="ic ic-milieu"></i>Tout voir</button>${B.map(x => `<button class="btn blanc" data-v="${x}">${fiche(x).nom}</button>`).join("")}<span></span>${Object.keys(M).map(k => `<button class="btn discret" data-v="${k}">${M[k][0]}</button>`).join("")}</nav></div>`);
-  const boite = $("verre"), cartel = $("cartel");
+    <nav class="bornes" aria-label="Que veux-tu voir ?"><button class="btn blanc" data-v="" aria-pressed="true"><i class="ic ic-milieu"></i>Tout voir</button>${B.map(x => `<button class="btn blanc" data-v="${x}">${ESPECES[x].nom}</button>`).join("")}<span></span>${Object.keys(M).map(k => `<button class="btn discret" data-v="${k}">${M[k][0]}</button>`).join("")}</nav></div>`);
+  const boite = $("verre"), cartel = $("cartel"), aPlat = () => seul ? espece(debut) : ecosysteme(site, debut, true);
   const choisit = v => {
     corps.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
     vitrine3d && vitrine3d.vise(v); vitrine3d && vitrine3d.liens(v === "@liens" ? Lk : null); choisi = v; cartel.hidden = !v; if (!v) return;
     if (M[v]) cartel.innerHTML = `<details open><summary><h3>${M[v][0]}</h3></summary><p>${M[v][1]}</p></details>`;
-    else { const E = fiche(v); if (LIEU[v]) ajoute("vus", v);      // un voisin de vitrine (COMPAGNONS) n'a pas de fiche
-      cartel.innerHTML = `<details open><summary><h3>${E.nom}</h3></summary>${E.sci === E.nom ? "" : `<em>${E.sci}</em>`}<p class="mesures"><span class="etiquette p">${E.age}</span><span class="etiquette">${E.taille}</span></p><p>${E.txt}</p>${LIEU[v] ? `<button class="btn blanc" id="versFiche">Voir le fossile</button>` : ""}<small>Garde le clic enfoncé pour tourner autour. Clique à côté pour revenir. ${SUPPOSES.includes(v) ? "Modèle 3D : corps supposé, d'après des animaux voisins." : "Modèle 3D fait d'après les fossiles, couleurs supposées."}</small></details>`;
-      if (LIEU[v]) $("versFiche").onclick = () => surVitrine(v); }
+    else { const E = ESPECES[v]; ajoute("vus", v);
+      cartel.innerHTML = `<details open><summary><h3>${E.nom}</h3></summary>${E.sci === E.nom ? "" : `<em>${E.sci}</em>`}<p class="mesures"><span class="etiquette p">${E.age}</span><span class="etiquette">${E.taille}</span></p><p>${E.txt}</p><button class="btn blanc" id="versFiche">Voir le fossile</button><small>Garde le clic enfoncé pour tourner autour. Clique à côté pour revenir. ${SUPPOSES.includes(v) ? "Modèle 3D : corps supposé, d'après des animaux voisins." : "Modèle 3D fait d'après les fossiles, couleurs supposées."}</small></details>`;
+      $("versFiche").onclick = () => surVitrine(v); }
   };
   corps.querySelectorAll("[data-v]").forEach(b => b.onclick = () => choisit(b.dataset.v));
   try {
     const { ouvre } = await import("./3d/milieux3d.js");
-    const v = await ouvre(boite, seul ? "@" + debut : site || e.id, { noms: Object.fromEntries(B.map(x => [x, fiche(x).nom])), couleur: per(e.periode).couleur, choisit, avance: p => { const i = corps.querySelector("#montage i"); if (i) i.style.setProperty("--v", p * 100); },
-      lent: () => { lente = true; if (!boite.isConnected || !dlg.open) return; fossile.close(); vitrine3d?.ferme(); vitrine3d = null; seul || site ? espece(debut) : ecosysteme(e, debut, true); } });
+    const v = await ouvre(boite, seul ? "@" + debut : site, { noms: Object.fromEntries(B.map(x => [x, ESPECES[x].nom])), couleur: per(e.periode).couleur, choisit, avance: p => { const i = corps.querySelector("#montage i"); if (i) i.style.setProperty("--v", p * 100); },
+      lent: () => { lente = true; if (!boite.isConnected || !dlg.open) return; fossile.close(); vitrine3d?.ferme(); vitrine3d = null; aPlat(); } });
     if (!boite.isConnected || !dlg.open) return v.ferme();         // fenêtre refermée pendant le chargement
     vitrine3d = v; $("montage").remove(); choisit(B.includes(debut) ? debut : "");
-  } catch (err) { console.warn("Vitrine 3D indisponible :", err); if (boite.isConnected && dlg.open) site ? espece(debut) : ecosysteme(e, debut, true); }
+  } catch (err) { console.warn("Vitrine 3D indisponible :", err); lente ||= /WebGL/.test(err); if (boite.isConnected && dlg.open) aPlat(); }
 }
-function ecosysteme(e, retour, plat) {
-  const C = e.ecosysteme; teinte(e); ajoute("sites", "@" + e.id);
-  if (VITRINES[e.id] && !plat && !lente) { if (dlg.open && vitrine3d) return; return vitrine(e, retour); }
-  fenetre(`<h2>${nomPer(e)} : le monde ${dateTxt(e.carte).replace("−", "il y a ")}</h2>
-    <figure class="paysage">${C.image ? `<img src="${C.image}" alt="Paysage reconstitué : ${e.nom}">` : `<p>Image de cet écosystème bientôt disponible</p>`}<figcaption>${C.credit}</figcaption></figure>
-    <div class="contexte"><div><h3>Climat</h3><p>${C.climat}</p></div><div><h3>Dans l'eau</h3><p>${C.mer}</p></div><div><h3>Sur terre</h3><p>${C.terre}</p></div></div>
+async function ecosysteme(id, retour, plat) {
+  const { v, e } = VUES[id], C = e.ecosysteme, G = GISEMENTS[v.lieu], tout = id === e.id; teinte(e); ajoute("sites", "@" + id);
+  if (await animaux(id).catch(() => null) && !plat && !lente) { if (dlg.open && vitrine3d) return; return vitrine(e, retour, false, id); }
+  const betes = VITRINES[id] || G.especes, peinte = tout && C.image;
+  fenetre(`<h2>${nomPer(e)} : ${v.titre}</h2>
+    <figure class="paysage"><img src="${peinte || `milieux/v-${id}.webp`}" alt="Paysage reconstitué : ${v.titre}"><figcaption>${peinte ? C.credit : "Reconstitution en 3D faite pour ce site, couleurs supposées"}</figcaption></figure>
+    <h3>Les animaux de cet écosystème</h3>${album(betes)}
+    <div class="contexte">${tout ? `<div><h3>Climat</h3><p>${C.climat}</p></div><div><h3>Dans l'eau</h3><p>${C.mer}</p></div><div><h3>Sur terre</h3><p>${C.terre}</p></div>` : `<div><h3>Le milieu</h3><p>${G.milieu}</p></div>`}</div>
     ${retour ? `<div class="pied"><button class="btn blanc" id="rev">Revenir à ${ESPECES[retour].nom}</button></div>` : ""}`);
-  if (retour) $("rev").onclick = () => espece(retour);
+  brancheAlbum(); if (retour) $("rev").onclick = () => espece(retour);
 }
 dlg.addEventListener("close", () => { if (enRoute || $("jeu").hidden) return; teinte(ETAPES[etat.i]); });
 
@@ -373,7 +392,7 @@ const cases = () => Object.entries(ENIGMES).map(([k, e]) => etat.enigmes.include
 const lettresHtml = () => `<div class="lettres">${cases()}</div>`;
 $("carnet").onclick = () => {
   fenetre(`<h2>Mon carnet de voyage</h2><h3>Lettres gagnées</h3>${lettresHtml()}<p>À la fin du voyage, remets-les dans l'ordre pour trouver le mot mystère.</p>` + ETAPES.filter(e => !e.final).map(e => {
-    const l = e.gisements.flatMap(g => GISEMENTS[g].especes);
+    const l = especesDe(e);
     return `<h3>${nomPer(e)} : ${l.filter(x => etat.vus.includes(x)).length} sur ${l.length}</h3><div class="album">${l.map(x => etat.vus.includes(x) ? `<button data-x="${x}">${vignette(x) ? `<img src="${vignette(x)}" alt="">` : ""}${ESPECES[x].nom}</button>` : `<button disabled>À découvrir</button>`).join("")}</div>`; }).join(""));
   corps.querySelectorAll("[data-x]").forEach(b => b.onclick = () => espece(b.dataset.x));
 };
@@ -458,7 +477,7 @@ const TYPES = {
     const bouge = k => { corps.querySelector(`[data-z="${k}"]`).setAttribute("transform", `translate(${ox + pos[k][0]} ${oy + pos[k][1]})`); };
     const colle = k => { if (!fixe[k] && Math.hypot(...pos[k]) < 26) { pos[k] = [0, 0]; fixe[k] = 1; corps.querySelector(`[data-z="${k}"]`).classList.add("pose"); bouge(k); if (Object.keys(fixe).length === 5) $("valider").click(); } };
     return { html: `<svg class="puzzle" id="pz" viewBox="0 0 ${W} ${H}">${["antarctique", "ameriqueS", "australie", "inde", "afrique"].filter(k => k !== "afrique").concat("afrique").sort((a, b) => (a === "afrique" ? -1 : 0) - (b === "afrique" ? -1 : 0)).map(k => `<g class="piece${k === "afrique" ? " pose" : ""}" data-z="${k}" ${k === "afrique" ? "" : `tabindex="0"`} role="img" aria-label="${NOM[k]}"><path d="${P.pieces[k].d}"/>${P.pieces[k].f.map(f => signe(...f)).join("")}<text></text></g>`).join("")}</svg>
-      <p class="legende"><span><svg viewBox="0 0 18 18">${signe("lystro", 9, 9)}</svg> Lystrosaurus (animal terrestre)</span><span><svg viewBox="0 0 18 18">${signe("meso", 9, 9)}</svg> Mesosaurus (reptile d'eau douce ou saumâtre)</span><span><svg viewBox="0 0 18 18">${signe("glosso", 9, 10)}</svg> Glossopteris (plante)</span></p>`,
+      <p class="legende"><span><svg viewBox="0 0 18 18">${signe("lystro", 9, 9)}</svg> Lystrosaurus (animal terrestre)</span><span><svg viewBox="0 0 18 18">${signe("meso", 9, 9)}</svg> Mesosaurus (reptile d'une mer intérieure)</span><span><svg viewBox="0 0 18 18">${signe("glosso", 9, 10)}</svg> Glossopteris (plante)</span></p>`,
       init() { const svg = $("pz"); let act = null;
         for (const k in P.pieces) { const g = corps.querySelector(`[data-z="${k}"]`); pos[k] = k === "afrique" ? [0, 0] : DEP[k].slice(); bouge(k);
           const b = g.querySelector("path").getBBox(), t = g.querySelector("text"); t.setAttribute("x", b.x + b.width * (k === "ameriqueS" ? .44 : k === "australie" ? .56 : .5)); t.setAttribute("y", b.y + b.height * (k === "ameriqueS" ? .3 : k === "inde" ? .3 : k === "afrique" ? .42 : .36) + 4); t.textContent = NOM[k]; 
@@ -493,7 +512,7 @@ function final() {
   $("valider").onclick = () => { const m = $("mot").value.normalize("NFD").replace(/[^a-z]/gi, "").toUpperCase(), R = $("ret");
     if (m !== MOT_FINAL.mot) { R.className = "retour"; let n = 0; while (n < m.length && m[n] === MOT_FINAL.mot[n]) n++; R.textContent = n ? `Les ${n > 1 ? n + " premières lettres sont justes" : "la première lettre est juste"}. Continue !`.replace("Les la", "La") : "Pas encore. Le mot commence par PAL…"; return; }
     etat.fini = true; garde();
-    fenetre(`<h2>Paléontologie !</h2><p>${MOT_FINAL.bravo}</p><h3>Ton voyage</h3><ul><li>${etat.vus.length} espèces découvertes sur ${Object.keys(ESPECES).length}</li><li>${etat.sites.length} écosystèmes explorés sur ${ETAPES.filter(e => e.ecosysteme).length}</li><li>${etat.enigmes.length} énigmes résolues sur ${Object.keys(ENIGMES).length}</li></ul><div class="pied"><button class="btn" id="car">Ouvrir mon carnet</button><button class="btn blanc" id="fin">Retour à la carte</button></div>`, true);
+    fenetre(`<h2>Paléontologie !</h2><p>${MOT_FINAL.bravo}</p><h3>Ton voyage</h3><ul><li>${etat.vus.length} espèces découvertes sur ${Object.keys(ESPECES).length}</li><li>${etat.sites.filter(x => VUES[x.slice(1)]).length} écosystèmes explorés sur ${Object.keys(VUES).length}</li><li>${etat.enigmes.length} énigmes résolues sur ${Object.keys(ENIGMES).length}</li></ul><div class="pied"><button class="btn" id="car">Ouvrir mon carnet</button><button class="btn blanc" id="fin">Retour à la carte</button></div>`, true);
     $("car").onclick = () => $("carnet").click(); $("fin").onclick = () => dlg.close(); };
 }
 /* ---------- Les cinq grandes extinctions, racontées sur la carte ---------- */
@@ -503,7 +522,7 @@ const causes = () => [...document.querySelectorAll("#points .cause")].map((el, i
 async function extinction(k) {
   if ($("jeu").hidden) $("demarrer").click();
   if (enRoute) return; if (dlg.open) dlg.close();
-  const X = EXTINCTIONS[k]; crise = k; auPresent = false; bloque(true); $("carte").classList.add("encrise"); $("note").textContent = "";
+  const X = EXTINCTIONS[k]; crise = k; auPresent = false; bloque(true); $("carte").classList.add("encrise");
   recit ||= $("scene").appendChild(Object.assign(document.createElement("aside"), { className: "recit" })); recit.hidden = false;
   recit.innerHTML = `<h2>${CRISES[k].nom}</h2><p class="mesures"><span class="etiquette p" style="--p:var(--alerte);--pt:var(--fond)">${dateTxt(X.age)}</span><span class="etiquette">${X.perte}</span></p><h3>Ce qui disparaît</h3><p>${X.victimes}</p><h3>La cause la plus probable</h3><p>${X.cause}</p>${X.carte ? `<h3>Sur la carte</h3><p>${X.carte}</p>` : ""}<p class="credit">${SOURCE_EXTINCTIONS}</p><div class="pied"><button class="btn" id="csuite">Extinction suivante</button><button class="btn blanc" id="cfin">Revenir au voyage</button></div>`;
   $("csuite").onclick = () => extinction((k + 1) % EXTINCTIONS.length); $("cfin").onclick = finCrise;
@@ -525,7 +544,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && crise !== null && !
 /* ---------- Première visite : trois bulles, une seule fois ---------- */
 function bulles() {
   if (etat.aide || prof() || $("jeu").hidden || document.querySelector(".bulle")) return;
-  const E = [[() => rond && $("carte"), "Fais tourner la Terre : garde le clic enfoncé et glisse."], [() => document.querySelector(".site:not(.loin)"), "Clique sur une vignette pour découvrir un fossile."], [() => document.querySelector(".bandes .ici"), "Clique sur une période de la frise pour y voyager."]];
+  const E = [[() => rond && $("carte"), "Fais tourner la Terre : garde le clic enfoncé et glisse."], [() => document.querySelector(".site:not(.loin)"), "Clique sur un écosystème pour découvrir ses animaux."], [() => document.querySelector(".bandes .ici"), "Clique sur une période de la frise pour y voyager."]];
   let i = -1; const b = document.body.appendChild(document.createElement("div")); b.className = "bulle"; b.setAttribute("role", "status");
   const net = () => document.querySelector(".aidee")?.classList.remove("aidee"), fin = () => { net(); b.remove(); removeEventListener("pointerdown", dehors, true); etat.aide = true; garde(); };
   const dehors = e => { if (!b.contains(e.target)) fin(); };      // un clic ailleurs : l'élève a compris
@@ -538,5 +557,7 @@ function bulles() {
 }
 majClasse(); accueil();
 /* Lien direct vers une vitrine : /voyage-des-continents/#vitrine-cam */
-{ const v = ETAPES.find(e => "#vitrine-" + e.id === location.hash), s = location.hash.match(/^#vitrine-(\w+)$/)?.[1]; if (v) vitrinesPretes.then(() => ecosysteme(v)); else if (GISEMENTS[s]) vitrine(etapeDe(s), GISEMENTS[s].especes[0], false, s); const x = location.hash.match(/^#modele-(\w+)$/)?.[1]; if (ESPECES[x]) vitrine(etapeDe(LIEU[x]), x, true); }
+{ const s = location.hash.match(/^#vitrine-(\w+)$/)?.[1]; if (VUES[s]) ecosysteme(s); else if (GISEMENTS[s]) { const x = GISEMENTS[s].especes[0], ids = Object.keys(VUES);      // ancien lien vers un gisement : l'écosystème qui l'a rejoint
+    Promise.allSettled(ids.map(animaux)).then(() => { const id = ids.find(k => VITRINES[k]?.includes(x)); return id ? ecosysteme(id, x) : animaux(s).then(() => vitrine(etapeDe(s), x, false, s), () => gisement(s)); }); }
+   const x = location.hash.match(/^#modele-(\w+)$/)?.[1]; if (ESPECES[x]) vitrine(etapeDe(LIEU[x]), x, true); }
 }

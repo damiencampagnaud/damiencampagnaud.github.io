@@ -1,16 +1,23 @@
 import { X, Y, Z, geste, sin, cos } from "../outils.js";
+import { bete as isotelus } from "../especes3d/isotelus.js";
+import { bete as arandaspis } from "../especes3d/arandaspis.js";
 
-/* Ordovicien, cratère de Decorah. Unité : le décimètre. Eau calme et peu salée : ni coraux ni crinoïdes, seulement des algues, des voiles de microbes et les blocs du cratère */
+/* Ordovicien, mers chaudes : cratère de Decorah, avec Isotelus (Churchill), Arandaspis et Cyrtodonta (Alice Springs). Unité : le décimètre. Eau calme et peu salée : ni coraux ni crinoïdes, seulement des algues, des voiles de microbes et les blocs du cratère */
 export const milieu = {
   large: 56, prof: 37, eau: true, regle: [10, "1 m"], brume: [0x2f6a60, .0085], sol: [0xffffff, 0xc4c8b0],
-  cam: { r: 57, az: .02, el: .18, y: 5.4 }, echelle: ["humain", 17.5, "1,75 m", [-14, -10]],
+  cam: { r: 57, az: .02, el: .18, y: 5.4 }, echelle: ["humain", 17.5, "1,75 m", [12.5, -12]],
   decor: ["ord/fond", "ord/sol", "ord/algue"], fond: "ord/fond", terre: "ord/sol", trame: [4, 2.7], modeles: ["rocher"],
   lumiere: { ciel: 0xcfeade, terre: 0x5a5a3c, force: 1.25, contre: 0x9fe6cf, contreForce: 1.4, spot: 0xfff2d8 },
   animaux: { pentecopterus: { p: [1, 8.5, 2], tour: [8.5, 2.4, .1] },
-    ceratiocaris: { p: [1, .9, 2], tour: [1.1, .8, .05] }, iowagnathus: { p: [1, 4.8, 2], tour: [13, 5.5, -.09] } },      // même x et z que Pentecopterus : le décor semé autour de lui ne bouge pas
+    ceratiocaris: { p: [1, .9, 2], tour: [1.1, .8, .05] }, iowagnathus: { p: [1, 4.8, 2], tour: [13, 5.5, -.09] },
+    isotelus: { p: [14, 0, 7.5], cap: 2.75, plat: 4.2 }, arandaspis: { p: [-10, 3.2, 11], tour: [3.4, 1.4, .13] }, cyrtodonta: { p: [-4.5, -.085, 14.5], cap: .5 } },      // même x et z que Pentecopterus : le décor semé autour de lui ne bouge pas
 };
 
 export const betes = {
+  isotelus: { ...isotelus, taille: 1 }, arandaspis: { ...arandaspis, taille: .1 },
+  cyrtodonta: { taille: .1, vue: [.7, .3, 1.15], haut: .1, bouge(m, t, a) {      // au clic : la coquille se balance et s'enfonce dans le sable, puis remonte
+    const g = geste(a, 4.6), r = sin(a * 5), o = .05 + .03 * sin(t * .8) + g * .1 * Math.max(0, r);
+    m("sol", Z, -.024 * g); m("corps", Z, -.32 + .2 * g * r); m("valve_G", X, o); m("valve_D", X, -o); } },
   /* Conodonte géant : nage d'anguille ; clic : une forte ondulation, tête relevée, lèvre ouverte sur les pièces de la bouche */
   iowagnathus: { taille: 10, vue: [.75, .22, .9], vit: 1, bouge(m, t, a) {
     const g = geste(a, 3.8), v = t * 3.2;

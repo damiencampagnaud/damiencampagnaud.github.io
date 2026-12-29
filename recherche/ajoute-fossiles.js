@@ -16,8 +16,12 @@ const NOUVEAUX = {
   bowland: [53.96, -2.55, 10.9148, 5.1373],            // −300 Ma
   baghuk: [31.57, 52.44, 52.1476, -23.4253],           // −280 Ma
   gottwollshausen: [49.12, 9.70, 10.5584, 31.5735],    // −220 Ma
+  kemkem: [30.51, -4.84, -3.3917, 18.4866],            // Er Remlia (Paleobiology Database, 227024) ; −105 Ma
   rouen: [49.44, 1.10, 5.5385, 38.4642],               // −105 Ma
   aramis: [10.5, 40.5, 38.7383, 9.1552],               // −20 Ma
+  whitehill: [-31.47, 19.77, -42.1516, -57.5871],      // Calvinia ; −280 Ma
+  irati: [-21.47, -47.36, -22.0058, -41.612],          // Santa Rosa de Viterbo ; −280 Ma
+  bayreuth: [49.95, 11.58, 11.4219, 32.8578],          // −220 Ma
   hadar: [11.167, 40.633, 38.8786, 9.8206],            // −20 Ma
 };
 let src = fs.readFileSync(R + "geo.js", "utf8"); const GEO = new Function(src + ";return GEO")(), plus = { sites: {}, bulles: {}, fin: {} };
@@ -37,11 +41,13 @@ const libre = (q, autres, r, x0, x1, y0, y1) => { let m, sm = -1e9;
   return m; };
 let n = 0;
 for (const e of ETAPES) { if (e.final) continue;
-  const tous = e.gisements.flatMap(g => GISEMENTS[g].especes.map(x => [x, g]));
+  const tous = e.gisements.map(g => [GISEMENTS[g].especes[0], g]);      // un point par gisement, avec l'image de sa première espèce
   for (const [x, g] of tous) { if (GEO.bulles[x]) continue; const s = GEO.sites[g]; if (!s) throw Error("gisement sans position : " + g);
     const autres = k => [...tous.map(([y]) => y), "@" + e.id].filter(y => GEO.bulles[y]).map(y => GEO.bulles[y].slice(k, k + 2)).concat(e.gisements.map(h => GEO.sites[h][k ? "a" : "p"]));
     GEO.bulles[x] = plus.bulles[x] = [...libre(s.p, autres(0), [110, 140, 170, 200, 240, 280], 70, 1130, 60, 520), ...libre(s.a, autres(2), [110, 140, 170, 200, 240, 280], 70, 1130, 60, 520)];
     GEO.fin[x] = plus.fin[x] = libre(s.a, Object.values(GEO.fin), [18, 26, 34, 44], 10, 1190, 10, 590); n++; console.log(e.id, x, GEO.bulles[x].join(","), "fin", GEO.fin[x].join(",")); } }
+/* un second gisement d'une espèce (Irati, pour Mesosaurus) a son propre point sur la carte finale */
+{ const vus = {}; for (const g in GISEMENTS) { const x = GISEMENTS[g].especes[0]; if (vus[x] && !GEO.fin[g]) GEO.fin[g] = plus.fin[g] = libre(GEO.sites[g].a, Object.values(GEO.fin), [18, 26, 34, 44], 10, 1190, 10, 590); vus[x] ??= g; } }
 /* le fichier garde ses commentaires : les ajouts sont glissés au début de chaque liste */
 for (const k in plus) { const cle = `"${k}":{`, t = JSON.stringify(plus[k]).slice(1, -1); if (src.split(cle).length !== 2) throw Error("liste introuvable : " + k); if (t) src = src.replace(cle, cle + t + ","); }
 fs.writeFileSync(R + "geo.js", src);

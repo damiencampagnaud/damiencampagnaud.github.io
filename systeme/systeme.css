@@ -83,14 +83,14 @@ a{color:inherit;text-underline-offset:3px}
 .frise .curseur::before{content:"";position:absolute;left:-4px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--encre);box-shadow:0 0 0 2px var(--fond)}
 .frise .terre{height:20px;border-radius:4px;background:linear-gradient(90deg,var(--creux) 88.24%,color-mix(in oklab,var(--encre) 45%,var(--fond)) 0);color:var(--doux);line-height:20px;padding-left:8px;overflow:hidden}
 .frise .terre .ici{position:absolute;inset:0 auto 0 calc(var(--de)*1%);width:3px;margin-left:-3px;background:var(--encre);box-shadow:0 0 0 1px var(--fond)}
-.frise .h24{position:absolute;top:0;left:100px;z-index:1;color:var(--encre);line-height:20px;white-space:nowrap}
+.frise .h24{position:absolute;top:0;left:7.2em;z-index:1;color:var(--encre);line-height:20px;white-space:nowrap}
 .frise .leg{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:6px;color:var(--doux);line-height:18px}
 .frise .leg b{width:4px;height:14px;background:var(--alerte)}
 .frise .eres .q{left:auto;right:0;width:auto;padding:0;border:0}
 .frise .zoom{height:12px;background:color-mix(in oklab,var(--encre) 14%,var(--fond));clip-path:polygon(88.24% 0,100% 0,100% 100%,0 100%)}
 @media (max-width:900px),(max-height:520px){
   .frise{overflow-x:auto;overscroll-behavior-x:contain;padding-block:12px 4px;scrollbar-width:thin}
-  .frise>*{width:1200px}
+  .frise>*{width:1320px}
   .frise .h24{position:sticky;left:0;width:calc(100vw - 32px);padding-bottom:4px;white-space:normal}
   .frise .leg{left:900px;right:auto;width:auto}
   .frise .bandes{height:44px}}

@@ -42,12 +42,12 @@ The teacher asked that every animal shown alone on a plinth be shown instead in 
 
 The site is served at http://localhost:8770 (do not start or stop any server). In `outils-test`:
 
-- `node site.js <file id> <animal> <animal> ...`: overview, a close-up of each animal, the site text, then the round trip through the game animal's card. It must end with `erreurs 0` and about 60 images/s. Screenshots: `captures/site-<file id>-1440-*.png`.
-- `TAILLE=390x844 node site.js <file id> <animals>`: the same on a phone.
+- `node ecosystemes.mjs 1366x650 <file id> <folder>`: overview, a close-up of each animal, its label and its card. It must end with `0 à revoir`. Screenshots go to `<folder>`.
+- `node ecosystemes.mjs 390x844 <file id> <folder>`: the same on a phone.
 - `node mouv.js <file id> <animal>`: each animal's click move, as a contact sheet.
 
 Look at every screenshot before you report. Run one Blender and one test at a time: three other agents are working on this computer.
 
 ## Report back (short)
 
-Per site: files written; animals built; animals left out and why; credits used; the last line of both `site.js` runs; known flaws; the one-line doubts for the teacher.
+Per site: files written; animals built; animals left out and why; credits used; the last line of both `ecosystemes.mjs` runs; known flaws; the one-line doubts for the teacher.

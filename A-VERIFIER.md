@@ -91,6 +91,44 @@ Tu as demandé de ne garder que des faits scientifiques. Chaque changement a sa 
 - **Titanis** reste au Quaternaire : les fossiles de Floride ont environ 2 Ma.
 - La plaine « herbeuse » de la rivière Santa Fe n'est appuyée par aucune source : le milieu de ce gisement n'est pas connu.
 
+## Les 10 vitrines regroupées (29 décembre 2026)
+
+Elles réunissent des animaux de plusieurs gisements, selon tes règles : même période, même continent ou même ensemble de mers, quelques millions d'années d'écart acceptés. Une phrase sous le titre signale les plus gros écarts. Les sections par gisement, plus bas, restent valables pour chaque animal.
+
+- **Ordovicien** : Amérique du Nord et Australie réunies, deux mers chaudes éloignées l'une de l'autre.
+- **Dévonien** : le fond de vase noire où vivait Dunkleosteus n'avait pas de dioxygène. Les deux animaux du Maroc sont donc posés sur un banc de sable clair, inventé pour les séparer.
+- **Trias** : Argentine et Allemagne, dans la même Pangée mais très éloignées. Le coin de plantes d'Eoraptor sépare les deux milieux.
+- **Crétacé, milieu, lacs d'Europe** : la vitrine n'a pas de phrase d'avertissement. Montsechia vient d'Espagne ; la fiche le dit.
+- **Côte d'Afrique du Nord** : Turrilites vivait au large, il est montré ici tout près de la côte. Carcharodontosaurus vient du Maroc et non de Bahariya (voir plus bas).
+- **Crétacé, fin** : Alamosaurus et Quetzalcoatlus vivaient plus au sud que T. rex. Leur rencontre avec lui est supposée.
+- **Paléogène** : décor de Bridger (Wyoming). Le Gastornis de la fiche vient de Meudon ; celui de la vitrine représente son proche parent américain.
+- **Afrique de la lignée humaine** : un bois (Aramis), une rive (Hadar) et des rochers (Sterkfontein) côte à côte, alors que ces lieux sont séparés de plus d'un million d'années et, pour l'Afrique du Sud, de milliers de kilomètres. L'âge de Little Foot reste discuté.
+- **Amérique glaciaire** : grande prairie froide, sans bitume. Les deux mammouths ont été trouvés ensemble dans le Dakota du Sud. Smilodon et le loup terrible viennent de Los Angeles : leur présence dans une prairie enneigée est à vérifier.
+
+## Les 5 nouvelles vitrines et les 4 nouveaux animaux (29 décembre 2026)
+
+- **Nothosaurus** : le squelette de Bayreuth mesure 2,9 à 3,2 m et n'avait pas fini de grandir ([PeerJ 13818](https://peerj.com/articles/13818)) ; Wikipédia donne environ 4 m. Le modèle fait 3,2 m. Supposés : couleurs, épaisseur des chairs, étendue des palmes.
+- **Mesosaurus** : 70 à 90 cm, petits de 10 à 12 cm, formes lues sur des squelettes ([Frontiers 2018](https://www.frontiersin.org/articles/10.3389/fevo.2018.00109), [Frontiers 2017](https://www.frontiersin.org/articles/10.3389/feart.2017.00023)). Le petit de la vitrine est l'adulte réduit : les proportions sont presque les mêmes. Supposés : couleurs, palmes.
+- **Palaeoniscum capensis** : la forme vient d'une espèce d'Europe mieux connue, P. freieslebeni. Taille : environ 30 cm.
+- **Notocaris** : le moins sûr des quatre. Allure et taille (1 à 2 cm) estimées d'après des cousins, les pygocéphalomorphes.
+- **Mesosaurus et ses voisins** : même formation d'Afrique du Sud, mais aucune source ne les montre dans la même couche. Des chercheurs écrivent que les poissons manquent là où l'on trouve les mésosaures. Le cartel de Palaeoniscum le dit. Au fond, l'eau manquait souvent de dioxygène : Notocaris n'y vivait que par moments.
+- **Stromatolites** : plus de 3 m de haut, 7 m de long et 1 m de large au Brésil. Rien ne dit qu'il y en avait d'aussi grands en Afrique du Sud.
+- **Positions sur la carte** : Whitehill est placé à Calvinia, Irati à Santa Rosa de Viterbo (les grands stromatolites). Ces deux noms désignent des couches de roches très étendues.
+- **Rivières du Dévonien** : aucune plante connue sur ces deux lieux, donc aucune sur la berge. Le Groenland et Ellesmere sont réunis dans la même rivière.
+- **Mer du Carbonifère** : les lys de mer et les coquilles viennent d'autres calcaires du Yorkshire, un peu plus anciens. Rien trouvé sur les autres animaux de Great Shunner Fell. Goniatites vient de boues sombres, pas d'un fond de calcaire clair.
+- **Mer du Permien** : Baghuk était profond et presque sans lumière. L'éclairage est celui d'une vitrine de musée. Qinglong était plus près de la côte.
+- **Mer du Trias** : les lys de mer Encrinus sont surtout connus un peu avant Ceratites nodosus. Leur taille ici (35 à 60 cm) est estimée. Aucune source ne montre Nothosaurus et Ceratites dans la même couche.
+
+
+## Les nouvelles fiches des fossiles (29 décembre 2026)
+
+- **Photo d'une espèce voisine**, faute de photo libre de la bonne espèce ; c'est écrit sous l'image : Cyrtodonta (Estonie), Laccognathus (Lettonie, un os), Palaeoniscum (Allemagne), Notocaris (un autre crustacé, Mamayocaris), Nothosaurus, Plioplatecarpus, Coryphodon, Nannippus et la tortue géante de Maurice (espèce non précisée sur la photo).
+- **Moulages et reconstitutions**, écrits sous l'image : Acanthostega, Compsognathus, Dimorphodon (moulages), Carcharodontosaurus (crâne reconstitué). Les squelettes montés de musée (loup terrible, mammouth de Colomb, Proganochelys, Protoceratops) peuvent contenir des os moulés : leurs pages ne le disent pas.
+- **Sans photo libre trouvée** : Kuseracolobus et Paralititan (« Photo du fossile bientôt disponible »).
+- **Les reconstitutions** sont des vues de nos modèles 3D : mêmes parties supposées que dans les vitrines.
+- **Carcharodontosaurus** a son propre gisement, les roches de Kem Kem au Maroc, placé à Er Remlia (Paleobiology Database, 227024). Milieu : [Ibrahim et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7188693). Le lieu exact du crâne de référence n'a été lu que dans un résumé.
+- Toutes les sources des photos : `recherche/photos-voisins.md`.
+
 ## Les vitrines des gisements (animaux qui étaient seuls sur un socle)
 
 Tu as demandé que chaque animal seul soit montré dans une vitrine avec des espèces de son époque. Chaque vitrine est celle de son gisement réel, avec des voisins trouvés au même endroit (sources : `recherche/sites-1.md` et `sites-2.md`). Un voisin n'est montré que si sa présence, sa taille et sa forme sont sourcées : les autres sont nommés ci-dessous. Les voisins ont un cartel dans la vitrine, mais pas de fiche ni de photo.

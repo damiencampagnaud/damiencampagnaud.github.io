@@ -28,7 +28,7 @@ Lancer le site : à la racine du dépôt, `python3 servir.py`, puis http://local
 
 1. **Les textes du jeu sont dans `contenu.js` et `extinctions.js`.** Ne change jamais leur format. Ne réécris pas un texte de Damien sans qu'il le demande.
 2. **Rien d'inventé en sciences.** Une taille, une date, un régime alimentaire, une plante : soit c'est dans ses fiches, soit c'est sourcé, soit c'est ajouté à `A-VERIFIER.md` et dit à Damien. En cas de doute, ne le fais pas. Une taille peu sûre s'écrit « taille estimée : … » plutôt que rien, avec sa source dans `recherche/`.
-3. **Une vitrine ne montre que les animaux du même gisement.** Un animal d'un autre gisement a la vitrine de son propre gisement, avec des voisins trouvés au même endroit ; s'il n'a aucun voisin sourcé, il reste seul sur un socle (`especes3d/`). Seule exception, voulue par Damien : la vitrine d'une période peut réunir deux gisements proches et de même âge (Burgess et Wheeler au Cambrien) ; son titre les nomme alors tout seul.
+3. **Une vitrine réunit des animaux de la même période, du même grand milieu et du même continent (ou des mêmes mers)** (regroupements raisonnés, choix de Damien du 28 décembre 2026). Une ou deux vitrines par période, une troisième si les milieux sont franchement différents, quatre à la fin du Crétacé. Si plus de 5 millions d'années environ les séparent, une phrase le dit dans la vitrine. La carte ancienne ne montre que ces écosystèmes (`vitrines` dans `contenu.js`) ; les gisements et leurs fiches apparaissent avec « Et aujourd'hui ? ». Les 30 vitrines sont faites ; les anciennes sont dans `a-valider/anciennes-vitrines/`.
 4. **Une échelle est vraie**, ou l'image porte « pas à l'échelle ». Chaque nombre a son unité, une virgule décimale et un vrai signe moins : −2,5 Ma.
 5. **Rien n'est envoyé en ligne sans son accord** : ni commit, ni push, ni publication.
 6. **Fais ce qui est demandé**, de la façon la plus simple, sans dépendance nouvelle. Le site est en HTML, CSS et JavaScript simples, sans étape de construction.
@@ -95,9 +95,8 @@ La version complète est dans `systeme/DESIGN.md`, la version vivante dans `syst
 - **Ajouter une publication** : dans `publications/index.html`, sous son année scolaire, la plus récente en haut. La plus récente est aussi recopiée en entier dans « Publication à la une » de `index.html` (`<article class="fiche">`) : modifier les deux ensemble.
 - **Remplacer un Genially par une page web** : la page prend sa place dans l'accueil et les ressources ; une nouvelle publication annonce le changement et garde le lien vers l'ancien Genially. La nouvelle vignette remplace l'ancienne (celle d'Apocalypse montrait The Walking Dead : ne pas la remettre).
 - **Créer un nouveau jeu** : copier `modele/`, écrire les questions dans son `contenu.js`, lui donner son univers dans `univers.css`.
-- **Ajouter ou refaire une vitrine 3D, ou un animal** : suivre `outils-3d/PRODUCTION.md`, `PRODUCTION-2.md` (dont la compression des modèles) et `PRODUCTION-3.md` (vitrines de gisement). Le jeu trouve les fichiers tout seul : `3d/vitrines/<étape>.js` pour la vitrine d'une période, `3d/vitrines/<gisement>.js` pour celle d'un gisement, `3d/especes3d/<animal>.js` pour un animal seul.
-- **Ajouter un voisin de vitrine** (une espèce montrée seulement en 3D, sans fiche ni photo) : son cartel va dans la liste `COMPAGNONS` de `contenu.js`. Les agents écrivent les cartels dans `recherche/fiches/<gisement>.json` ; `python3 recherche/fiches/fusionne.py` les recopie.
-- **Ajouter un fossile au jeu** (avec sa fiche) : une entrée dans `ESPECES`, son nom dans la liste `especes` de son gisement, puis `node recherche/ajoute-fossiles.js`, qui lui donne sa place sur les cartes (`geo.js`). Pour un gisement nouveau, ajouter d'abord sa latitude, sa longitude et sa position ancienne dans ce script (le mode d'emploi est en tête du fichier). Sans photo : `sansF: true, sansR: true`.
+- **Ajouter ou refaire une vitrine 3D, ou un animal** : suivre `outils-3d/PRODUCTION.md`, `PRODUCTION-2.md` (dont la compression des modèles) et `PRODUCTION-3.md` (vitrines de gisement). La vitrine est dans `3d/vitrines/<vitrine>.js` ; elle apparaît sur la carte quand elle est inscrite dans `vitrines` de sa période (`contenu.js`). Son image sur la carte se fabrique avec `node outils-test/vignettes.mjs <vitrine>`, à relancer si le décor ou les animaux changent. Puis `node outils-test/vitrines.mjs` contrôle que chaque animal est dans une seule vitrine et que rien ne manque. Un banc ou un petit près de l'adulte : `copies` dans `milieu.animaux` (exemple : `mesosaure.js`). Un animal seul : `3d/especes3d/<animal>.js`.
+- **Ajouter un fossile au jeu** (avec sa fiche) : une entrée dans `ESPECES`, son nom dans la liste `especes` de son gisement, puis `node recherche/ajoute-fossiles.js`, qui lui donne sa place sur les cartes (`geo.js`). Pour un gisement nouveau, ajouter d'abord sa latitude, sa longitude et sa position ancienne dans ce script (le mode d'emploi est en tête du fichier). Chaque animal modélisé a sa fiche : la reconstitution est une vue du modèle (`outils-3d/reconstitution.py`), enregistrée dans `especes/<espèce>-r.webp`. Photo du fossile : `especes/<espèce>-f.webp` et son crédit dans `cf`, licence libre vérifiée, source notée dans `recherche/`. Sans photo libre : `sansF: true`.
 - **« Qui mange qui ? »** : la table `LIENS` de `app.js`, uniquement avec ce que disent ses fiches.
 
 ## Outils et skills à utiliser
@@ -140,10 +139,10 @@ Dans `outils-test/` (une fois : `npm install`, puis `npx playwright install chro
 
 | Commande | Ce qu'elle vérifie |
 |---|---|
-| `node joue.js captures 1366x650 strates` (puis `390x844`) | une partie entière : toutes les espèces, 13 énigmes |
-| `node tous.js cam ord sil dev car per tri jur cr1 cr2 pal neo qua` | les treize vitrines à la taille d'un téléphone |
-| `node vit.js <étape> <animal> ...` | une vitrine : vue d'ensemble, gros plans, rotation |
-| `node site.js <gisement> <animal> ...` | la vitrine d'un gisement, ses cartels et l'aller-retour avec la fiche |
+| `node vitrines.mjs` | les fichiers : chaque animal dans une seule vitrine, images et modèles présents, poids |
+| `node partie.mjs 1366x650` (puis `390x844`, `844x390`) | une partie entière : quiz, 13 énigmes, extinctions, mot de la fin |
+| `node ecosystemes.mjs 1366x650` (puis `390x844`) | les 30 vitrines, chaque animal, son cartel et sa fiche |
+| `node divers.mjs 1366x650` | une ancienne partie enregistrée, le clavier, les crédits, les 30 écosystèmes sans 3D |
 | `node spe.js <animal>` | un animal seul |
 | `node mouv.js <étape> <animal>` | le geste d'un animal, en 8 images |
 | `node tour.js` | chaque fossile peut être amené devant sur le globe |

@@ -541,67 +541,79 @@ const QUIZ = {
   cam: [
     { q: "Où vivaient les animaux du Cambrien ?", r: ["Dans les forêts", "Dans la mer", "Un peu partout sur terre"], ok: 1, aide: "Regarde la couleur des continents : y a-t-il des plantes ?", e: "Au Cambrien, les animaux connus sont marins. Les continents n'ont pas encore de végétation." },
     { q: "Pourquoi les fossiles de Burgess sont-ils exceptionnels ?", r: ["Ils sont géants", "Ils sont en or", "Même les parties molles sont conservées"], ok: 2, aide: "Pense à la coulée de boue.", e: "Un enfouissement très rapide a protégé même les animaux sans coquille ni os." },
-    { q: "Au Cambrien, le Canada actuel se trouvait…", r: ["près de l'équateur", "au pôle Nord", "déjà à sa place actuelle"], ok: 0, aide: "Ouvre la fiche de Burgess et compare les deux latitudes.", e: "Burgess était tout près de l'équateur. Depuis, la plaque a beaucoup voyagé." }
+    { q: "Au Cambrien, le Canada actuel se trouvait…", r: ["près de l'équateur", "au pôle Nord", "déjà à sa place actuelle"], ok: 0, aide: "Ouvre la fiche d'Anomalocaris et compare les deux latitudes.", e: "Burgess était tout près de l'équateur. Depuis, la plaque a beaucoup voyagé." },
+    { q: "Gogia était fixé au fond de la mer par une petite tige. C'était…", r: ["une algue", "un cousin des étoiles de mer", "un corail"], ok: 1, aide: "Relis sa fiche : de quels animaux est-il cousin ?", e: "C'est un animal, cousin des étoiles de mer et des oursins. Vivre fixé ne suffit pas pour être une plante." }
   ],
   ord: [
     { q: "Quel caractère possède Arandaspis ?", r: ["Des mâchoires", "Des plaques osseuses", "Des pattes"], ok: 1, aide: "Il est très ancien : les mâchoires viendront plus tard.", e: "Arandaspis est un vertébré sans mâchoires, protégé par des plaques osseuses." },
     { q: "Orthoceras est un cousin…", r: ["des calmars et des nautiles", "des poissons", "des escargots de jardin"], ok: 0, aide: "Observe ses tentacules.", e: "C'est un céphalopode, comme les calmars, les pieuvres et les nautiles." },
-    { q: "Des fossiles marins se trouvent dans le désert australien. Pourquoi ?", r: ["Des humains les ont transportés", "La mer recouvrait cette région", "Ces animaux vivaient dans le sable"], ok: 1, aide: "Sur la carte, que montre le bleu clair ?", e: "Une mer peu profonde recouvrait la région. Les fossiles renseignent sur le milieu de l'époque." }
+    { q: "Des fossiles marins se trouvent dans le désert australien. Pourquoi ?", r: ["Des humains les ont transportés", "La mer recouvrait cette région", "Ces animaux vivaient dans le sable"], ok: 1, aide: "Sur la carte, que montre le bleu clair ?", e: "Une mer peu profonde recouvrait la région. Les fossiles renseignent sur le milieu de l'époque." },
+    { q: "À quoi les trilobites comme Asaphus servent-ils aux géologues ?", r: ["À reconnaître l'âge des roches", "À mesurer la profondeur de la mer", "À trouver du charbon"], ok: 0, aide: "Relis la fin de la fiche d'Asaphus.", e: "Certaines espèces n'ont vécu que peu de temps. Les trouver dans une roche renseigne sur son âge." }
   ],
   sil: [
     { q: "Quelle nouveauté importante montre Fanjingshania ?", r: ["Des ailes", "Des poumons", "Des mâchoires"], ok: 2, aide: "C'est utile pour manger.", e: "C'est l'un des plus anciens vertébrés à mâchoires connus." },
     { q: "Que voit-on apparaître sur les rivages ?", r: ["De grandes forêts", "De petites plantes", "Des dinosaures"], ok: 1, aide: "On commence toujours petit !", e: "Les premières plantes terrestres connues mesurent quelques centimètres." },
-    { q: "Comment a-t-on reconnu Fanjingshania ?", r: ["Grâce à un squelette complet", "Grâce à des milliers de fragments", "Grâce à une photo"], ok: 1, aide: "Relis la fiche de Fanjingshania.", e: "Les paléontologues ont trié et rassemblé des milliers de petits fragments." }
+    { q: "Comment a-t-on reconnu Fanjingshania ?", r: ["Grâce à un squelette complet", "Grâce à des milliers de fragments", "Grâce à des traces de pas"], ok: 1, aide: "Relis la fiche de Fanjingshania.", e: "Les paléontologues ont trié et rassemblé des milliers de petits fragments." },
+    { q: "On n'a retrouvé que des dents de Qianodus. Que sait-on de la forme de son corps ?", r: ["Il avait des pattes", "Il ressemblait à une anguille", "Rien de sûr : elle est supposée"], ok: 2, aide: "Peut-on dessiner un animal entier à partir de ses dents ?", e: "Ces dents de 2,5 mm sont parmi les plus anciennes connues. Le corps du modèle 3D est une supposition." }
   ],
   dev: [
     { q: "Pourquoi Tiktaalik est-il célèbre ?", r: ["Il mélange des caractères de poisson et d'animal à pattes", "C'est le plus gros poisson", "C'est le premier oiseau"], ok: 0, aide: "Il a des écailles, mais aussi un cou.", e: "Il aide à comprendre comment des vertébrés sont passés de l'eau à la terre ferme." },
     { q: "Au Dévonien, l'est du Groenland était…", r: ["couvert de glace", "près de l'équateur", "au pôle Sud"], ok: 1, aide: "Regarde la ligne horizontale au milieu de la carte.", e: "Il se trouvait à environ 5° de l'équateur, dans des plaines chaudes." },
-    { q: "Avec quoi Dunkleosteus mordait-il ?", r: ["De vraies dents", "Un bec corné", "Des lames d'os"], ok: 2, aide: "Regarde bien la photo du crâne.", e: "Les plaques osseuses de ses mâchoires formaient des lames coupantes." }
+    { q: "Avec quoi Dunkleosteus mordait-il ?", r: ["De vraies dents", "Un bec corné", "Des lames d'os"], ok: 2, aide: "Regarde bien la photo du crâne.", e: "Les plaques osseuses de ses mâchoires formaient des lames coupantes." },
+    { q: "À quoi servaient surtout les pattes d'Acanthostega ?", r: ["À courir sur la terre ferme", "À se déplacer dans l'eau", "À creuser des terriers"], ok: 1, aide: "Ses pattes pouvaient-elles le porter hors de l'eau ?", e: "Elles ne pouvaient pas le porter sur la terre ferme. Des pattes existaient donc avant la vie hors de l'eau." }
   ],
   car: [
     { q: "D'où vient une grande partie du charbon ?", r: ["Des volcans", "Des végétaux enfouis", "Des os de dinosaures"], ok: 1, aide: "« Carbonifère » veut dire « qui porte du charbon ».", e: "Les végétaux des forêts humides, enfouis puis transformés, ont donné le charbon." },
     { q: "Où se trouvait la France au Carbonifère ?", r: ["Près de l'équateur", "Au pôle Nord", "Sous 5 000 m d'eau"], ok: 0, aide: "Quel climat faut-il pour ces forêts ?", e: "Le futur Massif central était à environ 2° de l'équateur." },
-    { q: "Meganeura et Arthropleura sont…", r: ["des reptiles", "des dinosaures", "des arthropodes"], ok: 2, aide: "Pattes articulées, pas d'os…", e: "Ce sont des arthropodes, comme les insectes et les mille-pattes." }
+    { q: "Meganeura et Arthropleura sont…", r: ["des reptiles", "des dinosaures", "des arthropodes"], ok: 2, aide: "Pattes articulées, pas d'os…", e: "Ce sont des arthropodes, comme les insectes et les mille-pattes." },
+    { q: "Pourquoi Paladin est-il un trilobite remarquable ?", r: ["Son groupe a survécu aux crises de la fin du Dévonien", "C'est le premier trilobite", "Il vivait hors de l'eau"], ok: 0, aide: "Que sont devenus les autres groupes de trilobites ?", e: "Autant qu'on le sache, c'est le seul groupe de trilobites à avoir survécu à ces crises." }
   ],
   per: [
     { q: "Comment s'appelle le supercontinent ?", r: ["La Pangée", "L'Atlantide", "L'Eurasie"], ok: 0, aide: "En grec, son nom veut dire « toute la terre ».", e: "La Pangée rassemblait presque toutes les terres émergées." },
     { q: "Dimetrodon est-il un dinosaure ?", r: ["Oui, le premier", "Non, il est plus proche des mammifères", "Oui, un dinosaure volant"], ok: 1, aide: "Relis sa fiche.", e: "Il a vécu bien avant les dinosaures et appartient à la lignée qui mène aux mammifères." },
-    { q: "On trouve Seymouria aux États-Unis et en Allemagne. Pourquoi ?", r: ["Il nageait très bien", "Des marins l'ont transporté", "Ces terres étaient réunies"], ok: 2, aide: "Cherche l'océan Atlantique sur la carte…", e: "L'Atlantique n'existait pas : l'animal pouvait passer à pied." }
+    { q: "On trouve Mesosaurus au Brésil et en Afrique du Sud. Pourquoi ?", r: ["Il a traversé l'océan à la nage", "Des humains l'ont transporté", "Ces terres étaient réunies"], ok: 2, aide: "Cherche l'océan Atlantique sur la carte…", e: "Il ne pouvait pas traverser un océan. C'est un indice de la dérive des continents, déjà utilisé par Wegener." }
   ],
   tri: [
     { q: "Que s'est-il passé juste avant le Trias ?", r: ["La plus grande extinction connue", "L'apparition de l'Homme", "L'ouverture de l'Atlantique"], ok: 0, aide: "Pense aux trilobites : ils n'ont pas passé cette limite.", e: "La crise de la fin du Permien a fait disparaître la grande majorité des espèces marines." },
     { q: "Pourquoi Lystrosaurus est-il un indice de la Pangée ?", r: ["Il est très gros", "On le trouve sur des continents aujourd'hui séparés", "Il savait nager loin"], ok: 1, aide: "Afrique, Inde, Antarctique…", e: "Un animal terrestre ne traverse pas un océan : ces terres étaient donc réunies." },
-    { q: "Les premiers dinosaures étaient…", r: ["tous géants", "tous volants", "souvent assez petits"], ok: 2, aide: "Compare Eoraptor avec l'humain.", e: "Eoraptor mesurait un peu plus d'un mètre de long, queue comprise." }
+    { q: "Les premiers dinosaures étaient…", r: ["tous géants", "tous volants", "souvent assez petits"], ok: 2, aide: "Compare Eoraptor avec l'humain.", e: "Eoraptor mesurait un peu plus d'un mètre de long, queue comprise." },
+    { q: "Nothosaurus vivait dans la mer. Comment respirait-il ?", r: ["Avec des branchies, dans l'eau", "Il remontait respirer de l'air", "Il ne respirait pas"], ok: 1, aide: "C'est un reptile.", e: "Comme tous les reptiles, il respirait de l'air : il devait remonter à la surface." }
   ],
   jur: [
     { q: "Que se passe-t-il pour la Pangée au Jurassique ?", r: ["Elle se forme", "Elle se déchire", "Elle ne bouge pas"], ok: 1, aide: "Compare avec la carte du Trias.", e: "L'Atlantique commence à s'ouvrir entre l'Amérique du Nord et l'Afrique." },
     { q: "Lequel est un dinosaure ?", r: ["L'ichtyosaure", "Le ptérosaure", "Stegosaurus"], ok: 2, aide: "Les dinosaures ne sont ni les reptiles marins, ni les reptiles volants.", e: "Les ichtyosaures et les ptérosaures sont d'autres groupes de reptiles." },
-    { q: "Archaeopteryx a des plumes, mais aussi…", r: ["des dents", "des branchies", "une carapace"], ok: 0, aide: "Aucun oiseau actuel n'en a.", e: "Des dents, des griffes et une longue queue osseuse : il montre le lien entre dinosaures et oiseaux." }
+    { q: "Archaeopteryx a des plumes, mais aussi…", r: ["des dents", "des branchies", "une carapace"], ok: 0, aide: "Aucun oiseau actuel n'en a.", e: "Des dents, des griffes et une longue queue osseuse : il montre le lien entre dinosaures et oiseaux." },
+    { q: "Dans la coquille de l'ammonite Asteroceras, à quoi servaient les loges remplies de gaz ?", r: ["À flotter", "À stocker de la nourriture", "À protéger ses œufs"], ok: 0, aide: "L'animal n'occupait que la dernière loge.", e: "Les loges remplies de gaz aidaient l'ammonite à flotter, comme chez le nautile actuel." }
   ],
   cr1: [
     { q: "Quel océan s'ouvre entre l'Amérique du Sud et l'Afrique ?", r: ["Le Pacifique", "L'Atlantique Sud", "L'océan Indien"], ok: 1, aide: "Regarde entre les deux continents.", e: "L'Atlantique Sud s'ouvre au Crétacé." },
     { q: "Que mangeait surtout Spinosaurus ?", r: ["Des poissons", "Des fougères", "Des insectes"], ok: 0, aide: "Son museau ressemble à celui d'un crocodile.", e: "Ses dents coniques et son long museau étaient adaptés à la pêche." },
-    { q: "Au début, où avait-on placé le pouce pointu d'Iguanodon ?", r: ["Sur sa queue", "Sur son dos", "Sur son nez"], ok: 2, aide: "Comme un rhinocéros…", e: "La science avance en se corrigeant : les squelettes de Bernissart ont montré l'erreur." }
+    { q: "Au début, où avait-on placé le pouce pointu d'Iguanodon ?", r: ["Sur sa queue", "Sur son dos", "Sur son nez"], ok: 2, aide: "Comme un rhinocéros…", e: "La science avance en se corrigeant : les squelettes de Bernissart ont montré l'erreur." },
+    { q: "Qu'est-ce que Montsechia ?", r: ["Une algue", "Une des plus anciennes plantes à fleurs connues", "Un conifère"], ok: 1, aide: "Ses fleurs n'avaient pas de pétales.", e: "Elle vivait entièrement sous l'eau d'un lac, et ses fleurs n'avaient pas de pétales." }
   ],
   cr2: [
     { q: "Il y a environ 66 millions d'années, qu'est-ce qui a frappé la Terre ?", r: ["Un astéroïde", "La Lune", "Rien du tout"], ok: 0, aide: "Il a laissé un cratère au Mexique.", e: "L'impact, dans une période déjà perturbée par un volcanisme intense en Inde, a provoqué une crise mondiale." },
     { q: "Tous les dinosaures ont-ils disparu ?", r: ["Oui, tous", "Non : les oiseaux sont leurs descendants", "Non : les crocodiles en sont"], ok: 1, aide: "Regarde par la fenêtre !", e: "Les oiseaux font partie des dinosaures. Ce sont les dinosaures « non aviens » qui ont disparu." },
-    { q: "Où se trouvait l'Inde ?", r: ["Collée à l'Asie", "Au pôle Nord", "C'était une île"], ok: 2, aide: "Cherche une grande île à l'est de l'Afrique.", e: "L'Inde remontait vers le nord. Sa collision avec l'Asie viendra ensuite." }
+    { q: "Où se trouvait l'Inde ?", r: ["Collée à l'Asie", "Au pôle Nord", "C'était une île"], ok: 2, aide: "Cherche une grande île à l'est de l'Afrique.", e: "L'Inde remontait vers le nord. Sa collision avec l'Asie viendra ensuite." },
+    { q: "Hoploscaphites est l'une des toutes dernières ammonites. Quand son groupe a-t-il disparu ?", r: ["À la fin du Permien", "À l'arrivée de l'Homme", "Pendant la crise, il y a 66 Ma"], ok: 2, aide: "Jusqu'où la trouve-t-on dans les roches de Maastricht ?", e: "La crise n'a pas touché que les dinosaures : en mer, les ammonites et les mosasaures ont aussi disparu." }
   ],
   pal: [
     { q: "Pourquoi les mammifères deviennent-ils plus gros et plus variés ?", r: ["Ils ont mangé les dinosaures", "Des milieux de vie sont devenus libres", "Il faisait très froid"], ok: 1, aide: "Qui occupait la place avant ?", e: "Après la disparition des grands dinosaures, des milieux et des ressources étaient disponibles." },
     { q: "Que provoque la collision de l'Inde avec l'Asie ?", r: ["Un océan", "Un désert de glace", "L'Himalaya"], ok: 2, aide: "Quand deux continents se heurtent, ça plisse !", e: "La collision a formé l'Himalaya, qui s'élève encore aujourd'hui." },
-    { q: "Que mangeait Gastornis, d'après l'analyse de ses os ?", r: ["Plutôt des végétaux", "Des chevaux", "Des poissons"], ok: 0, aide: "Les apparences sont trompeuses.", e: "Les analyses chimiques indiquent un régime végétal : une hypothèse ancienne a été abandonnée." }
+    { q: "Que mangeait Gastornis, d'après l'analyse de ses os ?", r: ["Plutôt des végétaux", "Des chevaux", "Des poissons"], ok: 0, aide: "Les apparences sont trompeuses.", e: "Les analyses chimiques indiquent un régime végétal : une hypothèse ancienne a été abandonnée." },
+    { q: "Orohippus est un parent du cheval. Combien de doigts avait-il à chaque patte avant ?", r: ["Un seul", "Deux", "Quatre"], ok: 2, aide: "Relis sa fiche, ou regarde ses pattes en grand.", e: "Quatre à l'avant et trois à l'arrière. Le cheval actuel n'en a plus qu'un par patte, protégé par le sabot." }
   ],
   neo: [
     { q: "Où a-t-on trouvé Toumaï, Ardi, Lucy et Little Foot ?", r: ["En Europe", "En Afrique", "En Amérique"], ok: 1, aide: "Appuie sur « Et aujourd'hui ? » et regarde leurs points.", e: "Les plus anciens fossiles de la lignée humaine viennent tous d'Afrique." },
-    { q: "Comment sait-on que Lucy marchait debout ?", r: ["Grâce à ses os (bassin, genou)", "Grâce à une vidéo", "Grâce à ses vêtements"], ok: 0, aide: "Le squelette raconte beaucoup de choses.", e: "La forme du bassin et du genou montre une marche sur deux jambes." },
-    { q: "Pourquoi connaît-on surtout les dents du mégalodon ?", r: ["Il n'avait pas de corps", "On a jeté le reste", "Son squelette en cartilage se conserve mal"], ok: 2, aide: "C'est un requin.", e: "Le cartilage se décompose vite, alors que les dents sont très résistantes." }
+    { q: "Comment sait-on que Lucy marchait debout ?", r: ["Grâce à ses os (bassin, genou)", "Grâce à ses dents", "Grâce à des outils trouvés près d'elle"], ok: 0, aide: "Le squelette raconte beaucoup de choses.", e: "La forme du bassin et du genou montre une marche sur deux jambes." },
+    { q: "Pourquoi connaît-on surtout les dents du mégalodon ?", r: ["Il n'avait pas de corps", "On a jeté le reste", "Son squelette en cartilage se conserve mal"], ok: 2, aide: "C'est un requin.", e: "Le cartilage se décompose vite, alors que les dents sont très résistantes." },
+    { q: "À quoi servaient les dents plus résistantes de Parahippus ?", r: ["À casser des os", "À brouter dans des paysages plus ouverts", "À se battre"], ok: 1, aide: "À cette époque, les prairies s'étendent.", e: "Il ne vivait plus dans les mêmes paysages qu'Orohippus, qui mangeait des feuilles en forêt." }
   ],
   qua: [
     { q: "Pendant une glaciation, le niveau des mers…", r: ["monte", "baisse", "ne change pas"], ok: 1, aide: "Où est stockée toute cette eau gelée ?", e: "L'eau stockée dans les glaciers manque dans les océans : leur niveau baisse." },
     { q: "Qui est responsable de la disparition du dodo ?", r: ["Un astéroïde", "Une glaciation", "L'Homme"], ok: 2, aide: "Des bateaux sont arrivés vers 1600…", e: "Chasse, destruction de la forêt et animaux importés : l'Homme en est la cause." },
-    { q: "Entre −50 000 ans et aujourd'hui, les continents…", r: ["ont presque la même position", "ont formé une nouvelle Pangée", "ont changé d'hémisphère"], ok: 0, aide: "Quelques centimètres par an pendant 50 000 ans…", e: "À quelques centimètres par an, ils n'ont bougé que d'un à quelques kilomètres." }
+    { q: "Entre −50 000 ans et aujourd'hui, les continents…", r: ["ont presque la même position", "ont formé une nouvelle Pangée", "ont changé d'hémisphère"], ok: 0, aide: "Quelques centimètres par an pendant 50 000 ans…", e: "À quelques centimètres par an, ils n'ont bougé que d'un à quelques kilomètres." },
+    { q: "Longs poils, petites oreilles, couche de graisse : à quoi cela servait-il au mammouth laineux ?", r: ["À perdre moins de chaleur", "À courir plus vite", "À nager"], ok: 0, aide: "Dans quel milieu vivait-il ?", e: "Ces caractères limitent les pertes de chaleur dans la prairie froide où il vivait." }
   ]
 };
 
@@ -615,17 +627,17 @@ const ENIGMES = {
     bravo: "La faune de Burgess a environ 508 millions d'années. La machine est réglée." },
   ord: { type: "paires", lettre: "N", titre: "À qui est ce fossile ?",
     consigne: "Associe chaque fossile à l'animal reconstitué : clique sur un fossile, puis sur l'animal.",
-    especes: ["orthoceras", "arandaspis", "trilobite", "anomalocaris"],
-    indices: ["Cherche la forme générale : allongée, ovale, en trois lobes…", "La pierre rouge vient d'Australie : c'est le vertébré aux plaques osseuses."],
+    especes: ["orthoceras", "arandaspis", "asaphus", "echinosphaerites"],
+    indices: ["Cherche la forme générale : allongée, ovale, en trois lobes, en boule…", "La pierre rouge vient d'Australie : c'est le vertébré aux plaques osseuses."],
     bravo: "C'est le travail des paléontologues : passer de la trace dans la roche à l'animal vivant." },
   sil: { type: "ordre", lettre: "T", titre: "Vers la mâchoire",
     consigne: "Clique sur ces animaux du plus ancien au plus récent.",
-    items: [ { img: "pikaia-r", t: "Pikaïa", s: "tige souple dans le dos" }, { img: "arandaspis-r", t: "Arandaspis", s: "plaques osseuses, sans mâchoires" }, { img: "fanjingshania-f", t: "Fanjingshania", s: "premières mâchoires" }, { img: "dunkleosteus-r", t: "Dunkleosteus", s: "mâchoires géantes" } ],
+    items: [ { img: "pikaia-n", t: "Pikaïa", s: "tige souple dans le dos" }, { img: "arandaspis-n", t: "Arandaspis", s: "plaques osseuses, sans mâchoires" }, { img: "fanjingshania-n", t: "Fanjingshania", s: "premières mâchoires" }, { img: "dunkleosteus-n", t: "Dunkleosteus", s: "mâchoires géantes" } ],
     indices: ["Tu as rencontré Pikaïa au Cambrien et Arandaspis à l'Ordovicien.", "Dunkleosteus t'attend à la prochaine étape."],
     bravo: "Une tige souple, puis des plaques osseuses, puis des mâchoires : ces caractères sont apparus les uns après les autres." },
   dev: { type: "tri", lettre: "A", titre: "Poisson ou quatre pattes ?",
     consigne: "Tiktaalik mélange deux types de caractères. Classe chacun d'eux.",
-    groupes: ["Comme un poisson", "Comme un animal à pattes"], image: "tiktaalik-r",
+    groupes: ["Comme un poisson", "Comme un animal à pattes"], image: "tiktaalik-n",
     items: [ { t: "Des écailles", g: 0 }, { t: "Un cou mobile", g: 1 }, { t: "Des nageoires avec des rayons", g: 0 }, { t: "Une sorte de poignet", g: 1 }, { t: "Des branchies", g: 0 }, { t: "Des côtes solides", g: 1 } ],
     indices: ["Un poisson peut-il tourner la tête sans tourner le corps ?", "Sortir de l'eau demande de soutenir son poids."],
     bravo: "Un même animal peut réunir des caractères anciens et nouveaux. Tiktaalik éclaire la sortie de l'eau." },
@@ -646,7 +658,7 @@ const ENIGMES = {
   jur: { type: "tri", lettre: "G", titre: "Qui mange quoi ?",
     consigne: "Classe ces animaux du Jurassique selon leur régime alimentaire.",
     groupes: ["Mange des végétaux", "Mange des animaux"],
-    items: [ { img: "diplodocus-r", t: "Diplodocus", g: 0 }, { img: "allosaurus-r", t: "Allosaurus", g: 1 }, { img: "stegosaurus-r", t: "Stegosaurus", g: 0 }, { img: "ichtyosaure-r", t: "Ichtyosaure", g: 1 }, { img: "brachiosaurus-r", t: "Brachiosaurus", g: 0 }, { img: "rhamphorhynchus-r", t: "Ptérosaure", g: 1 } ],
+    items: [ { img: "diplodocus-n", t: "Diplodocus", g: 0 }, { img: "allosaurus-n", t: "Allosaurus", g: 1 }, { img: "stegosaurus-n", t: "Stegosaurus", g: 0 }, { img: "ichtyosaure-n", t: "Ichtyosaure", g: 1 }, { img: "brachiosaurus-n", t: "Brachiosaurus", g: 0 }, { img: "rhamphorhynchus-n", t: "Ptérosaure", g: 1 } ],
     indices: ["Les géants au long cou broutent les arbres.", "Dans la mer ou au-dessus, il y a surtout du poisson à manger."],
     bravo: "Végétaux, herbivores, carnivores : les écosystèmes du passé fonctionnaient avec des réseaux alimentaires, comme aujourd'hui." },
   cr1: { type: "code", lettre: "O", titre: "Le code de l'Atlantique",
@@ -666,12 +678,12 @@ const ENIGMES = {
     bravo: "L'Inde a parcouru des milliers de kilomètres vers le nord. Sa collision avec l'Asie a formé l'Himalaya." },
   neo: { type: "choix", lettre: "L", titre: "Trois intrus au Néogène",
     consigne: "Trois de ces animaux n'ont pas pu vivre au Néogène. Sélectionne-les.",
-    items: [ { img: "daeodon-r", t: "Daeodon" }, { img: "trex-r", t: "T. rex", ok: true }, { img: "megalodon-r", t: "Mégalodon" }, { img: "dimetrodon-r", t: "Dimetrodon", ok: true }, { img: "lucy-r", t: "Lucy" }, { img: "dunkleosteus-r", t: "Dunkleosteus", ok: true }, { img: "moropus-r", t: "Moropus" }, { img: "ardi-f", t: "Ardi" } ],
+    items: [ { img: "daeodon-n", t: "Daeodon" }, { img: "trex-n", t: "T. rex", ok: true }, { img: "megalodon-n", t: "Mégalodon" }, { img: "dimetrodon-n", t: "Dimetrodon", ok: true }, { img: "lucy-n", t: "Lucy" }, { img: "dunkleosteus-n", t: "Dunkleosteus", ok: true }, { img: "moropus-n", t: "Moropus" }, { img: "ardi-n", t: "Ardi" } ],
     indices: ["Aucun humain n'a jamais croisé T. rex.", "Les deux autres vivaient avant les dinosaures. L'un avait une voile, l'autre une cuirasse."],
     bravo: "Près de 60 millions d'années séparent T. rex de Toumaï. Les films mélangent souvent tout !" },
   qua: { type: "choix", lettre: "O", titre: "Qui a fait disparaître le dodo ?",
     consigne: "Sélectionne les trois causes réelles de sa disparition au XVIIe siècle.",
-    image: "dodo-r",
+    image: "dodo-n",
     items: [ { t: "La chasse par les marins", ok: true }, { t: "Un astéroïde" }, { t: "Les rats, cochons et singes amenés par bateau", ok: true }, { t: "Une glaciation" }, { t: "La destruction de la forêt", ok: true }, { t: "Un manque de dioxygène dans la mer" } ],
     indices: ["Le dodo vivait depuis longtemps sans prédateur sur son île.", "Les trois causes sont liées à l'arrivée de l'Homme."],
     bravo: "Une espèce qui vivait depuis des milliers d'années a disparu en moins d'un siècle à cause de l'Homme." }

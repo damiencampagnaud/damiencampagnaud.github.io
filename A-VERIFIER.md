@@ -141,6 +141,10 @@ Elles réunissent des animaux de plusieurs gisements, selon tes règles : même 
 - **Empreintes de pas** : attribuées à Dimetrodon et à Smilodon, sans certitude.
 - **Mesure** : c'est notre modèle 3D à l'échelle. Sa taille tombe dans la fourchette de la fiche, pas toujours sur le maximum.
 
+## Les petits quiz revus (29 décembre 2026)
+
+Quatre compléments viennent de connaissances générales, pas des fiches du jeu : certaines espèces de trilobites n'ont vécu que peu de temps (Asaphus) ; Mesosaurus déjà utilisé par Wegener ; le nautile actuel flotte grâce à ses loges de gaz ; le cheval actuel n'a plus qu'un doigt par patte, protégé par le sabot.
+
 ## Les vitrines des gisements (animaux qui étaient seuls sur un socle)
 
 Tu as demandé que chaque animal seul soit montré dans une vitrine avec des espèces de son époque. Chaque vitrine est celle de son gisement réel, avec des voisins trouvés au même endroit (sources : `recherche/sites-1.md` et `sites-2.md`). Un voisin n'est montré que si sa présence, sa taille et sa forme sont sourcées : les autres sont nommés ci-dessous. Les voisins ont un cartel dans la vitrine, mais pas de fiche ni de photo.

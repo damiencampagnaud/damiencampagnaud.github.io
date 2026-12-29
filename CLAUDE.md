@@ -90,7 +90,7 @@ La version complète est dans `systeme/DESIGN.md`, la version vivante dans `syst
 
 ## Tâches courantes
 
-- **Changer un texte, un quiz, une énigme du jeu** : `voyage-des-continents/contenu.js`, rien d'autre.
+- **Changer un texte, un quiz, une énigme du jeu** : `voyage-des-continents/contenu.js`, rien d'autre. Quiz : la réponse doit se trouver dans la fiche de l'animal ou à l'étape. Énigmes : nos modèles (`-n`, ou `-r` quand le nôtre porte ce nom dans `images.js`), jamais les dessins des autres.
 - **Ajouter une activité au site** : une entrée dans `index.html` et dans `ressources/index.html` (même structure que les autres), son image en `.webp` dans `accueil/images/`.
 - **Ajouter une publication** : dans `publications/index.html`, sous son année scolaire, la plus récente en haut. La plus récente est aussi recopiée en entier dans « Publication à la une » de `index.html` (`<article class="fiche">`) : modifier les deux ensemble.
 - **Remplacer un Genially par une page web** : la page prend sa place dans l'accueil et les ressources ; une nouvelle publication annonce le changement et garde le lien vers l'ancien Genially. La nouvelle vignette remplace l'ancienne (celle d'Apocalypse montrait The Walking Dead : ne pas la remettre).

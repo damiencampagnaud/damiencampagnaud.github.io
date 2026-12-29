@@ -89,11 +89,20 @@
 /* Chaque symbole a son geste, joué une fois (sauf le premier, déjà là à l'ouverture : .fixe) ; seuls l'ADN et le virus continuent de tourner */
 .symbole .adn{animation:adn 5s linear infinite}@keyframes adn{from{transform:translateY(-72px)}to{transform:none}}
 .symbole .virus{animation:virus 16s linear infinite}@keyframes virus{to{transform:rotate(360deg)}}
-.symbole :is(.patte,.lapin){animation:pose .6s both}@keyframes pose{0%{opacity:0;transform:scale(1.3);animation-timing-function:cubic-bezier(.5,0,.9,.5)}65%{opacity:1;transform:scale(.95)}100%{transform:none}}
+.symbole .patte{animation:pose .6s both}@keyframes pose{0%{opacity:0;transform:scale(1.3);animation-timing-function:cubic-bezier(.5,0,.9,.5)}65%{opacity:1;transform:scale(.95)}100%{transform:none}}
 .symbole .goutte{animation:goutte 1s both}@keyframes goutte{0%{transform:translateY(-100px);animation-timing-function:cubic-bezier(.5,0,.9,.5)}50%{transform:translateY(3px) scale(1.12,.86)}75%{transform:scale(.96,1.05)}100%{transform:none}}
 .symbole :is(.empreinte,.arbre) path{stroke-dasharray:1 1.2;animation:dessine .9s ease-out both}@keyframes dessine{0%{stroke-dashoffset:1.1;stroke-opacity:0}1%{stroke-opacity:1}100%{stroke-dashoffset:0}}
 .symbole :is(.empreinte,.arbre) path:nth-of-type(2){animation-delay:.15s}.symbole :is(.empreinte,.arbre) path:nth-of-type(3){animation-delay:.3s}.symbole .empreinte path:nth-of-type(n+4){animation-delay:.45s}
 .symbole .arbre circle{transform-box:fill-box;transform-origin:center;animation:bout .35s .75s var(--courbe) both}@keyframes bout{from{transform:scale(0)}}
+/* Monsieur Lapin, comme à l'ouverture de l'activité : il sort du bas du D, la loupe se pose sur sa tête, il fait un clin d'œil */
+.symbole .lapin-corps{animation:lapin-sort .6s .05s both}.symbole .loupe{transform-origin:1.5px 8px;animation:lapin-loupe .65s .6s both}
+.symbole .lapin-tete{transform-origin:1.5px 8px;animation:lapin-penche .6s 1.4s ease-in-out both}
+.symbole .oeil{transform-origin:9.8px 5px;animation:lapin-oeil .5s 1.45s both}.symbole .clin{opacity:0;animation:lapin-clin .5s 1.45s both}
+@keyframes lapin-sort{0%{transform:translateY(100px);animation-timing-function:cubic-bezier(.4,.3,.4,1)}70%{transform:translateY(-5px);animation-timing-function:ease-in-out}100%{transform:none}}
+@keyframes lapin-loupe{0%{transform:translate(66px,60px) rotate(30deg);animation-timing-function:cubic-bezier(.4,.2,.4,1)}65%{transform:scale(1.12);animation-timing-function:ease-in}85%{transform:scale(.96)}100%{transform:none}}
+@keyframes lapin-penche{0%,100%{transform:none}30%,70%{transform:rotate(7deg)}}
+@keyframes lapin-oeil{0%,100%{transform:none;opacity:1}20%,80%{transform:scaleY(.25);opacity:1}21%,79%{transform:scaleY(.25);opacity:0}}
+@keyframes lapin-clin{0%,20%,80%,100%{opacity:0}21%,79%{opacity:1}}
 .symbole.fixe *{animation:none}
 @media (prefers-reduced-motion:reduce){.loges *{animation:none!important;transition:none!important}}
 .adresses{list-style:none;margin:var(--e5) 0 0;padding:0;max-width:760px;border-top:1px solid var(--bord-fort)}

@@ -16,7 +16,7 @@ Réponds en français, tutoie Damien, explique simplement : il enseigne les scie
 | `modele/` | Un petit jeu prêt à copier pour créer une nouvelle activité |
 | `outils-3d/` | Fabrication des modèles avec Blender, et son mode d'emploi `PRODUCTION.md` |
 | `outils-test/` | Vérifications dans un vrai navigateur |
-| `apocalypse/`, `nouveaux-alleles/` | Les activités recréées depuis Genially |
+| `apocalypse/`, `nouveaux-alleles/`, `monsieur-lapin/` | Les activités recréées depuis Genially |
 | `assets/pdf/` | Les fiches à télécharger. Ne pas changer leurs noms : elles sont déjà partagées |
 | `v2/`, `genially/`, `publications/creationdusite/`, `publications/explodingplanet/` | Renvois des anciennes adresses vers les nouvelles : ne rien y ajouter, ne pas les supprimer |
 | `recherche/` | Les sources : dates, roches, gisements, espèces ajoutées |

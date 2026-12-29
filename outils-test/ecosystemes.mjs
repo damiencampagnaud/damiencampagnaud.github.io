@@ -1,0 +1,11 @@
+// Ouvre chaque vitrine 3D, clique chaque animal, vérifie son cartel et sa fiche. Serveur sur 8770, Google Chrome installé.
+// node ecosystemes.mjs [LxH] [vitrine,vitrine…] [dossier de captures]
+import { pilote } from './pilote.mjs'; const [,, wh = '1366x650', liste = '', dos] = process.argv, [w, h] = wh.split('x').map(Number);
+const p = await pilote({ w, h, tel: Math.min(w, h) < 500 }); let ko = 0, n = 0; await p.va('#prof');
+const L = liste ? liste.split(',') : await p.js(`ETAPES.flatMap(e=>(e.vitrines||[]).map(v=>v.id))`);
+for (const id of L) { const avant = p.err.length, T = Date.now(), K = []; await p.va('#vitrine-' + id, '', 300); await p.attend(`document.querySelector('.repere3d')`, 15000); const t = Date.now() - T; await p.dors(900); if (dos) await p.photo(`${dos}/${id}-${w}.png`);
+  const B = await p.js(`[...document.querySelectorAll('.bornes [data-v]')].map(b=>b.dataset.v)`) || []; if (await p.js(`document.querySelectorAll('.repere3d').length`) < B.filter(x => x && x[0] !== '@').length) K.push('repères manquants');
+  for (const x of B.filter(Boolean)) { n++; await p.js(`document.querySelector('.bornes [data-v="${x}"]').click()`); await p.dors(60); const c = await p.js(`(()=>{const c=document.querySelector('#cartel');return c.hidden?'':c.innerText})()`) || ''; if (c.length < 40 || /undefined|null|NaN/.test(c)) K.push('cartel ' + x);
+    if (x[0] !== '@') { await p.js(`document.querySelector('#versFiche').click()`); await p.dors(80); await p.attend(`[...document.querySelectorAll('#fossile img')].every(i=>i.complete)`, 4000); const f = await p.js(`(()=>{const d=document.querySelector('#fossile');return !d.open?'fermée':d.querySelector('h2').textContent!==ESPECES['${x}'].nom?'autre animal':[...d.querySelectorAll('img')].some(i=>!i.naturalWidth)?'image':/undefined|null|NaN/.test(d.innerText)?'texte':d.scrollWidth>d.clientWidth+1?'déborde':''})()`); if (f) K.push(`fiche ${x} ${f}`); await p.js(`document.querySelector('#retourVitrine').click()`); } }
+  await p.js(`document.querySelector('.bornes [data-v=""]').click()`); K.push(...new Set(p.err.slice(avant))); if (K.length) ko++; console.log(id.padEnd(12), t + ' ms', B.length - 1, K.join(' ; ') || 'bon'); }
+console.log(`${L.length} vitrines, ${n} boutons, ${ko} à revoir`); await p.fin(); process.exit(ko ? 1 : 0);

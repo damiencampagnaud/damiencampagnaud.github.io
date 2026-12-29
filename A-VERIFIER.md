@@ -124,10 +124,22 @@ Elles réunissent des animaux de plusieurs gisements, selon tes règles : même 
 
 - **Photo d'une espèce voisine**, faute de photo libre de la bonne espèce ; c'est écrit sous l'image : Cyrtodonta (Estonie), Laccognathus (Lettonie, un os), Palaeoniscum (Allemagne), Notocaris (un autre crustacé, Mamayocaris), Nothosaurus, Plioplatecarpus, Coryphodon, Nannippus et la tortue géante de Maurice (espèce non précisée sur la photo).
 - **Moulages et reconstitutions**, écrits sous l'image : Acanthostega, Compsognathus, Dimorphodon (moulages), Carcharodontosaurus (crâne reconstitué). Les squelettes montés de musée (loup terrible, mammouth de Colomb, Proganochelys, Protoceratops) peuvent contenir des os moulés : leurs pages ne le disent pas.
-- **Sans photo libre trouvée** : Kuseracolobus et Paralititan (« Photo du fossile bientôt disponible »).
+- **Sans photo libre trouvée** : Kuseracolobus.
 - **Les reconstitutions** sont des vues de nos modèles 3D : mêmes parties supposées que dans les vitrines.
 - **Carcharodontosaurus** a son propre gisement, les roches de Kem Kem au Maroc, placé à Er Remlia (Paleobiology Database, 227024). Milieu : [Ibrahim et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7188693). Le lieu exact du crâne de référence n'a été lu que dans un résumé.
-- Toutes les sources des photos : `recherche/photos-voisins.md`.
+- Toutes les sources des photos : `voyage-des-continents/images.js`, et `recherche/photos-voisins.md` pour les premières.
+
+## Les fiches agrandies et relues (29 décembre 2026)
+
+- **Relecture** : les 112 fiches ont été comparées à leurs articles de Wikipédia (âge, taille, régime, lieu), pas aux publications d'origine.
+- **Textes corrigés** : Stegosaurus stenops, environ 6,5 m (les 9 m sont ceux d'une autre espèce, S. ungulatus) ; Lystrosaurus, 50 cm à 1 m selon les espèces (L. murrayi est petit) ; Compsognathus, le fossile allemand est un jeune, l'espèce atteint 1,25 m ; Gastornis, 1,75 à 2,15 m selon les espèces ; Squalodon, « un cousin disparu des dauphins » et non un dauphin.
+- **Mégalodon** : taille très discutée, on n'a que des dents et quelques vertèbres. La fiche dit « 18 à 24 m au maximum (discuté) ».
+- **Pikaia** : sa parenté avec les vertébrés est encore débattue ; un travail de 2024 le voit même à l'envers.
+- **Autre espèce sur la photo** : c'est écrit sous l'image quand sa page le dit. Plusieurs pages ne donnent que le genre (Arthropleura, Lepidodendron, Diplodocus, Goniatites) : l'espèce n'est alors pas sûre.
+- **« Squelette » ou « Moulage »** : écrit d'après la page de la photo. Un squelette de musée peut contenir des os moulés sans que la page le dise.
+- **Reconstitutions anciennes** : gardées exprès, avec leur date, pour montrer que l'idée qu'on se fait d'un animal change (Stegosaurus debout en 1884, Iguanodon de Mantell). Elles sont fausses aujourd'hui.
+- **Empreintes de pas** : attribuées à Dimetrodon et à Smilodon, sans certitude.
+- **Mesure** : c'est notre modèle 3D à l'échelle. Sa taille tombe dans la fourchette de la fiche, pas toujours sur le maximum.
 
 ## Les vitrines des gisements (animaux qui étaient seuls sur un socle)
 

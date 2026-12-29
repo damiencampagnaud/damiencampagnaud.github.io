@@ -2,7 +2,7 @@
 "use strict";
 {
 const $ = id => document.getElementById(id);
-const CLE = "voyage-continents-2", DEBUT = 541, calme = matchMedia("(prefers-reduced-motion:reduce)");
+const CLE = "voyage-continents-2", DEBUT = PERIODES[0].de, calme = matchMedia("(prefers-reduced-motion:reduce)");
 const per = id => PERIODES.find(p => p.id === id);
 const especesDe = e => [...new Set(e.gisements.flatMap(g => GISEMENTS[g].especes))];
 const etapeDe = g => ETAPES.find(e => e.gisements.includes(g));
@@ -13,7 +13,9 @@ const dodo = ms => new Promise(r => setTimeout(r, ms));
 const melange = t => { const a = t.map((x, i) => i); do for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } while (a.length > 2 && a.every((x, i) => x === i)); return a; };
 const dateTxt = a => a === 0 ? "Aujourd'hui" : a < 1 ? "−" + Math.round(a * 1000) * 1000 / 1000 + "\u00a0000\u00a0ans" : "−" + Math.round(a) + "\u00a0Ma";
 const latTxt = l => l === 0 ? "sur l'équateur" : Math.abs(Math.round(l)) + "° " + (l > 0 ? "nord" : "sud") + (Math.abs(l) <= 6 ? ", près de l'équateur" : "");
-const vignette = e => ESPECES[e].sansR && ESPECES[e].sansF ? "especes/sans-image.svg" : "especes/" + e + (ESPECES[e].sansR ? "-f" : "-r") + ".webp";
+/* Images d'une espèce (images.js) : f = ce qu'on a trouvé (fossile, squelette, moulage…), r et n = reconstitutions, n étant la nôtre */
+const imagesDe = (x, genre) => IMAGES[x].filter(i => (i[0][0] === "f") === (genre === "f"));
+const vignette = x => { const R = imagesDe(x, "r"), i = R.find(i => i[0] === "r") || R[0] || imagesDe(x, "f")[0]; return i ? `especes/${x}-${i[0]}.webp` : "especes/sans-image.svg"; };
 
 /* Espaces insécables devant la ponctuation française, pour tous les textes de contenu.js */
 { const net = t => t.replace(/ ([:;!?»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (?=(\d{3}|Ma|ans|cm|km|m)\b)/g, "$1\u00a0");
@@ -45,15 +47,15 @@ dlg.addEventListener("close", () => { if (!$("jeu").hidden) majInfos(); });
 const TITRES = { explications: "Comment ça marche ?", aide: "Aide", sources: "Sources et crédits" };
 document.querySelectorAll("[data-texte]").forEach(b => b.onclick = () => {
   const k = b.dataset.texte; let h = `<h2>${TITRES[k]}</h2>` + TEXTES[k];
-  if (k === "sources") h += "<h3>Images des espèces (Wikimedia Commons)</h3><ul>" + Object.entries(ESPECES).map(([, e]) =>
-    `<li><strong>${e.nom}</strong> : ${[e.sansF ? "" : "fossile, " + e.cf, e.sansR ? "" : "reconstitution, " + e.cr].filter(Boolean).join(" ; ")}</li>`).join("") +
+  if (k === "sources") h += "<h3>Images des espèces (Wikimedia Commons)</h3><ul>" + Object.entries(ESPECES).map(([x, e]) =>
+    `<li><strong>${e.nom}</strong> : ${IMAGES[x].filter(i => i[0] !== "n").map(([, g, cr, page]) => page ? `<a href="${page}" target="_blank" rel="noopener">${g.toLowerCase()}, ${cr}</a>` : g.toLowerCase() + ", " + cr).join(" ; ") || "reconstitution faite pour ce site"}</li>`).join("") +
     "</ul><h3>Les grandes extinctions</h3><p>" + SOURCE_EXTINCTIONS + "</p><h3>Le globe</h3><p>Le globe utilise les mêmes cartes que le planisphère, enroulées sur une sphère. Les positions des gisements ont été comparées au service scientifique GPlates (modèle PALEOMAP) : l'écart est de 0,2° au plus. Avant −300 Ma, les roches renseignent bien sur la latitude, mais la longitude reste une estimation : les modèles ne sont pas d'accord entre eux.</p><h3>Illustrations des milieux (Wikimedia Commons)</h3><ul>" + ETAPES.filter(e => e.ecosysteme && e.ecosysteme.credit).map(e => `<li><strong>${e.nom}</strong> : ${e.ecosysteme.credit}</li>`).join("") + "</ul>";
   if (k === "aide") h += `<h3>Pour les profs</h3><p>Le mode classe sert à projeter : on avance sans résoudre les énigmes et les textes sont plus grands.</p><div class="pied"><button class="btn blanc" id="classe" aria-pressed="${prof()}">Mode classe</button><button class="btn discret" id="rebulles">Revoir les bulles d'aide</button></div>`;
   fenetre(h, true);
   if (k === "aide") { $("classe").onclick = () => { history.replaceState(null, "", prof() ? location.pathname + location.search : "#prof"); majClasse(); $("classe").setAttribute("aria-pressed", prof()); };
     $("rebulles").onclick = () => { dlg.close(); if ($("jeu").hidden) $("demarrer").click(); etat.aide = false; setTimeout(bulles, 600); }; }
 });
-const majClasse = () => document.body.classList.toggle("classe", prof());
+const majClasse = () => { document.body.classList.toggle("classe", prof()); noms(); };
 function accueil() {
   quitteCrise();
   $("jeu").hidden = true; $("accueil").hidden = false; document.body.dataset.vue = "accueil";
@@ -64,7 +66,7 @@ function accueil() {
   instant(220); if (!calme.matches) $("hero").play().then(() => requestAnimationFrame(suitHero), () => {});
 }
 let essaye = false;
-import("./3d/globe3d.js").then(g => { $("hero").parentElement.classList.add("rond"); g.globe($("hero").parentElement, { images: () => $("hero"), auto: calme.matches ? 0 : .1, vers: [-48, -20] }); }).catch(() => {});
+import("./3d/globe3d.js").then(g => { $("hero").parentElement.classList.add("rond"); g.globe($("hero").parentElement, { images: () => $("hero"), auto: calme.matches ? 0 : .2, vers: [22, 45] }); }).catch(() => {});
 /* Sur l'accueil, la frise, la date et la couleur suivent le film */
 function instant(a) { const p = periodeA(a); $("hdate").textContent = dateTxt(a); $("hper").textContent = p.nom; curseur(a); teinte({ periode: p.id }); }
 function suitHero() { if ($("accueil").hidden) return; if (dlg.open) return requestAnimationFrame(suitHero);     // une fenêtre ouverte garde sa couleur
@@ -86,10 +88,13 @@ const surP = p => p.clair ? "#FBFCFB" : "#12110F";          // texte lisible (4,
 { const pos = (de, a) => `--de:${pct(de)};--l:${pct(a) - pct(de)}`;
   let h = `<p class="h24" id="h24"></p><div class="terre" title="Toute l'histoire de la Terre : 4,6 milliards d'années"><span>Précambrien</span><i class="ici" id="ici"></i></div>
   <div class="zoom"></div><div class="eres">` + ERES.map(e => `<span style="${pos(e.de, e.a)}">${e.nom}</span>`).join("") + `<button class="q" data-p="qua" title="Aller au Quaternaire">Quaternaire</button></div><div class="bandes">`;
-  h += PERIODES.map(p => { const l = pct(p.a) - pct(p.de); return `<button data-p="${p.id}" title="Aller à cette période : ${p.nom}, −${String(p.de).replace(".", ",")} à ${p.a ? "−" + String(p.a).replace(".", ",") + " Ma" : "aujourd'hui"}" aria-label="${p.nom}" style="${pos(p.de, p.a)};--c:${p.couleur};--ct:${surP(p)}">${l < 2 ? "" : `<span>${l < 4 ? "Néog." : p.nom}</span>`}<i></i></button>`; }).join("");
+  h += PERIODES.map(p => { const l = pct(p.a) - pct(p.de); return `<button data-p="${p.id}" title="Aller à cette période : ${p.nom}, −${String(p.de).replace(".", ",")} à ${p.a ? "−" + String(p.a).replace(".", ",") + " Ma" : "aujourd'hui"}" aria-label="${p.nom}" style="${pos(p.de, p.a)};--c:${p.couleur};--ct:${surP(p)}">${l < 2 ? "" : `<span>${p.nom}</span>`}<i></i></button>`; }).join("");
   h += CRISES.map((c, i) => `<b class="crise" role="button" tabindex="0" data-c="${i}" style="--de:${pct(c.date)}" title="${c.nom} : clique pour la voir sur la carte" aria-label="${c.nom}"></b>`).join("");
   h += `<div class="curseur" id="curseur"></div></div><div class="reperes">` + [500, 450, 400, 350, 300, 250, 200, 150, 100, 50].map(a => `<i style="--de:${pct(a)}">−${a}${a === 500 ? " Ma" : ""}</i>`).join("");
-  $("frise").innerHTML = h + `</div><p class="leg"><b></b> Extinction, à cliquer</p>`; }
+  $("frise").innerHTML = h + `</div><p class="leg"><b></b><span>Extinction<i>, à cliquer</i></span></p>`; }
+/* Un nom trop long pour sa bande est abrégé (Sil., Néog.) */
+const noms = () => document.querySelectorAll(".bandes>button>span").forEach(s => { s.textContent = s.parentElement.ariaLabel; if (s.offsetWidth > s.parentElement.offsetWidth - 5) s.textContent = s.textContent.match(/^[^aeiouéè]*[aeiouéè]+[^aeiouéè]/)[0] + "."; if (s.offsetWidth > s.parentElement.offsetWidth + 2) s.textContent = ""; });
+new ResizeObserver(noms).observe(document.querySelector(".bandes")); document.fonts.ready.then(noms);
 /* Un clic sur la frise mène à la période. Si elle a deux étapes, un deuxième clic mène à l'autre */
 document.querySelectorAll("#frise [data-p]").forEach(b => b.onclick = () => {
   const L = ETAPES.map((e, k) => k).filter(k => ETAPES[k].periode === b.dataset.p), debut = $("jeu").hidden; if (debut) $("demarrer").click();
@@ -118,7 +123,7 @@ const majTraits = () => { const a = auPresent ? 0 : ETAPES[etat.i].carte; traits
 const heure = a => { if (a === 0) return "minuit pile"; const s = Math.floor(86400 * (1 - a / TERRE)), d = n => String(n).padStart(2, "0");
   return `${s / 3600 | 0} h ${d((s % 3600) / 60 | 0)}` + (a < 5 ? ` min ${d(s % 60)} s` : ""); };
 function curseur(a) {
-  const x = pct(Math.min(a, 540)), F = $("frise");
+  const x = pct(Math.min(a, DEBUT)), F = $("frise");
   $("curseur").style.setProperty("--de", x); $("ici").style.setProperty("--de", (TERRE - a) / TERRE * 100);
   if (F.scrollWidth > F.clientWidth) F.scrollLeft = F.scrollWidth * x / 100 - F.clientWidth / 2;       // petit écran : la frise suit la date
   const t = `Si l'histoire de la Terre durait 24\u00a0h, il serait <b>${heure(a).replace(/ /g, "\u00a0")}</b>`;
@@ -186,7 +191,7 @@ function arrive(i) {
   const e = ETAPES[i], p = per(e.periode); teinte(e);
   $("ere").textContent = e.final ? "Fin du voyage" : p.ere;
   $("periode").innerHTML = e.nom + (e.precision ? ` <small>${e.precision}</small>` : "");
-  $("date").textContent = dateTxt(e.carte); curseur(e.carte);
+  $("date").textContent = dateTxt(e.carte); curseur(Math.max(e.carte, p.a));     // la carte de −65 Ma illustre la fin du Crétacé (−66 Ma)
   $("c1").src = fichier(e.carte); $("c1").alt = `Planisphère : position des continents, ${dateTxt(e.carte)}`; $("c2").style.opacity = 0;
   $("monde").textContent = e.monde;
   const av = ETAPES[i - 1], ap = ETAPES[i + 1];
@@ -210,7 +215,7 @@ function majInfos() {
   $("quiz").firstElementChild.className = "ic ic-" + (etat.quiz.includes(e.id) ? "valide" : "quiz");
   /* Sur la frise : un trait qui avance avec les espèces vues, une coche quand l'énigme est résolue */
   document.querySelectorAll(".bandes button").forEach(b => { const E = ETAPES.filter(x => x.periode === b.dataset.p && !x.final), l = E.flatMap(especesDe), v = l.filter(x => etat.vus.includes(x)).length, ok = E.some(x => ENIGMES[x.id]) && E.every(x => !ENIGMES[x.id] || etat.enigmes.includes(x.id)), s = v > 1 ? "s" : "";
-    b.style.setProperty("--vu", l.length ? v / l.length : 0); b.classList.toggle("resolu", ok); b.title = `${per(b.dataset.p).nom} : ${v} espèce${s} vue${s} sur ${l.length}${ok ? ", énigme résolue" : ""}. Clique pour y aller`; });
+    b.classList.toggle("resolu", ok); b.title = `${per(b.dataset.p).nom} : ${v} espèce${s} vue${s} sur ${l.length}${ok ? ", énigme résolue" : ""}. Clique pour y aller`; });
   $("progres").innerHTML = cases(); $("progres").setAttribute("aria-label", `Lettres gagnées : ${etat.enigmes.length} sur ${Object.keys(ENIGMES).length}`);
   document.querySelectorAll(".site").forEach(b => b.classList.toggle("vu", b.dataset.x[0] === "@" ? etat.sites.includes(b.dataset.x) : GISEMENTS[b.dataset.x].especes.every(x => etat.vus.includes(x))));
 }
@@ -287,17 +292,37 @@ $("recule").onclick = () => voyage(etat.i - 1);
 $("avance").onclick = () => { const e = ETAPES[etat.i]; if (e.final) return final(); prof() || etat.enigmes.includes(e.id) ? voyage(etat.i + 1) : enigme(e); };
 
 /* ---------- Fiches : espèce et écosystème ---------- */
-function echelle(e) {
-  if (e.max == null) return `<p>${e.taille[0].toUpperCase() + e.taille.slice(1)}</p>`;
-  const W = 200, H = 200, sol = 170, c = getComputedStyle(document.documentElement).getPropertyValue("--p");
-  if (e.max < .45) { const L = e.max > .28 ? 50 : 30, k = 180 / L, l = Math.max(5, e.max * 100 * k); let t = "";
-    for (let i = 0; i <= L; i += 5) t += `<path d="M${10 + i * k} 130v${i % 10 ? 8 : 14}" stroke="#1B2620"/>`;
-    const f = e.sens === "haut" ? "de haut" : "";
-    return `<svg viewBox="0 0 200 200" role="img" aria-label="${e.taille}, comparé à une règle de ${L} cm"><rect x="10" y="92" width="${l}" height="22" rx="6" fill="${c}" stroke="#1B2620" stroke-width="1.5"/><rect x="10" y="130" width="180" height="26" rx="3" fill="#E9DDBF"/>${t}<text x="100" y="178" text-anchor="middle" font-size="14">règle de ${L} cm</text></svg>`; }
-  const vert = e.sens === "haut", k = Math.min(140 / Math.max(1.75, vert ? e.max : 0), vert ? 60 : 150 / (e.max + 1)), h = 1.75 * k, lh = Math.max(4, h * .3), l = Math.max(4, e.max * k);
-  const x = 12 + lh + 10, ep = vert ? Math.min(60, l * .6) : Math.min(34, Math.max(8, l * .22));
-  return `<svg viewBox="0 0 200 200" role="img" aria-label="${e.taille}, comparé à un humain de 1,75 m"><path d="M4 ${sol}h192" stroke="#9C9484" stroke-width="2"/><g fill="#5F6B73"><circle cx="${12 + lh / 2}" cy="${sol - h * .91}" r="${h * .09}"/><rect x="12" y="${sol - h * .8}" width="${lh}" height="${h * .8}" rx="${lh * .3}"/></g><rect x="${x}" y="${vert ? sol - l : sol - ep}" width="${vert ? ep : l}" height="${vert ? l : ep}" rx="${Math.min(8, ep / 3)}" fill="${c}" stroke="#1B2620" stroke-width="1.5"/><text x="100" y="190" text-anchor="middle" font-size="14">gris : humain de 1,75 m</text></svg>`;
+/* L'animal (vue à plat de notre modèle 3D) à côté d'un humain, ou d'une main s'il est petit, sur une règle graduée. MESURES : largeur et hauteur de la vue, en mètres */
+const HUMAIN = { m: MESURES.humain, nom: "1,75 m" }, MAIN = { m: MESURES.main, nom: "main : 18 cm" };
+function echelle(x) {
+  const E = ESPECES[x], m = MESURES[x], haut = E.sens === "haut";
+  if (!m && E.max == null) return `<p>${E.taille[0].toUpperCase() + E.taille.slice(1)}</p>`;
+  const [w, h, vue] = m || (haut ? [E.max * .35, E.max] : [E.max, E.max * .2]), petit = Math.max(w, h) < .95, R = petit ? MAIN : HUMAIN, q = petit ? "main" : "humain";
+  const vu = Math.min(R.m[1], petit ? Math.max(h * 1.15, w * 2.2, .06) : 9), H = Math.max(h, vu), k = Math.min((haut ? 380 : 405) / (R.m[0] + w * 1.1), 190 / H), sol = 14 + H * k, lr = R.m[0] * k;      // un très petit animal : on ne montre que le haut de la main
+  const x0 = 12 + lr + Math.max(14, w * k * .08) + (haut ? 48 : 0), L = haut ? h : w, pas = [.001, .002, .005, .01, .02, .05, .1, .2, .5, 1, 2, 5, 10].find(p => p * k >= 11) || 20, n = Math.ceil(L / pas - .15), tous = pas * k >= 30 ? 1 : pas * k >= 15 ? 2 : 5;
+  const cm = n * pas < 1, ecrit = i => String(+(i * pas * (cm ? 100 : 1)).toFixed(2)).replace(".", ",");
+  let r = ""; for (let i = 0; i <= n; i++) { const g = i % tous === 0, d = i * pas * k, t = ecrit(i) + (i + tous > n ? (cm ? " cm" : " m") : "");
+    r += haut ? `<path d="M${x0 - 10} ${sol - d}h${g ? -9 : -5}"/>` + (g ? `<text x="${x0 - 22}" y="${sol - d + 4}" text-anchor="end">${t}</text>` : "") : `<path d="M${x0 + d} ${sol + 8}v${g ? 9 : 5}"/>` + (g ? `<text x="${x0 + d}" y="${sol + 31}" text-anchor="middle">${t}</text>` : ""); }
+  r = haut ? `<path d="M${x0 - 10} ${sol}V${sol - n * pas * k}"/>` + r : `<path d="M${x0} ${sol + 8}h${n * pas * k}"/>` + r;
+  const W = x0 + Math.max(w, haut ? 0 : n * pas) * k + 26, id = "coupe-" + x, ch = R.m[1] * k;
+  return `<svg class="mesure" viewBox="0 0 ${Math.round(W)} ${Math.round(sol + 40)}" role="img" aria-label="${E.nom}, ${E.taille}, à côté ${petit ? "d'une main de 18 cm" : "d'un humain de 1,75 m"}"><clipPath id="${id}"><path d="M0 0H${W}V${sol}H0z"/></clipPath>
+    <image class="gabarit" clip-path="url(#${id})" href="especes/${q}-m.webp" x="12" y="${sol - (petit ? vu * k : ch)}" width="${lr}" height="${ch}"/>${m ? `<image href="especes/${x}-m.webp" x="${x0}" y="${sol - h * k}" width="${w * k}" height="${h * k}"/>` : `<rect x="${x0}" y="${sol - h * k}" width="${w * k}" height="${h * k}" rx="4" fill="var(--p)"/>`}
+    <path class="sol" d="M4 ${sol}H${W - 4}"/><g class="regle">${r}</g><text x="${12 + lr / 2}" y="${sol + 20}" text-anchor="middle">${R.nom}</text></svg>`;
 }
+/* La comparaison de taille ; i : sa place dans la loupe, après les images */
+const mesure = (x, i, rang = "") => { const E = ESPECES[x], m = MESURES[x], h = echelle(x);
+  return `<figure>${h[1] === "p" ? `<div class="cadre">${h}</div>` : `<button class="cadre" data-loupe="${x}" data-i="${i}" aria-label="Agrandir : comparaison de taille, ${E.nom}">${h}</button>`}<figcaption><strong>${E.max == null ? (/ kg/.test(E.taille) ? "Masse : " + E.taille : "Taille") : E.taille}</strong>${rang}${m ? `<br>${m[2] === "dessin" ? "Dessin" : "Notre modèle 3D"} à l'échelle${m[2] === "dessus" ? ", vu de dessus" : ""}` : ""}</figcaption></figure>`; };
+/* Une bande d'images que l'on fait défiler : dans la fiche (petite) ou en grand (loupe, avec la comparaison de taille à la fin) */
+const diapos = (x, l, i0 = 0, fin = "", n = l.length + !!fin) => `<div class="galerie"><div class="bande">${l.map(([k, g, cr, page], i) => `<figure><button class="cadre" data-loupe="${x}" data-i="${i0 + i}" aria-label="Agrandir : ${g}, ${ESPECES[x].nom}"><img src="especes/${x}-${k}.webp" alt="${g}, ${ESPECES[x].nom}" loading="lazy"></button><figcaption><strong>${g}</strong>${n > 1 ? ` <span class="rang">${i + 1} sur ${n}</span>` : ""}<br>${cr}${page ? ` <a href="${page}" target="_blank" rel="noopener">Source</a>` : ""}</figcaption></figure>`).join("")}${fin}</div>${n > 1 ? `<button class="defile" data-d="-1" aria-label="Image précédente"><i class="ic ic-gauche"></i></button><button class="defile" data-d="1" aria-label="Image suivante"><i class="ic ic-droite"></i></button>` : ""}</div>`;
+const defile = (g, d, net) => { const b = g.querySelector(".bande"), n = b.children.length, i = Math.round(b.scrollLeft / b.clientWidth); b.scrollTo({ left: (i + d + n) % n * b.clientWidth, behavior: net || calme.matches ? "instant" : "smooth" }); };
+const loupe = $("loupe");
+document.addEventListener("click", e => {
+  const f = e.target.closest(".defile"), c = e.target.closest("[data-loupe]");
+  if (f) defile(f.closest(".galerie"), +f.dataset.d);
+  else if (c && !loupe.open) { const x = c.dataset.loupe, L = [...imagesDe(x, "f"), ...imagesDe(x, "r")], n = L.length + 1; $("corpsLoupe").innerHTML = diapos(x, L, 0, mesure(x, L.length, ` <span class="rang">${n} sur ${n}</span>`)); loupe.showModal(); defile($("corpsLoupe").firstElementChild, +c.dataset.i, true); }
+});
+$("fermerLoupe").onclick = () => loupe.close();
+loupe.addEventListener("keydown", e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); defile($("corpsLoupe").firstElementChild, d); } });
 const teinte = e => { const p = per(e.periode), r = document.documentElement.style; r.setProperty("--p", p.couleur); r.setProperty("--pt", surP(p)); r.setProperty("--pc", lisible(p.couleur)); };
 /* La couleur officielle de la période, éclaircie seulement si le texte devenait illisible sur le fond sombre (4,5:1) */
 const lisible = h => { const L = c => [.2126, .7152, .0722].reduce((s, k, i) => { const x = c[i] / 255; return s + k * (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); }, 0); let c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -306,8 +331,8 @@ const nomPer = e => `<span class="per" style="--pc:${lisible(per(e.periode).coul
 /* Le contenu d'une fiche : fossile, reconstitution, taille, texte, lieu */
 function feuille(x) {
   const E = ESPECES[x], g = LIEU[x], G = GISEMENTS[g], s = GEO.sites[g], e = etapeDe(g); ajoute("vus", x);
-  const im = (k, nom, cr, abs) => `<figure><div class="cadre">${abs ? `<p>${k === "f" ? "Photo du fossile" : "Reconstitution"} bientôt disponible</p>` : `<img src="especes/${x}-${k}.webp" alt="${nom}, ${E.nom}">`}</div><figcaption><strong>${nom}</strong>${abs ? "" : "<br>" + cr}</figcaption></figure>`;
-  return `<div class="fiche"><header><h2>${E.nom}</h2><em>${E.sci}</em><span class="age">${E.age}</span></header><div class="trio">${im("f", "Fossile", E.cf, E.sansF)}${im("r", "Reconstitution", E.cr, E.sansR)}<figure><div class="cadre">${echelle(E)}</div><figcaption><strong>${E.max == null ? (/ kg/.test(E.taille) ? "Masse" : "Taille") : E.taille}</strong></figcaption></figure></div><p class="txt">${E.txt}</p></div>
+  const F = imagesDe(x, "f"), R = imagesDe(x, "r"), vide = t => `<figure><div class="cadre"><p>${t}</p></div></figure>`;
+  return `<div class="fiche"><header><h2>${E.nom}</h2><em>${E.sci}</em><span class="age">${E.age}</span></header><div class="trio">${F.length ? diapos(x, F) : vide("Aucune photo libre de droits de ce fossile")}${R.length ? diapos(x, R, F.length) : vide("Reconstitution bientôt disponible")}${mesure(x, F.length + R.length)}</div><p class="txt">${E.txt}</p></div>
     <div class="lieu"><div><h3>Son milieu de vie</h3><p>${G.milieu}</p></div><div><h3>Où l'a-t-on trouvé ?</h3><p>${G.nom}</p><div class="ou"><p>Aujourd'hui<b>${G.pays}</b>${latTxt(Math.round(s.lat))}</p><p>Sur la carte, ${dateTxt(e.carte)}<b>${latTxt(s.latp)}</b></p></div></div></div>`;
 }
 const album = l => `<div class="album">${l.map(x => `<button data-x="${x}"><img src="${vignette(x)}" alt="">${ESPECES[x].nom}</button>`).join("")}</div>`;
@@ -362,7 +387,7 @@ async function vitrine(e, debut, seul, site) {      // seul : un animal sur son 
     vitrine3d && vitrine3d.vise(v); vitrine3d && vitrine3d.liens(v === "@liens" ? Lk : null); choisi = v; cartel.hidden = !v; if (!v) return;
     if (M[v]) cartel.innerHTML = `<details open><summary><h3>${M[v][0]}</h3></summary><p>${M[v][1]}</p></details>`;
     else { const E = ESPECES[v]; ajoute("vus", v);
-      cartel.innerHTML = `<details open><summary><h3>${E.nom}</h3></summary>${E.sci === E.nom ? "" : `<em>${E.sci}</em>`}<p class="mesures"><span class="etiquette p">${E.age}</span><span class="etiquette">${E.taille}</span></p><p>${E.txt}</p><button class="btn blanc" id="versFiche">Voir le fossile</button><small>Garde le clic enfoncé pour tourner autour. Clique à côté pour revenir. ${SUPPOSES.includes(v) ? "Modèle 3D : corps supposé, d'après des animaux voisins." : "Modèle 3D fait d'après les fossiles, couleurs supposées."}</small></details>`;
+      cartel.innerHTML = `<details open><summary><h3>${E.nom}</h3></summary>${E.sci === E.nom ? "" : `<em>${E.sci}</em>`}<p class="mesures"><span class="etiquette p">${E.age}</span><span class="etiquette">${E.taille}</span></p><p>${E.txt}</p><button class="btn blanc" id="versFiche">Voir la fiche</button><small>Garde le clic enfoncé pour tourner autour. Clique à côté pour revenir. ${SUPPOSES.includes(v) ? "Modèle 3D : corps supposé, d'après des animaux voisins." : "Modèle 3D fait d'après les fossiles, couleurs supposées."}</small></details>`;
       $("versFiche").onclick = () => surVitrine(v); }
   };
   corps.querySelectorAll("[data-v]").forEach(b => b.onclick = () => choisit(b.dataset.v));
@@ -526,7 +551,7 @@ async function extinction(k) {
   recit ||= $("scene").appendChild(Object.assign(document.createElement("aside"), { className: "recit" })); recit.hidden = false;
   recit.innerHTML = `<h2>${CRISES[k].nom}</h2><p class="mesures"><span class="etiquette p" style="--p:var(--alerte);--pt:var(--fond)">${dateTxt(X.age)}</span><span class="etiquette">${X.perte}</span></p><h3>Ce qui disparaît</h3><p>${X.victimes}</p><h3>La cause la plus probable</h3><p>${X.cause}</p>${X.carte ? `<h3>Sur la carte</h3><p>${X.carte}</p>` : ""}<p class="credit">${SOURCE_EXTINCTIONS}</p><div class="pied"><button class="btn" id="csuite">Extinction suivante</button><button class="btn blanc" id="cfin">Revenir au voyage</button></div>`;
   $("csuite").onclick = () => extinction((k + 1) % EXTINCTIONS.length); $("cfin").onclick = finCrise;
-  $("ere").textContent = "Grande extinction"; $("periode").textContent = X.titre; $("date").textContent = dateTxt(X.age); $("monde").textContent = ""; curseur(X.age);
+  $("ere").textContent = "Grande extinction"; $("periode").textContent = X.titre; $("date").textContent = dateTxt(X.age); $("monde").textContent = ""; curseur(CRISES[k].date);
   document.documentElement.style.setProperty("--pc", "var(--alerte)"); document.querySelectorAll(".crise").forEach((b, i) => b.classList.toggle("ici", i === k));
   document.querySelectorAll(".bandes button").forEach(b => b.classList.remove("ici")); ctx.clearRect(0, 0, 1200, 600);
   $("fils").innerHTML = ""; $("points").innerHTML = X.lieux.map((l, i) => `<div class="cause" style="left:${l.px[0] / 12}%;top:${l.px[1] / 6}%"><span>${l.nom}</span></div>`).join("");

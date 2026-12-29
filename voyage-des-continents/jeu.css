@@ -38,9 +38,9 @@ h1,.corps h2,#date,.instant b,.lettre,.lettres span,.valeur,.saisie,.saisie inpu
 #points,#fils{transition:opacity .25s var(--courbe)}
 .voyage #points,.voyage #fils{opacity:0}.suivi #points{opacity:1}
 .site{position:absolute;display:grid;justify-items:center;padding:0;border:0;background:none;translate:-50% -50%;z-index:1;transition:left var(--d,.9s) ease-in-out,top var(--d,.9s) ease-in-out}
-.site img{width:clamp(52px,8cqw,104px);aspect-ratio:1.45;object-fit:cover;object-position:50% 25%;background:var(--plaque);border:3px solid var(--plaque);border-radius:var(--r1);box-shadow:0 1px 3px oklch(.2 .04 240/.5)}
+.site img{width:clamp(52px,8cqw,104px);aspect-ratio:1.45;object-fit:contain;background:var(--plaque);border:3px solid var(--plaque);border-radius:var(--r1);box-shadow:0 1px 3px oklch(.2 .04 240/.5)}
 .site span{display:flex;align-items:center;gap:4px;margin-top:-8px;padding:2px 7px;border-radius:max(3px,calc(var(--r1) - 4px));background:var(--plaque);color:var(--encre-plaque);font-size:clamp(12px,1.35cqw,16px);font-weight:600;line-height:1.25;white-space:nowrap}
-.site.eco img{width:clamp(56px,11cqw,150px);aspect-ratio:1;border-radius:50%;object-position:50% 50%;border-color:var(--eco);filter:brightness(1.3)}
+.site.eco img{width:clamp(56px,11cqw,150px);aspect-ratio:1;border-radius:50%;object-fit:cover;border-color:var(--eco);filter:brightness(1.3)}
 .site.eco span{background:var(--eco);color:#FBFCFB}
 .site.vu span::after{content:"";width:1em;height:1em;background:currentColor;-webkit-mask:var(--m-valide) center/contain no-repeat;mask:var(--m-valide) center/contain no-repeat}
 .site.vu:not(.eco) span{color:#1F6B3B}
@@ -118,12 +118,33 @@ h1,.corps h2,#date,.instant b,.lettre,.lettres span,.valeur,.saisie,.saisie inpu
 .fiche em{color:var(--doux);font-size:var(--t3)}
 .age{margin-left:auto;padding:4px 12px;border-radius:var(--r1);background:var(--p);color:var(--pt);font-weight:600;font-variant-numeric:tabular-nums}
 .trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.62fr);gap:var(--e4);margin:var(--e4) 0}
-.cadre{display:grid;place-items:center;height:clamp(150px,26dvh,300px);overflow:hidden;border-radius:var(--r2);background:var(--plaque);box-shadow:inset 0 0 0 1px var(--bord)}
-.cadre>*{min-height:0}
-.cadre img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.cadre p{padding:16px;text-align:center;color:oklch(.45 .012 200)}
-.trio svg{width:100%;height:100%}
-.cadre text,.taille text{fill:var(--encre-plaque)}
+.cadre{display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden;background:none;color:inherit}
+.cadre img{max-width:100%;max-height:100%;border-radius:var(--r1)}
+.cadre p{padding:16px;border:1px dashed var(--bord-fort);border-radius:var(--r2);text-align:center;color:var(--doux)}
+.cadre svg{width:100%;height:100%}
+/* Galerie : une image à la fois, on fait défiler ; un clic l'ouvre en grand (loupe) */
+.trio>*{min-width:0}
+.galerie{position:relative}
+.bande{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.bande::-webkit-scrollbar{display:none}
+.bande figure{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+button.cadre{width:100%;padding:0;border:0;cursor:zoom-in}
+.rang{color:var(--doux);font-variant-numeric:tabular-nums}
+.defile{position:absolute;top:calc(var(--hcadre) + 6px);right:0;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--bord-fort);border-radius:var(--r1);background:var(--carte);color:var(--encre)}
+.defile[data-d="-1"]{right:48px}.defile:hover{background:color-mix(in oklab,var(--carte) 88%,var(--encre))}
+.galerie:has(.defile) figcaption{min-height:44px;padding-right:100px}
+.cadre{height:var(--hcadre)}.trio{--hcadre:clamp(150px,26dvh,300px)}
+#loupe{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--fond);overflow:hidden}
+#loupe .fermer{position:absolute;right:var(--e3);top:var(--e3);margin:0}
+#corpsLoupe,#corpsLoupe .galerie,#corpsLoupe .bande{height:100%}
+#corpsLoupe{--hcadre:calc(100dvh - 112px)}
+#corpsLoupe figure{display:grid;grid-template-rows:var(--hcadre) 112px}
+#corpsLoupe .cadre{height:100%;cursor:default;padding:var(--e3) 64px 0}
+#corpsLoupe .cadre img{width:100%;height:100%;object-fit:contain;border-radius:0}
+#corpsLoupe figcaption{margin:0;padding:var(--e2) 116px 0;text-align:center;font-size:var(--t2);line-height:1.35;overflow:auto}
+#corpsLoupe .defile{top:calc(var(--hcadre) + 14px);right:var(--e4)}#corpsLoupe .defile[data-d="-1"]{right:auto;left:var(--e4)}
+@media (max-width:700px){#corpsLoupe .cadre{padding:64px 0 0}#corpsLoupe figcaption{padding-inline:68px;font-size:var(--t1)}}
+.mesure text{font-size:13px;fill:var(--encre)}.mesure .sol{stroke:var(--bord-fort);stroke-width:1.5}.mesure .regle path{fill:none;stroke:var(--encre)}
+.taille text{fill:var(--encre-plaque)}
 .fiche .txt{font-size:18px;max-width:68ch}
 .lieu{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--e6);margin-top:var(--e4);padding-top:var(--e2);border-top:1px solid var(--bord-fort)}
 .corps .lieu h3,.corps .contexte h3{margin:var(--e2) 0 var(--e1)}

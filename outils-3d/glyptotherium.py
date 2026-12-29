@@ -102,4 +102,6 @@ def peau_(V,N,mat):
     k_=k_*ca[:,None]+o_*(1-ca)[:,None];sal=ss(.62,.36,z+.16*(f1-.5));k_=mel(k_,A(.150,.092,.052),sal*.42*(1-cq));k_=mel(k_,A(.100,.105,.045),ss(.56,.68,n(7,4,61))*ss(.55,.95,z)*.28*(1-cq));k_=k_*(.84+.32*f2)[:,None];c=c*(1-pl)[:,None]+k_*pl[:,None]
     ks=mel(np.broadcast_to(A(.150,.105,.068),(len(V),3)),A(.050,.036,.027),f1);c=c*(1-p.co[:,None])+ks*(.65+.7*f2)[:,None]*p.co[:,None];lv=mel(np.broadcast_to(A(.38,.15,.12),(len(V),3)),(.12,.03,.028),ss(.45,.18,lx));c=mel(c,lv*(.8+.4*f2)[:,None],p.gu*(lz<.02)*te);c=mel(c,A(.140,.080,.060),p.gu*(lz>.15)*(lx<.2)*.95);c=mel(c,NO*.6,p.gu*(lx>.88)*(lz>.02)*.95)
     return c,dep,(.75*p.pe*(1-.5*nz)*(1-p.co))*(1-pl),.35*p.pe
-finit(s,'glyptotherium',peau_,1.02,OUT,H>.0060,lambda c:t.loc(c)[0]>-.10,tris=36000,tn=2048,rough=.80,ombre=.40,relief=.0030,grain=(150.,260.),iris=(.150,.070,.028),pupille=(1.,.9),teteuv=1.55,dents=(.70,.60,.42),cb=A(-.25,0,0))
+def poids_(v,W,noms):                                             # le corps est si large qu'il retenait la peau du visage : devant la carapace, tout suit la tête, comme les yeux
+    k=noms.index('tete');x=v[:,0]-.22*np.maximum(v[:,2]-.55,0);n=np.maximum(W[:,k],ss(1.70,1.80,x));r=W.copy();r[:,k]=0;r*=((1-n)/np.maximum(r.sum(1),1e-6))[:,None];r[:,k]=n;return r/r.sum(1,keepdims=True)
+finit(s,'glyptotherium',peau_,1.02,OUT,H>.0060,lambda c:t.loc(c)[0]>-.10,tris=36000,tn=2048,rough=.80,ombre=.40,relief=.0030,grain=(150.,260.),iris=(.150,.070,.028),pupille=(1.,.9),teteuv=1.55,dents=(.70,.60,.42),cb=A(-.25,0,0),poids=poids_)

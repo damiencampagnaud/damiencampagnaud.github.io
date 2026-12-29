@@ -80,7 +80,7 @@ def voisins(W,bones,me):                                          # un point ne 
         if x[3]:g=N.index(x[3]);D[k,g]=D[g,k]=1
     for k in range(K):D=np.minimum(D,D[:,k:k+1]+D[k:k+1])
     return np.where(D[f]<=2,W,0)
-def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,grain=(60.,112.),relief=.0026,ombre=.44,iris=(.40,.17,.028),dents=(.70,.60,.42),pupille=(1.,1.),teteuv=1.7,cb=A(-.2,0,0),post=None,uvang=.95,poil=(230.,.42,.0016)):
+def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,grain=(60.,112.),relief=.0026,ombre=.44,iris=(.40,.17,.028),dents=(.70,.60,.42),pupille=(1.,1.),teteuv=1.7,cb=A(-.2,0,0),post=None,uvang=.95,poil=(230.,.42,.0016),poids=None):
     # peau(V,N,mat) -> couleur, relief, force du grain (écailles ou granulation), part de grain fin, et pour un pelage (sens du poil, poids de chaque sens) ; tete(V) -> vrai sur la tête, qui reçoit plus de détail
     # uvang : à baisser si une partie très courbe se replie sur elle-même dans la texture (taches)
     # post(V) : remet à l'échelle une tête sculptée plus grande que nature, pour garder ses détails
@@ -124,6 +124,7 @@ def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,
     mu=nd('ShaderNodeVectorMath',operation='SCALE');Lk(cm.outputs[0],mu.inputs[0]);Lk(omb,mu.inputs['Scale']);hi.data.materials.append(mh);parts=[]
     def groupe(n,L,m):
         if not L:return
+        manque={o for o,_ in L}-{b[0] for b in s.bones};assert not manque,('os inconnu, la pièce resterait fixe',n,manque)
         v,q,vg=[],[],{}
         for os_,(a,b) in L:vg.setdefault(os_,[]).extend(range(len(v),len(v)+len(a)));q+=[tuple(i+len(v) for i in f) for f in b];v+=a
         me=bpy.data.meshes.new(n);me.from_pydata([tuple(p) for p in post(np.array(v,np.float32))-DX],[],q);me.update();o=bpy.data.objects.new(n,me);bpy.context.collection.objects.link(o);o.data.materials.append(m);me.polygons.foreach_set('use_smooth',np.ones(len(me.polygons),bool));bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
@@ -156,6 +157,7 @@ def finit(s,nom,peau,dx,out,brouillon,tete,tris=24000,tn=1536,qual=72,rough=.68,
     bpy.ops.object.mode_set(mode='OBJECT');v=np.zeros(len(lo.data.vertices)*3,np.float32);lo.data.vertices.foreach_get('co',v);v=v.reshape(-1,3)+DX;W=[]
     for n,a,b,pa,r_ in s.bones:q=b-a;t=np.clip(((v-a)@q)/(q@q),0,1);W.append(np.maximum(np.linalg.norm(v-a-t[:,None]*q,axis=1)/r_,.35)**-7.)
     W=voisins(np.array(W).T,s.bones,lo.data);th=np.sort(W,1)[:,-4:-3];W=np.where(W>=th,W,0);W/=W.sum(1,keepdims=True)
+    if poids:W=poids(v,W,[b[0] for b in s.bones])      # retouche des accroches propre à un animal
     for j,bn in enumerate(s.bones):
         vg=lo.vertex_groups.new(name=bn[0])
         for k in np.nonzero(W[:,j]>.004)[0]:vg.add([int(k)],float(W[k,j]),'REPLACE')

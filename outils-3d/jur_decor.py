@@ -1,7 +1,7 @@
 # décor du Jurassique : mêmes traitements que decor.py
 from PIL import Image,ImageFilter
 import numpy as np,os
-D=__import__("os").path.dirname(__import__("os").path.abspath(__file__))+"/../voyage-des-continents/3d/decor/jur/";os.makedirs(D,exist_ok=True)
+D=__import__("os").path.dirname(__import__("os").path.abspath(__file__))+"/../la-vie-en-mouvement/3d/decor/jur/";os.makedirs(D,exist_ok=True)
 for n,s,q in(('fond',(2048,1152),80),('sol',(1024,1024),68)):Image.open(f'dec/jur/{n}.png').convert('RGB').resize(s,Image.LANCZOS).save(D+n+'.webp',quality=q)
 for n in('araucaria','ginkgo','cycas'):
     im=Image.open(f'dec/jur/{n}.png').convert('RGBA');im=im.crop(im.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox());im.thumbnail((512,768));a=np.array(im).astype(np.float32);al=a[...,3]/255

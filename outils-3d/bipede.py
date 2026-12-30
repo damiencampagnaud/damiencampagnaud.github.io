@@ -11,6 +11,9 @@ class Loupe:                                                     # la tête est 
             if float(s.w(p(m)[None])[0])>=m:a=m
             else:b=m
         return p(a),1/e(a)
+def croupe(corps,dx,haut,xc=.45):return [(x+dx*max(0,1-x/xc),t,b+haut*max(0,1-x/xc),w) for x,t,b,w in corps]      # arrière du corps avancé et remonté : il ne pend plus derrière la cuisse
+def fesse(s,P,r,k=.09):                                           # muscles de l'arrière de la cuisse, de la base de la queue au jarret : une seule pente, pas deux boules
+    h,g,c=[A(*p) for p in P];m=lambda p,q,t:p+(q-p)*t;f=A(-1,0,0)*r;s.chain([(*(h+f*.22+A(0,-h[1]*.40,r*.30)),r*.68),(*(m(h,g,.50)+f*.50+A(0,-h[1]*.15,0)),r*.68),(*(g+f*.60+A(0,-h[1]*.10,-r*.15)),r*.58),(*(m(g,c,.35)+f*.32),r*.45),(*(m(g,c,.72)+f*.12),r*.27)],k=k,n=6);s.ell((h[0]-r*.42,0,h[2]-r*.10),(r*.66,abs(h[1])*1.05,r*1.05),k=k*1.3)
 class Tete:
     def __init__(t,s,o,L,pente,an,charn):t.s,t.o,t.L,t.c,t.n,t.an,t.h=s,A(*o),L,math.cos(pente),math.sin(pente),an,charn;t.R=np.array([[t.c,0,t.n],[0,1,0],[-t.n,0,t.c]])
     def j(t,x,z):x0,z0=t.h;c,n=math.cos(-t.an),math.sin(-t.an);return x0+(x-x0)*c-(z-z0)*n,z0+(x-x0)*n+(z-z0)*c       # gueule fermée -> gueule ouverte

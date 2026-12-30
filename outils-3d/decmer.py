@@ -1,6 +1,6 @@
 from PIL import Image,ImageFilter
 import numpy as np,os
-D=__import__("os").path.dirname(__import__("os").path.abspath(__file__))+"/../voyage-des-continents/3d/decor/"
+D=__import__("os").path.dirname(__import__("os").path.abspath(__file__))+"/../la-vie-en-mouvement/3d/decor/"
 for i in('ord','sil','dev'):
     os.makedirs(D+i,exist_ok=True);Image.open(f'decmer/{i}-fond.png').convert('RGB').resize((2048,1152),Image.LANCZOS).save(D+i+'/fond.webp',quality=80)
     Image.open(f'decmer/{i}-sol.png').convert('RGB').save(D+i+'/sol.webp',quality=76)

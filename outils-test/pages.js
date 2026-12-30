@@ -7,6 +7,6 @@ await p.goto('http://site.test/v2/');await p.waitForURL('http://site.test/');
 for(const page of ['','ressources/','publications/','contact/']){await p.goto(`http://site.test/${page}`);await p.waitForLoadState('networkidle');
  for(const h of await p.evaluate(()=>[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>h.startsWith('http://site.test')))){const f=root+decodeURIComponent(new URL(h).pathname);if(!fs.existsSync(f))no(page,'lien cassé',h)}
  console.log(page,await p.evaluate(()=>[document.title,document.querySelectorAll('a[href]').length,document.querySelector('meta[name=robots]')?.content,[...document.images].filter(i=>!i.complete||!i.naturalWidth).length].join(' | ')))}
-await p.goto('http://site.test/voyage-des-continents/');await p.click('#demarrer');await p.waitForTimeout(4000);
+await p.goto('http://site.test/la-vie-en-mouvement/');await p.click('#demarrer');await p.waitForTimeout(4000);
 console.log('jeu',await p.evaluate(()=>[document.title,document.querySelectorAll('.site').length,Object.keys(localStorage).join()].join(' | ')));
 await p.screenshot({path:__dirname+'/captures/pages-jeu.png'});await b.close();console.log(bad?bad+' problem(s)':'PASS')})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});

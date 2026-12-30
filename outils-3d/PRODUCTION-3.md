@@ -8,14 +8,14 @@ The teacher asked that every animal shown alone on a plinth be shown instead in 
 
 ## What you deliver, per site
 
-1. `voyage-des-continents/3d/vitrines/<file id>.js`: same exports as a period diorama (`milieu`, `betes`, `decor`, see `PRODUCTION.md`). The file id is given in your brief: usually the game's site id, sometimes the animal's id.
+1. `la-vie-en-mouvement/3d/vitrines/<file id>.js`: same exports as a period diorama (`milieu`, `betes`, `decor`, see `PRODUCTION.md`). The file id is given in your brief: usually the game's site id, sometimes the animal's id.
 2. The game animal of the site is already modelled. Reuse it, do not sculpt it again: its `.glb` stays where it is, and you import its moves:
    `import { bete as lystrosaurus } from "../especes3d/lystrosaurus.js";` then `export const betes = { lystrosaurus, ... }`.
    Leave the `especes3d` file in place. Mind the unit: a specimen file may count in centimetres. Pick one unit for the whole diorama and set each animal's `taille` so that every animal is at its true size next to the others.
-3. One new `.glb` per neighbour species, in `voyage-des-continents/3d/`, real size, at most 1.2 MB before compression, then compressed:
+3. One new `.glb` per neighbour species, in `la-vie-en-mouvement/3d/`, real size, at most 1.2 MB before compression, then compressed:
    `npx @gltf-transform/cli meshopt x.glb x.glb --level medium`.
    Its Blender script goes in `outils-3d/<animal>.py`.
-4. Scenery in `voyage-des-continents/3d/decor/<file id>/` (same limits as before). Reuse existing textures when the ground or plants are the same kind (`ls voyage-des-continents/3d/decor`).
+4. Scenery in `la-vie-en-mouvement/3d/decor/<file id>/` (same limits as before). Reuse existing textures when the ground or plants are the same kind (`ls la-vie-en-mouvement/3d/decor`).
 5. `recherche/fiches/<file id>.json`: the texts I will merge into the game, since you cannot edit `contenu.js`:
 
 ```json

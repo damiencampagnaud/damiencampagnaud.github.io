@@ -1,7 +1,7 @@
 // Sur le globe : chaque fossile de chaque étape doit pouvoir être amené devant, avec « Voir l'autre côté »
 const s=require('fs').readFileSync(__dirname+'/jeu.js','utf8');eval(s.slice(s.indexOf('const {chromium}'),s.indexOf('(async')).replace(/const /g,'var '));
 (async()=>{const b=await chromium.launch({executablePath:exe,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1366,height:700},reducedMotion:'reduce'});p.on('pageerror',e=>console.log('ERR',e.message));
-await p.goto('http://localhost:8770/voyage-des-continents/index.html#prof');await p.click('#demarrer');await p.waitForTimeout(900);let bad=0;const out=[];
+await p.goto('http://localhost:8770/la-vie-en-mouvement/index.html#prof');await p.click('#demarrer');await p.waitForTimeout(900);let bad=0;const out=[];
 for(let i=0;i<14;i++){const r=await p.evaluate(async()=>{const dodo=ms=>new Promise(r=>setTimeout(r,ms));const S=[...document.querySelectorAll('#points [data-x]')],vu=new Set();let k=0;
  for(;k<6;k++){await dodo(450);S.forEach(e=>!e.classList.contains('loin')&&vu.add(e.dataset.x));if(vu.size===S.length||revers.hidden)break;revers.click()}
  // un clic réel doit atteindre un fossile visible

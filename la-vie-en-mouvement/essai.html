@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"><title>Test de la vitrine du Cambrien</title>
+<style>
+html,body{margin:0;height:100%;background:#07191f;color:#eef5f5;font:18px/1.45 Verdana,Arial,sans-serif}
+#haut{position:absolute;left:0;right:0;top:0;height:112px;padding:10px 16px;box-sizing:border-box;overflow:hidden}
+#haut b{font-size:22px}#verdict{color:#ffe08a}#details{font-size:14px;color:#b9cdd1}
+iframe{position:absolute;left:0;top:112px;width:100%;height:calc(100% - 112px);border:0}
+</style></head><body>
+<div id="haut"><b id="verdict">Chargement de la vitrine…</b><div id="mesure"></div><div id="details"></div></div>
+<iframe id="jeu" title="Vitrine du Cambrien" src="index.html#vitrine-cam"></iframe>
+<script>
+/* Écrit en JavaScript ancien, pour marcher aussi sur un vieux navigateur */
+var $ = function (i) { return document.getElementById(i); }, debut = Date.now(), pret = 0, vues = 0, dernier = 0, notes = [], fini = false;
+var modernes = window.CSS && CSS.supports && CSS.supports("color", "oklch(.5 .1 200)"), carte = "inconnue", webgl = false;
+try { var g = document.createElement("canvas").getContext("webgl2"); webgl = !!g; var x = g.getExtension("WEBGL_debug_renderer_info"); carte = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); } catch (e) {}
+$("details").textContent = "Carte graphique : " + carte + " | " + (modernes ? "navigateur assez récent" : "navigateur trop ancien pour les couleurs du site") + (webgl ? "" : " | pas de 3D possible (WebGL 2 absent)");
+function etat() { try { var d = $("jeu").contentDocument, c = d.querySelector("dialog[open] canvas"), r = d.querySelector(".repere3d"), t = window.devicePixelRatio || 1;
+  if (!pret && c && r) { pret = Date.now(); vues = 0; dernier = performance.now(); }
+  if (pret && !c) return "image fixe";
+  if (!c) return ""; var q = c.width / (c.clientWidth * Math.min(t, c.clientWidth > 1600 ? 1.25 : 1.75)); return q > .9 ? "qualité entière" : q > .6 ? "allégée une fois" : "allégée deux fois"; } catch (e) { return ""; } }
+function pas() { vues++; requestAnimationFrame(pas); } requestAnimationFrame(pas);
+setInterval(function () { var q = etat(), m = performance.now(); if (dernier && m - dernier < 500) return; var n = Math.round(vues * 1000 / (m - (dernier || m - 2000))); vues = 0; dernier = m;
+  if (!pret) { var s = Math.round((Date.now() - debut) / 1000); $("mesure").textContent = s + " s"; if (s > 60) $("verdict").textContent = "La 3D ne démarre pas sur cet ordinateur"; return; }
+  notes.push(n); if (notes.length > 8) notes.shift();
+  $("mesure").textContent = "Fluidité : " + n + " images par seconde | 3D prête en " + ((pret - debut) / 1000).toFixed(1).replace(".", ",") + " s | " + q;
+  if (Date.now() - pret < 16000) { $("verdict").textContent = "Mesure en cours, touche aux animaux…"; return; }
+  var tri = notes.slice().sort(function (a, b) { return a - b; }), med = tri[Math.floor(tri.length / 2)];
+  $("verdict").textContent = q === "image fixe" ? "Trop lourd : le jeu a remplacé la 3D par une image" : med >= 40 ? "Fluide (" + med + " images par seconde)" : med >= 22 ? "Correct (" + med + " images par seconde)" : "Trop lent (" + med + " images par seconde)";
+}, 2000);
+</script></body></html>

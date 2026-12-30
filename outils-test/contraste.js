@@ -2,7 +2,7 @@ const {chromium}=require('playwright-core');const fs=require('fs'),os=require('o
 const dir=os.homedir()+'/Library/Caches/ms-playwright/';
 const find=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=d+'/'+f.name;if(f.isDirectory()){const r=find(p);if(r)return r}else if(/^(Chromium|Google Chrome for Testing|chrome-headless-shell|headless_shell)$/.test(f.name))return p}};
 const exe=find(dir+fs.readdirSync(dir).filter(x=>/^chromium(_headless_shell)?-/.test(x)).sort().pop());
-(async()=>{const b=await chromium.launch({executablePath:exe});await Promise.all(['strates'].map(async l=>{const p=await b.newPage();await p.goto('http://localhost:8770/voyage-des-continents/index.html');
+(async()=>{const b=await chromium.launch({executablePath:exe});await Promise.all(['strates'].map(async l=>{const p=await b.newPage();await p.goto('http://localhost:8770/la-vie-en-mouvement/index.html');
 const r=await p.evaluate(()=>{const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
 const rgb=(v,h)=>{const e=document.createElement('i');e.style.color=`var(${v})`;h.append(e);const c=getComputedStyle(e).color;e.remove();cv.clearRect(0,0,1,1);cv.fillStyle=c;cv.fillRect(0,0,1,1);return cv.getImageData(0,0,1,1).data};
 const L=c=>[0,1,2].map(i=>c[i]/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);

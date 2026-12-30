@@ -1,7 +1,7 @@
 // Contrôle des écosystèmes, sans navigateur : node vitrines.mjs
 // Chaque animal modélisé doit être dans une vitrine de la carte et une seule ; chaque vitrine doit avoir son lieu, ses modèles, son image, et ne pas peser trop lourd.
 import fs from 'node:fs'; import assert from 'node:assert';
-const J = import.meta.dirname + '/../voyage-des-continents/', lit = f => fs.readFileSync(J + f, 'utf8');
+const J = import.meta.dirname + '/../la-vie-en-mouvement/', lit = f => fs.readFileSync(J + f, 'utf8');
 const { ETAPES, GISEMENTS, ESPECES, GEO, IMAGES, MESURES } = new Function(lit('contenu.js') + lit('geo.js') + lit('images.js') + ';return { ETAPES, GISEMENTS, ESPECES, GEO, IMAGES, MESURES }')();
 const ou = {}, MAX = 6.5; let ko = 0; const verifie = (ok, m) => { if (!ok) { ko++; console.log('  À REVOIR', m); } };
 const cam = new Function('return ' + lit('app.js').match(/const VITRINES = (\{.*?\});/)[1])().cam; assert(cam.length > 1);

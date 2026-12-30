@@ -5,6 +5,7 @@ import sys,os
 OUTILS,OUT,H=sys.argv[-3],sys.argv[-2],float(sys.argv[-1]);sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),OUTILS]
 from palmes import *
 D5=lambda a,l,r:list(zip(a,l,r))
+LD=lambda x:.034+.052*ss(.40,.90,x);PD=lambda x:.42*ss(.66,.97,x)-.04      # dents : longueur, avance vers la pointe du museau
 def motif(x,y,h,f1,f2,n):                                        # bandes fines sur le dos et la queue
     w=.5+.5*np.cos(2*np.pi*(x+.07*(f1-.5)-.05*(h-.5))/.135);return ss(.55,.85,w+.80*(n(6,4,41)-.5))*ss(.36,.66,h+.30*(f2-.5))*.82
 construit('mesosaurus',dict(loupe=2.6,nuque=(2.790,.045),demi=.56,bas=-.36,haut=.36,brouillon=.0062,cotes=(1.55,2.30),griffe=.08,iris=(.50,.36,.07),pupille=(1.,1.),voile=.55,
@@ -20,7 +21,7 @@ construit('mesosaurus',dict(loupe=2.6,nuque=(2.790,.045),demi=.56,bas=-.36,haut=
         J=[(-.02,-.033,-.092,.086),(.10,-.025,-.086,.095),(.22,-.018,-.072,.088),(.36,-.011,-.056,.062),(.50,-.008,-.046,.044),(.65,-.007,-.041,.037),(.80,-.007,-.038,.033),(.90,-.008,-.034,.030),(.960,-.011,-.028,.022)],
         muscles=[([(-.03,.066,.02,.050),(.07,.080,.02,.046),(.17,.082,.02,.034),(.27,.074,.018,.024)],.045),([(-.02,.040,.080,.028),(.08,.050,.102,.028),(.17,.056,.110,.024)],.035)],
         narine=(.405,.052,.0095),oeil=(.250,.102,.066,.043),gorge=[(.28,0,-.050,.036,1.8),(.10,0,-.046,.056,1.6),(-.08,0,-.028,.072,1.25)],
-        dh=[(x,(.112 if i%3 else .088)*(1-.60*i/29),.0046,.62,.62*(1-i/9) if i<9 else -.05) for i,x in enumerate(np.linspace(.972,.420,30))],
-        db=[(x,(.098 if i%3!=1 else .078)*(1-.60*i/29),.0043,.72,.55*(1-i/9) if i<9 else -.05) for i,x in enumerate(np.linspace(.950,.415,30))]),
+        dh=[(x,LD(x),.0046,.40,PD(x)) for x in np.linspace(.965,.435,18)],      # les dents du bas tombent juste entre celles du haut, toutes parallèles à leurs voisines : gueule fermée, elles s'emboîtent sans se croiser
+        db=[(x,LD(x)*.92,.0043,.40,PD(x)) for x in np.linspace(.965,.435,18)-.0156]),
     os=[('bassin',(1.80,-.005),(1.42,.012),'',.13),('torse',(1.80,-.005),(2.24,-.005),'bassin',.13),('queue1',(1.42,.012),(1.12,.014),'bassin',.075),('queue2',(1.12,.014),(.82,.010),'queue1',.065),('queue3',(.82,.010),(.54,.006),'queue2',.055),('queue4',(.54,.006),(.27,.004),'queue3',.045),('queue5',(.27,.004),(.01,.004),'queue4',.035),('cou1',(2.28,-.004),(2.44,.002),'torse',.09),('cou2',(2.44,.002),(2.60,.018),'cou1',.075),('cou3',(2.60,.018),(2.76,.040),'cou2',.06)],
     couleurs=((.040,.034,.016),(.125,.096,.036),(.270,.200,.080),(.700,.610,.420),(.020,.015,.010)),motif=motif),OUT,H)

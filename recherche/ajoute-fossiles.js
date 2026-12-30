@@ -1,9 +1,9 @@
-// Complète voyage-des-continents/geo.js pour les fossiles et les gisements ajoutés dans contenu.js :
+// Complète la-vie-en-mouvement/geo.js pour les fossiles et les gisements ajoutés dans contenu.js :
 // position du gisement sur la carte ancienne et sur la carte actuelle, place de la bulle, point de la carte finale.
 //   node recherche/ajoute-fossiles.js      (peut être relancé : ce qui existe déjà n'est pas touché)
 // Positions anciennes : service GPlates (gws.gplates.org/reconstruct/reconstruct_points, modèle PALEOMAP de C. R. Scotese,
 // le même que le reste du fichier), à l'âge de la carte de l'étape. Cartes de 1200 x 600 en projection de Mollweide.
-const fs = require("fs"), path = require("path"), R = path.join(__dirname, "../voyage-des-continents/");
+const fs = require("fs"), path = require("path"), R = path.join(__dirname, "../la-vie-en-mouvement/");
 /* gisement : [latitude, longitude aujourd'hui, longitude, latitude à l'âge de la carte de son étape] */
 const NOUVEAUX = {
   churchill: [58.77, -94.14, -57.8967, -10.6307],      // carte de −470 Ma
@@ -22,6 +22,7 @@ const NOUVEAUX = {
   whitehill: [-31.47, 19.77, -42.1516, -57.5871],      // Calvinia ; −280 Ma
   irati: [-21.47, -47.36, -22.0058, -41.612],          // Santa Rosa de Viterbo ; −280 Ma
   bayreuth: [49.95, 11.58, 11.4219, 32.8578],          // −220 Ma
+  hitan: [29.333, 30.183, 25.3142, 19.9514],           // Wadi al-Hitan ; −50 Ma
   hadar: [11.167, 40.633, 38.8786, 9.8206],            // −20 Ma
 };
 let src = fs.readFileSync(R + "geo.js", "utf8"); const GEO = new Function(src + ";return GEO")(), plus = { sites: {}, bulles: {}, fin: {} };

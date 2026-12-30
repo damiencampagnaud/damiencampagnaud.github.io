@@ -8,7 +8,7 @@ Public : élèves de collège sur les ordinateurs de la salle ou un téléphone,
 
 **La maison** ne change jamais : logo, bleu et vert, police de lecture, boutons, quiz, tuiles, fenêtres, frise, sources.
 
-**L'univers** appartient à chaque jeu et tient dans un seul fichier, `univers.css` (ou `da/…css` pour Le voyage des continents) :
+**L'univers** appartient à chaque jeu et tient dans un seul fichier, `univers.css` (ou `da/…css` pour La vie en mouvement) :
 
 1. la couleur du chapitre : `--p` et la couleur du texte posé dessus, `--pt` ;
 2. une police de titre, pas deux ;
@@ -79,7 +79,7 @@ Dégradé, ombre colorée, bordure épaisse sur un seul côté, texte sur une im
 
 ## Vitrines en 3D
 
-Un clic sur la carte d'un écosystème ouvre une vitrine. Moteur et décors : `voyage-des-continents/3d/milieux3d.js`. Une vitrine montre seulement des animaux trouvés sur le même site et de la même époque.
+Un clic sur la carte d'un écosystème ouvre une vitrine. Moteur et décors : `la-vie-en-mouvement/3d/milieux3d.js`. Une vitrine montre seulement des animaux trouvés sur le même site et de la même époque.
 
 - Tailles vraies : 1 unité vaut 1 cm sous la mer, 1 m sur terre. L'échelle est gravée sur le socle.
 - Chaque animal a un modèle `.glb`, un repère cliquable et un bouton en bas, utilisable au clavier.
@@ -92,10 +92,10 @@ Pour un grand animal, la méthode qui donne le meilleur résultat : une planche 
 
 ## Globe
 
-`voyage-des-continents/3d/globe3d.js` enroule les planisphères (projection de Mollweide) sur une sphère par le calcul inverse : aucun continent n'est redessiné. Les gisements gardent la latitude et la longitude du modèle PALEOMAP, contrôlées avec GPlates (0,2° d'écart au plus). Avant −300 Ma, la longitude est une estimation : le dire quand on en parle.
+`la-vie-en-mouvement/3d/globe3d.js` enroule les planisphères (projection de Mollweide) sur une sphère par le calcul inverse : aucun continent n'est redessiné. Les gisements gardent la latitude et la longitude du modèle PALEOMAP, contrôlées avec GPlates (0,2° d'écart au plus). Avant −300 Ma, la longitude est une estimation : le dire quand on en parle.
 
 ## Couleur des périodes
 
 Le nom d'une période s'écrit dans sa couleur officielle (`--pc`), éclaircie seulement si le contraste sur le fond tombe sous 4,5:1. La frise garde la couleur exacte.
 
-Les treize écosystèmes ont leur vitrine. Chacune tient dans un fichier `voyage-des-continents/3d/vitrines/<étape>.js` (décor, animaux, gestes) et un modèle `.glb` par animal ; le jeu la trouve tout seul. La marche à suivre complète est dans `outils-3d/PRODUCTION.md`, et les points de science à contrôler dans `A-VERIFIER.md`.
+Les treize écosystèmes ont leur vitrine. Chacune tient dans un fichier `la-vie-en-mouvement/3d/vitrines/<étape>.js` (décor, animaux, gestes) et un modèle `.glb` par animal ; le jeu la trouve tout seul. La marche à suivre complète est dans `outils-3d/PRODUCTION.md`, et les points de science à contrôler dans `A-VERIFIER.md`.

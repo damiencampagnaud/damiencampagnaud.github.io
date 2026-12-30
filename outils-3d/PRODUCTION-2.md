@@ -29,8 +29,8 @@ Keep the files where they are. Do not change the look of what already works.
 Some species of the game come from a different fossil site than their period's diorama, so they have no 3D model yet. Each gets a model shown alone on a museum plinth in a dark room: no scenery, so no ecosystem claim.
 
 For each animal assigned to you, deliver:
-1. `voyage-des-continents/3d/<animal>.glb` (same pipeline as before, real size, at most 1.2 MB).
-2. `voyage-des-continents/3d/especes3d/<animal>.js`:
+1. `la-vie-en-mouvement/3d/<animal>.glb` (same pipeline as before, real size, at most 1.2 MB).
+2. `la-vie-en-mouvement/3d/especes3d/<animal>.js`:
 
 ```js
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
@@ -58,7 +58,7 @@ Per diorama: what you fixed. Per specimen: files, images generated, frame rate, 
 
 ## Lighter files
 
-Every `.glb` in `voyage-des-continents/3d/` is compressed (about half the size, same look). After exporting a new model from Blender, compress it once:
+Every `.glb` in `la-vie-en-mouvement/3d/` is compressed (about half the size, same look). After exporting a new model from Blender, compress it once:
 
 `npx @gltf-transform/cli meshopt modele.glb modele.glb --level medium`
 

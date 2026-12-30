@@ -13,7 +13,7 @@ await p.route(u=>!/\.(webm|mp4)$/.test(u.pathname),r=>r.fulfill({path:root+decod
 const s=async n=>{if(!S.includes(n))return;await p.waitForTimeout(600);await p.screenshot({path:`${out}/${l}-${w}-${n}.png`});
 const o=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]);console.log(l,n,'overflow x/y',o.join('/'))};
 const go=async k=>{const ok=await p.evaluate(k=>{const e=document.querySelector(k);if(e)e.click();return !!e},k);if(!ok)console.log(l,'MISSING',k);await p.waitForTimeout(500)};
-await p.goto(`${base}/voyage-des-continents/index.html#prof`);await p.waitForTimeout(700);await s('accueil');await go('#demarrer');await p.waitForTimeout(500);await s('carte');
+await p.goto(`${base}/la-vie-en-mouvement/index.html#prof`);await p.waitForTimeout(700);await s('accueil');await go('#demarrer');await p.waitForTimeout(500);await s('carte');
 await go('[data-p="car"]');await p.waitForTimeout(900);await s('car');await go('[data-p="jur"]');await p.waitForTimeout(900);await s('jur');
 await go('.site:not(.eco)');await s('espece');await go('#fermer');await go('.site.eco');await s('eco');await go('#fermer');
 await go('#quiz');await s('quiz');await go('#fermer');await go('#carnet');await s('carnet');await go('#fermer');

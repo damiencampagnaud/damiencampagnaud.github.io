@@ -1,20 +1,20 @@
-# Building a 3D diorama ("vitrine") for Le voyage des continents
+# Building a 3D diorama ("vitrine") for La vie en mouvement
 
 Work in ponytail mode (full): smallest complete solution, no extra features. You are one of several agents working in parallel. Touch only the files this brief says are yours.
 
 ## What exists
 
 - Project: the folder that holds `CLAUDE.md` (French educational game for pupils aged 12 to 15, made by an SVT teacher). Served at http://localhost:8770 (already running, never restart it).
-- Game: `voyage-des-continents/index.html`, engine `app.js`, content `contenu.js` (species texts, sizes, ecosystems: read it, never edit it).
-- 3D engine: `voyage-des-continents/3d/milieux3d.js` (read-only for you). Two finished dioramas are built into it: `cam` (Cambrian sea, units = cm) and `cr2` (end-Cretaceous forest, units = m). Their decor code (search `if (DECORS[id])`) and `BETES` animations are your worked examples.
+- Game: `la-vie-en-mouvement/index.html`, engine `app.js`, content `contenu.js` (species texts, sizes, ecosystems: read it, never edit it).
+- 3D engine: `la-vie-en-mouvement/3d/milieux3d.js` (read-only for you). Two finished dioramas are built into it: `cam` (Cambrian sea, units = cm) and `cr2` (end-Cretaceous forest, units = m). Their decor code (search `if (DECORS[id])`) and `BETES` animations are your worked examples.
 - Reference quality: look at `outils-test/captures/cr2-0.png`, `cr2-trex.png`, `cam-0.png`. Match this level.
 - Blender 5.3: `/Applications/Blender.app/Contents/MacOS/Blender`. Sculpting tools in `outils-3d` (call it B3D): `sculpte.py`, `sculpte2.py`, `grille.py`, `prep.py` are shared and read-only.
 
 ## Your deliverables, per diorama `<id>`
 
-1. One GLB per animal: `voyage-des-continents/3d/<animal>.glb` (animal ids are those of `ESPECES` in contenu.js). At most 1.3 MB each.
-2. `voyage-des-continents/3d/vitrines/<id>.js` exporting `milieu`, `betes`, `decor` (format below).
-3. Decor images in `voyage-des-continents/3d/decor/<id>/` (webp; backdrop 2048x1152 q80, others at most 1024 px; at most 1.2 MB in total).
+1. One GLB per animal: `la-vie-en-mouvement/3d/<animal>.glb` (animal ids are those of `ESPECES` in contenu.js). At most 1.3 MB each.
+2. `la-vie-en-mouvement/3d/vitrines/<id>.js` exporting `milieu`, `betes`, `decor` (format below).
+3. Decor images in `la-vie-en-mouvement/3d/decor/<id>/` (webp; backdrop 2048x1152 q80, others at most 1024 px; at most 1.2 MB in total).
 4. Sources copied to `damien-redesign/outils-3d/<animal>.py` and `outils-3d/ref/<animal>.png`.
 
 Nothing else. Do not edit `milieux3d.js`, `app.js`, `contenu.js`, CSS, or another agent's files. If you need an engine change, say so in your report.
@@ -22,7 +22,7 @@ Nothing else. Do not edit `milieux3d.js`, `app.js`, `contenu.js`, CSS, or anothe
 ## Science rules (the teacher will check)
 
 - A diorama shows only the animals listed for you: they come from the same fossil site. Add no other animal.
-- Anatomy: read the species text and size in `contenu.js` (`ESPECES[id]`: `taille`, `max` in metres, `txt`) and look at the game's reconstruction `voyage-des-continents/especes/<id>-r.webp` (and `-f.webp`, the fossil). Your model must agree with them. Real size: model length = the species size.
+- Anatomy: read the species text and size in `contenu.js` (`ESPECES[id]`: `taille`, `max` in metres, `txt`) and look at the game's reconstruction `la-vie-en-mouvement/especes/<id>-r.webp` (and `-f.webp`, the fossil). Your model must agree with them. Real size: model length = the species size.
 - Scenery must fit the period and place: read `ETAPES[..].ecosysteme` (`climat`, `mer`, `terre`) and the site's `milieu` in `GISEMENTS`. No grass before the Cenozoic, no flowers before the Cretaceous, no anachronistic trees. Plants and non-animal decor only.
 - List every doubt (anatomy, colours, plants) in your report so the teacher can check.
 

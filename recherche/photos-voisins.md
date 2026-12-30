@@ -38,6 +38,18 @@ Les reconstitutions de ces espèces sont des vues de nos modèles 3D (`outils-3d
 | Proterosuchus fergusi | crâne | [Proterosuchus fergusi 43.jpg](https://commons.wikimedia.org/wiki/File:Proterosuchus_fergusi_43.jpg) | Foth et al. | CC BY-SA 4.0 |
 | Protoceratops andrewsi | le fossile | [Protoceratops andrewsi - AMNH - DSC06314.JPG](https://commons.wikimedia.org/wiki/File:Protoceratops_andrewsi_-_AMNH_-_DSC06314.JPG) | Daderot | CC0 |
 | Squalodon calvertensis | crâne | [Squalodon calvertensis skull.jpg](https://commons.wikimedia.org/wiki/File:Squalodon_calvertensis_skull.jpg) | Smithsonian | CC0 |
+| Pentacrinites fossilis | fossile | [Pentacrinus briareus Lias Lyme Regis.jpg](https://commons.wikimedia.org/wiki/File:Pentacrinus_briareus_Lias_Lyme_Regis.jpg) | Ghedo | CC BY-SA 4.0 |
+| Pentacrinites fossilis | fossile : les bras | [Pentacrinites crinoid fossil arms.jpg](https://commons.wikimedia.org/wiki/File:Pentacrinites_crinoid_fossil_arms.jpg) | Andy Dingley | CC BY-SA 1.0 |
+| Pentacrinites fossilis | reconstitution | [Pentacrinites NT.jpg](https://commons.wikimedia.org/wiki/File:Pentacrinites_NT.jpg) | Nobu Tamura | CC BY-SA 3.0 |
+| Bernissartia fagesii | crâne | [Bernissartia fagesii skull.JPG](https://commons.wikimedia.org/wiki/File:Bernissartia_fagesii_skull.JPG) | Ghedoghedo | CC BY-SA 4.0 |
+| Bernissartia fagesii | squelette | [Bernissartia fagesii - Bernissart - RBINS.jpg](https://commons.wikimedia.org/wiki/File:Bernissartia_fagesii_-_Bernissart_-_RBINS.jpg) | PePeEfe | CC BY-SA 4.0 |
+| Bernissartia fagesii | reconstitution | [Bernissartia BW.jpg](https://commons.wikimedia.org/wiki/File:Bernissartia_BW.jpg) | Nobu Tamura | CC BY 3.0 |
+| Basilosaurus isis | crâne | [Basilosaurus isis skull.jpg](https://commons.wikimedia.org/wiki/File:Basilosaurus_isis_skull.jpg) | Ghedo | CC BY-SA 4.0 |
+| Basilosaurus isis | patte arrière | [Basilosaurus isis hindlimb.JPG](https://commons.wikimedia.org/wiki/File:Basilosaurus_isis_hindlimb.JPG) | Ghedoghedo | CC BY-SA 3.0 |
+| Basilosaurus isis | crâne | [Basilosaurus isis 3.jpg](https://commons.wikimedia.org/wiki/File:Basilosaurus_isis_3.jpg) | Ghedoghedo | CC BY-SA 3.0 |
+| Dorudon atrox | squelette | [Dorudon atrox Senckenberg.jpg](https://commons.wikimedia.org/wiki/File:Dorudon_atrox_Senckenberg.jpg) | EvaK | CC BY-SA 2.5 |
+| Dorudon atrox | fossile | [Dorudon atrox fossil at Wadi El-Hitan, Egypt, March 2008.jpg](https://commons.wikimedia.org/wiki/File:Dorudon_atrox_fossil_at_Wadi_El-Hitan,_Egypt,_March_2008.jpg) | Clr202 (Christoph Rohner) | CC BY-SA 3.0 |
+| Dorudon atrox | reconstitution | [Dorudon BW.jpg](https://commons.wikimedia.org/wiki/File:Dorudon_BW.jpg) | Nobu Tamura | CC BY 3.0 |
 
 ## Sans photo libre de droits
 

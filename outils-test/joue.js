@@ -14,7 +14,7 @@ const vue=async n=>{const o=await p.evaluate(()=>{const d=document.querySelector
 if(o.x>0||o.d>0||o.small||o.cut.length)no(`${n} overflow page ${o.x} dialog ${o.d} small ${o.small} cut ${o.cut.join('|')}`);await p.screenshot({path:`${out}/${l}-${w}-${n}.png`})};
 const ferme=async()=>{await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('dialog').open)};
 try{
-await p.goto(`http://localhost:8770/voyage-des-continents/index.html`);
+await p.goto(`http://localhost:8770/la-vie-en-mouvement/index.html`);
 await p.evaluate(part=>{localStorage.clear();if(part==='2'){const v=ETAPES.slice(0,7);for(const k of['voyage-continents-1','voyage-continents-2'])localStorage.setItem(k,JSON.stringify({i:7,max:7,vus:v.flatMap(e=>e.gisements.flatMap(g=>GISEMENTS[g].especes)),sites:v.filter(e=>e.ecosysteme).map(e=>'@'+e.id),enigmes:v.map(e=>e.id),quiz:[],fini:false}))}},part);await p.reload();await clic('#demarrer');await p.click('#vplat').catch(()=>{});await p.waitForTimeout(1700);await p.click('#bpasse',{timeout:3000}).catch(()=>{});
 const E=await p.evaluate(()=>ETAPES.map(e=>({id:e.id,nom:e.nom,final:!!e.final})));
 if(!await p.evaluate(()=>[...document.querySelectorAll('.bandes button')].at(-1).classList.contains('ferme')))no('last period not marked closed on first visit');

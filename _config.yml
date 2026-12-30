@@ -27,11 +27,13 @@ defaults:
     values: { sitemap: false }
   - scope: { path: "publications/creationdusite" }
     values: { sitemap: false }
+  - scope: { path: "voyage-des-continents" }
+    values: { sitemap: false }
   - scope: { path: "publications/explodingplanet" }
     values: { sitemap: false }
   - scope: { path: "modele" }
     values: { sitemap: false }
   - scope: { path: "systeme" }
     values: { sitemap: false }
-  - scope: { path: "voyage-des-continents/essai.html" }
+  - scope: { path: "la-vie-en-mouvement/essai.html" }
     values: { sitemap: false }

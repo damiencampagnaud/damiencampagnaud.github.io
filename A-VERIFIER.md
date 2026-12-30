@@ -73,7 +73,7 @@ Tout ce qui a été supposé en construisant le site et les vitrines 3D. Rien ic
 
 **Gastornis.** Fiche inchangée (« Paléocène à −45 Ma »). En Europe le genre est connu d'environ −61 à −45 Ma ; Meudon date du tout début de l'Éocène, vers −56 Ma. Il reste dans l'étape du Paléogène, dont la carte est à −50 Ma.
 
-**Elrathia.** La fiche « Trilobite » s'appelle maintenant « Elrathia ». Dans la vitrine du Cambrien, Elrathia, Asaphiscus et Gogia (Wheeler) rejoignent les animaux de Burgess ; le titre de la vitrine nomme les deux gisements. Burgess a environ 508 Ma, Wheeler environ 507 Ma ; les deux sont sur le même continent, à environ 1 400 km l'un de l'autre aujourd'hui (d'après leurs positions dans le jeu).
+**Elrathia.** La fiche « Trilobite » s'appelle maintenant « Elrathia ». Dans la vitrine du Cambrien, Elrathia et Gogia (Wheeler) rejoignent les animaux de Burgess ; le titre de la vitrine nomme les deux gisements. Burgess a environ 508 Ma, Wheeler environ 507 Ma ; les deux sont sur le même continent, à environ 1 400 km l'un de l'autre aujourd'hui (d'après leurs positions dans le jeu).
 
 **Page d'accueil.** Plus de phrase sous les activités : seulement l'image, le titre, la classe et la durée. Tes descriptions restent entières dans « Ressources ». Le titre reprend ta phrase : « Créations Genially et ressources en SVT ».
 
@@ -127,7 +127,7 @@ Elles réunissent des animaux de plusieurs gisements, selon tes règles : même 
 - **Sans photo libre trouvée** : Kuseracolobus.
 - **Les reconstitutions** sont des vues de nos modèles 3D : mêmes parties supposées que dans les vitrines.
 - **Carcharodontosaurus** a son propre gisement, les roches de Kem Kem au Maroc, placé à Er Remlia (Paleobiology Database, 227024). Milieu : [Ibrahim et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7188693). Le lieu exact du crâne de référence n'a été lu que dans un résumé.
-- Toutes les sources des photos : `voyage-des-continents/images.js`, et `recherche/photos-voisins.md` pour les premières.
+- Toutes les sources des photos : `la-vie-en-mouvement/images.js`, et `recherche/photos-voisins.md` pour les premières.
 
 ## Les fiches agrandies et relues (29 décembre 2026)
 
@@ -139,7 +139,7 @@ Elles réunissent des animaux de plusieurs gisements, selon tes règles : même 
 - **« Squelette » ou « Moulage »** : écrit d'après la page de la photo. Un squelette de musée peut contenir des os moulés sans que la page le dise.
 - **Reconstitutions anciennes** : gardées exprès, avec leur date, pour montrer que l'idée qu'on se fait d'un animal change (Stegosaurus debout en 1884, Iguanodon de Mantell). Elles sont fausses aujourd'hui.
 - **Empreintes de pas** : attribuées à Dimetrodon et à Smilodon, sans certitude.
-- **Mesure** : c'est notre modèle 3D à l'échelle. Sa taille tombe dans la fourchette de la fiche, pas toujours sur le maximum.
+- **Mesure** : c'est ton modèle 3D à l'échelle. Sa taille tombe dans la fourchette de la fiche, pas toujours sur le maximum.
 
 ## Les petits quiz revus (29 décembre 2026)
 
@@ -167,7 +167,7 @@ Tu as demandé que chaque animal seul soit montré dans une vitrine avec des esp
 
 **Karoo (Lystrosaurus)** : voisin Proterosuchus. 3,5 m est sa taille maximale, d'après une source secondaire. Modèle refait le 26 décembre 2026 : crâne d'après un dessin et un fossile de Commons, bout du museau en pente douce d'après la reconstitution scientifique de Terras et ses collègues (Commons, NMQR 880), 9 dents au crochet, 31 en haut et 28 en bas de chaque côté, pattes écartées (Wikipédia). Dents cachées par des lèvres gueule fermée, comme sur cette planche (c'est une reconstitution, pas une observation sur le fossile). Dessin des écailles, tympan et couleurs supposés. Glossopteris : présence sourcée, port supposé. Laissé de côté : Thrinaxodon (seule la taille du crâne est sourcée).
 
-**Wheeler (trilobite)** : voisins Asaphiscus et Gogia. Le texte du gisement ne dit plus « pauvre en dioxygène » (c'est discuté) et parle d'eaux assez profondes. Gogia a maintenant sa fiche : photo du fossile « Gogia spiralis Utah » (Commons, Stickpen, domaine public, Antelope Springs) et reconstitution maison tirée du modèle 3D. Modèle refait en décembre 2026 : taille mesurée sur la photo d'un seul fossile (université du Kansas), pas écrite dans un article ; proportions, grandes plaques du corps, grains de la tige et bras en rubans torsadés relevés sur les photos de Commons (Gogia spiralis Utah, Gogia spiralis Robison 1965 - 41 mm) ; cinq sillons autour de la bouche (Wikipédia). Supposés : couleurs, nombre exact de bras (14), stries des plaques, place des pores entre les plaques (trait général des éocrinoïdes, Digital Atlas of Ancient Life), et le geste des bras. Asaphiscus, modèle refait en décembre 2026 : 8 cm, 9 segments, tête d'environ 40 % et queue d'environ 30 % de la longueur, large rebord plat (Wikipédia) ; contours, yeux et sutures relevés sur deux photos de Commons (Asaphiscus wheeleri red CRF et grey CRF). Supposés : couleurs, antennes, pattes et leur nombre (19 paires, plan général des trilobites). Petites touffes d'algues : signalées sur le site, aspect supposé.
+**Wheeler (trilobite)** : voisin Gogia. Asaphiscus, second trilobite du même gisement, a été retiré du jeu le 30 décembre 2026 ; tout est gardé dans `a-valider/voyage-asaphiscus/`. Le texte du gisement ne dit plus « pauvre en dioxygène » (c'est discuté) et parle d'eaux assez profondes. Gogia a maintenant sa fiche : photo du fossile « Gogia spiralis Utah » (Commons, Stickpen, domaine public, Antelope Springs) et reconstitution maison tirée du modèle 3D. Modèle refait en décembre 2026 : taille mesurée sur la photo d'un seul fossile (université du Kansas), pas écrite dans un article ; proportions, grandes plaques du corps, grains de la tige et bras en rubans torsadés relevés sur les photos de Commons (Gogia spiralis Utah, Gogia spiralis Robison 1965 - 41 mm) ; cinq sillons autour de la bouche (Wikipédia). Supposés : couleurs, nombre exact de bras (14), stries des plaques, place des pores entre les plaques (trait général des éocrinoïdes, Digital Atlas of Ancient Life), et le geste des bras. Asaphiscus, modèle refait en décembre 2026 : 8 cm, 9 segments, tête d'environ 40 % et queue d'environ 30 % de la longueur, large rebord plat (Wikipédia) ; contours, yeux et sutures relevés sur deux photos de Commons (Asaphiscus wheeleri red CRF et grey CRF). Supposés : couleurs, antennes, pattes et leur nombre (19 paires, plan général des trilobites). Petites touffes d'algues : signalées sur le site, aspect supposé.
 
 **Calcaires de la Baltique (Orthoceras)** : voisins Asaphus et Echinosphaerites. Asaphus : tailles mesurées sur des photos de la collection de l'université de Tartu, dont un fossile vient de la région de Saint-Pétersbourg. Modèle refait en décembre 2026 : 7 cm, 8 segments, tête et queue en demi-cercle sans rebord, yeux en cône court (Wikipédia, page du genre), contours relevés sur quatre photos de Commons ; supposés : pattes (20 paires), antennes, couleurs, hauteur exacte des yeux. Echinosphaerites : diamètre d'après Orviku 1927 ; modèle refait en décembre 2026 : boule presque lisse, plaques affleurantes, attache courte dessous et petite rosette de l'anus relevées sur les photos de Commons (Echinosphaerites (1), musée d'Estonie n° 171030 et 171052) ; bras fourchus à deux rangées de plaques (Wikipédia, page du genre). Supposés : couleurs, nombre et longueur des petits bras, place exacte de la rosette, dessin des fins canaux le long des joints. Les coquilles droites vides au sol peuvent appartenir à d'autres genres qu'Orthoceras, dont la taille (20 cm) reste une hypothèse.
 
@@ -321,3 +321,24 @@ Cinq de ces espèces ont aussi un modèle 3D, ajouté à la vitrine de leur pér
 - L'article Exploding Planet annonce la remise du prix au futur (« sera remis le mercredi 11 mars »).
 - Les phrases courtes des activités sur l'accueil ont été écrites à partir de tes descriptions.
 - Le logo n'a pas été comparé aux marques déposées.
+
+## Corrections du 30 décembre 2026
+
+- **Iguanodon** : la vitrine en montre trois, au lieu d'un, car on a trouvé une trentaine de squelettes à Bernissart. Rien ne prouve qu'ils vivaient ensemble : la vitrine dit seulement « au même endroit ».
+- **Mer d'Angleterre** : les animaux accrochés sous le tronc sont des lys de mer (Pentacrinites). Une phrase le dit maintenant dans la vitrine.
+- **Mésosaure** : dents moins nombreuses (18 par côté et par mâchoire), plus courtes et parallèles, pour qu'elles s'emboîtent sans se croiser. Leur nombre exact est un choix de lisibilité.
+- **Orohippus, Parahippus, Moropus, Oxydactylus, Daeodon, Menoceras** : arrière du corps refait. Les muscles de la cuisse descendent d'une seule pente jusqu'au jarret. Leur épaisseur est supposée, comme toutes les chairs.
+- **Énigme du Trias** : la zone juste a été calculée avec les contours actuels de l'Amérique du Sud et de l'Afrique, replacés à −220 Ma.
+- **Squelettes d'Ichthyostega et d'Eryops** : les pages des photos ne disent pas si ces squelettes montés sont en os fossiles ou en moulage. La légende reste « Squelette ».
+
+## Ajouts du 30 décembre 2026 : lys de mer, Bernissartia, mer d'Égypte
+
+- **Lys de mer (Pentacrinites fossilis)** : modèle 3D cliquable sous le tronc. Tige à cinq côtés, longs filaments (cirres), petite coupe, plus de 50 branches : établis. Taille estimée (bras de 15 cm environ) d'après la photo d'un fossile de Lyme Regis : aucune source ne donne de mesure. Longueur de la tige, port des bras et couleurs supposés. Âge −199 à −193 Ma, comme Asteroceras : l'étage où on le trouve (Sinémurien). Certains chercheurs discutent encore sa vie accrochée au bois flotté.
+- **Bernissartia** : 60 cm, dents pointues devant et rondes au fond (Wikipédia). Âge écrit ≈ −125 Ma, comme l'Iguanodon du même gisement ; Wikipédia dit environ −130 Ma. Peau, crêtes de la queue et couleurs supposées, d'après les petits crocodiles actuels. Les tortues et les poissons de Bernissart ne sont pas montrés.
+- **Mer d'Égypte (Wadi al-Hitan)** : Basilosaurus isis (modèle de 16 m, fiche « 15 à 18 m ») et Dorudon atrox (5 m). Proportions mesurées sur les squelettes dessinés de Voss et ses collègues (2019). Pattes arrière de Basilosaurus : 35 cm, mesurées ; celles de Dorudon : 13 cm, supposées. Petite nageoire de queue, épaisseur du corps et couleurs supposées. Aucun aileron sur le dos : on n'en a pas de trace.
+- **Date** : ces baleines ont vécu entre −41 et −34 Ma, la carte est à −50 Ma. La vitrine et le gisement le disent.
+- **Décor d'Égypte** : des herbiers marins ont été trouvés fossiles sur place, leur aspect est supposé. L'eau est moins profonde qu'en vrai, pour tenir dans la vitrine. Le fond peint et le sable sont ceux d'autres vitrines de mer.
+- **Qui mange qui ?** : des os de jeunes Dorudon portent des traces de dents de Basilosaurus, et on a trouvé des Dorudon et des poissons dans des contenus d'estomac.
+- Sources : https://en.wikipedia.org/wiki/Basilosaurus , https://en.wikipedia.org/wiki/Dorudon , https://en.wikipedia.org/wiki/Wadi_al_Hitan , https://en.wikipedia.org/wiki/Bernissartia , https://en.wikipedia.org/wiki/Pentacrinites
+- **Photos** : les pages de Commons ne disent pas si les crânes et squelettes montrés sont en os fossiles ou en moulage. Les légendes disent donc « Crâne », « Squelette » ou « Patte arrière ». Le dessin de Dorudon par Nobu Tamura lui donne un aileron sur le dos ; le modèle 3D n'en a pas, faute de trace.
+- Le fossile de lys de mer du musée de Paris est étiqueté « Pentacrinus briareus » et vient de Lyme Regis. C'est sans doute un ancien nom de Pentacrinites fossilis, mais je n'ai pas trouvé de source qui le confirme.

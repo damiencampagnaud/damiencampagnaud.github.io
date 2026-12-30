@@ -4,7 +4,7 @@ Le site de Damien Campagnaud, professeur de SVT : https://damiencampagnaud.githu
 Pages en HTML, CSS et JavaScript simples, publiées par GitHub Pages. Le mode d'emploi complet (dossiers, règles, ajout d'une activité ou d'une publication) est dans [CLAUDE.md](CLAUDE.md).
 
 - **Voir le site sur son ordinateur** : `python3 servir.py`, puis http://localhost:8770
-- **Modifier les textes, les quiz ou les énigmes du Voyage des continents** : `voyage-des-continents/contenu.js` uniquement
+- **Modifier les textes, les quiz ou les énigmes de La vie en mouvement** : `la-vie-en-mouvement/contenu.js` uniquement
 - **Mode enseignant du jeu** (toutes les étapes ouvertes, énigmes facultatives) : ajouter `#prof` à la fin de l'adresse
 - **Ancien site** : étiquette `ancien-site`
 

@@ -3,7 +3,7 @@
 (() => {
   const ligne = document.querySelector(".ligne"), toile = document.createElement("canvas"), c = toile.getContext("2d");
   const calme = matchMedia("(prefers-reduced-motion:reduce)"), T = 2 * Math.PI;
-  const TOUR = 9, PAUSE = 6;                       // secondes : un tour d'hélice, l'attente entre deux séismes
+  const TOUR = 9;                                  // secondes pour un tour d'hélice
   const AMP = 30, PAS = 132, FIN = 96, DEC = .4 * T;   // hélice : hauteur, longueur d'un tour, zone où les brins se rejoignent, décalage des brins
   let demi, echelle, visible = true, image = 0;    // demi : largeur de chaque côté de la jonction, qui est le point (0, 0)
 
@@ -32,28 +32,25 @@
     c.globalAlpha = 1;
   }
 
-  // Séisme : les ondes P (petites) vont plus vite que les ondes S (fortes), suivies des ondes de surface (lentes).
-  // L'écart entre elles grandit donc avec la distance. Vitesses en pixels par seconde : ce n'est pas à l'échelle.
-  const ONDES = [
-    { v: 121, ampli: 12, monte: 8, dure: 60, longueurs: [7.3, 8.6, 9.7, 10.8] },
-    { v: 70, ampli: 56, monte: 10, dure: 70, longueurs: [11.5, 13.2, 15.1, 16.8] },
-    { v: 62, ampli: 34, monte: 60, dure: 110, longueurs: [24.4, 27.1, 30.6] }];
-  const hasard = k => { const s = Math.sin(k * 12.9898) * 43758.5453; return s - Math.floor(s); };
+  // Séisme : un sismogramme qui défile d'un bloc. Les ondes P (petites) arrivent d'abord, puis les S (fortes), puis les ondes de surface (longues).
+  // Une seule oscillation, dont la hauteur et la longueur changent : aucune petite onde ne peut glisser sur une grande.
+  const VITESSE = 70, ECART = 560;                 // pixels par seconde, pixels entre deux séismes
+  const passe = (u, a, b) => { const s = Math.min(1, Math.max(0, (u - a) / (b - a))); return s * s * (3 - 2 * s); };   // de 0 à 1 entre a et b, en douceur
+  const longueur = u => 9 + 6 * passe(u, 85, 115) + 13 * passe(u, 170, 260);
+  const hauteur = u => (7 * passe(u, 0, 14) * (1 - passe(u, 90, 110)) + 40 * passe(u, 92, 116) * Math.exp(-Math.max(0, u - 116) / 48)
+    + 19 * passe(u, 165, 250) * Math.exp(-Math.max(0, u - 250) / 110)) * (1 - passe(u, 400, 530));
+  const phase = [0];
+  for (let u = 0; u < ECART; u++) phase.push(phase[u] + T / longueur(u + .5));
   function seisme(t) {
-    const premier = Math.floor((t - (demi + 500) / 62) / PAUSE), dernier = Math.floor(t / PAUSE);
+    const tete = VITESSE * t;
     c.lineWidth = 2;
     c.beginPath();
     c.moveTo(8, 0);
-    for (let x = 9; x <= demi + 2; x += 1.5) {
-      let y = Math.sin(T * (x - 18 * t) / 37) + .6 * Math.sin(T * (x - 31 * t) / 19);   // le bruit de fond, jamais tout à fait plat
-      for (let k = premier; k <= dernier; k++) for (const o of ONDES) {
-        const u = o.v * (t - k * PAUSE) - x;       // distance derrière le front de l'onde
-        if (u <= 0 || u > 6 * o.dure) continue;
-        let s = 0;
-        o.longueurs.forEach((l, i) => s += Math.sin(T * (u / l + hasard(k + i * 7.1))));
-        y += o.ampli * (.75 + .25 * hasard(k)) * Math.min(1, u / o.monte) * Math.exp(-u / o.dure - x / 2400) * s / o.longueurs.length ** .6;
-      }
-      c.lineTo(x, 42 * Math.tanh(y * Math.min(1, (x - 8) / 40) / 42));
+    // Les points du tracé avancent avec l'onde : sa forme ne tremble pas
+    for (let n = Math.floor(tete - 9); n >= tete - demi - 2; n--) {
+      const x = tete - n, k = Math.floor(n / ECART), u = n - k * ECART;   // u : distance derrière le début du séisme numéro k
+      const relief = .8 + .2 * Math.sin(T * u / 61 + 2.4 * k);            // deux séismes ne se ressemblent pas tout à fait
+      c.lineTo(x, hauteur(u) * relief * Math.sin(phase[u]) * Math.min(1, (x - 8) / 40));
     }
     c.stroke();
   }

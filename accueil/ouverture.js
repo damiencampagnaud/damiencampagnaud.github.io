@@ -1,4 +1,4 @@
-/* Ouverture de l'accueil : à chaque nouvelle visite, le logo se construit seul au centre de l'écran, avec le nom de Damien dessous,
+/* Ouverture de l'accueil : à chaque nouvelle visite, le logo se construit au centre de l'écran, avec la phrase de l'accueil au-dessus et le nom de Damien dessous,
    puis la coquille s'enroule vers le D et l'accueil apparaît en fondu. Mêmes gestes que ouverture.js dans les activités, en plus court (2,3 s), D blanc sans symbole.
    Une fois par onglet (clé « accueil-vu ») : elle ne revient ni en rechargeant, ni en repassant par l'accueil pendant la visite. Un clic, une touche ou la molette passe tout de suite au fondu.
    Pour la revoir : un nouvel onglet. */
@@ -22,25 +22,27 @@
     #ouverture.partie{opacity:0;pointer-events:none}
     #ouverture div{position:relative;width:min(56vw,46vh,340px)}
     #ouverture svg{display:block;width:100%;height:auto;fill:currentColor}
-    #ouverture b{position:absolute;top:100%;left:50%;translate:-50%;padding-top:min(4vh,28px);font-size:clamp(20px,min(6vw,7vh),36px);font-weight:700;line-height:1.15;white-space:nowrap;animation:o-titre .4s .5s ease-out both}
+    #ouverture :is(strong,b){position:absolute;left:50%;translate:-50%;line-height:1.15;white-space:nowrap;animation:o-titre .4s .5s ease-out both}
+    #ouverture strong{bottom:100%;padding-bottom:min(4vh,32px);font-size:clamp(28px,min(8vw,9vh),60px);font-weight:700;letter-spacing:-.02em;--y:-8px;animation-delay:.15s}   /* la phrase de l'accueil (le h1 de index.html) : changer les deux ensemble */
+    #ouverture b{top:100%;padding-top:min(4vh,28px);font-size:clamp(18px,min(5vw,6vh),28px);font-weight:600}
     #ouverture path{transform-origin:131.8px 114.3px}
     #ouverture .loge{animation:o-pousse .45s calc(var(--i)*.06s) cubic-bezier(.22,1,.36,1) both}
     #ouverture .d{animation:o-eclot .4s .35s cubic-bezier(.22,1,.36,1) both}
     #ouverture.sort .loge{animation:o-enroule .3s calc((6 - var(--i))*.03s) cubic-bezier(.55,0,.8,.4) both}
-    #ouverture.sort b{animation:o-efface .2s ease-in both}
+    #ouverture.sort :is(strong,b){animation:o-efface .2s ease-in both}
     #ouverture.sort .d{animation:o-avance .63s .25s both}
     #ouverture.calme,#ouverture.calme *{animation:none;transition:none}
     html:has(#ouverture:not(.partie)) .ligne{animation-play-state:paused} /* la ligne ADN attend le fondu pour se tracer */
     @keyframes o-pousse{from{opacity:0;transform:rotate(26deg) scale(.72)}}
     @keyframes o-eclot{from{opacity:0;transform:scale(.6)}}
-    @keyframes o-titre{from{opacity:0;transform:translateY(8px)}}
+    @keyframes o-titre{from{opacity:0;transform:translateY(var(--y,8px))}}
     @keyframes o-enroule{to{opacity:0;transform:rotate(-70deg) scale(.4)}}
-    @keyframes o-efface{to{opacity:0;transform:translateY(8px)}}
+    @keyframes o-efface{to{opacity:0;transform:translateY(var(--y,8px))}}
     @keyframes o-avance{0%{transform:none;animation-timing-function:ease-in-out}39%{transform:scale(.88);animation-timing-function:cubic-bezier(.4,0,.7,1)}100%{transform:scale(1.9)}}`;
 
   const ecran = document.createElement("div");
   ecran.id = "ouverture"; ecran.ariaHidden = "true"; ecran.className = calme ? "calme" : "";
-  ecran.innerHTML = `<div><svg viewBox="0 0 256 256">${COQUILLE.map((p, i) => `<path class="loge" style="--i:${i}" d="${p}"/>`).join("")}<path class="d" d="M93.8 62.3H131.8A52 52 0 0 1 131.8 166.3H93.8Z"/></svg><b>Damien Campagnaud</b></div>`;
+  ecran.innerHTML = `<div><strong>SVT, le savais-tu ?</strong><svg viewBox="0 0 256 256">${COQUILLE.map((p, i) => `<path class="loge" style="--i:${i}" d="${p}"/>`).join("")}<path class="d" d="M93.8 62.3H131.8A52 52 0 0 1 131.8 166.3H93.8Z"/></svg><b>Damien Campagnaud</b></div>`;
   document.body.prepend(style, ecran);
 
   const touche = (e) => { if (e.altKey || e.ctrlKey || e.metaKey || ["Shift", "F5", "F11", "F12"].includes(e.key)) return; if (e.key !== "Tab") e.preventDefault(); partir(); };

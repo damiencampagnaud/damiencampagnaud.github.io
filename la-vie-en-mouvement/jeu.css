@@ -75,7 +75,9 @@ h1,.corps h2,#date,.instant b,.lettre,.lettres span,.valeur,.saisie,.saisie inpu
   #carte{width:min(100cqw,200cqh)}
   #titre{grid-area:scene;z-index:2;display:grid;align-content:start;margin:0 var(--e5)}
   #periode{max-width:7em}#monde{max-width:clamp(190px,13vw,260px);margin-top:var(--e2)}
-  .commandes{grid-area:commandes;display:grid;grid-template:"recule outils avance" auto/1fr auto 1fr;align-items:end;column-gap:var(--e2);margin:0 var(--e5) var(--e4);z-index:2;pointer-events:none}
+  /* Le quiz et les autres outils en colonne à droite, au milieu de la carte ; reculer et avancer en bas */
+  .commandes{grid-area:scene-start/scene-start/commandes-end/scene-end;display:grid;grid-template:". outils" minmax(0,1fr) "recule avance" auto/1fr auto;align-items:end;margin:0 var(--e5) var(--e4);z-index:2;pointer-events:none}
+  .outils{flex-direction:column;place-self:center end}
   .commandes>*,.outils>*{pointer-events:auto}
   .commandes .etape{min-width:232px}
   #recule{justify-self:start}#avance{justify-self:end}}

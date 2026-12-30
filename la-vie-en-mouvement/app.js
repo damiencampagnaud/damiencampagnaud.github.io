@@ -202,9 +202,9 @@ const epreuve = e => etat.quiz.includes(e.id) || !classique() ? enigme(e) : $("q
 async function voyage(i) {
   if (enRoute) return; if (classique() && !ouvert(i)) return fermee(i);
   const de = auPresent ? ETAPES.length - 1 : etat.i, fini = per(ETAPES[de].periode).a, debut = per(ETAPES[i].periode).de, v = $("filmA");
-  /* En avançant, on s'arrête à chaque extinction traversée ; après = celle où l'on est déjà arrêté */
+  /* En avançant, on s'arrête à chaque extinction traversée, sauf en mode exploration ; après = celle où l'on est déjà arrêté */
   const apres = arret !== null && debut <= CRISES[crise].date ? crise : -1, t0 = apres < 0 ? undefined : tempsDe(EXTINCTIONS[apres].age);
-  const k = CRISES.findIndex((c, n) => n > apres && fini >= c.date && debut <= c.date);
+  const k = etat.mode === "exploration" ? -1 : CRISES.findIndex((c, n) => n > apres && fini >= c.date && debut <= c.date);
   quitteCrise(apres >= 0); enRoute = true; dlg.open && dlg.close(); auPresent = false; bloque(true);
   if (k < 0) { await deplace(de, i, 6, null, t0); enRoute = false; return arrive(i); }
   const d = t0 ?? DEPART[de], t1 = tempsDe(EXTINCTIONS[k].age);

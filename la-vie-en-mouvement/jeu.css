@@ -13,9 +13,15 @@ h1,.corps h2,#date,.instant b,.lettre,.lettres span,.valeur,.saisie,.saisie inpu
 .intro{position:relative;z-index:1}
 .intro h1 span{white-space:nowrap}
 .intro>p{max-width:40ch;font-size:var(--t3);line-height:1.45}
+/* Paramètres : deux modes au choix */
+.modes{display:grid;gap:var(--e3);margin:var(--e4) 0 0;padding:0;border:0}
+.modes label{display:flex;gap:var(--e3);align-items:flex-start;padding:var(--e4);border:1px solid var(--bord-fort);border-radius:var(--r2);background:var(--champ);cursor:pointer}
+.modes label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.modes label:has(:focus-visible){outline:3px solid var(--foyer);outline-offset:2px}
+.modes input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}.modes strong,.modes span span{display:block}
 .actions{display:flex;flex-wrap:wrap;gap:var(--e3);align-items:center}
 .instant{font-size:var(--t3);white-space:nowrap}
 .instant b{display:block;font-size:var(--t5);line-height:1.1;font-variant-numeric:tabular-nums}
+.autres{display:flex;flex-wrap:wrap;flex-basis:100%}.autres .btn{padding-inline:var(--e3)}.autres .btn:first-child{margin-left:calc(-1*var(--e3))}
 
 /* ---------- Titre de l'étape ---------- */
 #titre{pointer-events:none}

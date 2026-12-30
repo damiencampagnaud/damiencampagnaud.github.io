@@ -703,12 +703,18 @@ const ENIGMES = {
 const MOT_FINAL = { mot: "PALEONTOLOGIE", indice: "C'est la science qui étudie les fossiles.", bravo: "Tu as traversé plus de 500 millions d'années ! Grâce à la paléontologie, on sait que les espèces changent, que des continents entiers se déplacent, et que les deux histoires sont liées." };
 
 /* ---------- 7. Textes des boutons de l'accueil ---------- */
+/* Les deux façons de jouer (bouton « Paramètres »). La première est celle de départ */
+const MODES = {
+  classique: { nom: "Mode classique", texte: "Les périodes s'ouvrent une par une : réussis le petit quiz et l'énigme pour avancer." },
+  exploration: { nom: "Mode exploration", texte: "Tout est ouvert : tu passes d'une période à l'autre comme tu veux, avec la frise." }
+};
 const TEXTES = {
   explications: `<p>Tu embarques pour un voyage de <strong>500 millions d'années</strong>. À chaque étape, la carte montre la position des continents à cette époque.</p>
   <ol><li><strong>Explore</strong> les écosystèmes posés sur la carte. Dans chacun, clique sur un animal pour le découvrir.</li>
   <li><strong>Appuie</strong> sur « Et aujourd'hui ? » pour voir où l'on trouve les fossiles, et ouvrir leur fiche.</li>
-  <li><strong>Teste-toi</strong> avec le petit quiz si tu en as envie. Il n'y a pas de note.</li>
+  <li><strong>Teste-toi</strong> avec le petit quiz. Il n'y a pas de note.</li>
   <li><strong>Résous l'énigme</strong> pour avancer dans le temps. Chacune te donne une lettre du mot final.</li></ol>
+  <p>En <strong>mode classique</strong>, il faut réussir le petit quiz et l'énigme pour ouvrir la période suivante. En <strong>mode exploration</strong>, tout est ouvert. Tu choisis avec le bouton « Paramètres » de l'accueil.</p>
   <p><strong>Attention !</strong> Un écosystème n'est pas affiché là où on trouve ses fossiles aujourd'hui, mais là où ce morceau de continent était à l'époque. Le bouton « Et aujourd'hui ? » montre sa position actuelle.</p>`,
   aide: `<dl><dt>Avancer et reculer</dt><dd>Utilise les deux grands boutons en bas de l'écran. Tu peux aussi cliquer sur la frise pour revenir à une période déjà visitée.</dd>
   <dt>Et aujourd'hui ?</dt><dd>La carte passe au présent et chaque gisement voyage jusqu'à sa place actuelle. Clique dessus pour voir ses fossiles.</dd>

@@ -20,17 +20,21 @@ const vignette = x => { const R = imagesDe(x, "r"), i = R.find(i => i[0] === "r"
 /* Espaces insécables devant la ponctuation française, pour tous les textes de contenu.js */
 { const net = t => t.replace(/ ([:;!?»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (?=(\d{3}|Ma|ans|cm|km|m)\b)/g, "$1\u00a0");
   const passe = o => { for (const k in o) typeof o[k] === "string" ? o[k] = net(o[k]) : o[k] && typeof o[k] === "object" && passe(o[k]); };
-  [ETAPES, GISEMENTS, ESPECES, QUIZ, ENIGMES, MOT_FINAL, TEXTES, EXTINCTIONS].forEach(passe); }
+  [ETAPES, GISEMENTS, ESPECES, QUIZ, ENIGMES, MOT_FINAL, MODES, TEXTES, EXTINCTIONS].forEach(passe); }
 
 /* ---------- Progression (reste dans le navigateur) ---------- */
-const neuf = () => ({ i: 0, max: 0, plat: false, aide: false, passe: [], vus: [], sites: [], enigmes: [], quiz: [], fini: false });
+const neuf = () => ({ mode: "classique", i: 0, max: 0, plat: false, aide: false, passe: [], vus: [], sites: [], enigmes: [], quiz: [], fini: false });
 let etat = neuf();
 try { etat = Object.assign(etat, JSON.parse(localStorage.getItem(CLE) || "{}")); } catch (e) {}
 etat.vus = etat.vus.filter(x => ESPECES[x]);      // une espèce retirée du jeu ne compte plus
 const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} };
 const prof = () => location.hash === "#prof";       // mode enseignant : tout est débloqué
 if (!etat.passe.length && etat.max) etat.passe = Array.from({ length: etat.max + 1 }, (_, i) => i);     // anciennes parties
-const ouvert = i => prof() || etat.passe.includes(i);     // étape déjà visitée : toutes les périodes restent accessibles depuis la frise
+/* Mode classique : une étape s'ouvre quand le quiz et l'énigme de toutes les précédentes sont réussis. Mode exploration : tout est ouvert depuis la frise */
+const classique = () => etat.mode !== "exploration" && !prof();
+const reussie = e => etat.quiz.includes(e.id) && etat.enigmes.includes(e.id);
+const limite = () => { const k = ETAPES.findIndex(e => !e.final && !reussie(e)); return k < 0 ? ETAPES.length - 1 : k; };      // la dernière étape ouverte
+const ouvert = i => prof() || (classique() ? i <= limite() : etat.passe.includes(i));
 const ajoute = (liste, x) => { if (!etat[liste].includes(x)) { etat[liste].push(x); garde(); } };
 
 /* ---------- Fenêtre unique ---------- */
@@ -56,6 +60,10 @@ document.querySelectorAll("[data-texte]").forEach(b => b.onclick = () => {
   if (k === "aide") { $("classe").onclick = () => { history.replaceState(null, "", prof() ? location.pathname + location.search : "#prof"); majClasse(); $("classe").setAttribute("aria-pressed", prof()); };
     $("rebulles").onclick = () => { dlg.close(); if ($("jeu").hidden) $("demarrer").click(); etat.aide = false; setTimeout(bulles, 600); }; }
 });
+$("parametres").onclick = () => {
+  fenetre(`<h2>Paramètres</h2><fieldset class="modes" aria-label="Mode de jeu">${Object.entries(MODES).map(([k, m]) => `<label><input type="radio" name="mode" value="${k}"${(etat.mode === "exploration") === (k === "exploration") ? " checked" : ""}><span><strong>${m.nom}</strong><span>${m.texte}</span></span></label>`).join("")}</fieldset>${prof() ? "<p>Le mode classe est allumé (bouton « Aide ») : pour l'instant, tout est ouvert.</p>" : ""}<div class="pied"><button class="btn" id="fin">Retour à l'accueil</button></div>`, true);
+  corps.querySelectorAll("[name=mode]").forEach(r => r.onchange = () => { etat.mode = r.value; garde(); }); $("fin").onclick = () => dlg.close();
+};
 const majClasse = () => { document.body.classList.toggle("classe", prof()); noms(); };
 function accueil() {
   quitteCrise();
@@ -72,11 +80,11 @@ import("./3d/globe3d.js").then(g => { $("hero").parentElement.classList.add("ron
 function instant(a) { const p = periodeA(a); $("hdate").textContent = dateTxt(a); $("hper").textContent = p.nom; curseur(a); teinte({ periode: p.id }); }
 function suitHero() { if ($("accueil").hidden) return; if (dlg.open) return requestAnimationFrame(suitHero);     // une fenêtre ouverte garde sa couleur
   instant(ageDuFilm($("hero").currentTime)); requestAnimationFrame(suitHero); }
-$("demarrer").onclick = () => { $("accueil").hidden = true; $("jeu").hidden = false; document.body.dataset.vue = "jeu"; if (!essaye) { essaye = true; bascule(!etat.plat); setTimeout(bulles, 1400); } $("frise").inert = false; scrollTo(0, 0); ETAPES[etat.i] || (etat.i = 0); arrive(etat.i); $("hero").pause(); $("filmR").preload = "auto"; ETAPES.forEach(e => { new Image().src = fichier(e.carte); }); };
+$("demarrer").onclick = () => { $("accueil").hidden = true; $("jeu").hidden = false; document.body.dataset.vue = "jeu"; if (!essaye) { essaye = true; bascule(!etat.plat); setTimeout(bulles, 1400); } $("frise").inert = false; scrollTo(0, 0); ETAPES[etat.i] || (etat.i = 0); const voulu = etat.i; arrive(ouvert(voulu) || !classique() ? voulu : limite()); if (etat.i !== voulu) fermee(voulu); $("hero").pause(); $("filmR").preload = "auto"; ETAPES.forEach(e => { new Image().src = fichier(e.carte); }); };
 $("effacer").onclick = () => {
   fenetre(`<h2>Tout effacer ?</h2><p>Le carnet, les lettres et la progression seront perdus sur cet ordinateur.</p><div class="pied"><button class="btn" id="oui">Effacer et recommencer</button><button class="btn blanc" id="non">Garder</button></div>`, true);
   $("non").onclick = () => dlg.close();
-  $("oui").onclick = () => { etat = neuf(); garde(); dlg.close(); accueil(); };
+  $("oui").onclick = () => { etat = { ...neuf(), mode: etat.mode }; garde(); dlg.close(); accueil(); };
 };
 $("retour").onclick = accueil;
 $("hero").defaultPlaybackRate = $("hero").playbackRate = .6;
@@ -184,8 +192,15 @@ async function deplace(i, j, max, pendant, depuis) { // de l'étape i (ou de l'i
   $("carte").classList.remove("voyage");
 }
 
+/* Mode classique : la période demandée n'est pas encore ouverte */
+function fermee(i) {
+  const k = limite(), e = ETAPES[k], ici = etat.i === k, reste = etat.quiz.includes(e.id) ? "l'énigme" : etat.enigmes.includes(e.id) ? "le petit quiz" : "le petit quiz et l'énigme";
+  fenetre(`<h2>${ETAPES[i].nom}, période fermée</h2><p>En mode classique, les périodes s'ouvrent une par une. Il te reste à réussir <strong>${reste}</strong> de cette étape : ${nomPer(e)}.</p><div class="pied"><button class="btn" id="go">${ici ? (etat.quiz.includes(e.id) ? "Ouvrir l'énigme" : "Commencer le petit quiz") : "Aller à : " + e.nom}</button><button class="btn blanc" id="fin">Retour à la carte</button></div>`, true);
+  $("go").onclick = () => ici ? epreuve(e) : voyage(k); $("fin").onclick = () => dlg.close();
+}
+const epreuve = e => etat.quiz.includes(e.id) || !classique() ? enigme(e) : $("quiz").onclick();      // ce qu'il reste à réussir pour avancer
 async function voyage(i) {
-  if (enRoute) return;
+  if (enRoute) return; if (classique() && !ouvert(i)) return fermee(i);
   const de = auPresent ? ETAPES.length - 1 : etat.i, fini = per(ETAPES[de].periode).a, debut = per(ETAPES[i].periode).de, v = $("filmA");
   /* En avançant, on s'arrête à chaque extinction traversée ; après = celle où l'on est déjà arrêté */
   const apres = arret !== null && debut <= CRISES[crise].date ? crise : -1, t0 = apres < 0 ? undefined : tempsDe(EXTINCTIONS[apres].age);
@@ -211,14 +226,12 @@ function arrive(i) {
   const av = ETAPES[i - 1], ap = ETAPES[i + 1];
   $("recule").hidden = !av; $("avance").hidden = !ap && !e.final;
   if (av) $("recule").innerHTML = `<i class="ic ic-gauche"></i><span><small>Reculer dans le temps</small>${av.nom}, ${dateTxt(av.carte)}</span>`;
-  if (ap) $("avance").innerHTML = `<span><small>Avancer dans le temps</small>${ap.nom}${ap.carte ? ", " + dateTxt(ap.carte) : ""}</span><i class="ic ic-droite"></i>`;
   if (e.final) $("avance").innerHTML = `<span><small>Dernière énigme</small>Le mot mystère</span><i class="ic ic-droite"></i>`;
   $("present").hidden = $("contours").hidden = $("quiz").hidden = !!e.final;
   $("present").setAttribute("aria-pressed", false); $("present").lastElementChild.textContent = "Et aujourd'hui ?";
   $("contours").disabled = e.carte > 300; $("contours").title = e.carte > 300 ? "Disponible à partir de −300 Ma" : "";
   document.querySelectorAll(".bandes button").forEach(b => {
-    b.classList.toggle("ici", b.dataset.p === e.periode);
-    const k = ETAPES.findIndex(x => x.periode === b.dataset.p); b.classList.toggle("ferme", !L_(b.dataset.p)); });
+    b.classList.toggle("ici", b.dataset.p === e.periode); });
   marqueurs(); majTraits(); majInfos();
   if (!e.final) setTimeout(() => import("./3d/milieux3d.js").then(m => m.precharge(e.id)).catch(() => {}), 1500);     // la vitrine se charge en avance
 }
@@ -227,9 +240,13 @@ function majInfos() {
   const e = ETAPES[etat.i], n = Object.keys(ESPECES).length;
   $("compte").textContent = `${etat.vus.length}/${n}`;
   $("quiz").firstElementChild.className = "ic ic-" + (etat.quiz.includes(e.id) ? "valide" : "quiz");
+  /* Le bouton pour avancer : en mode classique, il dit d'abord ce qu'il reste à réussir */
+  const ap = ETAPES[etat.i + 1], reste = classique() && !reussie(e) && [!etat.quiz.includes(e.id) && "petit quiz", !etat.enigmes.includes(e.id) && "énigme"].filter(Boolean).join(" et ");
+  if (ap) $("avance").innerHTML = reste ? `<span><small>Pour ouvrir : ${ap.nom}</small>${reste[0].toUpperCase() + reste.slice(1)}</span><i class="ic ic-cadenas"></i>` : `<span><small>Avancer dans le temps</small>${ap.nom}${ap.carte ? ", " + dateTxt(ap.carte) : ""}</span><i class="ic ic-droite"></i>`;
   /* Sur la frise : un trait qui avance avec les espèces vues, une coche quand l'énigme est résolue */
   document.querySelectorAll(".bandes button").forEach(b => { const E = ETAPES.filter(x => x.periode === b.dataset.p && !x.final), l = E.flatMap(especesDe), v = l.filter(x => etat.vus.includes(x)).length, ok = E.some(x => ENIGMES[x.id]) && E.every(x => !ENIGMES[x.id] || etat.enigmes.includes(x.id)), s = v > 1 ? "s" : "";
-    b.classList.toggle("resolu", ok); b.title = `${per(b.dataset.p).nom} : ${v} espèce${s} vue${s} sur ${l.length}${ok ? ", énigme résolue" : ""}. Clique pour y aller`; });
+    const f = classique() && !L_(b.dataset.p); b.classList.toggle("ferme", !L_(b.dataset.p));
+    b.classList.toggle("resolu", ok); b.title = f ? `${per(b.dataset.p).nom} : période fermée. Réussis d'abord les quiz et les énigmes des périodes d'avant` : `${per(b.dataset.p).nom} : ${v} espèce${s} vue${s} sur ${l.length}${ok ? ", énigme résolue" : ""}. Clique pour y aller`; });
   $("progres").innerHTML = cases(); $("progres").setAttribute("aria-label", `Lettres gagnées : ${etat.enigmes.length} sur ${Object.keys(ENIGMES).length}`);
   document.querySelectorAll(".site").forEach(b => b.classList.toggle("vu", b.dataset.x[0] === "@" ? etat.sites.includes(b.dataset.x) : GISEMENTS[b.dataset.x].especes.every(x => etat.vus.includes(x))));
 }
@@ -303,7 +320,7 @@ $("present").onclick = async () => {
   $("monde").textContent = vers ? "Voici où l'on trouve les fossiles aujourd'hui. Clique sur un lieu pour ouvrir leurs fiches." : e.monde;
 };
 $("recule").onclick = () => voyage(etat.i - 1);
-$("avance").onclick = () => { const e = ETAPES[etat.i]; if (e.final) return final(); prof() || etat.enigmes.includes(e.id) ? voyage(etat.i + 1) : enigme(e); };
+$("avance").onclick = () => { const e = ETAPES[etat.i]; if (e.final) return final(); prof() || (classique() ? reussie(e) : etat.enigmes.includes(e.id)) ? voyage(etat.i + 1) : epreuve(e); };
 
 /* ---------- Fiches : espèce et écosystème ---------- */
 /* L'animal (vue à plat de notre modèle 3D) à côté d'un humain, ou d'une main s'il est petit, sur une règle graduée. MESURES : largeur et hauteur de la vue, en mètres.
@@ -457,7 +474,7 @@ $("quiz").onclick = () => {
       if (ok) { corps.querySelectorAll("[data-i]").forEach(x => x.disabled = true);
         $("suite").innerHTML = `<button class="btn" id="svt">${n < Q.length - 1 ? "Question suivante" : "Terminer"}</button>`; $("svt").focus();
         $("svt").onclick = () => { if (++n < Q.length) return pose(); ajoute("quiz", e.id);
-          fenetre(`<h2>L'essentiel à retenir</h2><ul>${Q.map(x => `<li>${x.e}</li>`).join("")}</ul><div class="pied"><button class="btn" id="fin">Retour à la carte</button></div>`, true); $("fin").onclick = () => dlg.close(); }; } }); };
+          fenetre(`<h2>L'essentiel à retenir</h2><ul>${Q.map(x => `<li>${x.e}</li>`).join("")}</ul><div class="pied">${classique() && !etat.enigmes.includes(e.id) ? `<button class="btn" id="go">Continuer avec l'énigme</button><button class="btn blanc" id="fin">Retour à la carte</button>` : `<button class="btn" id="fin">Retour à la carte</button>`}</div>`, true); $("fin").onclick = () => dlg.close(); if ($("go")) $("go").onclick = () => enigme(e); }; } }); };
   pose();
 };
 
@@ -539,8 +556,8 @@ const TYPES = {
 function enigme(e) {
   const E = ENIGMES[e.id], T = TYPES[E.type](E); let essais = 0, ind = 0, fini = false;
   const suivante = ETAPES[ETAPES.indexOf(e) + 1];
-  fenetre(`<h2>${E.titre}</h2><p>${E.consigne}</p>${T.html}<p class="retour" id="ret" role="status"></p><div class="pied" id="pied"><button class="btn" id="valider">Valider</button><button class="btn blanc" id="indice">Un indice</button><button class="btn blanc" id="solution" hidden>Voir la solution</button></div>`, !["temps", "puzzle", "carte", "paires", "ordre", "choix", "tri"].includes(E.type));
-  T.init();
+  fenetre(`<h2>${E.titre}</h2><p>${E.consigne}</p>${T.html}<p class="retour" id="ret" role="status"></p><div class="pied" id="pied"><button class="btn" id="valider">Valider</button><button class="btn blanc" id="indice">Un indice</button><button class="btn blanc" id="solution" hidden>Voir la solution</button>${classique() ? "" : `<button class="btn discret" id="passe">Passer sans répondre</button>`}</div>`, !["temps", "puzzle", "carte", "paires", "ordre", "choix", "tri"].includes(E.type));
+  T.init(); if ($("passe")) $("passe").onclick = () => voyage(etat.i + 1);
   const dit = (t, ok) => { $("ret").className = "retour" + (ok ? " ok" : ""); $("ret").innerHTML = t; };
   const gagne = () => { if (fini) return; fini = true; ajoute("enigmes", e.id);
     dit(`<span class="gain"><span class="lettre" aria-label="Lettre gagnée : ${E.lettre}">${E.lettre}</span><span><strong>${essais > 0 || ind ? "Bien joué, tu as persévéré !" : "Bravo !"}</strong> ${E.bravo}</span></span>`, true);
@@ -593,8 +610,9 @@ addEventListener("keydown", e => { if (e.key === "Escape" && crise !== null && !
 
 /* ---------- Première visite : trois bulles, une seule fois ---------- */
 function bulles() {
+  if (dlg.open) return setTimeout(bulles, 1000);
   if (etat.aide || prof() || $("jeu").hidden || document.querySelector(".bulle")) return;
-  const E = [[() => rond && $("carte"), "Fais tourner la Terre : garde le clic enfoncé et glisse."], [() => document.querySelector(".site:not(.loin)"), "Clique sur un écosystème pour découvrir ses animaux."], [() => document.querySelector(".bandes .ici"), "Clique sur une période de la frise pour y voyager."]];
+  const E = [[() => rond && $("carte"), "Fais tourner la Terre : garde le clic enfoncé et glisse."], [() => document.querySelector(".site:not(.loin)"), "Clique sur un écosystème pour découvrir ses animaux."], classique() ? [() => $("avance"), "Réussis le petit quiz et l'énigme pour ouvrir la période suivante."] : [() => document.querySelector(".bandes .ici"), "Clique sur une période de la frise pour y voyager."]];
   let i = -1; const b = document.body.appendChild(document.createElement("div")); b.className = "bulle"; b.setAttribute("role", "status");
   const net = () => document.querySelector(".aidee")?.classList.remove("aidee"), fin = () => { net(); b.remove(); removeEventListener("pointerdown", dehors, true); etat.aide = true; garde(); };
   const dehors = e => { if (!b.contains(e.target)) fin(); };      // un clic ailleurs : l'élève a compris

@@ -74,6 +74,11 @@ dialog:has(.vitrine) .fermer{position:absolute;right:var(--e5);top:var(--e4);mar
 .cartel3d h3{margin:0!important;font:400 var(--t5)/1.05 var(--lettrage)}.cartel3d em{display:block;margin-top:4px;color:var(--doux);font-size:18px}
 .cartel3d details>*+*{margin-top:var(--e3)}.cartel3d small{display:block}.cartel3d details>.btn{display:flex;width:fit-content}.cartel3d summary{display:flex;min-height:0;font:inherit;text-decoration:none;pointer-events:none}
 .cartel3d p{font-size:17px}.mesures{display:flex;flex-wrap:wrap;gap:var(--e2)}.cartel3d small{font-size:var(--t1);line-height:1.4;color:var(--doux)}
+/* Zoom réglable, à gauche de la fiche. Le curseur est un curseur ordinaire tourné d'un quart de tour */
+.zoom3d{--course:clamp(72px,26dvh,200px);position:absolute;right:calc(var(--e5) + 380px + var(--e3));top:50%;translate:0 -50%;display:grid;justify-items:center;gap:var(--e2);padding:var(--e1);border-radius:var(--r3);background:var(--ombre-carte)}
+.zoom3d[hidden]{display:none}.zoom3d:not([hidden]){animation:glisse var(--lent) var(--courbe)}
+.zoom3d .btn{width:44px;min-height:44px;padding:0;font-size:24px;line-height:1}
+.zoom3d div{position:relative;width:44px;height:var(--course)}.zoom3d input{position:absolute;left:calc(50% - var(--course)/2);top:calc(50% - 22px);width:var(--course);rotate:-90deg}
 .bornes{position:absolute;left:50%;bottom:var(--e5);translate:-50% 0;display:flex;gap:var(--e2);max-width:calc(100% - 2*var(--e5));padding:var(--e2);border-radius:var(--r3);background:var(--ombre-carte);overflow-x:auto;scrollbar-width:none}
 .bornes .btn{flex:none;white-space:nowrap;padding-inline:13px}.bornes span{flex:none;width:1px;margin:6px var(--e1);background:var(--bord-fort)}
 .montage{position:absolute;inset:0;display:grid;place-content:center;gap:var(--e3);background:var(--fond);text-align:center}.montage svg{width:min(30dvh,200px);margin:auto}.montage .loge{fill:#E9F2F3;opacity:.14;transition:opacity var(--lent) var(--courbe)}.montage .d{fill:#72D7DC}.montage .d path+path{fill:var(--fond)}.montage .on{opacity:1}.montage.fini{opacity:0;pointer-events:none;transition:opacity .4s .3s var(--courbe)}/* couleurs du logo d'ouverture */
@@ -82,7 +87,9 @@ dialog:has(.vitrine) .fermer{position:absolute;right:var(--e5);top:var(--e4);mar
   .bornes{left:0;right:0;bottom:0;translate:none;max-width:none;border-radius:0;padding-bottom:max(var(--e2),env(safe-area-inset-bottom))}
   .cartel3d summary{pointer-events:auto;min-height:44px;align-items:center;justify-content:space-between;gap:var(--e3);cursor:pointer}.cartel3d summary::after{content:"Réduire";font:500 var(--t1) var(--texte);text-decoration:underline;text-underline-offset:3px}.cartel3d details:not([open]) summary::after{content:"Lire"}
   .cartel3d{left:var(--e3);right:var(--e3);top:auto;bottom:76px;translate:none;width:auto;max-height:46%;padding:var(--e4);gap:var(--e2)}.cartel3d h3{font-size:26px}.cartel3d p{font-size:16px}
+  .zoom3d{--course:12dvh;left:var(--e3);right:auto;top:auto;bottom:calc(76px + 46% + var(--e2));translate:none}@media (max-height:740px){.zoom3d div{display:none}}
   .repere3d span{font-size:14px;padding:0 8px}}
+@media (max-height:480px){.zoom3d{grid-auto-flow:column;left:auto;right:84px;top:var(--e3);bottom:auto;translate:none}.zoom3d div{display:none}}      /* téléphone couché : les deux boutons, en haut */
 
 /* ---------- Globe ---------- */
 .rond .toile{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;border-radius:var(--r2)}.rond .toile:active{cursor:grabbing}
@@ -117,13 +124,15 @@ body.classe{--t1:16px;--t2:19px;--t3:23px}.classe #monde{font-size:19px}.classe 
 /* ---------- Les grandes extinctions ---------- */
 .frise .crise{cursor:pointer;transition:scale var(--vite) var(--courbe)}.frise .crise::after{content:"";position:absolute;inset:-4px -9px}
 .frise .crise:hover,.frise .crise.ici{scale:2 1;z-index:2}.frise .crise.ici{box-shadow:0 0 0 2px var(--encre)}
-.recit{position:absolute;inset:52px 0 0 auto;margin-block:auto;height:fit-content;z-index:3;width:min(372px,34cqw);max-height:calc(100% - 52px);overflow:auto;padding:var(--e5) var(--e5) 0;border-radius:var(--r3);background:var(--ombre-carte)}
+.recit{position:absolute;inset:52px 0 0 auto;margin-block:auto;height:fit-content;z-index:3;width:min(420px,34cqw);max-height:calc(100% - 52px);overflow:auto;padding:var(--e5) var(--e5) 0;border-radius:var(--r3);background:var(--ombre-carte)}
 .recit h2{font:400 var(--t4)/1.1 var(--lettrage);color:var(--alerte)}.recit h3{margin:var(--e4) 0 var(--e1);font-size:var(--t2)}.recit .mesures{margin-top:var(--e3)}.recit .credit{margin-top:var(--e4)}.recit .pied{position:sticky;bottom:0;flex-wrap:nowrap;gap:var(--e2);margin:var(--e3) calc(-1*var(--e5)) 0;padding:var(--e3) var(--e5) var(--e4);background:oklch(.16 .024 220)}.recit .pied .btn{flex:1 0 auto;padding-inline:8px;font-size:15px}
 .cause{position:absolute;translate:-50% -50%;z-index:2;pointer-events:none}
 .cause span{display:block;padding:4px 10px;border-radius:var(--r1);background:var(--alerte);color:var(--fond);font-weight:700;font-size:clamp(13px,1.4cqw,16px);white-space:nowrap}
 #carte:not(.rond) .cause span{margin-top:34px}
 #carte:not(.rond) .cause::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--alerte);box-shadow:0 0 0 3px var(--fond)}
 #carte.encrise #fils circle{fill:var(--alerte)}#carte.encrise #fils line{stroke:var(--alerte)}
+/* Pendant une extinction, les commandes laissent leur place au récit */
+@media (min-width:901px) and (min-height:521px){.recit{bottom:-46px;max-height:calc(100% - 6px)}#scene:has(.encrise)~.commandes{visibility:hidden}}
 @media (max-width:900px),(max-height:520px){.recit{position:static;width:auto;max-height:none;margin:var(--e4) var(--e2) 0;padding:var(--e4) var(--e4) 0}}
 /* Téléphone : bouton sur une ligne, légende des extinctions sous les dates, et accueil en deux colonnes quand il est couché */
 .vuecarte .btn{white-space:nowrap}

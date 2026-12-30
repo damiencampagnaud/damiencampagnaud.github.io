@@ -103,7 +103,7 @@ function bouquet(F) { const P = [], N = [], U = [], C = [], I = [];
 const O = (x = 0, y = 0, z = 0) => V(x, y, z);
 const touffe = (n, l, w, el, chute) => bouquet(Array.from({ length: n }, (_, i) => ({ o: O(alea(-.03, .03), 0, alea(-.03, .03)), a: i / n * 2 * PI + alea(-.25, .25), el: alea(...el), l: l * alea(.75, 1.1), w: w * alea(.85, 1.1), chute: chute * alea(.8, 1.2), tour: alea(-.25, .25) })));
 
-export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent }) {
+export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent, zoom: surZoom }) {
   const M = await prepare(id), W = M.large, D = M.prof, U = M.lumiere || {}, ambF = U.force ?? (M.eau ? 1.25 : .9); graine = 5;
   const rendu = new T.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   rendu.toneMapping = T.ACESFilmicToneMapping; rendu.shadowMap.enabled = true; rendu.shadowMap.type = T.PCFShadowMap;
@@ -236,11 +236,13 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
   C.onpointerdown = e => { C.setPointerCapture(e.pointerId); doigts.set(e.pointerId, [e.clientX, e.clientY]); bouge = false; dx = dy = vaz = vel = 0; ecart = 0; };
   C.onpointermove = e => { const p = doigts.get(e.pointerId); if (!p) { if (e.pointerType === "mouse") { survol = dessous(e) || null; C.style.cursor = survol ? "pointer" : "grab"; } return; }
     const mx = e.clientX - p[0], my = e.clientY - p[1]; doigts.set(e.pointerId, [e.clientX, e.clientY]);
-    if (doigts.size === 2) { const [a, b] = [...doigts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (ecart) zoom = clamp(zoom * ecart / d, .6, 1.25); ecart = d; bouge = true; return; }
+    if (doigts.size === 2) { const [a, b] = [...doigts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (ecart) regleZoom(zoom * ecart / d); ecart = d; bouge = true; return; }
     dx += mx; dy += my; if (Math.hypot(dx, dy) > 6) bouge = true; C.style.cursor = "grabbing"; vaz = -mx * (vise ? .008 : .0026); vel = my * .004; tourne(); };
+  /* Zoom : plus large quand un animal est choisi. Le réglage de la page va de 0 (loin) à 100 (près) */
+  const PRES = .5, LOIN = 1.6, regleZoom = z => { zoom = vise ? clamp(z, PRES, LOIN) : clamp(z, .6, 1.25); surZoom?.(Math.log(zoom / LOIN) / Math.log(PRES / LOIN) * 100); };
   const tourne = () => { az = vise ? az + vaz : clamp(az + vaz, -.55, .55); el = clamp(el + vel, vise ? -.16 : -.12, vise ? .78 : .5); };
   C.onpointerup = C.onpointercancel = e => { doigts.delete(e.pointerId); C.style.cursor = "grab"; if (bouge || e.type !== "pointerup") return; vaz = vel = 0; const n = dessous(e); if (n && n === vise) A[n].clic = 0; else if (n || vise) choisit(n || ""); };     // cliquer à côté : retour à la vue d'ensemble
-  C.onwheel = e => { e.preventDefault(); zoom = clamp(zoom * (1 + e.deltaY * .0009), .6, 1.25); };
+  C.onwheel = e => { e.preventDefault(); regleZoom(zoom * (1 + e.deltaY * .0009)); };
 
   function allege(brut, ms) {
     depart ??= ms; if (leger > 2 || ms - depart < 1500) return;                                     // le chargement ne compte pas
@@ -287,7 +289,8 @@ export async function ouvre(boite, id, { noms, couleur, choisit, avance, lent })
     /* Qui mange qui : une flèche du prédateur vers sa proie, une mention sous les herbivores */
     liens(k) { svg.querySelectorAll(".l").forEach(e => e.remove()); liens = (k ? k.mange : []).map(([de, vers]) => { const el = svg.appendChild(document.createElementNS(NS, "path")); el.setAttribute("class", "l"); el.setAttribute("marker-end", "url(#pointe)"); return { de, vers, el }; });
       for (const b of Object.values(A)) k && k.plantes.includes(b.n) ? b.e.dataset.plus = "mange des plantes" : delete b.e.dataset.plus; },
-    vise(n) { vise = A[n] ? n : null; az = el = vaz = vel = 0; zoom = 1; survol = null; if (vise) { const a = A[n]; a.clic = -.7; const f = PI / 2 + a.g.rotation.y, o = a.B.vue[0]; if (a.c.tour) { const s = cos(a.g.rotation.y) > 0 ? 1 : -1; a.face = (s > 0 ? 0 : PI) - s * (PI / 2 - o); a.capV = 0; } else a.capV = clamp([f - o, f + o].map(x => Math.atan2(sin(x), cos(x))).sort((x, y) => Math.abs(x) - Math.abs(y))[0], -.95, .95); } },
+    vise(n) { vise = A[n] ? n : null; az = el = vaz = vel = 0; regleZoom(1); survol = null; if (vise) { const a = A[n]; a.clic = -.7; const f = PI / 2 + a.g.rotation.y, o = a.B.vue[0]; if (a.c.tour) { const s = cos(a.g.rotation.y) > 0 ? 1 : -1; a.face = (s > 0 ? 0 : PI) - s * (PI / 2 - o); a.capV = 0; } else a.capV = clamp([f - o, f + o].map(x => Math.atan2(sin(x), cos(x))).sort((x, y) => Math.abs(x) - Math.abs(y))[0], -.95, .95); } },
+    zoome(p) { regleZoom(LOIN * (PRES / LOIN) ** (p / 100)); },
     ferme() { vivant = false; ro.disconnect(); scene.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry) o.geometry.dispose(); for (const m of [o.material].flat()) if (m) { m.map && m.map.dispose(); m.normalMap && m.normalMap.dispose(); m.dispose(); } }); aJeter.forEach(o => o.dispose()); rendu.dispose(); rendu.forceContextLoss(); boite.replaceChildren(); }
   };
 }

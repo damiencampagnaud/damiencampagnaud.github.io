@@ -158,23 +158,25 @@ function suit(v) {
     document.querySelectorAll(".bandes button").forEach(b => b.classList.toggle("ici", b.dataset.p === p.id)); }
   traits && v <= 300 ? dessine(ctx, v) : ctx.clearRect(0, 0, 1200, 600);
 }
+/* Laisse défiler le film v jusqu'à l'instant t1 (ou s'arrête s'il se bloque) */
+const jusque = (v, t1) => new Promise(fin => { let vu = -1, quand = 0; const pas = h => { const t = v.currentTime;
+  if (t !== vu) { vu = t; quand = h; }
+  if (t >= t1 - .03 || v.ended || h - quand > 3000) return fin();
+  suit(ageDuFilm(v === $("filmA") ? t : DUREE - t)); requestAnimationFrame(pas); }; requestAnimationFrame(pas); });
 const cale = (v, t) => new Promise(r => {            // place le film au bon instant
   if (v.error || v.networkState === 3) return r(false);
   const ok = () => { v.removeEventListener("seeked", ok); r(true); };
   const va = () => { if (Math.abs(v.currentTime - t) < .01 && v.readyState >= 2) return r(true); v.addEventListener("seeked", ok); v.currentTime = t; };
   if (v.readyState >= 1) va(); else { v.addEventListener("loadedmetadata", va, { once: true }); v.preload = "auto"; v.load(); }
 });
-async function deplace(i, j, max, pendant) {         // de l'étape i à l'étape j, en max secondes au plus
-  const avant = j > i, v = $(avant ? "filmA" : "filmR"), t0 = avant ? DEPART[i] : DUREE - DEPART[i], t1 = avant ? DEPART[j] : DUREE - DEPART[j];
+async function deplace(i, j, max, pendant, depuis) { // de l'étape i (ou de l'instant depuis, dans le film) à l'étape j, en max secondes au plus
+  const avant = j > i, v = $(avant ? "filmA" : "filmR"), t0 = depuis ?? (avant ? DEPART[i] : DUREE - DEPART[i]), t1 = avant ? DEPART[j] : DUREE - DEPART[j];
   const but = fichier(ETAPES[j].carte), pret = charge(but), vite = Math.min(16, Math.max(1, (t1 - t0) / max));
   let joue = !calme.matches && i !== j && await Promise.race([cale(v, t0), dodo(3000).then(() => false)]);
   if (joue) { v.playbackRate = vite; joue = await v.play().then(() => true, () => false); }
   $("carte").classList.add("voyage"); pendant && pendant(joue ? (t1 - t0) / vite : calme.matches ? 0 : .9);
   if (joue) { v.classList.add("on");
-    await new Promise(fin => { let vu = -1, quand = 0; const pas = h => { const t = v.currentTime;
-      if (t !== vu) { vu = t; quand = h; }
-      if (t >= t1 - .03 || v.ended || h - quand > 3000) return fin();
-      suit(ageDuFilm(avant ? t : DUREE - t)); requestAnimationFrame(pas); }; requestAnimationFrame(pas); });
+    await jusque(v, t1);
     v.pause(); await pret; $("c1").src = but; await $("c1").decode().catch(() => {}); v.classList.remove("on");
   } else { await pret; const B = $("c2"); B.src = but; await B.decode().catch(() => {});
     if (!calme.matches) { B.style.transition = "opacity .8s"; B.style.opacity = 1; await dodo(850); }
@@ -183,10 +185,18 @@ async function deplace(i, j, max, pendant) {         // de l'étape i à l'étap
 }
 
 async function voyage(i) {
-  if (enRoute) return; quitteCrise(); enRoute = true; dlg.open && dlg.close();
-  const de = auPresent ? ETAPES.length - 1 : etat.i; auPresent = false; bloque(true);
-  await deplace(de, i, 6);
-  enRoute = false; arrive(i);
+  if (enRoute) return;
+  const de = auPresent ? ETAPES.length - 1 : etat.i, fini = per(ETAPES[de].periode).a, debut = per(ETAPES[i].periode).de, v = $("filmA");
+  /* En avançant, on s'arrête à chaque extinction traversée ; après = celle où l'on est déjà arrêté */
+  const apres = arret !== null && debut <= CRISES[crise].date ? crise : -1, t0 = apres < 0 ? undefined : tempsDe(EXTINCTIONS[apres].age);
+  const k = CRISES.findIndex((c, n) => n > apres && fini >= c.date && debut <= c.date);
+  quitteCrise(apres >= 0); enRoute = true; dlg.open && dlg.close(); auPresent = false; bloque(true);
+  if (k < 0) { await deplace(de, i, 6, null, t0); enRoute = false; return arrive(i); }
+  const d = t0 ?? DEPART[de], t1 = tempsDe(EXTINCTIONS[k].age);
+  if (t1 > d + .05 && !calme.matches && await Promise.race([cale(v, d), dodo(3000).then(() => false)])) {
+    v.playbackRate = Math.max(1, (t1 - d) / 6);
+    if (await v.play().then(() => true, () => false)) { $("carte").classList.add("voyage"); v.classList.add("on"); await jusque(v, t1); v.pause(); $("carte").classList.remove("voyage"); } }
+  enRoute = false; extinction(k, i);
 }
 const bloque = b => ["recule", "avance", "present", "contours", "quiz"].forEach(x => { $(x).disabled = b; });
 
@@ -233,7 +243,7 @@ async function bascule(b) {
   if (b && !rond) { try { G3 ||= await import("./3d/globe3d.js"); $("carte").classList.add("rond");
       rond = G3.globe($("carte"), { images: () => [$("filmA"), $("filmR")].find(v => v.classList.contains("on")) || $("c1"), trait: () => traits && $("trait"), points: $("points"), fils: $("fils"), revers: $("revers"), dit: l => { $("lecture").textContent = l === null ? "" : `Sous le curseur : ${latTxt(l)}`; } }); rond.poser(crise !== null ? causes() : reperes()); }
     catch (err) { console.warn("Globe indisponible :", err); $("carte").classList.remove("rond"); rond = null; $("vglobe").disabled = true; } }
-  else if (!b && rond) { rond.ferme(); rond = null; $("carte").classList.remove("rond"); $("fils").setAttribute("viewBox", "0 0 1200 600"); if (crise !== null) extinction(crise); else { marqueurs(); majInfos(); } }
+  else if (!b && rond) { rond.ferme(); rond = null; $("carte").classList.remove("rond"); $("fils").setAttribute("viewBox", "0 0 1200 600"); if (crise !== null) extinction(crise, arret); else { marqueurs(); majInfos(); } }
   $("vglobe").setAttribute("aria-pressed", !!rond); $("vplat").setAttribute("aria-pressed", !rond); $("centre").hidden = !rond;
   if (etat.plat !== !rond) { etat.plat = !rond; garde(); }      // le choix est gardé pour la prochaine visite
 }
@@ -296,12 +306,14 @@ $("recule").onclick = () => voyage(etat.i - 1);
 $("avance").onclick = () => { const e = ETAPES[etat.i]; if (e.final) return final(); prof() || etat.enigmes.includes(e.id) ? voyage(etat.i + 1) : enigme(e); };
 
 /* ---------- Fiches : espèce et écosystème ---------- */
-/* L'animal (vue à plat de notre modèle 3D) à côté d'un humain, ou d'une main s'il est petit, sur une règle graduée. MESURES : largeur et hauteur de la vue, en mètres */
+/* L'animal (vue à plat de notre modèle 3D) à côté d'un humain, ou d'une main s'il est petit, sur une règle graduée. MESURES : largeur et hauteur de la vue, en mètres.
+   AVEC_HUMAIN : moins d'un mètre, mais comparés à l'humain entier (choix de Damien) */
+const AVEC_HUMAIN = ["actinodon", "meganeura", "seymouria", "mesosaurus", "archaeopteryx", "compsognathus"];
 const HUMAIN = { m: MESURES.humain, nom: "1,75 m" }, MAIN = { m: MESURES.main, nom: "main : 18 cm" };
 function echelle(x) {
   const E = ESPECES[x], m = MESURES[x], haut = E.sens === "haut";
   if (!m && E.max == null) return `<p>${E.taille[0].toUpperCase() + E.taille.slice(1)}</p>`;
-  const [w, h, vue] = m || (haut ? [E.max * .35, E.max] : [E.max, E.max * .2]), petit = Math.max(w, h) < .95, R = petit ? MAIN : HUMAIN, q = petit ? "main" : "humain";
+  const [w, h, vue] = m || (haut ? [E.max * .35, E.max] : [E.max, E.max * .2]), petit = Math.max(w, h) < .95 && !AVEC_HUMAIN.includes(x), R = petit ? MAIN : HUMAIN, q = petit ? "main" : "humain";
   const vu = Math.min(R.m[1], petit ? Math.max(h * 1.15, w * 2.2, .06) : 9), H = Math.max(h, vu), k = Math.min((haut ? 380 : 405) / (R.m[0] + w * 1.1), 190 / H), sol = 14 + H * k, lr = R.m[0] * k;      // un très petit animal : on ne montre que le haut de la main
   const x0 = 12 + lr + Math.max(14, w * k * .08) + (haut ? 48 : 0), L = haut ? h : w, pas = [.001, .002, .005, .01, .02, .05, .1, .2, .5, 1, 2, 5, 10].find(p => p * k >= 11) || 20, n = Math.ceil(L / pas - .15), tous = pas * k >= 30 ? 1 : pas * k >= 15 ? 2 : 5;
   const cm = n * pas < 1, ecrit = i => String(+(i * pas * (cm ? 100 : 1)).toFixed(2)).replace(".", ",");
@@ -388,11 +400,12 @@ async function vitrine(e, debut, seul, site) {      // seul : un animal sur son 
     <header><h2>${nomPer(e)}</h2><p>${seul ? "Modèle seul, sans son milieu" : V.titre + (site === e.id ? ", " + dateTxt(e.carte).replace("−", "il y a ") : "")}</p>${V?.note && !seul ? `<p class="note">${V.note}</p>` : ""}</header>
     <div class="montage" id="montage">${logo}<p role="status">On installe la vitrine</p></div>
     <aside class="cartel3d" id="cartel" aria-live="polite" hidden></aside>
+    <div class="zoom3d" id="zoom" role="group" aria-label="Zoom" hidden><button class="btn blanc" data-z="10" aria-label="S'approcher" title="S'approcher">+</button><div><input type="range" id="reglage" min="0" max="100" aria-label="Zoom"></div><button class="btn blanc" data-z="-10" aria-label="S'éloigner" title="S'éloigner">−</button></div>
     <nav class="bornes" aria-label="Que veux-tu voir ?"><button class="btn blanc" data-v="" aria-pressed="true"><i class="ic ic-milieu"></i>Tout voir</button>${B.map(x => `<button class="btn blanc" data-v="${x}">${ESPECES[x].nom}</button>`).join("")}<span></span>${Object.keys(M).map(k => `<button class="btn discret" data-v="${k}">${M[k][0]}</button>`).join("")}</nav></div>`);
   const boite = $("verre"), cartel = $("cartel"), aPlat = () => seul ? espece(debut) : ecosysteme(site, debut, true);
   const choisit = v => {
     corps.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
-    vitrine3d && vitrine3d.vise(v); vitrine3d && vitrine3d.liens(v === "@liens" ? Lk : null); choisi = v; cartel.hidden = !v; if (!v) return;
+    vitrine3d && vitrine3d.vise(v); vitrine3d && vitrine3d.liens(v === "@liens" ? Lk : null); choisi = v; cartel.hidden = !v; $("zoom").hidden = !v || !!M[v]; if (!v) return;
     if (M[v]) cartel.innerHTML = `<details open><summary><h3>${M[v][0]}</h3></summary><p>${M[v][1]}</p></details>`;
     else { const E = ESPECES[v]; ajoute("vus", v);
       cartel.innerHTML = `<details open><summary><h3>${E.nom}</h3></summary>${E.sci === E.nom ? "" : `<em>${E.sci}</em>`}<p class="mesures"><span class="etiquette p">${E.age}</span><span class="etiquette">${E.taille}</span></p><p>${E.txt}</p><button class="btn blanc" id="versFiche">Voir la fiche</button><small>Garde le clic enfoncé pour tourner autour. Clique à côté pour revenir. ${SUPPOSES.includes(v) ? "Modèle 3D : corps supposé, d'après des animaux voisins." : "Modèle 3D fait d'après les fossiles, couleurs supposées."}</small></details>`;
@@ -400,9 +413,11 @@ async function vitrine(e, debut, seul, site) {      // seul : un animal sur son 
     cartel.insertAdjacentHTML("afterbegin", `<button class="clore" aria-label="Fermer cette fiche"><i class="ic ic-fermer"></i></button>`); cartel.scrollTop = 0; cartel.firstElementChild.onclick = () => { choisit(""); corps.querySelector('.bornes [data-v=""]').focus(); };
   };
   corps.querySelectorAll("[data-v]").forEach(b => b.onclick = () => choisit(b.dataset.v));
+  const reglage = $("reglage"); reglage.oninput = () => vitrine3d?.zoome(+reglage.value);
+  corps.querySelectorAll("[data-z]").forEach(b => b.onclick = () => { reglage.value = +reglage.value + +b.dataset.z; reglage.oninput(); });
   try {
     const { ouvre } = await import("./3d/milieux3d.js");
-    const v = await ouvre(boite, seul ? "@" + debut : site, { noms: Object.fromEntries(B.map(x => [x, ESPECES[x].nom])), couleur: per(e.periode).couleur, choisit, avance: complete,
+    const v = await ouvre(boite, seul ? "@" + debut : site, { noms: Object.fromEntries(B.map(x => [x, ESPECES[x].nom])), couleur: per(e.periode).couleur, choisit, avance: complete, zoom: z => { reglage.value = z; },
       lent: () => { lente = true; if (!boite.isConnected || !dlg.open) return; fossile.close(); vitrine3d?.ferme(); vitrine3d = null; aPlat(); } });
     if (!boite.isConnected || !dlg.open) return v.ferme();         // fenêtre refermée pendant le chargement
     vitrine3d = v; complete(1); const M3 = $("montage"); M3.classList.add("fini"); setTimeout(() => M3.remove(), calme.matches ? 0 : 700); choisit(B.includes(debut) ? debut : "");
@@ -419,7 +434,7 @@ async function ecosysteme(id, retour, plat) {
     ${retour ? `<div class="pied"><button class="btn blanc" id="rev">Revenir à ${ESPECES[retour].nom}</button></div>` : ""}`);
   brancheAlbum(); if (retour) $("rev").onclick = () => espece(retour);
 }
-dlg.addEventListener("close", () => { if (enRoute || $("jeu").hidden) return; teinte(ETAPES[etat.i]); });
+dlg.addEventListener("close", () => { if (enRoute || $("jeu").hidden) return; teinte(ETAPES[etat.i]); if (crise !== null) document.documentElement.style.setProperty("--pc", "var(--alerte)"); });
 
 /* ---------- Carnet ---------- */
 const cases = () => Object.entries(ENIGMES).map(([k, e]) => etat.enigmes.includes(k) ? `<span>${e.lettre}</span>` : `<span class="vide" aria-label="lettre à gagner"></span>`).join("");
@@ -549,16 +564,17 @@ function final() {
     $("car").onclick = () => $("carnet").click(); $("fin").onclick = () => dlg.close(); };
 }
 /* ---------- Les cinq grandes extinctions, racontées sur la carte ---------- */
-let crise = null, recit = null;
+let crise = null, recit = null, arret = null;      // arret : l'étape où l'on va, quand le voyage s'est arrêté sur une extinction
 const tempsDe = age => { let m = 0, e = 1e9; for (let t = 0; t <= DUREE; t += .02) { const d = Math.abs(ageDuFilm(t) - age); if (d < e) { e = d; m = t; } } return m; };
 const causes = () => [...document.querySelectorAll("#points .cause")].map((el, i) => ({ el, px: EXTINCTIONS[crise].lieux[i].px }));
-async function extinction(k) {
+async function extinction(k, vers = null) {
   if ($("jeu").hidden) $("demarrer").click();
   if (enRoute) return; if (dlg.open) dlg.close();
-  const X = EXTINCTIONS[k]; crise = k; auPresent = false; bloque(true); $("carte").classList.add("encrise");
+  const X = EXTINCTIONS[k]; crise = k; arret = vers; auPresent = false; bloque(true); $("carte").classList.add("encrise");
   recit ||= $("scene").appendChild(Object.assign(document.createElement("aside"), { className: "recit" })); recit.hidden = false;
-  recit.innerHTML = `<h2>${CRISES[k].nom}</h2><p class="mesures"><span class="etiquette p" style="--p:var(--alerte);--pt:var(--fond)">${dateTxt(X.age)}</span><span class="etiquette">${X.perte}</span></p><h3>Ce qui disparaît</h3><p>${X.victimes}</p><h3>La cause la plus probable</h3><p>${X.cause}</p>${X.carte ? `<h3>Sur la carte</h3><p>${X.carte}</p>` : ""}<p class="credit">${SOURCE_EXTINCTIONS}</p><div class="pied"><button class="btn" id="csuite">Extinction suivante</button><button class="btn blanc" id="cfin">Revenir au voyage</button></div>`;
-  $("csuite").onclick = () => extinction((k + 1) % EXTINCTIONS.length); $("cfin").onclick = finCrise;
+  recit.innerHTML = `<h2>${CRISES[k].nom}</h2><p class="mesures"><span class="etiquette p" style="--p:var(--alerte);--pt:var(--fond)">${dateTxt(X.age)}</span><span class="etiquette">${X.perte}</span></p><h3>Ce qui disparaît</h3><p>${X.victimes}</p><h3>La cause la plus probable</h3><p>${X.cause}</p>${X.carte ? `<h3>Sur la carte</h3><p>${X.carte}</p>` : ""}<p class="credit">${SOURCE_EXTINCTIONS}</p><div class="pied"><button class="btn" id="csuite">${vers === null ? "Extinction suivante" : "Continuer le voyage"}</button><button class="btn blanc" id="cfin">${vers === null ? "Revenir au voyage" : "Revenir en arrière"}</button></div>`;
+  $("csuite").onclick = () => vers === null ? extinction((k + 1) % EXTINCTIONS.length) : voyage(vers); $("cfin").onclick = finCrise;
+  if (vers !== null) { recit.scrollTop = 0; $("csuite").focus({ preventScroll: true }); if (recit.getBoundingClientRect().bottom > innerHeight) recit.scrollIntoView({ block: "start", behavior: calme.matches ? "instant" : "smooth" }); }      // petit écran : le récit est sous la carte
   $("ere").textContent = "Grande extinction"; $("periode").textContent = X.titre; $("date").textContent = dateTxt(X.age); $("monde").textContent = ""; curseur(CRISES[k].date);
   document.documentElement.style.setProperty("--pc", "var(--alerte)"); document.querySelectorAll(".crise").forEach((b, i) => b.classList.toggle("ici", i === k));
   document.querySelectorAll(".bandes button").forEach(b => b.classList.remove("ici")); ctx.clearRect(0, 0, 1200, 600);
@@ -569,7 +585,8 @@ async function extinction(k) {
   if (pret) v.classList.add("on"); else { v.classList.remove("on"); $("c1").src = fichier(proche.carte); }
   if (rond) rond.poser(causes());
 }
-function quitteCrise() { if (crise === null) return; crise = null; recit.hidden = true; $("carte").classList.remove("encrise"); $("filmA").classList.remove("on"); document.querySelectorAll(".crise.ici").forEach(b => b.classList.remove("ici")); }
+/* suite : le voyage continue, le film repart de cette image */
+function quitteCrise(suite) { if (crise === null) return; crise = arret = null; recit.hidden = true; $("carte").classList.remove("encrise"); suite || $("filmA").classList.remove("on"); document.querySelectorAll(".crise.ici").forEach(b => b.classList.remove("ici")); }
 function finCrise() { if (crise === null) return; quitteCrise(); arrive(etat.i); }
 document.querySelectorAll(".crise").forEach(b => { b.onclick = () => extinction(+b.dataset.c); b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); extinction(+b.dataset.c); } }; });
 addEventListener("keydown", e => { if (e.key === "Escape" && crise !== null && !dlg.open) finCrise(); });

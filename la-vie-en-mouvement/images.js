@@ -225,7 +225,7 @@ const MESURES = {
   deinotherium: [5.701, 3.665],
   littlefoot: [0.5412, 1.272],
   parapapio: [1.026, 0.6952],
-  smilodon: [1.779, 1.131],
+  smilodon: [1.782, 1.156],
   aenocyon: [1.846, 1.155],
   columbi: [7.108, 4.096],
   titanis: [1.931, 1.741],

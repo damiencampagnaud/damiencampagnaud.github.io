@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* =====================================================================
    CONTENU DE L'ACTIVITÉ — c'est le seul fichier à modifier pour changer
    les textes, les quiz et les énigmes. Le moteur est dans app.js.
@@ -56,7 +59,7 @@ const ETAPES = [
       climat: "Chaud pendant presque toute la période. Une forte glaciation, à la fin, entraîne une grande extinction.",
       mer: "La mer est très haute. Nautiloïdes, trilobites et coraux y vivent, avec les premiers poissons sans mâchoires.",
       terre: "Sans doute les toutes premières petites plantes, proches des mousses, au bord de l'eau." },
-    monde: "Les mers peu profondes recouvrent une grande partie des continents. La vie marine se diversifie.",
+    monde: "Les mers peu profondes recouvrent une grande partie des continents. La vie marine se diversifie.‍‌‌‌‍‌‌‍‌‌‌‌‍‍‌‍‍‌‌‍‌‌‍‍‌‍‍‌",
     gisements: ["decorah", "baltique", "alice", "churchill"],
     vitrines: [
       { id: "ord", nom: "Mer chaude", titre: "Mers chaudes d'Amérique du Nord et d'Australie", lieu: "decorah",
@@ -726,7 +729,8 @@ const TEXTES = {
   <dt>Lire la carte</dt><dd>Bleu foncé : océan profond. Bleu clair : mer peu profonde. Blanc : glace. La ligne horizontale du milieu est l'équateur.</dd>
   <dt>Ma</dt><dd>« Millions d'années ». −150 Ma veut dire « il y a 150 millions d'années ».</dd>
   <dt>Sauvegarde</dt><dd>Ta progression reste sur cet ordinateur, dans ce navigateur.</dd></dl>`,
-  sources: `<h3>Cartes</h3><p>Ron Blakey, Colorado Plateau Geosystems, images extraites de la vidéo « Dérive des continents » et réduites à 1200 × 600 px. D'après Wikimedia Commons, ces versions basse définition sont diffusées sous licence CC BY-SA.</p>
+  sources: `<p><strong>© 2026 Damien Campagnaud. Tous droits réservés.</strong><br>Les textes, les questions, les énigmes, les modèles 3D et le programme de cette activité ne peuvent pas être copiés, modifiés ou republiés sans son autorisation écrite. Les cartes, les images et les données d'autres auteurs gardent leurs propres droits, indiqués ci-dessous.</p>
+  <h3>Cartes</h3><p>Ron Blakey, Colorado Plateau Geosystems, images extraites de la vidéo « Dérive des continents » et réduites à 1200 × 600 px. D'après Wikimedia Commons, ces versions basse définition sont diffusées sous licence CC BY-SA.</p>
   <h3>Animation des continents</h3><p>Entre deux cartes de R. Blakey, chaque bloc continental est déplacé selon le modèle PALEOMAP, puis ajusté au dessin. Les positions intermédiaires sont une estimation.</p>
   <h3>Position des gisements et contours</h3><p>Calculés avec le modèle de plaques PALEOMAP (C. R. Scotese) et le logiciel pyGPlates. Côtes actuelles : Natural Earth, domaine public. Marge d'erreur : plusieurs degrés, surtout avant −300 Ma.</p>
   <h3>Dates et couleurs</h3><p>Charte chronostratigraphique internationale (ICS), version 2026/06, stratigraphy.org.</p>

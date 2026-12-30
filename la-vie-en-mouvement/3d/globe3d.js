@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* LE GLOBE : les planisphères de Ron Blakey sont en projection de Mollweide. Ce fichier fait le calcul inverse,
    point par point : chaque lieu garde sa latitude et sa longitude, rien n'est redessiné.
    Pendant un voyage, le film des continents est posé sur la sphère image par image. */

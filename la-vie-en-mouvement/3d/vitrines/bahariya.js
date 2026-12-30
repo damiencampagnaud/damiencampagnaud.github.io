@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Bahariya (Égypte), milieu du Crétacé : une côte plate, des chenaux et des fourrés de fougères. À droite, la mer vue en coupe, avec Turrilites (Rouen). Unité : le mètre. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 import { bete as spinosaurus } from "../especes3d/spinosaurus.js";

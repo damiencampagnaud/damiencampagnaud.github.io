@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Jurassique inférieur, Lyme Regis (Angleterre) : la mer vue en coupe, de l'air au fond vaseux. Unité : le mètre. La profondeur est réduite pour tenir dans la vitrine. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 import { bete as ichtyosaure } from "../especes3d/ichtyosaure.js";

@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/monsieur-lapin/ */
 "use strict";
 const scene = document.getElementById("scene");
 const cadre = document.getElementById("cadre");
@@ -7,6 +10,7 @@ const img = (f) => "images/" + f;
 
 /* ---------- partie en cours, gardée uniquement dans le navigateur de l'élève ---------- */
 const CLE = "monsieur-lapin";
+scene.dataset.lot = "RGFtaWVuIENhbXBhZ25hdWQsIG1vbnNpZXVyLWxhcGluLCAyMDI2";
 /* Une erreur : 10 secondes d'attente, puis retour au début de la partie en cours (choix de Damien pour cette activité).
    « suite » : questions réussies d'affilée dans chaque partie ; attente : les 10 secondes doivent s'écouler ; reprise : page où l'on revient ensuite ;
    retour : page du sommaire d'où l'élève est parti compléter sa fiche ; fini : tout est réussi, le sommaire reste accessible partout. */

@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Wadi al-Hitan (Égypte), Éocène : une mer côtière chaude et peu profonde, vue en coupe. Unité : le mètre. La profondeur est réduite pour tenir dans la vitrine. */
 import { X, Y, Z, geste, sin } from "../outils.js";
 import { coupe } from "./mer_coupe.js";

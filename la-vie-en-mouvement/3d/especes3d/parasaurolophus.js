@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 21, regle: [5, "5 m"], echelle: ["humain", 1.75, "1,75 m"], cap: -.25 };
 export const bete = { taille: 1, appui: true, vue: [.72, .1, .98], bouge(m, t, a) {      // clic : il lève la tête et lance un appel, crête en arrière ; modèle sculpté bec ouvert de 0,15

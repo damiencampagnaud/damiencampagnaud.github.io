@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Trias supérieur, les premiers dinosaures. Unité : le mètre.
    À droite, Trossingen (Allemagne) : une plaine de boue, semi-aride, aux pluies saisonnières ; aucune plante n'est documentée dans la carrière, le sol reste nu.
    À gauche, Ischigualasto (Argentine) : Eoraptor au bord de l'eau, parmi les Dicroidium, les fougères et les prêles. */

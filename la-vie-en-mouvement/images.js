@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Les images des fiches. Pour chaque espèce, dans l'ordre d'affichage : [fichier, ce que montre l'image, crédit, page source].
    Fichiers : especes/<espèce>-<fichier>.webp. f, f2, f3 = ce qu'on a trouvé (trois au plus) ; r, r2, r3 = reconstitutions ; n = le modèle 3D de Damien, toujours la première des reconstitutions, légendé « Reconstitution 3D » avec son nom (demandes de Damien, 29 et 30 décembre 2026).
    « Fossile » pour un fossile dans sa roche ou une coquille ; « Squelette » pour un squelette monté ; « Crâne », « Moulage »… sinon.

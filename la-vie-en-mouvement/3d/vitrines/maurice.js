@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Mare aux Songes (île Maurice), il y a environ 4 200 ans : un lac peu profond qui s'assèche, entouré de forêt. Unité : le mètre.
    Pas de cocotiers, ni aucun animal ou objet apporté par l'Homme. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";

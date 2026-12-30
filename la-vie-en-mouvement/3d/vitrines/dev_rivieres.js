@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Dévonien, rivières du bord de l'Amérique du Nord : l'île d'Ellesmere (Tiktaalik, Laccognathus) et le Groenland (Acanthostega, Ichthyostega).
    La rivière est vue en coupe, la berge est à gauche et au fond. Unité : le mètre. Aucune plante de ces deux lieux dans les sources lues : la berge reste nue. */
 import { X, Y, Z, geste, sin } from "../outils.js";

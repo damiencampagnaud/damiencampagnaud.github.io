@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Lucy : quelques pas sur place, puis elle regarde autour d'elle */
 import { X, Y, Z, geste, sin, cos } from "../outils.js";
 export const pose = { large: 5.4, regle: [.5, "50 cm"], echelle: ["humain", 1.75, "1,75 m"], cap: 3.5, y: .7 };

@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/monsieur-lapin/ */
 /* Qui a tué Monsieur Lapin ? : scène fixe de 1280 × 720 px, agrandie ou réduite d'un bloc. --d règle la vitesse des animations. */
 @font-face{font-family:"Just Another Hand";font-display:swap;src:url(polices/hand.woff2) format("woff2")}
 @font-face{font-family:"Cutive Mono";font-display:swap;src:url(polices/cutive.woff2) format("woff2")}
@@ -128,7 +131,7 @@ button.paire:hover{background:#f0c14b40;box-shadow:0 0 0 2px #c78a00}
 .case.bon{background:#d6edd9;border-color:var(--vert);color:#14522a}.case.mauvais{background:#f8d5d3;border-color:var(--rouge);color:#8a0f18}
 .carte{border:0;border-radius:3px;padding:11px 22px;background:#fff6c9;box-shadow:0 2px 5px #0005;font:700 25px/1.2 var(--texte);color:var(--encre);cursor:grab;touch-action:none}
 .carte:hover{background:#ffeb95}.carte[aria-pressed=true]{background:#f0c14b;box-shadow:0 0 0 3px var(--encre)}
-.carte.posee{visibility:hidden}.en-main{opacity:.3}
+.carte.posee{visibility:hidden}.en-main{opacity:.30403}
 #scene>.fantome{position:absolute;z-index:9;pointer-events:none;display:grid;place-items:center;box-shadow:0 10px 24px #000a}
 .reserve[hidden]+.message{margin-top:38px;font-size:24px}.retenir{animation:apparait .6s ease-out both}
 .message{font-size:22px;font-weight:500;min-height:1.5em;margin-bottom:12px}.message.alerte{color:var(--rouge);font-weight:700}
@@ -221,11 +224,11 @@ dialog::backdrop{background:#000b}dialog h2{margin:0 0 14px;text-align:center}di
 .b-memo{left:916px;top:336px;width:348px;height:70px;padding:0 12px;background:#d9c25f;clip-path:var(--b-coin);color:#2b2118;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:2px 18px;font-size:17px;font-weight:500}.b-memo span{display:flex;justify-content:space-between}
 .b-memo.n9{grid-template-columns:1.25fr 1fr 1.25fr;gap:1px 12px;font-size:14.5px}
 .b-bac{left:916px;top:414px;width:348px;height:162px;background:#d8cba6;border:6px solid #1d1510;color:#2b2118;display:flex;align-items:center;justify-content:space-evenly}.b-bac p{font-size:18px;line-height:1.35;text-align:center}
-.bonus .b-chromo{min-width:62px;height:150px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}.bonus .b-chromo:hover{background:#0000001a}.bonus .b-chromo.pris{background:#d9a441b3}.b-chromo.glisse{opacity:.25}
+.bonus .b-chromo{min-width:62px;height:150px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}.bonus .b-chromo:hover{background:#0000001a}.bonus .b-chromo.pris{background:#d9a441b3}.b-chromo.glisse{opacity:.250403}
 .b-chromo.non{animation:b-non .3s steps(4)}@keyframes b-non{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .b-main{pointer-events:none;z-index:9;transform:translate(-50%,-50%)}
 .bonus .b-tampon{top:582px;width:168px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.b-ok{left:916px}.b-ko{left:1096px}.b-tampon span{padding:6px 10px;background:var(--b-vert)}.b-ko span{background:var(--b-rouge)}
-.b-tampon:hover:not([disabled])>img{transform:translateY(-4px)}.b-tampon.tenu>img,.b-tampon:active:not([disabled])>img{transform:translateY(5px)}.b-tampon[disabled]{opacity:.4;cursor:default}
+.b-tampon:hover:not([disabled])>img{transform:translateY(-4px)}.b-tampon.tenu>img,.b-tampon:active:not([disabled])>img{transform:translateY(5px)}.b-tampon[disabled]{opacity:.40403;cursor:default}
 .b-aide{left:916px;top:696px;width:348px;text-align:center;color:var(--b-papier);font-size:16px;font-weight:500}
 .b-marque{left:460px;top:360px;translate:-50% -50%;padding:22px 26px;border:12px solid;background:#e9dfc4d9;transform:rotate(-9deg);animation:b-claque .2s steps(4);z-index:5;pointer-events:none}.b-marque.v{color:var(--b-vert)}.b-marque.x{color:var(--b-rouge)}
 @keyframes b-claque{from{transform:rotate(-9deg) scale(2.4);opacity:.2}}

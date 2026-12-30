@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Trias moyen, mer peu profonde d'Allemagne : Nothosaurus (Bayreuth) et Ceratites (Gottwollshausen). Unité : le mètre. */
 import { X, Y, Z, geste, sin, cos } from "../outils.js";
 import { bete as ceratites } from "../especes3d/ceratites.js";

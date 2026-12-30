@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 // Ressources et Publications : la recherche, et sur Ressources la classe, qui se combinent. Sans JavaScript, tout reste affiché.
 const champ = document.getElementById("champ");
 if (champ) {

@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { Y, Z, geste, sin } from "../outils.js";
 /* Unité : le centimètre. La coquille reste raide : seuls la tête et les bras bougent */
 export const pose = { large: 56, y: 9, regle: [10, "10 cm"], echelle: ["main", 18, "18 cm"], eau: true, p: [0, 9, 0], tour: [9, 1.5, .06] };

@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Maastricht (Pays-Bas), toute fin du Crétacé : une mer chaude et peu profonde, vue en coupe, sur un fond de craie. Unité : le mètre. La profondeur est réduite pour tenir dans la vitrine. */
 import { X, Y, Z, geste, sin, PI } from "../outils.js";
 import { bete as mosasaure } from "../especes3d/mosasaure.js";

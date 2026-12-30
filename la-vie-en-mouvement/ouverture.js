@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 /* Écran d'ouverture : le logo de Damien se construit, la coquille s'enroule vers le D, puis l'activité apparaît en fondu.
    Même fichier dans nouveaux-alleles/, apocalypse/, monsieur-lapin/ et la-vie-en-mouvement/ : corriger les quatre ensemble.
    Réglages sur la balise <script> : data-logo (adn, virus, patte ou lapin), data-titre, data-calme (clé du bouton « Animations »).
@@ -7,7 +10,7 @@
   if (!["", "#", "#accueil"].includes(location.hash)) return;
   let calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
   try { calme ||= !!(cle && localStorage.getItem(cle)); } catch { /* stockage indisponible */ }
-  const DUREE = calme ? 1200 : 2400, SORTIE = 720, FONDU = 550, ATTENTE = 6000; // en millisecondes ; ATTENTE : la plus longue si la page tarde à charger
+  const DUREE = calme ? 1200 : logo === "lapin" ? 2650 : 2400, SORTIE = 720, FONDU = 550, ATTENTE = 6000; // en millisecondes ; ATTENTE : la plus longue si la page tarde à charger
 
   const COQUILLE = ["M200.5 55.6L197.9 52.1L195.1 48.7L192.2 45.4L189.0 42.3L185.8 39.3L182.3 36.5L178.7 33.8L175.0 31.3L171.2 29.0L167.2 26.8L163.1 24.9L158.9 23.1L154.6 21.5L150.0 44.3L153.2 45.2L156.3 46.3L159.4 47.5L162.5 48.8L165.5 50.3L168.4 51.9L171.2 53.6L174.0 55.5L176.6 57.5L179.2 59.7L181.6 61.9L184.0 64.2L186.3 66.7Z",
     "M146.8 19.9L142.3 18.9L137.7 18.1L133.1 17.5L128.4 17.1L123.7 17.0L118.9 17.1L114.2 17.4L109.4 18.0L104.7 18.7L100.0 19.8L95.3 21.0L90.7 22.5L86.1 24.2L100.1 49.3L103.1 47.9L106.2 46.6L109.3 45.5L112.5 44.6L115.8 43.8L119.0 43.1L122.3 42.6L125.6 42.2L128.9 42.0L132.3 42.0L135.6 42.1L138.9 42.3L142.2 42.7Z",
@@ -23,7 +26,7 @@
     adn: `<g class="helice"><g fill="none" stroke="var(--f)" stroke-linecap="round"><path stroke-width="7" d="M116.3 78.3C116.3 91.4 157.3 101.2 157.3 114.3"/><path stroke-width="5" d="M118.22 83.3H155.38M118.22 109.3H155.38"/><path stroke="var(--d)" stroke-linecap="butt" pathLength="1" stroke-width="14" stroke-dasharray="0 .37 .26 1" d="M157.3 78.3C157.3 91.4 116.3 101.2 116.3 114.3"/><path stroke-width="7" d="M157.3 78.3C157.3 91.4 116.3 101.2 116.3 114.3"/><path stroke-width="7" d="M116.3 114.3C116.3 127.4 157.3 137.2 157.3 150.3"/><path stroke-width="5" d="M118.22 119.3H155.38M118.22 145.3H155.38"/><path stroke="var(--d)" stroke-linecap="butt" pathLength="1" stroke-width="14" stroke-dasharray="0 .37 .26 1" d="M157.3 114.3C157.3 127.4 116.3 137.2 116.3 150.3"/><path stroke-width="7" d="M157.3 114.3C157.3 127.4 116.3 137.2 116.3 150.3"/><path stroke-width="7" d="M116.3 150.3C116.3 163.4 157.3 173.2 157.3 186.3"/><path stroke-width="5" d="M118.22 155.3H155.38M118.22 181.3H155.38"/><path stroke="var(--d)" stroke-linecap="butt" pathLength="1" stroke-width="14" stroke-dasharray="0 .37 .26 1" d="M157.3 150.3C157.3 163.4 116.3 173.2 116.3 186.3"/><path stroke-width="7" d="M157.3 150.3C157.3 163.4 116.3 173.2 116.3 186.3"/><path stroke-width="7" d="M116.3 186.3C116.3 199.4 157.3 209.2 157.3 222.3"/><path stroke-width="5" d="M118.22 191.3H155.38M118.22 217.3H155.38"/><path stroke="var(--d)" stroke-linecap="butt" pathLength="1" stroke-width="14" stroke-dasharray="0 .37 .26 1" d="M157.3 186.3C157.3 199.4 116.3 209.2 116.3 222.3"/><path stroke-width="7" d="M157.3 186.3C157.3 199.4 116.3 209.2 116.3 222.3"/></g></g>`,
     virus: `<g class="virus"><path stroke="var(--f)" stroke-width="5.4" d="M155.8 114.3L168.8 114.3M151.35 126.51L161.31 134.87M140.1 133.01L142.36 145.81M127.3 130.75L120.8 142.01M118.95 120.8L106.73 125.24M118.95 107.8L106.73 103.36M127.3 97.85L120.8 86.59M140.1 95.59L142.36 82.79M151.35 102.09L161.31 93.73"/><g fill="var(--f)"><circle cx="168.8" cy="114.3" r="5.6"/><circle cx="161.31" cy="134.87" r="5.6"/><circle cx="142.36" cy="145.81" r="5.6"/><circle cx="120.8" cy="142.01" r="5.6"/><circle cx="106.73" cy="125.24" r="5.6"/><circle cx="106.73" cy="103.36" r="5.6"/><circle cx="120.8" cy="86.59" r="5.6"/><circle cx="142.36" cy="82.79" r="5.6"/><circle cx="161.31" cy="93.73" r="5.6"/><circle cx="136.8" cy="114.3" r="21"/></g><g fill="var(--d)"><circle cx="129.8" cy="108.3" r="4.2"/><circle cx="143.8" cy="112.3" r="4.2"/><circle cx="134.8" cy="123.3" r="4.2"/></g></g>`,
     patte: `<g class="patte"><path fill="var(--f)" d="M102.8 114.3C102.8 105.3 110.8 103.3 116.8 101.3C126.8 96.3 138.8 85.3 154.8 80.3C150.8 92.3 143.8 101.3 135.8 106.3C146.8 102.3 159.8 106.3 172.8 114.3C159.8 122.3 146.8 126.3 135.8 122.3C143.8 127.3 150.8 136.3 154.8 148.3C138.8 143.3 126.8 132.3 116.8 127.3C110.8 125.3 102.8 123.3 102.8 114.3Z"/></g>`,
-    lapin: `<g class="lapin" transform="translate(131.8 114.3)"><path fill="var(--f)" d="M-12.94 -44.73A8.2 22 -9 1 1 -6.06 -1.27A8.2 22 -9 1 1 -12.94 -44.73ZM15.94 -44.73A8.2 22 9 1 1 9.06 -1.27A8.2 22 9 1 1 15.94 -44.73Z"/><path fill="var(--d)" d="M-11.61 -36.35A3.28 14.52 -9 1 1 -7.07 -7.67A3.28 14.52 -9 1 1 -11.61 -36.35ZM14.61 -36.35A3.28 14.52 9 1 1 10.07 -7.67A3.28 14.52 9 1 1 14.61 -36.35Z"/><path fill="none" stroke="var(--f)" stroke-width="12" stroke-linecap="round" d="M17 24L27.5 32.5"/><circle cx="1.5" cy="8" r="21.5" fill="var(--d)" stroke="var(--f)" stroke-width="7.5"/><path fill="var(--f)" stroke="var(--f)" stroke-width="2" stroke-linejoin="round" d="M-2.25 13H5.25L1.5 17.25Z"/><g fill="var(--f)"><circle cx="-6.8" cy="5" r="3.9"/><circle cx="9.8" cy="5" r="3.9"/></g></g>`,
+    lapin: `<g class="lapin" transform="translate(131.8 114.3)"><g class="corps"><g class="tete"><path fill="var(--f)" d="M-12.94 -44.73A8.2 22 -9 1 1 -6.06 -1.27A8.2 22 -9 1 1 -12.94 -44.73ZM15.94 -44.73A8.2 22 9 1 1 9.06 -1.27A8.2 22 9 1 1 15.94 -44.73Z"/><path fill="var(--d)" d="M-11.61 -36.35A3.28 14.52 -9 1 1 -7.07 -7.67A3.28 14.52 -9 1 1 -11.61 -36.35ZM14.61 -36.35A3.28 14.52 9 1 1 10.07 -7.67A3.28 14.52 9 1 1 14.61 -36.35Z"/><circle cx="1.5" cy="8" r="21.5" fill="var(--d)" stroke="var(--f)" stroke-width="4"/><path fill="var(--f)" stroke="var(--f)" stroke-width="2" stroke-linejoin="round" d="M-2.25 13H5.25L1.5 17.25Z"/><circle fill="var(--f)" cx="-6.8" cy="5" r="3.9"/><circle class="oeil" fill="var(--f)" cx="9.8" cy="5" r="3.9"/><path class="clin" fill="none" stroke="var(--f)" stroke-width="3.4" stroke-linecap="round" d="M5 6.6Q9.8 1.4 14.6 6.6"/></g></g><g class="loupe" fill="none" stroke="var(--f)"><path stroke-width="12" stroke-linecap="round" d="M17 24L27.5 32.5"/><circle cx="1.5" cy="8" r="21.5" stroke-width="7.5"/></g></g>`,
   };
 
   const style = document.createElement("style");
@@ -41,6 +44,12 @@
     #ouverture .virus{transform-origin:136.8px 114.3px;animation:o-tourne 16s linear infinite}
     #ouverture .symbole.pas{animation:none}
     #ouverture .patte{transform-origin:132.6px 114.3px;animation:o-pose .62s 1.05s both}
+    /* Le lapin sort du bas du D, la loupe se pose sur sa tête, puis il fait un clin d'œil */
+    #ouverture .corps{animation:o-sort .6s .7s both}
+    #ouverture .loupe{transform-origin:1.5px 8px;animation:o-loupe .65s 1.25s both}
+    #ouverture .tete{transform-origin:1.5px 8px;animation:o-penche .6s 1.95s ease-in-out both}
+    #ouverture .oeil{transform-origin:9.8px 5px;animation:o-oeil .5s 2s both}
+    #ouverture .clin{opacity:0;animation:o-clin .5s 2s both}
     #ouverture.attend .loge{animation:o-charge 1.6s calc((var(--i) - 7)*.2s) linear infinite}
     #ouverture.sort .loge{animation:o-enroule .42s calc((6 - var(--i))*.05s) cubic-bezier(.55,0,.8,.4) both}
     #ouverture.sort b{animation:o-efface .3s ease-in both}
@@ -52,6 +61,11 @@
     @keyframes o-helice{from{transform:translateY(-72px)}to{transform:none}}
     @keyframes o-tourne{to{transform:rotate(360deg)}}
     @keyframes o-pose{0%{opacity:0;transform:scale(1.3);animation-timing-function:cubic-bezier(.5,0,.9,.5)}65%{opacity:1;transform:scale(.95)}100%{opacity:1;transform:none}}
+    @keyframes o-sort{0%{transform:translateY(100px);animation-timing-function:cubic-bezier(.4,.3,.4,1)}70%{transform:translateY(-5px);animation-timing-function:ease-in-out}100%{transform:none}}
+    @keyframes o-loupe{0%{transform:translate(66px,60px) rotate(30deg);animation-timing-function:cubic-bezier(.4,.2,.4,1)}65%{transform:scale(1.12);animation-timing-function:ease-in}85%{transform:scale(.96)}100%{transform:none}}
+    @keyframes o-penche{0%,100%{transform:none}30%,70%{transform:rotate(7deg)}}
+    @keyframes o-oeil{0%,100%{transform:none;opacity:1}20%,80%{transform:scaleY(.25);opacity:1}21%,79%{transform:scaleY(.25);opacity:0}}
+    @keyframes o-clin{0%,20%,80%,100%{opacity:0}21%,79%{opacity:1}}
     @keyframes o-enroule{from{opacity:var(--o,1)}to{opacity:0;transform:rotate(-70deg) scale(.4)}}
     @keyframes o-efface{to{opacity:0;transform:translateY(8px)}}
     @keyframes o-avance{0%{transform:none;animation-timing-function:ease-in-out}39%{transform:scale(.88);animation-timing-function:cubic-bezier(.4,0,.7,1)}100%{transform:scale(1.9)}}
@@ -60,7 +74,7 @@
   const ecran = document.createElement("div"), [f, c, d] = TEINTES[logo];
   ecran.id = "ouverture"; ecran.ariaHidden = "true"; ecran.className = calme ? "calme" : "";
   ecran.style.cssText = `--f:${f};--c:${c};--d:${d}`;
-  ecran.innerHTML = `<svg viewBox="0 0 256 256">${COQUILLE.map((p, i) => `<path class="loge" style="--i:${i}" fill="var(--c)" d="${p}"/>`).join("")}<clipPath id="o-fenetre"><path d="M80 78.3H190V150.3H80Z"/></clipPath><g class="d"><path fill="var(--d)" d="${D}"/><g class="symbole${logo === "patte" ? " pas" : ""}"${logo === "adn" ? ' clip-path="url(#o-fenetre)"' : ""}>${SYMBOLES[logo]}</g></g></svg><b></b>`;
+  ecran.innerHTML = `<svg viewBox="0 0 256 256">${COQUILLE.map((p, i) => `<path class="loge" style="--i:${i}" fill="var(--c)" d="${p}"/>`).join("")}<clipPath id="o-fenetre"><path d="${logo === "lapin" ? D : "M80 78.3H190V150.3H80Z"}"/></clipPath><g class="d"><path fill="var(--d)" d="${D}"/><g class="symbole${["patte", "lapin"].includes(logo) ? " pas" : ""}"${["adn", "lapin"].includes(logo) ? ' clip-path="url(#o-fenetre)"' : ""}>${SYMBOLES[logo]}</g></g></svg><b></b>`;
   ecran.lastChild.textContent = titre;
   document.body.prepend(style, ecran);
 

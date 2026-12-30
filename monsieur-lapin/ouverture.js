@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 /* Écran d'ouverture : le logo de Damien se construit, la coquille s'enroule vers le D, puis l'activité apparaît en fondu.
    Même fichier dans nouveaux-alleles/, apocalypse/, monsieur-lapin/ et la-vie-en-mouvement/ : corriger les quatre ensemble.
    Réglages sur la balise <script> : data-logo (adn, virus, patte ou lapin), data-titre, data-calme (clé du bouton « Animations »).

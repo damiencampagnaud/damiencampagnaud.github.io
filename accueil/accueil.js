@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 // Choisir une classe : on ne garde que ses activités. Sans JavaScript, tout reste affiché.
 const boutons = [...document.querySelectorAll("[data-n]")], cartes = [...document.querySelectorAll("#liste>li")];
 function filtre(n) {

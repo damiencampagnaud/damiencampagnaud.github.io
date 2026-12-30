@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* LES VITRINES EN 3D : un écosystème posé sur ses couches de roche, comme un diorama de musée.
    MILIEUX décrit chaque vitrine : qui est là, à quelle taille réelle, ce qu'il fait quand on clique dessus.
    Les textes viennent de contenu.js. Pour ajouter une vitrine : un bloc dans MILIEUX et un modèle .glb par animal. */

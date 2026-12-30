@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/nouveaux-alleles/ */
 "use strict";
 const scene = document.getElementById("scene");
 const cadre = document.getElementById("cadre");
@@ -7,6 +10,7 @@ const img = (f) => "images/" + (f.endsWith(".gif") && calme() ? f.replace(".gif"
 
 /* ---------- partie en cours, gardée uniquement dans le navigateur de l'élève ---------- */
 const CLE = "nouveaux-alleles";
+scene.dataset.lot = "RGFtaWVuIENhbXBhZ25hdWQsIG5vdXZlYXV4LWFsbGVsZXMsIDIwMjY=";
 // attente : erreur au test, le minuteur doit aller au bout avant de recommencer ; suite : questions du test réussies d'affilée (une erreur la remet à zéro) ; retour : l'élève est revenu compléter sa fiche ; fini : tout est réussi, le sommaire (page « completer ») reste accessible partout
 const vierge = () => ({ page: "", vues: [], essais: {}, ok: {}, rate: "", suite: 0, attente: false, retour: false, fini: false });
 let partie = vierge();

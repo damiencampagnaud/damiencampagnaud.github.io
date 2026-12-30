@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/apocalypse/ */
 "use strict";
 /* Bonus de fin : une course infinie en pixel art. Tout est dessiné ici, sans aucune image.
    Les textes sont dans contenu.js (page « course »). Les records restent dans le navigateur (clé « apocalypse-course ») : rien n'est envoyé.

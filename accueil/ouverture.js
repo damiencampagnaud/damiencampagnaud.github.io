@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 /* Ouverture de l'accueil : à chaque nouvelle visite, le logo se construit au centre de l'écran, avec la phrase de l'accueil au-dessus et le nom de Damien dessous,
    puis la coquille s'enroule vers le D et l'accueil apparaît en fondu. Mêmes gestes que ouverture.js dans les activités, en plus court (2,3 s), D blanc sans symbole.
    Une fois par onglet (clé « accueil-vu ») : elle ne revient ni en rechargeant, ni en repassant par l'accueil pendant la visite. Un clic, une touche ou la molette passe tout de suite au fondu.

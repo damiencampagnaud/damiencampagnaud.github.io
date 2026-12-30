@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Le mouvement commun aux sept ammonites. Au clic : l'animal rentre dans sa coquille, puis ressort.
    axe et recul : la rotation qui fait glisser le corps dans la loge ; f, h, l : l'avant, le haut et le côté de l'ouverture (relevés sur le modèle Blender)
    courbe : de combien la tête et les bras se plient quand l'animal rentre, si la loge est en crochet */

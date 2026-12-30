@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin } from "../outils.js";
 /* Unité : le centimètre ; 3 cm : taille estimée. Pattes et antennes supposées, comme sur trilobite.js. Au clic : la tête se lève, les pattes s'activent en vague */
 export const pose = { large: 46, y: 7.5, regle: [5, "5 cm"], echelle: ["main", 18, "18 cm"], eau: true, cap: .3 };

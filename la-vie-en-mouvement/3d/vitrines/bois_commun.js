@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Arbres à larges cimes, communs aux vitrines paris et labrea : tronc et branches d'un seul maillage, rameaux feuillus au bout. */
 import { sin, cos, PI } from "../outils.js";
 

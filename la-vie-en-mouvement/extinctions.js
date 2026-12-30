@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* =====================================================================
    LES CINQ GRANDES EXTINCTIONS : textes affichés quand on clique sur une
    barre rouge de la frise. Dans le même ordre que CRISES, dans contenu.js.

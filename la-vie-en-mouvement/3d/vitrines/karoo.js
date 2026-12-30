@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Tout début du Trias, bassin du Karoo (Afrique du Sud) : plaine semi-aride juste après la crise. Unité : le mètre.
    Plantes trouvées dans ces couches : prêles (Paracalamites), Glossopteris, bois de conifère (Agathoxylon). Rares et près de l'eau. */
 import { X, Y, Z, geste, sin } from "../outils.js";

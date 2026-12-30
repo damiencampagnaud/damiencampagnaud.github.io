@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin } from "../outils.js";
 /* Unité : le mètre. Posé au fond de l'eau, appuyé sur ses nageoires */
 export const pose = { large: 6, y: .95, regle: [1, "1 m"], echelle: ["humain", 1.75, "1,75 m"], eau: true, cap: .3 };

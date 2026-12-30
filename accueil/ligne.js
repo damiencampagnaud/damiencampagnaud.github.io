@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 // La ligne sous le titre des quatre pages, vivante : l'ADN tourne sur lui-même et des séismes partent de la jonction puis traversent l'écran.
 // Mêmes formes que l'image fixe (images/ligne-adn-seisme.svg), qui reste affichée sans JavaScript ou avec « réduire les animations ».
 (() => {

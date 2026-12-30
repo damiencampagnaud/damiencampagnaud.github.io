@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Rhamphorhynchus muensteri, Solnhofen. Unités : centimètres. */
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 370, regle: [50, "50 cm"], echelle: ["humain", 175, "1,75 m"], p: [0, 85, 0], cap: .3, y: 62, tour: [62, 30, .3] };

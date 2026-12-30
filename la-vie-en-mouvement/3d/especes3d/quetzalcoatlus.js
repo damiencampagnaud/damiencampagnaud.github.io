@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 15, regle: [2, "2 m"], echelle: ["humain", 1.75, "1,75 m"], cap: -.3, y: 1.4 };
 /* Sculpté ailes ouvertes. Aile repliée : axe et angle de chaque os (table écrite par outils-3d/quetzalcoatlus.py), et la peau passe à sa deuxième forme. */

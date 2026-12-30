@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 /* PAGE D'ACCUEIL : les règles de base. La mise en page de Strates est dans da/ */
 main{display:block}
 footer{padding:var(--e6) var(--marge);border-top:1px solid var(--bord);color:var(--doux);font-size:var(--t1)}

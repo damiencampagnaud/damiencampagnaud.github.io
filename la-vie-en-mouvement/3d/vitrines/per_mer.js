@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Toute fin du Permien : Pseudophillipsia (Qinglong, Chine) et Paratirolites (mont Baghuk, Iran). Unité : le centimètre.
    Un fond de calcaire rougeâtre en rognons, profond et presque sans lumière : ni algues ni reflets de surface. */
 import { bete as pseudophillipsia } from "../especes3d/pseudophillipsia.js";

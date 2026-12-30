@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/apocalypse/ */
 "use strict";
 const scene = document.getElementById("scene");
 const cadre = document.getElementById("cadre");
@@ -7,6 +10,7 @@ const img = (f) => "images/" + f;
 
 /* ---------- partie en cours, gardée uniquement dans le navigateur de l'élève ---------- */
 const CLE = "apocalypse";
+scene.dataset.lot = "RGFtaWVuIENhbXBhZ25hdWQsIGFwb2NhbHlwc2UsIDIwMjY=";
 /* Chaque test se fait d'une traite. « suite » : questions réussies d'affilée dans chaque test.
    attente : erreur au premier test, les 10 secondes doivent s'écouler ; mort : erreur au deuxième test, il faut réussir la résurrection ;
    ressuscite : l'élève a déjà eu sa seconde chance ; une nouvelle erreur (mort = "fin") ou une résurrection ratée ramène juste avant la sortie du laboratoire ;

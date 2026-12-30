@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Mégalodon : il nage en boucle et ouvre la gueule */
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 24, regle: [5, "5 m"], echelle: ["humain", 1.75, "1,75 m"], eau: true, p: [0, 5.2, 0], tour: [4, 2.4, .13] };

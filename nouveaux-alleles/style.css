@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/nouveaux-alleles/ */
 @font-face{font-family:Bangers;font-weight:400;font-display:swap;src:url(polices/bangers.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
 @font-face{font-family:Bangers;font-weight:400;font-display:swap;src:url(polices/bangers-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
 @font-face{font-family:Roboto;font-weight:400 900;font-display:swap;src:url(polices/roboto.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
@@ -119,7 +122,7 @@ footer button{background:none;border:0;color:#d8cdd6;text-decoration:underline;f
 .zone.nom-haut .nom{bottom:auto;top:-46px;left:auto;right:0;transform:none;white-space:nowrap;max-width:none}
 .zone.vue{animation:none;box-shadow:0 0 0 3px #7cc454aa}.zone.vue::after{content:"✓";position:absolute;right:4px;top:4px;background:#3c8a2b;border-radius:50%;width:34px;height:34px;font:700 24px/34px var(--texte)}
 .zone::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#ffd86b;opacity:0;transition:opacity .2s;z-index:1}
-.zone:hover::before,.zone:focus-visible::before{opacity:.38}
+.zone:hover::before,.zone:focus-visible::before{opacity:.380403}
 .decoupe{animation:none;border-radius:0;pointer-events:none;box-shadow:none!important;background:none!important}.decoupe::before{display:none}
 .decoupe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .trace{fill:#ffd86b00;stroke:#ffe08a;stroke-width:3;stroke-linejoin:round;pointer-events:all;cursor:pointer;transition:fill .2s;animation:halo 1.8s ease-in-out infinite}
@@ -339,7 +342,7 @@ dialog.large{max-width:96vw;background:#2a2028;color:#fff}dialog.large h2{white-
 .ecrans{inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 .balayage{animation:balaie 5.5s linear infinite}@keyframes balaie{0%{translate:0 0}60%,100%{translate:0 400px}}
 .lueur{fill:#7fc4ff;opacity:0;animation:scintille 4.7s step-end infinite}.l2{animation-duration:6.1s}.l3{animation-duration:7.3s}
-@keyframes scintille{0%,100%{opacity:.06}35%{opacity:.2}37%{opacity:.04}39%{opacity:.16}60%{opacity:.08}82%{opacity:.18}84%{opacity:.06}}
+@keyframes scintille{0%,100%{opacity:.06}35%{opacity:.2}37%{opacity:.04}39%{opacity:.160403}60%{opacity:.080403}82%{opacity:.18}84%{opacity:.06}}
 /* mémory */
 .type-memory>.etiquette{left:50%;translate:-50% 0;top:14px}
 .memory{left:62px;top:98px;width:1156px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;animation:zoome var(--d) calc(var(--d)*.4) ease-out both}

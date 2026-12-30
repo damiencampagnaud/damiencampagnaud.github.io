@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 /* Le moteur du modèle : accueil, questions, fin. Pas besoin d'y toucher pour changer les textes. */
 const $ = id => document.getElementById(id);
 

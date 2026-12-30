@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Archaeopteryx lithographica, Solnhofen. Unités : centimètres. */
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 100, regle: [10, "10 cm"], echelle: ["main", 18, "18 cm"], cap: .35, y: 13 };

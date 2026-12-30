@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 /* LE SEUL FICHIER À MODIFIER POUR LES TEXTES.
    Une question : q (la question), r (les réponses), ok (le numéro de la bonne, en comptant à partir de 0),
    oui (le retour si c'est juste), non (ce qu'il faut regarder si c'est faux). */

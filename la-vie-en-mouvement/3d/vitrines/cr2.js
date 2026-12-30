@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Toute fin du Crétacé, Amérique du Nord : Hell Creek (Montana), avec Quetzalcoatlus et Alamosaurus, venus de Big Bend (Texas). Unité : le mètre. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 import { bete as quetzalcoatlus } from "../especes3d/quetzalcoatlus.js";

@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Dodo (île Maurice) : un gros pigeon qui ne volait pas, il bat de ses petites ailes et ouvre le bec */
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 2.5, regle: [.5, "50 cm"], echelle: ["main", .18, "18 cm"], cap: .3, y: .42 };

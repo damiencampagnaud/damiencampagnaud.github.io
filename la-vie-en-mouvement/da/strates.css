@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* DIRECTION « STRATES » : une salle de musée éteinte, un seul globe éclairé, et la carotte de forage couchée au pied de la scène.
    Composition de « Musée la nuit », lettrage au pochoir et figurés de roches de « Carothèque ». */
 @font-face{font-family:"Saira Stencil";src:url(../polices/saira-stencil.woff2) format("woff2");font-display:swap}
@@ -79,7 +82,7 @@ dialog:has(.vitrine) .fermer{position:absolute;right:var(--e5);top:var(--e4);mar
 .zoom3d div{position:relative;width:44px;height:var(--course)}.zoom3d input{position:absolute;left:calc(50% - var(--course)/2);top:calc(50% - 22px);width:var(--course);rotate:-90deg}
 .bornes{position:absolute;left:50%;bottom:var(--e5);translate:-50% 0;display:flex;gap:var(--e2);max-width:calc(100% - 2*var(--e5));padding:var(--e2);border-radius:var(--r3);background:var(--ombre-carte);overflow-x:auto;scrollbar-width:none}
 .bornes .btn{flex:none;white-space:nowrap;padding-inline:13px}.bornes span{flex:none;width:1px;margin:6px var(--e1);background:var(--bord-fort)}
-.montage{position:absolute;inset:0;display:grid;place-content:center;gap:var(--e3);background:var(--fond);text-align:center}.montage svg{width:min(30dvh,200px);margin:auto}.montage .loge{fill:#E9F2F3;opacity:.14;transition:opacity var(--lent) var(--courbe)}.montage .d{fill:#72D7DC}.montage .d path+path{fill:var(--fond)}.montage .on{opacity:1}.montage.fini{opacity:0;pointer-events:none;transition:opacity .4s .3s var(--courbe)}/* couleurs du logo d'ouverture */
+.montage{position:absolute;inset:0;display:grid;place-content:center;gap:var(--e3);background:var(--fond);text-align:center}.montage svg{width:min(30dvh,200px);margin:auto}.montage .loge{fill:#E9F2F3;opacity:.140403;transition:opacity var(--lent) var(--courbe)}.montage .d{fill:#72D7DC}.montage .d path+path{fill:var(--fond)}.montage .on{opacity:1}.montage.fini{opacity:0;pointer-events:none;transition:opacity .4s .3s var(--courbe)}/* couleurs du logo d'ouverture */
 @media (max-width:760px){
   .vitrine>header{left:var(--e3);top:var(--e3);max-width:calc(100% - 84px)}.vitrine>header h2{font-size:26px}dialog:has(.vitrine) .fermer{right:var(--e3);top:var(--e3)}
   .bornes{left:0;right:0;bottom:0;translate:none;max-width:none;border-radius:0;padding-bottom:max(var(--e2),env(safe-area-inset-bottom))}
@@ -99,7 +102,7 @@ dialog:has(.vitrine) .fermer{position:absolute;right:var(--e5);top:var(--e4);mar
 #carte:not(.rond)>:is(#revers,#lecture){display:none}
 /* Globe ou planisphère, et retour sur les fossiles : sous la Terre, entre reculer et avancer */
 .vuecarte{position:absolute;left:50%;bottom:-61px;translate:-50%;z-index:3;display:flex;gap:var(--e1)}.vuecarte .btn{min-height:44px;padding-inline:12px;font-size:15px}
-.voyage~.vuecarte{pointer-events:none;opacity:.5}
+.voyage~.vuecarte{pointer-events:none;opacity:.50403}
 .hero.rond{aspect-ratio:1;touch-action:none}
 @media (min-width:901px) and (min-height:521px){.hero.rond{width:min(100%,100cqh)}}
 @media (min-width:901px) and (min-height:521px) and (max-height:720px){.vuecarte{bottom:-48px}}
@@ -118,7 +121,7 @@ body.classe{--place:230px;--t1:16px;--t2:19px;--t3:23px}.classe #monde{font-size
 /* ---------- Qui mange qui ---------- */
 .liens3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.liens3d .l{fill:none;stroke:var(--alerte);stroke-width:3;stroke-linecap:round}.liens3d marker path{fill:var(--alerte)}
 .repere3d[data-plus] span::after{content:" · " attr(data-plus);font-weight:400;white-space:pre}
-.loupe3d{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border:2px solid var(--encre);border-radius:50%;opacity:.75;pointer-events:none}
+.loupe3d{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border:2px solid var(--encre);border-radius:50%;opacity:.750403;pointer-events:none}
 .bornes span:last-child{display:none}
 
 /* ---------- Les grandes extinctions ---------- */

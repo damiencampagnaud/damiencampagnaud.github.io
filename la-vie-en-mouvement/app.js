@@ -1,8 +1,12 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Moteur de l'activité. Les textes sont dans contenu.js, les positions dans geo.js. */
 "use strict";
 {
 const $ = id => document.getElementById(id);
 const CLE = "voyage-continents-2", DEBUT = PERIODES[0].de, calme = matchMedia("(prefers-reduced-motion:reduce)");
+document.body.dataset.lot = "RGFtaWVuIENhbXBhZ25hdWQsIGxhLXZpZS1lbi1tb3V2ZW1lbnQsIDIwMjY=";
 const per = id => PERIODES.find(p => p.id === id);
 const especesDe = e => [...new Set(e.gisements.flatMap(g => GISEMENTS[g].especes))];
 const etapeDe = g => ETAPES.find(e => e.gisements.includes(g));

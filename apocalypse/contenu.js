@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/apocalypse/ */
 /* Tous les textes de l'activité. C'est le seul fichier à modifier pour changer un dialogue,
    une question ou un crédit.
    Couleurs des mots : <r>…</r> = rouge (mots importants), <c>…</c> = bleu clair (patient zéro, bactérie, virus),
@@ -100,7 +103,7 @@ const SCENES = {
     film: { fichier: "infection-virus", alt: "Animation en 3D. 1 : le virus entre dans la cellule de l'organisme. 2 : il s'y multiplie. 3 : de nombreux virus sortent et la cellule meurt.",
       noms: [["virus", 12, 5.5, .1, 3.4, 25.5, 13, 2.2], ["cellule de<br>l'organisme", 77, 50, .1, 13.6], ["fragments<br>de virus", 69, 78.5, 12.2, 15.4]],
       etapes: [["Entrée du virus", 0, 7.2, 3.2], ["Multiplication du virus", 7.2, 14.3, 13], ["Sortie de nombreux virus et mort de la cellule", 14.3, 21.4, 17.2]] },
-    texte: `<p>Les <r>virus</r> sont <r>incapables</r> de se reproduire seuls, ils ont besoin d'un <r>hôte</r>. Lorsqu'un virus pénètre dans une cellule, il s'y multiplie puis sort en détruisant la cellule : c'est l'<r>infection</r>.</p>
+    texte: `<p>Les <r>virus</r> sont <r>incapables</r> de se reproduire seuls, ils ont besoin d'un <r>hôte</r>. Lorsqu'un virus pénètre dans une cellule, il s'y multiplie puis sort en détruisant la cellule : c'est l'<r>infection</r>.‍‌‌‌‍‌‌‍‌‌‌‌‍‍‌‍‍‌‌‍‌‌‍‍‌‍‍‌</p>
       <p>Chaque cellule <r>infectée</r> libère des milliers de virus dans le corps, chacun pouvant pénétrer dans une nouvelle cellule.</p>`, suivant: "recherche" },
   tableau: { type: "tableau", colonnes: ["Bactérie", "Virus", "Agent pathogène<br>non identifié"],
     images: ["bacteries-3d.webp", "virus-3d.webp"], // en tête des colonnes ; l'agent inconnu reste caché tant que le tableau n'est pas juste

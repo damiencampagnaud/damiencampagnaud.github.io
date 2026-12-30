@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Partagé par maastricht, calvert et dev_rivieres : l'eau vue par la tranche, comme dans lyme. coin : si une berge occupe la gauche et le fond, x et z où l'eau commence. MER = hauteur de la surface, teinte de la surface, teinte de l'eau */
 import { PI } from "../outils.js";
 export function coupe({ T, W, D, scene, alea, toile, garde, anime }, MER, surface, eau, [x0, z0] = [-W / 2, -D / 2]) {

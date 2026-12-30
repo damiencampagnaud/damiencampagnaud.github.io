@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Rivière Santa Fe 1 (Floride), début du Pléistocène, il y a 2,6 à 2,3 millions d'années. Milieu inconnu et aucune plante trouvée : une rive nue, du sédiment et de l'eau. Unité : le mètre. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 import { bete as titanis } from "../especes3d/titanis.js";

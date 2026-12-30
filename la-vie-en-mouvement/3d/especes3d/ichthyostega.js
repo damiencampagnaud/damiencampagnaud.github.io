@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin } from "../outils.js";
 /* Unité : le mètre. Au clic, il pousse sur ses pattes avant, un peu comme un phoque : ses pattes arrière ne le portaient sans doute pas */
 export const pose = { large: 5.4, y: .85, regle: [.5, "50 cm"], echelle: ["humain", 1.75, "1,75 m"], cap: .3 };

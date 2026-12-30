@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Commun à maurice.js, ardi.js et lucy.js : arbres, touffes d'herbe et recherche d'un endroit dégagé */
 const { sin, cos, PI } = Math;
 

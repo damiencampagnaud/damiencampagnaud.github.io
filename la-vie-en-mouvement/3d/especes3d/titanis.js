@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Titanis (Floride, Pliocène-Pléistocène) : oiseau terreur, il relève la tête, ouvre le bec, puis frappe vers le bas */
 import { X, Y, Z, geste, sin } from "../outils.js";
 const vers = (x, a, b) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };

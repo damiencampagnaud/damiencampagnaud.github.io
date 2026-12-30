@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Jurassique : la plaine de Morrison, semi-aride, avec sa forêt-galerie le long d'une rivière. Unités : mètres. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 

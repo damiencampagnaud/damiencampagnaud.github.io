@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Carbonifère, mer chaude d'Angleterre : Paladin (Great Shunner Fell) et Goniatites (Bowland). Unité : le centimètre. Un fond de calcaire où poussent des lys de mer. */
 import { bete as paladin } from "../especes3d/paladin.js";
 import { bete as goniatites } from "../especes3d/goniatites.js";

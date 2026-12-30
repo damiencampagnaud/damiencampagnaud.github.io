@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin, cos } from "../outils.js";
 import { bete as isotelus } from "../especes3d/isotelus.js";
 import { bete as arandaspis } from "../especes3d/arandaspis.js";

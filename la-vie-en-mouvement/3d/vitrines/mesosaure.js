@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Permien, mer intérieure du Gondwana : une mer fermée et très salée, entre le Brésil (Irati) et l'Afrique du Sud (Whitehill). Unité : le mètre.
    Les grandes colonnes sont des stromatolites, construits par des microbes : au Brésil, ils dépassent 3 m de haut, 7 m de long et 1 m de large. */
 import { X, Y, Z, geste, sin, cos } from "../outils.js";

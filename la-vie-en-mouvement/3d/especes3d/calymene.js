@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin, PI } from "../outils.js";
 /* Unité : le centimètre. 5 cm. Au clic : il s'enroule en boule, comme un cloporte, puis se déroule. Angles et hauteurs calculés pour que la queue vienne se loger sous le bord de la tête */
 export const pose = { large: 46, y: 7.5, regle: [5, "5 cm"], echelle: ["main", 18, "18 cm"], eau: true, cap: .3 };

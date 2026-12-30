@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* QUATERNAIRE : une grande prairie froide d'Amérique du Nord, il y a 50 000 ans. Le mammouth laineux y rencontre le mammouth de Colomb, Smilodon et Aenocyon (Rancho La Brea).
    Herbes sèches, laîches, saules nains, plaques de neige. Pas d'arbres, et pas de bitume : il n'est connu qu'en Californie. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";

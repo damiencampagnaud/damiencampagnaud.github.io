@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/monsieur-lapin/ */
 /* Bonus de Monsieur Lapin, « Caryotypes, s'il vous plaît » : ranger, vérifier, tamponner. Aucune image à charger.
    Trois parties : les règles (sans toucher à la page), les dessins en pixels, l'écran du jeu. Les textes sont dans contenu.js (page « bonus »).
    Records et jour atteint restent dans le navigateur (clés « monsieur-lapin-bonus » et « monsieur-lapin-bonus-jour ») : rien n'est envoyé.

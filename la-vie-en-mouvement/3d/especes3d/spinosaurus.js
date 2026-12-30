@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 // Spinosaurus aegyptiacus : posture bipède basse (débattue), il plonge le museau comme pour pêcher. Unité : le mètre.
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 31, regle: [5, "5 m"], echelle: ["humain", 1.75, "1,75 m"], p: [0, 0, 0], cap: .3 };

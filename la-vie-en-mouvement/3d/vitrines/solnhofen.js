@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Jurassique supérieur, archipel de Solnhofen (Bavière) : le bord d'une île basse et sa lagune. Unité : le centimètre. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 import { bete as archaeopteryx } from "../especes3d/archaeopteryx.js";

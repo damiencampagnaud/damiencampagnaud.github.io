@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 import { bete as calymene } from "../especes3d/calymene.js";
 import { joint, crinoide, brachiopode } from "./mer_commun.js";

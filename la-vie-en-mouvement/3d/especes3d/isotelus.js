@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin } from "../outils.js";
 /* Unité : le centimètre (modèle sculpté en décimètres). 72 cm, la taille du plus grand spécimen. Au clic : la tête plonge et fouille le sable, les pattes s'activent */
 export const pose = { large: 150, y: 14, regle: [20, "20 cm"], echelle: ["main", 18, "18 cm"], eau: true, cap: .3 };

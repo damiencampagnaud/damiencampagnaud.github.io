@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 27, regle: [5, "5 m"], echelle: ["humain", 1.75, "1,75 m"], eau: true, p: [0, 5, 0], tour: [5, 2.6, .1], y: 2.5 };
 export const bete = { taille: 1, vit: 1, vue: [.75, .16, .98], bouge(m, t, a) {      // clic : il ouvre grand la gueule et la referme d'un coup, pendant que la queue pousse. Modèle sculpté gueule ouverte de 0,30

@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 /* ACCUEIL « STRATES » : le mur d'une salle éteinte. Les activités y sont accrochées en petites vignettes, chacune avec son cartel. */
 .barre{position:absolute;inset:0 0 auto;z-index:2;padding-inline:var(--marge)}
 .vignettes{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e7) var(--e5)}

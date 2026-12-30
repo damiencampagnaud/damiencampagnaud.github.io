@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* PALÉOGÈNE : le bord d'un lac du bassin de Bridger (Wyoming), forêt chaude de palmiers et de feuillus. Pas de prairie : l'herbe était rare. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 import { bete as gastornis } from "../especes3d/gastornis.js";

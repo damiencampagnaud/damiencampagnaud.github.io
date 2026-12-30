@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Smilodon (Rancho La Brea) : il ouvre une gueule immense, comme son crâne le permettait, et dégage ses canines */
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 5.6, regle: [1, "1 m"], echelle: ["humain", 1.75, "1,75 m"], cap: .3, y: .8 };

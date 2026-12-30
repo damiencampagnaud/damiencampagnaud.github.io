@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Afrique de la lignée humaine, il y a 4,4 à 3 millions d'années environ. Unité : le mètre.
    Au centre, Hadar (Éthiopie) : la rive d'un lac, des herbes, des acacias dispersés. À gauche, Aramis (Éthiopie) : un bois frais, un tronc couché. À droite, Sterkfontein (Afrique du Sud) : des blocs de dolomie. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";

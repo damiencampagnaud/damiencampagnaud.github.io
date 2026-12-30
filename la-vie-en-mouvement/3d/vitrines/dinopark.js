@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Parc des dinosaures (Alberta, Canada), fin du Crétacé : une plaine côtière humide, au bord d'une rivière. Unité : le mètre. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 import { bete as parasaurolophus } from "../especes3d/parasaurolophus.js";

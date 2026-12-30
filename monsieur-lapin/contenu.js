@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/monsieur-lapin/ */
 /* Tout le contenu de « Qui a tué Monsieur Lapin ? » : textes, questions, réponses, crédits et ordre des pages. C'est le seul fichier à modifier pour changer le contenu.
    Couleurs des mots : <r>important</r>, <c>femme, bleu</c>, <v>homme, vert</v>. */
 
@@ -92,7 +95,7 @@ const SCENES = {
   "q-paire": { type: "choix-image", question: "Sélectionne l'image qui représente <r>1 PAIRE</r> de chromosomes.", images: [["chromosome-un.webp", "Image A"], ["chromosome-paire.webp", "Image B"]], bonnes: [1], suivant: "q-nombre", faux: "perdu" },
   "q-nombre": { type: "nombre", question: "De combien de chromosomes se compose l'espèce humaine ?", unite: "chromosomes", reponse: 46, image: HOMME, suivant: "q-paires", faux: "perdu" },
   "q-paires": { type: "nombre", question: "En effet, l'espèce humaine est composée de <r>46 chromosomes</r>. Ce qui constitue combien de paires ?", unite: "paires", reponse: 23, image: HOMME, suivant: "nombre-ok", faux: "perdu" },
-  "nombre-ok": { type: "planche", images: [[...HOMME, ""]], texte: "<p>En effet, l'espèce humaine est donc composée de <r>23 paires de chromosomes</r>, soit <r>46 chromosomes</r>.</p>", suivant: "q-sexe" },
+  "nombre-ok": { type: "planche", images: [[...HOMME, ""]], texte: "<p>En effet, l'espèce humaine est donc composée de <r>23 paires de chromosomes</r>, soit <r>46 chromosomes</r>.‍‌‌‌‍‌‌‍‌‌‌‌‍‍‌‍‍‌‌‍‌‌‍‍‌‍‍‌</p>", suivant: "q-sexe" },
 
   /* partie 2 */
   "q-sexe": { type: "paires", question: "Quelle différence chromosomique existe-t-il entre le caryotype de la <c>femme</c> et celui de l'<v>homme</v> ?<br>Clique sur les paires de chromosomes concernées.", images: [{ image: FEMME, nom: "Femme", bonne: 23 }, { image: HOMME, nom: "Homme", bonne: 23 }], suivant: "sexe-ok", faux: "perdu" },

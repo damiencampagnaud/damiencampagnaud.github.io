@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 import { X, Y, Z, geste, sin } from "../outils.js";
 /* Unité : le centimètre. Pas de nageoires sur les côtés : seule la queue le fait avancer, le corps roule un peu */
 export const pose = { large: 54, y: 8.5, regle: [10, "10 cm"], echelle: ["main", 18, "18 cm"], eau: true, p: [0, 7.5, 0], tour: [7, 2, .13] };

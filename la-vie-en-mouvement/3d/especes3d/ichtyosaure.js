@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Ichthyosaurus communis, Lyme Regis. Unités : mètres. */
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 5.4, regle: [1, "1 m"], echelle: ["humain", 1.75, "1,75 m"], eau: true, p: [0, 1.05, 0], cap: .3, y: .8, tour: [1.2, .6, .22] };

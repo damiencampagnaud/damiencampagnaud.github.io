@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 // Essai du mode « modèle seul » : repris de la vitrine du Crétacé
 import { X, Y, Z, geste, sin } from "../outils.js";
 export const pose = { large: 26, regle: [5, "5 m"], echelle: ["humain", 1.75, "1,75 m"] };

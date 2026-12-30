@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 // Contact : le logo de Damien passe d'une activité à l'autre. La coquille a sept loges, une par activité : la loge s'allume à la couleur de l'activité et le D porte son symbole.
 // Survol, toucher ou clavier : on choisit une loge. Avec « réduire les animations », le logo ne change que si on le demande. Sans JavaScript, le logo simple reste affiché.
 (() => {

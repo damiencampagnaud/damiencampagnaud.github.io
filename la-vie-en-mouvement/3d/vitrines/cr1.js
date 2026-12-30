@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/la-vie-en-mouvement/ */
 /* Crétacé inférieur, lacs d'Europe : Iguanodon et le petit Bernissartia au bord d'un marais (Bernissart, Belgique) et Montsechia sous l'eau (Montsec, Espagne). Unité : le mètre. */
 import { X, Y, Z, geste, sin, cos, PI } from "../outils.js";
 import { bete as montsechia } from "../especes3d/montsechia.js";

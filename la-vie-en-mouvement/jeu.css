@@ -67,8 +67,8 @@ h1,.corps h2,#date,.instant b,.lettre,.lettres span,.valeur,.saisie,.saisie inpu
   #liste{display:none}
   #scene{grid-area:scene;container-type:size;display:grid;place-items:center;margin:0 var(--e5) 4px}
   #carte{width:min(100cqw,200cqh)}
-  #titre{grid-area:scene;z-index:2;display:grid;grid-template:"ere monde" auto "periode monde" auto "date monde" 1fr/1fr 210px;align-content:start;margin:0 var(--e5)}
-  #ere{grid-area:ere}#periode{grid-area:periode;max-width:7em}#date{grid-area:date}#monde{grid-area:monde}
+  #titre{grid-area:scene;z-index:2;display:grid;align-content:start;margin:0 var(--e5)}
+  #periode{max-width:7em}#monde{max-width:clamp(190px,13vw,260px);margin-top:var(--e2)}
   .commandes{grid-area:commandes;display:grid;grid-template:"recule outils avance" auto/1fr auto 1fr;align-items:end;column-gap:var(--e2);margin:0 var(--e5) var(--e4);z-index:2;pointer-events:none}
   .commandes>*,.outils>*{pointer-events:auto}
   .commandes .etape{min-width:232px}

@@ -11,7 +11,8 @@
 .frise .bandes>button.ici{box-shadow:inset 0 0 0 3px var(--encre)}
 .frise .bandes>button.ici::before{clip-path:inset(3px)}/* le motif de roche ne déborde pas sur le cadre */
 .etape,.btn{border-radius:var(--r1)}
-#ere,#monde{color:var(--doux)}
+#ere{color:var(--doux)}
+#monde{color:var(--encre);text-shadow:0 0 4px var(--fond),0 0 8px var(--fond)}/* le halo garde le texte lisible quand la carte à plat passe dessous */
 /* Le nom et la date de la période prennent sa couleur officielle, comme sur la frise */
 #periode,#date,.instant,.per,.vitrine>header h2{color:var(--pc,var(--encre))}
 .frise .bandes>button{cursor:pointer;transition:filter var(--vite) var(--courbe)}.frise .bandes>button:hover{filter:brightness(1.22)}
@@ -28,6 +29,7 @@
   .frise{margin-block:0 var(--e3)}
   #scene{position:relative}
   #carte{width:min(100cqw - 232px,200cqh)}
+  @media (max-width:1240px){#carte:not(.rond){align-self:end}}/* à plat, la carte laisse la place au texte de la période */
   /* Accueil : le texte à gauche, la Terre entière à droite */
   #accueil{container-type:size;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-content:center;gap:var(--e4) var(--e5);margin:0 var(--e5) var(--e3)}
   .hero{position:relative;grid-area:1/2/3/3;place-self:center;width:min(100%,200cqh)}
@@ -90,11 +92,11 @@ dialog:has(.vitrine) .fermer{position:absolute;right:var(--e5);top:var(--e4);mar
 #revers{position:absolute;right:0;top:50%;translate:0 -50%;z-index:3}
 #carte:not(.rond)>:is(#revers,#lecture){display:none}
 /* Globe ou planisphère, et retour sur les fossiles */
-.vuecarte{position:absolute;left:0;bottom:0;z-index:3;display:flex;gap:var(--e1)}.vuecarte .btn{min-height:44px;padding-inline:12px;font-size:15px}
-.voyage .vuecarte{pointer-events:none;opacity:.5}
+.vuecarte{position:absolute;right:0;top:0;z-index:3;display:flex;gap:var(--e1)}.vuecarte .btn{min-height:44px;padding-inline:12px;font-size:15px}
+.voyage~.vuecarte{pointer-events:none;opacity:.5}
 .hero.rond{aspect-ratio:1;touch-action:none}
 @media (min-width:901px) and (min-height:521px){.hero.rond{width:min(100%,100cqh)}}
-@media (max-width:900px),(max-height:520px){#carte.rond{aspect-ratio:1/1.02}.hero.rond{width:92%;left:4%}#revers{top:auto;bottom:0;translate:none;font-size:14px}.vuecarte{left:50%;top:100%;bottom:auto;translate:-50% 0;margin-top:var(--e2)}#carte{margin-bottom:60px}#lecture{display:none}}
+@media (max-width:900px),(max-height:520px){#carte.rond{aspect-ratio:1/1.02}.hero.rond{width:92%;left:4%}#revers{top:auto;bottom:0;translate:none;font-size:14px}.vuecarte{position:static;justify-content:center;margin-top:var(--e2)}#lecture{display:none}}
 
 /* ---------- Progression sur la frise ---------- */
 .frise .bandes>button>i{display:none;position:absolute;right:4px;top:4px;width:12px;height:12px;background:currentColor;-webkit-mask:var(--m-valide) center/contain no-repeat;mask:var(--m-valide) center/contain no-repeat}
@@ -104,7 +106,7 @@ dialog:has(.vitrine) .fermer{position:absolute;right:var(--e5);top:var(--e4);mar
 .bulle p{flex-basis:100%;font-weight:600;line-height:1.4}.bulle .btn{background:var(--fond);color:var(--encre)}.bulle .btn:hover{background:var(--carte)}.bulle .lien{color:inherit}
 .aidee{outline:3px solid var(--foyer);outline-offset:4px;border-radius:var(--r2)}
 /* ---------- Mode classe : pour projeter ---------- */
-body.classe{--t1:16px;--t2:19px;--t3:23px}.classe #monde{font-size:19px;max-width:30ch}.classe .fiche .txt,.classe .cartel3d p{font-size:22px}.classe .site span{font-size:clamp(14px,1.6cqw,19px)}
+body.classe{--t1:16px;--t2:19px;--t3:23px}.classe #monde{font-size:19px}.classe .fiche .txt,.classe .cartel3d p{font-size:22px}.classe .site span{font-size:clamp(14px,1.6cqw,19px)}
 .classe .barre .nom::after{content:" · mode classe";color:var(--encre)}
 /* ---------- Qui mange qui ---------- */
 .liens3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.liens3d .l{fill:none;stroke:var(--alerte);stroke-width:3;stroke-linecap:round}.liens3d marker path{fill:var(--alerte)}
@@ -115,14 +117,14 @@ body.classe{--t1:16px;--t2:19px;--t3:23px}.classe #monde{font-size:19px;max-widt
 /* ---------- Les grandes extinctions ---------- */
 .frise .crise{cursor:pointer;transition:scale var(--vite) var(--courbe)}.frise .crise::after{content:"";position:absolute;inset:-4px -9px}
 .frise .crise:hover,.frise .crise.ici{scale:2 1;z-index:2}.frise .crise.ici{box-shadow:0 0 0 2px var(--encre)}
-.recit{position:absolute;right:0;top:50%;translate:0 -50%;z-index:3;width:min(372px,34cqw);max-height:100%;overflow:auto;padding:var(--e5) var(--e5) 0;border-radius:var(--r3);background:var(--ombre-carte)}
+.recit{position:absolute;inset:52px 0 0 auto;margin-block:auto;height:fit-content;z-index:3;width:min(372px,34cqw);max-height:calc(100% - 52px);overflow:auto;padding:var(--e5) var(--e5) 0;border-radius:var(--r3);background:var(--ombre-carte)}
 .recit h2{font:400 var(--t4)/1.1 var(--lettrage);color:var(--alerte)}.recit h3{margin:var(--e4) 0 var(--e1);font-size:var(--t2)}.recit .mesures{margin-top:var(--e3)}.recit .credit{margin-top:var(--e4)}.recit .pied{position:sticky;bottom:0;flex-wrap:nowrap;gap:var(--e2);margin:var(--e3) calc(-1*var(--e5)) 0;padding:var(--e3) var(--e5) var(--e4);background:oklch(.16 .024 220)}.recit .pied .btn{flex:1 0 auto;padding-inline:8px;font-size:15px}
 .cause{position:absolute;translate:-50% -50%;z-index:2;pointer-events:none}
 .cause span{display:block;padding:4px 10px;border-radius:var(--r1);background:var(--alerte);color:var(--fond);font-weight:700;font-size:clamp(13px,1.4cqw,16px);white-space:nowrap}
 #carte:not(.rond) .cause span{margin-top:34px}
 #carte:not(.rond) .cause::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--alerte);box-shadow:0 0 0 3px var(--fond)}
 #carte.encrise #fils circle{fill:var(--alerte)}#carte.encrise #fils line{stroke:var(--alerte)}
-@media (max-width:900px),(max-height:520px){.recit{position:static;translate:none;width:auto;max-height:none;margin:var(--e4) var(--e2) 0;padding:var(--e4) var(--e4) 0}}
+@media (max-width:900px),(max-height:520px){.recit{position:static;width:auto;max-height:none;margin:var(--e4) var(--e2) 0;padding:var(--e4) var(--e4) 0}}
 /* Téléphone : bouton sur une ligne, légende des extinctions sous les dates, et accueil en deux colonnes quand il est couché */
 .vuecarte .btn{white-space:nowrap}
 @media (max-width:900px),(max-height:520px){.frise:not(.verticale) .leg{position:sticky;left:0;width:fit-content;white-space:nowrap}}

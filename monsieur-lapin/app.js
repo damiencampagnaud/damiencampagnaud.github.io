@@ -31,6 +31,7 @@ function detour(id) {
   if (["accueil", "avertissement"].includes(id)) return "";
   if (partie.attente) return id === "perdu" ? "" : "perdu";
   if (id === "perdu") return SCENES[partie.reprise] ? partie.reprise : DEPART;
+  if (id === "bonus") return partie.fini ? "" : DEPART; // le bonus s'ouvre une fois l'enquête finie
   const t = partieDe(id);
   return t && PARTIES[t].indexOf(id) > (partie.suite[t] || 0) ? PARTIES[t][0] : "";
 }
@@ -122,7 +123,8 @@ const RENDU = {
     papier(`<div class="paroles"><p>${s.texte}</p>${s.consigne ? `<p>${s.consigne}</p>` : ""}<p class="message" role="status"></p></div>` + (s.image ? `<div class="piece ${s.loupe ? "entiere" : ""}"><img src="${img(s.image[0])}" alt="${s.image[1]}">${s.noms ? `<p>${s.noms.map((n) => `<b>${n}</b>`).join("")}</p>` : ""}${s.loupe ? loupe(...s.image) : ""}</div>` : ""), "indice " + (s.coupable ? "final" : "")) + fleches(s),
   prison: (s) => { const p = SUSPECTS[s.qui]; return `<div class="cellule"><img src="${img(p.photo)}" alt="${p.alt}, derrière les barreaux"><img class="grille" src="${img("barreaux.webp")}" alt=""></div><img class="pancarte" src="${img("pancarte.webp")}" alt="${s.tampon}">` + fleches(s); },
   minuteur: (s) => { const t = LABO.test(partieDe(partie.reprise)) ? s.labo : s.enquete; return papier(`<h1>${t.titre}</h1><p class="dit ${t === s.labo ? "faux" : ""}">${t.texte}</p><strong role="timer">00:${String(s.secondes).padStart(2, "0")}</strong><i class="barre"><em></em></i>`, "note chrono") + `<button type="button" class="fleche suiv" data-vers="${partie.reprise}" aria-label="Recommencer" hidden>${FLECHE}</button>`; },
-  completer: (s) => papier(`<h1>${s.titre}</h1><p>${s.texte}</p>${liens()}`, "completer"),
+  completer: (s) => papier(`<h1>${s.titre}</h1><p>${s.texte}</p>${liens()}<button type="button" class="bouton fort vers-bonus" data-vers="bonus">${SCENES.bonus.bouton}</button>`, "completer"),
+  bonus: (s) => `<h1 class="cache">${s.titre}</h1><div class="bonus" aria-live="off"></div>`,
 };
 
 /* ---------- sons et réglages ---------- */
@@ -314,6 +316,11 @@ const ACTIONS = {
       if (!reste) { clearInterval(t); partie.attente = false; sauver(); jouer("minuteur.mp3"); fleche.hidden = false; fleche.focus({ preventScroll: true }); }
     }, 100);
     nettoyer = () => { clearInterval(t); son.pause(); };
+  },
+  bonus(s) {
+    const jeu = ouvrirBonus(scene.querySelector(":scope > .bonus"), s, { calme, muet: () => muet }), credits = document.getElementById("btn-credits");
+    credits.addEventListener("click", jeu.pause);
+    nettoyer = () => { jeu.arreter(); credits.removeEventListener("click", jeu.pause); };
   },
 };
 

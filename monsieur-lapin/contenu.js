@@ -16,6 +16,9 @@ const CREDITS = [
   { quoi: "Chromosomes en vrac au microscope", source: COMMONS("Human_karyotype_(259_35)_Karyotype_Human_46,XY_(man).jpg", "Josef Reischig") + ", licence " + CC("by-sa/3.0", "CC BY-SA 3.0") + ". Image recadrée." },
   { quoi: "Accueil, tableau de liège, photos épinglées, chromosomes de la scène de crime et pancarte « Coupable »", source: "Images de synthèse 3D créées pour cette activité, avec l'aide d'une intelligence artificielle." },
   { quoi: "Dessins des étapes du caryotype, punaises et fil rouge", source: "Dessins créés pour cette activité, avec l'aide d'une intelligence artificielle." },
+  { quoi: "Bonus « Caryotypes, s'il vous plaît » : dessins, sons et programme", source: "Créés pour cette activité, avec l'aide d'une intelligence artificielle. Le nombre de chromosomes est réel pour chaque espèce. Les formes et les bandes sont simplifiées ; seules les tailles des chromosomes humains sont réelles, arrondies." },
+  { quoi: "Bonus : nombre de chromosomes de chaque espèce", source: "Drosophile, <a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC7700478/' target='_blank' rel='noopener'>PMC7700478</a> ; pois, <a href='https://pubmed.ncbi.nlm.nih.gov/11344039/' target='_blank' rel='noopener'>PubMed 11344039</a> ; maïs, <a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC5749775/' target='_blank' rel='noopener'>PMC5749775</a> ; chat, <a href='https://pubmed.ncbi.nlm.nih.gov/13776765/' target='_blank' rel='noopener'>Science, 1961</a> ; lapin, <a href='https://fb.cuni.cz/Data/files/Folia%20Biologica/Volume%2050%20(2004)%20No.%206/2004-50-194-199.pdf' target='_blank' rel='noopener'>Folia Biologica, 2004</a> ; chimpanzé, <a href='https://pubmed.ncbi.nlm.nih.gov/11196135/' target='_blank' rel='noopener'>Chromosome Research, 2000</a> ; cheval, <a href='https://pubmed.ncbi.nlm.nih.gov/42623319/' target='_blank' rel='noopener'>Cytogenetic and Genome Research, 2026</a> ; chien, <a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC8066086/' target='_blank' rel='noopener'>PMC8066086</a>." },
+  { quoi: "Bonus : anomalies chromosomiques chez les animaux", source: "Seulement des cas publiés : chats mâles à 39 chromosomes, <a href='https://pubmed.ncbi.nlm.nih.gov/13776765/' target='_blank' rel='noopener'>Science, 1961</a> ; juments à un seul X, <a href='https://pubmed.ncbi.nlm.nih.gov/3479571/' target='_blank' rel='noopener'>Journal of Reproduction and Fertility, 1987</a> ; chiennes à un ou trois X, <a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC8066086/' target='_blank' rel='noopener'>revue de 2021</a> ; trisomie 22 du chimpanzé, <a href='https://pubmed.ncbi.nlm.nih.gov/28220267/' target='_blank' rel='noopener'>Primates, 2017</a>." },
 ];
 
 const AVERTISSEMENT = `
@@ -155,4 +158,27 @@ const SCENES = {
     { nom: "Question 7", detail: "Chromosomes et caractères héréditaires", vers: "bilan2" },
     { nom: "Question 8", detail: "Qui a tué Monsieur Lapin ?", vers: "prison" },
     { nom: "Bilan", detail: "Les chromosomes sexuels", vers: "bilan1" }] },
+
+  /* Bonus en pixel art, ouvert une fois l'enquête finie. Espèces, durées et règles : en tête de bonus.js.
+     pixels : titres dessinés en pixels, en majuscules. Une lettre nouvelle doit être ajoutée à LETTRES ou ACCENTS (bonus.js). */
+  bonus: { type: "bonus", titre: "Caryotypes, s'il vous plaît", precedent: "completer", bouton: "Bonus : Caryotypes, s'il vous plaît",
+    pixels: { titre: "CARYOTYPES,", suite: "S'IL VOUS PLAÎT", jour: "JOUR", rendu: "COMPTE RENDU", conforme: "CONFORME", erreur: "ERREUR", blame: "BLÂME !", pause: "PAUSE", soir: "18 HEURES", renvoye: "RENVOYÉ !" },
+    histoire: "Te voilà au laboratoire. Tes collègues sont fatigués : certains comptes rendus sont <r>faux</r>.",
+    modeles: "Modèles simplifiés : le nombre de chromosomes est réel, leur forme est simplifiée.",
+    /* consignes du matin : jours 1, 2, 3, puis tous les suivants */
+    matins: [
+      ["<r>Range</r> les chromosomes en vrac avec leur paire.", "<r>Compte</r> les chromosomes et les paires.", "<r>Tamponne</r> : « Conforme » si le compte rendu est juste,<br>« Erreur » s'il est faux. Dans ce cas, clique aussi sur la ligne fausse."],
+      ["<r>Nouvelle consigne</r> : vérifie aussi l'<r>espèce</r><br>et la <r>dernière paire</r>, XX ou XY.", "La <r>paire sexuelle</r> est toujours la dernière.<br><r>Y</r> est toujours plus petit que <r>X</r>.", "Un pense-bête donne le nombre de chromosomes de chaque espèce."],
+      ["<r>Nouvelle consigne</r> : cherche les <r>anomalies chromosomiques</r>.", "<r>Trisomie</r> : un chromosome en trop. <r>Monosomie</r> : un chromosome manquant.", "Une anomalie bien notée est <r>conforme</r> : tu vérifies le compte rendu, pas la personne."],
+      ["Toutes les espèces se mélangent.", "Les journées sont <r>de plus en plus courtes</r>."]],
+    objectif: "Au moins {n} dossiers justes avant 18 h.<br>Au troisième blâme, tu es renvoyé.",
+    /* phrases du soir : jours 1, 2 et 3 */
+    soirs: ["Chaque espèce a son nombre de chromosomes : 8 chez la drosophile, 20 chez le maïs.", "Le lapin a 44 chromosomes, l'être humain 46, le chimpanzé 48 : ce nombre ne dit pas si une espèce est plus complexe qu'une autre.", "Les anomalies chromosomiques existent aussi chez les animaux : certains chats mâles sont XXY."],
+    lignes: { espece: "Espèce", nombre: "Nombre de chromosomes", paires: "Nombre de paires", anomalie: "Anomalie", sexe: "Dernière paire" }, notes: { sexe: "Y est plus petit que X" },
+    aides: { ranger: "Range les chromosomes en vrac.", non: "Ce n'est pas sa place.", tamponner: "Compare, puis tamponne.", ligne: "Clique sur la ligne fausse." },
+    range: "Tout est rangé.<br>Le compte rendu est-il juste ?", revoir: "Ligne à revoir :", suivant: "Dossier suivant", continuer: "Continuer",
+    commencer: "Commencer la journée", reprendre: "Reprendre", demain: "Jour suivant", retour: "Retour à la fiche", arret: "L'horloge est arrêtée.",
+    dossiers: "Dossiers justes", minimum: "minimum {n}", blames: "Blâmes", total: "Dossiers justes en tout :", trop: "C'est ton troisième blâme.", peu: "Il fallait au moins {n} dossiers justes.",
+    records: "Records de cet ordinateur", vide: "Aucun record pour l'instant.", nouveau: "Nouveau record !", pseudo: "Ton pseudo :", changer: "Changer",
+    pseudos: ["Loupe", "Indice", "Microscope", "Enquêteur", "Détective", "Chromosome", "Caryotype", "Pipette", "Laborantin", "Éprouvette", "Drosophile", "Tampon"] },
 };

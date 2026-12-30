@@ -191,7 +191,7 @@ const MESURES = {
   spinosaurus: [13.79, 4.78],
   paralititan: [23.23, 10.83],
   carcharodontosaurus: [12.54, 3.926],
-  trex: [12.2, 3.719],
+  trex: [12.21, 3.593],
   triceratops: [8.726, 3.191],
   ankylosaurus: [8.06, 2.238],
   parasaurolophus: [9.264, 3.748],

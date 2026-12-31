@@ -387,8 +387,6 @@ const reglerAnim = (non) => { document.documentElement.classList.toggle("calme",
 btnAnim.onclick = () => { const non = !document.documentElement.classList.contains("calme"); reglerAnim(non); finirTexte?.(); if (non) tendre();
   try { localStorage.setItem(CLE + "-calme", non ? "1" : ""); } catch { /* stockage indisponible */ } };
 try { reglerAnim(!!localStorage.getItem(CLE + "-calme")); } catch { /* idem */ }
-document.getElementById("btn-plein").hidden = !document.fullscreenEnabled; // iPhone : pas de plein écran
-document.getElementById("btn-plein").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 
 let echelle = 1;
 function ajuster() {

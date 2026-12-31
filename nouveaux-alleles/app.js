@@ -505,8 +505,6 @@ btnAnim.onclick = () => { const non = !document.documentElement.classList.contai
   scene.querySelectorAll("img").forEach((i) => { const g = i.src.match(/(classe|aizawa-sourire|izuku-triste|izuku-content)\.(gif|jpg)$/); if (g) i.src = img(g[1] + ".gif"); });
   try { localStorage.setItem(CLE + "-calme", non ? "1" : ""); } catch { /* stockage indisponible */ } };
 try { reglerAnim(!!localStorage.getItem(CLE + "-calme")); } catch { /* idem */ }
-document.getElementById("btn-plein").hidden = !document.fullscreenEnabled; // iPhone : pas de plein écran
-document.getElementById("btn-plein").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 
 let echelle = 1;
 function ajuster() {

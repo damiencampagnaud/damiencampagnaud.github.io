@@ -572,8 +572,6 @@ btnAnim.onclick = () => { const non = !document.documentElement.classList.contai
   finirTexte?.(); const v = scene.querySelector(".boucle-video"); if (v) { if (calme()) v.load(); else lancerBoucle(); }
   try { localStorage.setItem(CLE + "-calme", non ? "1" : ""); } catch { /* stockage indisponible */ } };
 try { reglerAnim(!!localStorage.getItem(CLE + "-calme")); } catch { /* idem */ }
-document.getElementById("btn-plein").hidden = !document.fullscreenEnabled; // iPhone : pas de plein écran
-document.getElementById("btn-plein").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 
 let echelle = 1;
 function ajuster() {

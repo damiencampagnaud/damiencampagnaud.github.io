@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Damien Campagnaud">
+<meta name="copyright" content="© 2026 Damien Campagnaud. Tous droits réservés.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qui a tué Monsieur Lapin ? – SVT 3ème</title>
+<link rel="canonical" href="https://damiencampagnaud.github.io/monsieur-lapin/">
+<link rel="icon" href="images/icone-lapin.png" type="image/png" sizes="180x180">
+<!-- Ouverte par le bouton « Plein écran » sur iPhone (plein-ecran.js) : l'activité, pivotée d'un quart de tour quand le téléphone est tenu droit. -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#10171c;overscroll-behavior:none}
+iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;border:0}
+@media(orientation:portrait){iframe{left:100vw;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<script>
+const cadre = document.createElement("iframe");
+cadre.id = "pivot"; cadre.title = document.title; cadre.allow = "autoplay; fullscreen"; cadre.src = "./" + location.hash;
+cadre.onload = () => cadre.contentWindow.addEventListener("hashchange", () => history.replaceState(null, "", cadre.contentWindow.location.hash)); // même page si le téléphone recharge l'onglet
+document.body.append(cadre);
+</script>
+<noscript>Cette activité a besoin de JavaScript pour fonctionner.</noscript>
+</body>
+</html>

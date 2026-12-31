@@ -118,7 +118,7 @@ button.paire:hover{background:#f0c14b40;box-shadow:0 0 0 2px #c78a00}
 .type-fabrication .prec{left:984px}.type-fabrication .suiv{right:92px}.type-fabrication .fleche{bottom:136px}
 .etapes{list-style:none;margin:0;padding:0;left:54px;right:54px;top:122px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px 20px}
 .etapes li{padding:20px 14px 12px;height:260px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.etapes svg,.etapes img{flex:none;height:112px;width:auto;max-width:100%}.etapes img[src*=vrac]{width:150px;object-fit:cover}
+.etapes svg,.etapes img{flex:none;height:112px;width:auto;max-width:100%}.etapes img[src*=vrac]{width:150px;object-fit:cover}.etapes [data-dessin=pipette],.etapes [data-dessin=microscope]{height:138px}
 .etapes p{margin:auto 0;font-size:19.5px;line-height:1.27;text-align:center;text-wrap:balance}.etapes b{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:7px;border-radius:50%;background:var(--rouge);color:#fff;font-size:17px;line-height:1}
 
 /* questions */

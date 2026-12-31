@@ -203,10 +203,10 @@ function ouvrirBonus(boite, s, { calme, muet }) {
     cible.outerHTML = poser(id); b.remove(); bruit("clic"); suivre();
     if (clavier) (q(".b-chromo") || q(".b-ok")).focus();
   }
-  const point = (e) => { const r = boite.getBoundingClientRect(), z = r.width / 1280; return [(e.clientX - r.left) / z, (e.clientY - r.top) / z]; };
+  const point = (e) => { const r = PIVOT.boite(boite), z = r.width / 1280, [x, y] = PIVOT.point(e); return [(x - r.left) / z, (y - r.top) / z]; };
   function placeSous(e) { // la place libre la plus proche du doigt, à moins de 60 px
-    const [x, y] = point(e), r0 = boite.getBoundingClientRect(), z = r0.width / 1280; let mieux = null, loin = 60;
-    for (const p of tous(".b-place")) { const r = p.getBoundingClientRect(), g = (r.left - r0.left) / z, h = (r.top - r0.top) / z, d = Math.hypot(Math.max(g - x, 0, x - g - r.width / z), Math.max(h - y, 0, y - h - r.height / z)); if (d < loin) { loin = d; mieux = p; } }
+    const [x, y] = point(e), r0 = PIVOT.boite(boite), z = r0.width / 1280; let mieux = null, loin = 60;
+    for (const p of tous(".b-place")) { const r = PIVOT.boite(p), g = (r.left - r0.left) / z, h = (r.top - r0.top) / z, d = Math.hypot(Math.max(g - x, 0, x - g - r.width / z), Math.max(h - y, 0, y - h - r.height / z)); if (d < loin) { loin = d; mieux = p; } }
     return mieux;
   }
   function lacher(e) { // sans évènement : on abandonne, le chromosome reste dans le bac

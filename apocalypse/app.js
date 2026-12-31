@@ -165,13 +165,15 @@ const jouer = (f) => { if (muet) return; son.src = "sons/" + f; son.play().catch
 let nettoyer = null; // arrête minuteurs et écouteurs quand on quitte la page
 /* tant que le virus n'est pas identifié, l'hologramme se dérègle : tremblements, puis parfois une extinction. Un calque posé sur le film montre l'image éteinte ou des bandes décalées ; jamais plus de trois éclats par seconde. */
 const HOLOS = [[343.5, 113.5, 98], [28.5, 193.5, 27], [658.5, 193.5, 27]]; // centre et rayon, dans le calque
-const toile = document.createElement("canvas"), eteint = new Image(); toile.width = 1032; toile.height = 338;
+const toile = document.createElement("canvas"), eteint = new Image(), copie = document.createElement("canvas"); toile.width = 1032; toile.height = 338; copie.width = 860; copie.height = 282;
 let deregle = false;
 function brouiller(force, lumiere) {
   const c = toile.getContext("2d"), v = film, k = v.videoWidth / 1280; c.setTransform(1.5, 0, 0, 1.5, 0, 0); c.clearRect(0, 0, 688, 225.4);
+  // une seule copie du film par image, jamais une par bande : chaque copie pèse un film entier, et l'iPhone fermait la page (31 décembre 2026)
+  if (force) copie.getContext("2d").drawImage(v, 296 * k, 205.3 * k, 688 * k, 225.4 * k, 0, 0, 860, 282);
   for (const [x, y, r] of HOLOS) {
     c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip();
-    for (let h = y - r; force && h < y + r;) { const e = r * (.04 + Math.random() * .16), d = Math.random() < .55 ? (Math.random() - .5) * force * r * .5 : 0; if (d) c.drawImage(v, (296 + x - r) * k, (205.3 + h) * k, 2 * r * k, e * k, x - r + d, h, 2 * r, e); h += e; }
+    for (let h = y - r; force && h < y + r;) { const e = r * (.04 + Math.random() * .16), d = Math.random() < .55 ? (Math.random() - .5) * force * r * .5 : 0; if (d) c.drawImage(copie, (x - r) * 1.25, h * 1.25, 2 * r * 1.25, e * 1.25, x - r + d, h, 2 * r, e); h += e; }
     c.globalAlpha = 1 - lumiere; c.drawImage(eteint, 0, 0, 688, 225.4);
     c.globalAlpha = .28 * force; c.fillStyle = "#04161c"; for (let h = y - r; h < y + r; h += 4) c.fillRect(x - r, h, 2 * r, 1.6);
     c.restore();
@@ -266,15 +268,15 @@ function etiquettes({ gagne: quandGagne, erreur }) {
     el.addEventListener("pointerdown", (e) => {
       abandonner(); vientDeGlisser.oui = false;
       if (gagne || e.button || !carteDe()) return;
-      depart = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId);
+      depart = PIVOT.point(e); el.setPointerCapture(e.pointerId);
     });
     el.addEventListener("pointermove", (e) => {
       if (!depart) return;
       if (!e.buttons) { finir(); return; } // bouton relâché hors de la fenêtre : l'étiquette reprend sa place
-      const dx = e.clientX - depart[0], dy = e.clientY - depart[1];
+      const [x, y] = PIVOT.point(e), dx = x - depart[0], dy = y - depart[1];
       if (!fantome) {
         if (Math.hypot(dx, dy) < 8) return;
-        const r = el.getBoundingClientRect(), o = scene.getBoundingClientRect();
+        const r = PIVOT.boite(el), o = PIVOT.boite(scene);
         fantome = document.createElement("div");
         fantome.className = "carte fantome"; fantome.innerHTML = carteDe().innerHTML;
         fantome.style.cssText = `left:${(r.left - o.left) / echelle}px;top:${(r.top - o.top) / echelle}px;width:${r.width / echelle}px;height:${r.height / echelle}px`;
@@ -575,8 +577,8 @@ try { reglerAnim(!!localStorage.getItem(CLE + "-calme")); } catch { /* idem */ }
 
 let echelle = 1;
 function ajuster() {
-  const racine = document.documentElement, pied = document.querySelector("footer"), v = window.visualViewport;
-  const l = racine.clientWidth, h = v && Math.abs(v.scale - 1) < .01 ? Math.min(racine.clientHeight, v.height) : racine.clientHeight;
+  const racine = document.documentElement, pied = document.querySelector("footer"), v = window.visualViewport, pivote = racine.classList.contains("pivote"); // voir plein-ecran.js
+  const page = pivote ? document.body : racine, l = page.clientWidth, h = !pivote && v && Math.abs(v.scale - 1) < .01 ? Math.min(racine.clientHeight, v.height) : page.clientHeight;
   // téléphone couché : les boutons passent sur le côté (110 px) si l'activité y gagne en taille
   const dessous = Math.min(l / 1280, (h - 34) / 720), aCote = Math.min((l - 110) / 1280, h / 720), cote = h < 500 && aCote > dessous;
   racine.classList.toggle("couche", cote);

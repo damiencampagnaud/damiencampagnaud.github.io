@@ -43,6 +43,16 @@ footer button{background:none;border:0;color:#d5dade;text-decoration:underline;f
 .couche footer button{flex:0 1 44px;width:100%;min-height:0;font-size:12px;line-height:1.15;padding:2px;white-space:normal}.couche #btn-liste{flex-basis:34px;font-size:12px;padding:2px}
 #tourner{display:none;margin:12px;font-size:15px;text-align:center}
 #tourner{line-height:1.5}#tourner button{padding:8px 14px;margin:6px 0 0;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;font-size:15px;font-weight:700}
+:root{--l:1vw;--h:1vh}
+/* iPhone tenu droit, en « plein écran » : la page entière pivote d'un quart de tour (plein-ecran.js) */
+@media screen{
+  .pivote{--l:1dvh;--h:1vw}
+  .pivote body{position:fixed;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+  .pivote:not(.couche) footer{flex-wrap:nowrap;height:34px}.pivote:not(.couche) .pied-gauche{flex:1 1 0}.pivote:not(.couche) #site span,.pivote #tourner{display:none}
+  .pivote dialog{inset:auto;left:50vw;top:50vh;top:50dvh;margin:0;transform:translate(-50%,-50%) rotate(90deg)}.pivote dialog:not(.agrandi){width:max-content}
+}
+@media screen and (max-height:640px){.pivote:not(.couche) footer{gap:1px;padding:0 4px}.pivote:not(.couche) footer button{font-size:11.5px;padding:6px 3px}}
+@media screen and (max-height:540px){.pivote:not(.couche) footer{flex-wrap:wrap;height:auto}.pivote:not(.couche) .pied-gauche{flex:0 0 100%}}
 @media(orientation:portrait) and (max-width:700px) and (pointer:coarse){#tourner{display:block}}
 
 /* décors et personnage */
@@ -270,7 +280,7 @@ button.case:not(.pleine)::before{content:"";position:absolute;inset:9px;backgrou
 .lien{font-size:21px;line-height:1.35;min-height:190px;padding-inline:10px;text-wrap:balance}.lien strong{display:block;margin-bottom:6px;font:700 23px/1.3 var(--titre);color:var(--clair)}.lien small{display:block;margin-top:6px;font-size:17px;color:#e4e8ea}
 
 /* fenêtre des crédits */
-dialog{border:0;border-radius:6px;padding:26px 34px;max-width:min(820px,92vw);max-height:90vh;overflow:auto;color:#222;line-height:1.5;user-select:text}
+dialog{border:0;border-radius:6px;padding:26px 34px;max-width:min(820px,92*var(--l));max-height:calc(90*var(--h));overflow:auto;color:#222;line-height:1.5;user-select:text}
 dialog::backdrop{background:#000b}dialog h2{margin:0 0 14px;text-align:center;font-family:var(--titre)}dialog .attention{background:#fff3c9}
 .credits{padding-left:20px}.credits li{margin-bottom:10px}
 .fermer{position:sticky;float:right;top:0;width:40px;height:40px;border:0;border-radius:50%;background:#333;color:#fff;font-size:26px;line-height:1;z-index:5}

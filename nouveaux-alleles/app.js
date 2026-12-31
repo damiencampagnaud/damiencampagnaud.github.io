@@ -399,15 +399,15 @@ const ACTIONS = {
       el.addEventListener("pointerdown", (e) => {
         abandonner(); vientDeGlisser.oui = false;
         if (gagne || e.button || !carteDe()) return;
-        depart = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId);
+        depart = PIVOT.point(e); el.setPointerCapture(e.pointerId);
       });
       el.addEventListener("pointermove", (e) => {
         if (!depart) return;
         if (!e.buttons) { finir(); return; } // bouton relâché hors de la fenêtre : la carte reprend sa place
-        const dx = e.clientX - depart[0], dy = e.clientY - depart[1];
+        const [x, y] = PIVOT.point(e), dx = x - depart[0], dy = y - depart[1];
         if (!fantome) {
           if (Math.hypot(dx, dy) < 8) return;
-          const r = el.getBoundingClientRect(), o = scene.getBoundingClientRect();
+          const r = PIVOT.boite(el), o = PIVOT.boite(scene);
           fantome = document.createElement("div");
           fantome.className = "carte fantome"; fantome.innerHTML = carteDe().innerHTML;
           fantome.style.left = (r.left + r.width / 2 - o.left) / echelle - 88 + "px"; fantome.style.top = (r.top + r.height / 2 - o.top) / echelle - 47 + "px";
@@ -483,7 +483,8 @@ function afficherScene() {
 function aller(id) { location.hash = id; }
 function ouvrir(html, cls = "") { document.getElementById("fenetre-contenu").innerHTML = html; fenetre.className = cls; fenetre.showModal();
   const grand = fenetre.querySelector(".arbre"); // l'arbre entier doit tenir dans l'écran
-  if (grand) grand.style.zoom = Math.min(1, (innerHeight * .9 - 72 - fenetre.querySelector("h2").offsetHeight) / 666, (innerWidth * .96 - 72) / 800);
+  const [l, h] = PIVOT.taille();
+  if (grand) grand.style.zoom = Math.min(1, (h * .9 - 72 - fenetre.querySelector("h2").offsetHeight) / 666, (l * .96 - 72) / 800);
 }
 
 document.addEventListener("click", (e) => { finirTexte?.(); const b = e.target.closest("[data-vers]"); if (b) aller(b.dataset.vers); });
@@ -508,8 +509,8 @@ try { reglerAnim(!!localStorage.getItem(CLE + "-calme")); } catch { /* idem */ }
 
 let echelle = 1;
 function ajuster() {
-  const racine = document.documentElement, pied = document.querySelector("footer"), v = window.visualViewport;
-  const l = racine.clientWidth, h = v && Math.abs(v.scale - 1) < .01 ? Math.min(racine.clientHeight, v.height) : racine.clientHeight;
+  const racine = document.documentElement, pied = document.querySelector("footer"), v = window.visualViewport, pivote = racine.classList.contains("pivote"); // voir plein-ecran.js
+  const page = pivote ? document.body : racine, l = page.clientWidth, h = !pivote && v && Math.abs(v.scale - 1) < .01 ? Math.min(racine.clientHeight, v.height) : page.clientHeight;
   // téléphone couché : les boutons passent sur le côté (110 px) si l'activité y gagne en taille
   const dessous = Math.min(l / 1280, (h - 34) / 720), aCote = Math.min((l - 110) / 1280, h / 720), cote = h < 500 && aCote > dessous;
   racine.classList.toggle("couche", cote);

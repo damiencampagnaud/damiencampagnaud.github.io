@@ -473,7 +473,7 @@ const ACTIONS = {
         cri(c.poke); eclats(x + l / 2 + vx, y + vy + 20, 14, matiere, 130);
         const dx = x + l / 2 + vx - mx, dy = y + vy + h * .75 - bas, haut = Math.min(dy, 0) - h * .75;
         plan.classList.add("saute"); setTimeout(() => plan.classList.replace("saute", "trouve"), calme() ? 0 : 330); // derrière le buisson, puis devant
-        if (c.genre === "ciel") { // il vire, plonge et se redresse au ras du sable
+        if (c.genre === "ciel") { // il vire, plonge et se redresse au ras de l'eau
           const ex = x + l / 2 + vx - mx, ey = y + vy + l * .404 - (bas - h / 2), k = l * (parseFloat(etat.scale) || 1) / (h * 1.237);
           await bouge(im, [{ transform: `translate(${ex}px,${ey}px) scale(${k})` }, { offset: .28, transform: `translate(${ex * .86 + 70}px,${ey - 46}px) scale(${k * 1.04}) rotate(9deg)` }, { offset: .74, transform: `translate(${ex * .1}px,34px) scale(1.12) rotate(-15deg)` }, { offset: .9, transform: "translate(-16px,-12px) rotate(5deg)" }, { transform: "none" }], 1700, { easing: "ease-in-out" });
         }

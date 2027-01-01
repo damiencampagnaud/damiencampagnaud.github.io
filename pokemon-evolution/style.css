@@ -93,7 +93,7 @@ r{color:var(--mot);font-weight:700}
 .poke:hover .nom,.poke:focus-visible .nom{opacity:1}
 /* ce qui trahit les Pokémon cachés : des pétales, des antennes, la lueur d'une queue enflammée */
 .indice{translate:-50% -16%;z-index:1;pointer-events:none!important;transform-origin:50% 100%;animation:epie 4.6s ease-in-out infinite}
-.indice.chenipan{translate:-20% -5%;animation-delay:-1.4s}.indice.salameche{translate:-62% -7%;animation-delay:-2.8s}
+.indice.chenipan{translate:-46% -22%;animation-delay:-1.4s}.indice.salameche{translate:-62% -7%;animation-delay:-2.8s}
 @keyframes epie{0%,38%,100%{transform:translateY(16%)}50%,82%{transform:translateY(0) rotate(2deg)}66%{transform:translateY(1%) rotate(-3deg)}}
 @keyframes respire{50%{transform:scale(1.018,.975)}}
 .dresseur{left:46px;top:300px;height:404px;padding:0;border:0;background:none;border-radius:30px}.dresseur img,.dresseur-grand,.dresseur-combat{height:100%;transform-origin:50% 100%;animation:respire-debout 4.4s ease-in-out infinite;filter:drop-shadow(0 4px 5px #0b241499)}
@@ -131,7 +131,7 @@ r{color:var(--mot);font-weight:700}
 /* Roucarnage : bande de 16 positions (outils/pokemon/animer.py). Quatre battements d'ailes, puis il plane. */
 .envol{display:block;aspect-ratio:480/388;background:url(images/roucarnage-vol.webp) 26.667% 0/1600% 100% repeat-x;animation:battre 4.6s infinite}
 @keyframes battre{0%{background-position:6.667% 0;animation-timing-function:steps(64)}66%,100%{background-position:433.333% 0}}
-.poke .envol{height:100%;transform-origin:50% 50%;filter:drop-shadow(0 3px 2px #0b241466)}.poke.roucarnage::before{bottom:-26%;left:22%;right:22%;height:16%}
+.poke .envol{height:100%;transform-origin:50% 50%;filter:drop-shadow(0 3px 2px #0b241466)}.poke.roucarnage::before{bottom:-28%;left:22%;right:22%;height:14%;background:radial-gradient(closest-side,#0a3a6a80,#0a3a6a00)}
 /* il passe d'abord au loin ; une fois Girafarig lu, il s'approche et tourne au-dessus de l'eau. L'ombre de Relicanth nage : on clique directement dessus. */
 .buisson.ciel{height:auto;overflow:visible;background:none}.buisson.ciel::before,.buisson.mer::before{content:none}
 .buisson.ciel::after,.buisson.mer::after{content:"";position:absolute;inset:-22px} /* plus facile à attraper */

@@ -24,7 +24,7 @@ const ZONES = {
     caches: [
       { image: "buisson3", place: [603, 381, 202], nom: "le buisson du fond", poke: "rafflesia", sort: [852, 482, 104] },
       { image: "buisson2", place: [1014, 328, 248], nom: "le buisson au pied de l'arbre, à droite" },
-      { image: "buisson4", place: [306, 424, 226], nom: "le buisson de gauche", poke: "chenipan", sort: [470, 646, 124] },
+      { image: "buisson4", place: [306, 424, 226], nom: "le buisson de gauche", poke: "chenipan", sort: [470, 650, 138] },
       { image: "buisson1", place: [840, 416, 280], nom: "le buisson de droite", poke: "salameche", sort: [1092, 652, 172] },
       { image: "buisson5", place: [638, 525, 309], nom: "le buisson le plus proche" },
     ],
@@ -32,7 +32,7 @@ const ZONES = {
   baie: {
     nom: "Baie Azur", docs: ["girafarig", "roucarnage", "amonita", "relicanth"], decor: "baie", combat: "combat-baie", apres: "foret",
     caches: [
-      { genre: "ciel", matiere: "plume", place: [742, 176, 216], nom: "le ciel", poke: "roucarnage", sort: [500, 660, 176], apres: "girafarig", loin: "Cet oiseau vole beaucoup trop loin ! Cherche d'abord ailleurs : il finira peut-être par s'approcher." },
+      { genre: "ciel", matiere: "plume", place: [742, 176, 216], nom: "le ciel", poke: "roucarnage", sort: [398, 474, 170], apres: "girafarig", loin: "Cet oiseau vole beaucoup trop loin ! Cherche d'abord ailleurs : il finira peut-être par s'approcher." },
       { genre: "mer", matiere: "goutte", place: [462, 398, 150], nom: "l'ombre dans l'eau", poke: "relicanth", sort: [690, 506, 118] },
       { image: "arbustes", place: [971, 389, 309], nom: "les buissons, sous les pins", poke: "girafarig", sort: [902, 592, 214] },
       { image: "rocher", matiere: "caillou", place: [258, 543, 203], nom: "les rochers", vide: "Rien ici, à part des algues." },

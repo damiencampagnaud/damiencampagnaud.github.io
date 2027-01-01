@@ -10,12 +10,13 @@ import { GLTFLoader } from "./trois/GLTFLoader.js";
 import { DRACOLoader } from "./trois/DRACOLoader.js";
 const RAD = Math.PI / 180, { sin, cos, max, min, PI } = Math, borne = (x, a = 0, b = 1) => min(b, max(a, x)), doux = (t) => (t = borne(t), t * t * (3 - 2 * t));
 /* forme : place de l'image fixe dans la vue 3D [gauche, bas, largeur, hauteur], écrite par outils/pokemon/portraits.py. attente : mouvement du modèle ; sinon il est fabriqué ici.
-   gestes : [mouvement, début en s, fin en s, vitesse]. angle : 0 = de face. cadre : taille de la vue pour les grands gestes. */
+   gestes : [mouvement, début en s, fin en s, vitesse]. angle : 0 = de face. cadre : taille de la vue pour les grands gestes (bas : place gardée sous les pieds).
+   ausol : deuxième pose, prise de temps en temps (Chenipan descend ramper sur ses pattes, puis reprend la pose de son image officielle). */
 export const POKEMON = {
   evoli: { angle: -30, incline: 3, bord: .58, pose: [["Spine1",-.982,.125,.141,15.3],["Head",.129,.864,-.487,16.5],["LEar1",.242,-.952,-.185,33.4],["REar1",-.92,-.153,-.362,24],["LArm",-.053,0,-.999,5.2],["RArm",.999,.007,.033,25],["LForeArm",1,0,0,43.2],["RForeArm",1,0,0,6.4],["Tail3",1,0,0,16.6],["Tail1",-.965,-.245,-.088,41],["Tail2",.987,-.155,.045,32.7],["LHand",-.99,-.125,.065,28.3],["RHand",-.976,-.077,-.204,16.8]] }, carapuce: { angle: -38 }, pikachu: { angle: -38, saut: .36, base: "Impactrueno", gestes: { attaque: ["Impactrueno", .45, 3.1, 1.3] } },
   bulbizarre: { angle: -38, attente: "001aidle", gestes: { attaque: ["001fight_b", 0, 1.7, 1], ko: ["001ko", 0, 2, 1.5] } },
   mewtwo: { angle: -34, cadre: 2.9, attente: "00001_battlewait01", gestes: { attaque: ["00450_rangeattack01", 0, 2, 1], touche: ["00500_damage01", 0, .7, 1], ko: ["00520_down01_start", 0, 1.9, 1.2], joie: ["00300_roar01", 0, 2.3, 1] } },
-  roucarnage: { angle: -52, vol: true, cadre: 2.9 }, chenipan: { angle: -44, pose: [["Tail1", 1, 0, 0, 42], ["Tail2", 1, 0, 0, 38], ["Tail3", 1, 0, 0, 8]] }, salameche: { angle: -19, incline: 6, pose: [["Spine1",.418,-.383,.824,16.3],["Jaw",1,0,0,13],["Head",-.584,.546,-.6,13.7],["LArm",.11,-.756,-.645,25.4],["RArm",-.008,-.998,.07,13.8],["LThigh",.851,-.084,.518,21.5],["RThigh",.011,.002,-1,24.6],["Tail1",0,-1,0,64.3],["Tail2",0,1,0,17.6],["Tail3",.291,.948,.125,48.8],["Tail4",1,0,0,8.9],["Tail5",-1,0,0,11.4],["Tail6",-1,0,0,19.5],["LFoot",-.851,.084,-.518,21.5],["RFoot",-.011,-.002,1,24.6],["TailA01",.999,.039,-.002,7]] }, rafflesia: { angle: -30, pose: [["LLeg", 0, 0, 1, -50], ["RLeg", 0, 0, 1, 50], ["LArm", 0, 0, 1, -22], ["RArm", 0, 0, 1, 22]] }, girafarig: { angle: -42 }, amonita: { angle: -38 }, relicanth: { angle: -160 }, moumouton: { angle: -36 },
+  roucarnage: { angle: -52, vol: true, cadre: 2.9 }, chenipan: { angle: -60, incline: 6, cadre: 2.6, bas: .2, pose: [["Hips", 1, 0, 0, 45], ["Tail1", 1, 0, 0, 42], ["Tail2", 1, 0, 0, 30], ["Tail3", 1, 0, 0, 30], ["Spine1", 1, 0, 0, 20], ["Spine2", 1, 0, 0, -22], ["Spine1", 0, 1, 0, 24]], ausol: [["Hips", 1, 0, 0, 77], ["Spine1", 1, 0, 0, 85], ["Spine2", 1, 0, 0, -11], ["Head", 1, 0, 0, -71], ["Tail3", 1, 0, 0, 48], ["Spine1", 0, 1, 0, 14]] }, salameche: { angle: -19, incline: 6, pose: [["Spine1",.418,-.383,.824,16.3],["Jaw",1,0,0,13],["Head",-.584,.546,-.6,13.7],["LArm",.11,-.756,-.645,25.4],["RArm",-.008,-.998,.07,13.8],["LThigh",.851,-.084,.518,21.5],["RThigh",.011,.002,-1,24.6],["Tail1",0,-1,0,64.3],["Tail2",0,1,0,17.6],["Tail3",.291,.948,.125,48.8],["Tail4",1,0,0,8.9],["Tail5",-1,0,0,11.4],["Tail6",-1,0,0,19.5],["LFoot",-.851,.084,-.518,21.5],["RFoot",-.011,-.002,1,24.6],["TailA01",.999,.039,-.002,7]] }, rafflesia: { angle: -30, pose: [["LLeg", 0, 0, 1, -50], ["RLeg", 0, 0, 1, 50], ["LArm", 0, 0, 1, -22], ["RArm", 0, 0, 1, 22]] }, girafarig: { angle: -42 }, amonita: { angle: -38 }, relicanth: { angle: -160 }, moumouton: { angle: -36 },
 };
 Object.entries(window.FORMES || {}).forEach(([p, f]) => { if (POKEMON[p]) POKEMON[p].forme = f; });
 /* dresseurs : tracés pour une image haute de 800. tete : [pivot, bas du cou, haut du cou, degrés] ; morceaux : [contour, pivot, bout, degrés, retard] */
@@ -54,9 +55,15 @@ async function preparer(p) {
   for (const n of nets.values()) { if (p === "evoli" && n.name === "material") M.oeil = n.map; if (p === "evoli" && n.name === "Mouth") M.bouche = n.map; }
   o.traverse((b) => { if (b.isBone) { const n = b.name.match(/[LR]?(?:Hips|Waist|Spine\d?|Neck\d?|Head|Jaw|Ear\d?|Tail\d|TailA01|Arm|ForeArm|Hand|Thigh|Leg|Foot|Feeler[A-F]?\d?)(?=_\d+$|$)/i); if (n) M.os[n[0][0].toUpperCase() + n[0].slice(1)] ??= b; } });
   const depart = clip(M, info.attente || info.base); if (depart) { M.mix.clipAction(depart).play(); M.mix.setTime(0); const pose = []; o.traverse((n) => pose.push([n, n.position.clone(), n.quaternion.clone(), n.scale.clone()])); M.mix.stopAllAction(); for (const [n, a, q, e] of pose) { n.position.copy(a); n.quaternion.copy(q); n.scale.copy(e); } }
+  let leve = null; if (info.ausol) { const os = Object.values(M.os), avant = os.map((b) => b.quaternion.clone()); tour.updateMatrixWorld(true); for (const a of info.ausol) tourner(M, ...a); leve = os.map((b, i) => [b, null, b.quaternion.clone(), avant[i]]); for (const [b, , , a] of leve) b.quaternion.copy(a); }
   tour.updateMatrixWorld(true); for (const [n, x, y, z, d] of info.pose || []) tourner(M, n, x, y, z, d);
   tour.updateMatrixWorld(true); const b = new T.Box3().setFromObject(o, true), t = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3()), k = 1 / max(t.y, t.z * .5, t.x * .5); o.scale.multiplyScalar(k); o.position.sub(c.setY(b.min.y)).multiplyScalar(k); M.haut = t.y * k;
-  o.traverse((n) => { if (n !== o && !n.isMesh) M.noeuds.push([n, n.position.clone(), n.quaternion.clone(), n.scale.clone()]); }); return M;
+  o.traverse((n) => { if (n !== o && !n.isMesh) M.noeuds.push([n, n.position.clone(), n.quaternion.clone(), n.scale.clone()]); });
+  if (leve) { // à chaque étape entre les deux poses : de combien le remonter et l'avancer pour que l'arrière du corps reste posé au même endroit
+    for (const l of leve) l[1] = l[0].quaternion.clone(); M.leve = leve; M.appui = []; const w = new T.Vector3();
+    for (let e = 0; e <= 12; e++) { for (const [n, x, y] of leve) n.quaternion.slerpQuaternions(x, y, e / 12); tour.updateMatrixWorld(true); M.appui.push([-b.setFromObject(o, true).min.y, M.os.Tail2.getWorldPosition(w).z]); }
+    const z = M.appui[0][1]; for (const a of M.appui) a[1] = z - a[1]; for (const [n, x] of leve) n.quaternion.copy(x);
+  } return M;
 }
 function flamme(de, feu) { // elle éclaire au lieu d'être éclairée, et ondule : le pied ne bouge pas, la pointe danse ; jamais de clignotement
   const n = new T.MeshBasicMaterial({ map: de.map, side: T.DoubleSide }); n.name = de.name;
@@ -74,7 +81,9 @@ const clip = (M, n) => n && M.clips.find((c) => c.name.includes(n)), _q = new T.
 function tourner(M, n, x, y, z, deg) { const b = M.os[n]; if (!b || !deg) return; b.parent.updateWorldMatrix(true, false); b.parent.getWorldQuaternion(_p).invert(); _v.set(x, y, z).applyQuaternion(M.penche.getWorldQuaternion(_q)).applyQuaternion(_p).normalize(); b.quaternion.premultiply(_q.setFromAxisAngle(_v, deg * RAD)); }
 
 /* ---------- les mouvements fabriqués ici, os par os ; t en secondes, k = de 0 à 1 dans le geste ---------- */
-function attente(M, t) {
+function descendre(M, k) { const e = k * 12, i = min(11, Math.floor(e)), [a, b] = [M.appui[i], M.appui[i + 1]]; for (const [n, x, y] of M.leve) n.quaternion.slerpQuaternions(x, y, k); M.penche.position.set(0, a[0] + (b[0] - a[0]) * (e - i), a[1] + (b[1] - a[1]) * (e - i)); M.tour.updateMatrixWorld(true); }
+function attente(M, t, cache) {
+  if (M.leve) { const c = t % 12; descendre(M, cache ? 0 : doux((c - 6) / 1.3) * (1 - doux((c - 9.8) / 1.5))); } // pose de son image pendant 6 s, puis il descend un moment au sol
   const p = t * 2.6, u = (...a) => tourner(M, ...a), regard = sin(t * .43) * doux((sin(t * .43 + 1.1) + .2) * 2); // il regarde un peu autour de lui, sans régularité
   for (const n of ["Spine", "Spine2"]) u(n, 1, 0, 0, 2.2 * sin(p)); for (const n of ["Neck1", "Neck2"]) { u(n, 1, 0, 0, 2.6 * sin(p)); u(n, 0, 0, 1, 2 * sin(t * 1.1)); }
   u("Head", 1, 0, 0, -2.8 * sin(p - .5)); u("Head", 0, 0, 1, 3.6 * sin(t * 1.3 + 1)); u("Head", 0, 1, 0, 9 * regard);
@@ -99,7 +108,7 @@ const GESTES = { // durée en s, puis le mouvement
 /* ---------- un personnage affiché ---------- */
 const figures = new Map(); // élément d'origine -> Figure
 class Figure {
-  constructor(e, p) { this.e = e; this.p = p; this.humain = DRESSEURS[p]; this.t = Math.random() * 9; this.nom = null; this.clin = 1.5 + Math.random() * 3; this.c = document.createElement("canvas"); this.c.className = "vif3d"; this.c.setAttribute("aria-hidden", "true"); this.x = this.c.getContext("2d"); this.lancer(); }
+  constructor(e, p) { this.e = e; this.p = p; this.humain = DRESSEURS[p]; this.t = p === "chenipan" ? 3 : Math.random() * 9; this.nom = null; this.clin = 1.5 + Math.random() * 3; this.c = document.createElement("canvas"); this.c.className = "vif3d"; this.c.setAttribute("aria-hidden", "true"); this.x = this.c.getContext("2d"); this.lancer(); }
   async lancer() { try { this.M = await (this.humain ? souple(this.p) : charger(this.p)); if (this.humain) return; await new Promise((f) => setTimeout(f)); } catch (x) { console.warn("Personnage 3D indisponible :", this.p, x?.message); this.perdu = true; if (!R) abandonner(); } }
   rendre() { this.c.remove(); this.e.style.visibility = this.e.style.animationName = ""; }
   jouer(n) { this.nom = n; this.k = 0; this.photo(); }
@@ -112,7 +121,7 @@ class Figure {
     if (g) { this.k += dt * g[3]; const t = g[1] + this.k; fini = t >= g[2]; jouerClip(g[0], min(t, g[2] - .001)); }
     else {
       const marche = this.e.closest?.(".marche"); if (!!marche !== !!this.marche) { this.marche = !!marche; this.photo(); }
-      if (this.libre) jouerClip(this.libre, this.t % clip(M, this.libre).duration); else if (this.fixe) { /* pose de départ */ } else if (this.e.matches(".envol") || this.vol) voler(M, this.t); else if (marche) marcher(M, this.t); else if (i.attente) { const d = clip(M, i.attente).duration, t = this.t % d; if (t < this.tour) this.photo(); this.tour = t; jouerClip(i.attente, t); } else attente(M, this.t);
+      if (this.libre) jouerClip(this.libre, this.t % clip(M, this.libre).duration); else if (this.fixe) { /* pose de départ */ } else if (this.e.matches(".envol") || this.vol) voler(M, this.t); else if (marche) marcher(M, this.t); else if (i.attente) { const d = clip(M, i.attente).duration, t = this.t % d; if (t < this.tour) this.photo(); this.tour = t; jouerClip(i.attente, t); } else attente(M, this.t, this.e.matches(".indice"));
       if (this.nom) { const G = GESTES[this.nom]; this.k += dt; fini = this.k >= G[0]; M.tour.updateMatrixWorld(true); G[1](M, min(1, this.k / G[0]), (...a) => tourner(M, ...a)); }
       else if (M.oeil && !this.fixe) { this.clin -= dt; if (this.clin < 0) { M.oeil.offset.y = -.5; if (this.clin < -.13) this.clin = 2 + Math.random() * 3.5; } }
     }
@@ -126,7 +135,7 @@ class Figure {
     const dansBoite = s.objectFit === "contain" && e.naturalWidth, r = dansBoite ? e.naturalWidth / e.naturalHeight : l / h; if (dansBoite) { const L = min(l, h * r), H = L / r; x += (l - L) / 2; y += h - H; l = L; h = H; }
     if (s.animationName.startsWith("respire")) e.style.animationName = "none"; // il respire déjà pour de vrai
     /* la vue : l'image fixe occupe [gauche, bas, largeur, hauteur], avec de la place autour pour bouger */
-    const F = this.humain ? [0, 0, r, 1] : e.matches(".envol") ? [-.62, -.28, 1.24 * 1.12, 1.12] : this.M.info.forme || [-.6, 0, 1.2, 1.2], u = h / F[3], S = this.humain ? 1.24 : this.M.info.cadre || max(1.75 * F[3], 1.42 * F[2]), cx = F[0] + F[2] / 2, bas = this.humain ? -.12 : this.M.info.cadre ? F[1] + F[3] / 2 - S / 2 : F[1] - .28 * F[3], cotePx = S * u;
+    const F = this.humain ? [0, 0, r, 1] : e.matches(".envol") ? [-.62, -.28, 1.24 * 1.12, 1.12] : this.M.info.forme || [-.6, 0, 1.2, 1.2], u = h / F[3], S = this.humain ? 1.24 : this.M.info.cadre || max(1.75 * F[3], 1.42 * F[2]), cx = F[0] + F[2] / 2, bas = this.humain ? -.12 : this.M.info.bas ? F[1] - this.M.info.bas * F[3] : this.M.info.cadre ? F[1] + F[3] / 2 - S / 2 : F[1] - .28 * F[3], cotePx = S * u;
     const px = Math.round(min(860, max(48, cotePx * min(devicePixelRatio || 1, 2) * (window.echelle3d || agrandissement(e))) * qualite)); if (this.c.width !== px) this.c.width = this.c.height = px;
     if (this.humain) this.M.regler(this.t += dt, S, cx, bas, r); else this.poser(dt);
     if (cote < px) { cote = px; R.setSize(px, px, false); } R.setViewport(0, 0, px, px); R.setScissor(0, 0, px, px); R.clear();

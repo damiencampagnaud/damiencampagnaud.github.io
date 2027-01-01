@@ -31,8 +31,9 @@
 </head>
 <body>
 <header class="barre"><a class="marque" href="/"><i class="logo"></i><span>Damien Campagnaud<small>Professeur de SVT</small></span></a><nav aria-label="Pages du site"><a class="btn discret" href="/">Accueil</a><a class="btn discret" href="/ressources/">Ressources</a><a class="btn discret" href="/publications/">Publications</a><a class="btn discret" href="/mini-jeux/" aria-current="page">Mini-jeux</a><a class="btn discret" href="/contact/">Contact</a></nav></header>
-<main class="ile">
-<h1>Mini-jeux</h1>
+<main class="ecran">
+<canvas aria-hidden="true"></canvas>
+<h1><span class="invisible">Mini-jeux</span><i aria-hidden="true"></i></h1>
 <ul class="jeux" id="jeux"></ul>
 <p class="invisible" id="annonce" role="status"></p>
 <noscript><p>Les mini-jeux ont besoin de JavaScript. Les activités : <a href="/nouveaux-alleles/">L'apparition de nouveaux allèles</a>, <a href="/apocalypse/">Apocalypse</a>, <a href="/monsieur-lapin/">Qui a tué Monsieur Lapin ?</a>, <a href="/pokemon-evolution/">Pokémon Évolution</a>.</p></noscript>
@@ -46,6 +47,8 @@
 </div></dialog>
 <script src="ile.js"></script>
 <script src="reglages.js"></script>
+<script src="dessins.js"></script>
 <script src="page.js"></script>
+<script src="carte.js"></script>
 </body>
 </html>

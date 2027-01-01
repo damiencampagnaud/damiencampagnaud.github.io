@@ -1,0 +1,53 @@
+/* LA CARTE : échelle, décor, points et habillage des jeux. Dessins : dessins.js. Places : reglages.js. État des jeux : page.js.
+   Essais : node outils/mini-jeux/essai-carte.mjs */
+/* sous 960 px, les étiquettes de la grande carte seraient coupées : on prend celle du téléphone */
+const choisirCarte = (largeur) => largeur >= 960 ? "ordinateur" : "telephone";
+/* côté d'un pixel de la carte ; toujours un nombre entier de pixels de l'écran, pour que le dessin reste net */
+function echelle(largeur, hauteur, dpr, carte) {
+  const net = (e) => Math.floor(e * dpr + 1e-6) / dpr;
+  return carte === "ordinateur" ? Math.max(2, Math.min(net(largeur / 426), Math.ceil(hauteur / 240))) : Math.min(4, net(largeur / 130));
+}
+
+const CARTE = (() => {
+  const ecran = document.querySelector(".ecran"), toile = ecran.querySelector("canvas"), x = toile.getContext("2d"), tete = document.querySelector("header"), pied = document.querySelector("footer"), titre = document.querySelector("h1 i");
+  const SOUS_TETE = { ordinateur: 24, telephone: 42 }; // haut de la carte, caché sous l'en-tête du site
+  const decors = {}, fond = document.createElement("canvas");
+  let carte, E, e, ox, haut;
+  const feuille = (l, h) => { const t = document.createElement("canvas"); t.width = l; t.height = h; return t; };
+  const decor = () => decors[carte] ||= (() => { const t = feuille(...DESSINS.TAILLES[carte]); DESSINS.fond(t.getContext("2d"), carte); return t; })(); // dessiné une seule fois
+
+  /* le décor et les points, prêts à être posés sur la mer */
+  function composer() {
+    [fond.width, fond.height] = DESSINS.TAILLES[carte]; const q = fond.getContext("2d"); q.drawImage(decor(), 0, 0);
+    for (const jeu of JEUX) DESSINS.point(q, jeu.point, ...jeu[carte].point, etat(jeu) !== "ferme");
+  }
+  function peindre() {
+    DESSINS.mer(x, ox); x.drawImage(fond, ox, 0); x.save(); x.translate(ox, 0); DESSINS.vie(x, carte); DESSINS.pion(x, ...DEPART[carte]); x.restore();
+  }
+  /* le nom et l'état en lettres pixel ; le vrai texte est à côté, pour les lecteurs d'écran */
+  function habiller() {
+    for (const jeu of JEUX) {
+      const li = caseDe(jeu.id), etatJeu = etat(jeu), r = etatJeu === "ouvert" && record(jeu.score), [vx, vy] = jeu[carte].vignette, [W] = DESSINS.TAILLES[carte], cote = vx < W * .4 ? -1 : vx > W * .6 ? 1 : 0;
+      const ecart = cote * (carte === "telephone" ? Math.min(ox, 10) : E < 3 ? cote < 0 ? 7 : 12 : 0); // place libre sur les côtés : les vignettes s'écartent un peu du chemin
+      li.style.left = (vx + ox + ecart) * E + "px"; li.style.top = haut + vy * E + "px"; li.dataset.cote = ["gauche", "milieu", "droite"][cote + 1]; li.classList.toggle("couche", carte === "ordinateur" && !cote);
+      const p = document.createElement("span"); p.className = "panneau"; p.ariaHidden = "true";
+      const mots = r ? [...ETATS_PIXELS.record.map((t) => t.replace("%n", r.score)), ...(r.mode ? [ETATS_PIXELS[r.mode]] : [])] : ETATS_PIXELS[etatJeu];
+      p.append(...(jeu[carte].lettres || jeu.lettres).map((t) => DESSINS.ecrire(t, "#101018", e)), ...mots.map((t) => DESSINS.ecrire(t, etatJeu === "ferme" ? "#5b5f6e" : "#c81e24", e)));
+      li.querySelector(".panneau")?.remove(); li.firstElementChild.append(p);
+    }
+    /* petite échelle sur ordinateur : la première vignette est tout en haut à gauche, le titre passe au-dessus de l'île */
+    const serre = carte === "ordinateur" && E < 3, dpr = devicePixelRatio || 1;
+    titre.replaceChildren(DESSINS.ecrire("MINI-JEUX", "#ffd23c", serre ? e : Math.round(e * 1.5 * dpr) / dpr, "#101018"));
+    Object.assign(titre.parentElement.style, { left: serre ? (ox + 84) * E + "px" : "18px", top: tete.offsetHeight + (serre ? 8 : 20) + "px" }); ecran.classList.toggle("serre", serre);
+  }
+  function ajuster() {
+    const l = document.documentElement.clientWidth, dpr = devicePixelRatio || 1; carte = choisirCarte(l); E = echelle(l, innerHeight, dpr, carte); e = Math.max(Math.ceil(1.5 * dpr), Math.round(E * 2 / 3 * dpr)) / dpr;
+    const [W, H] = DESSINS.TAILLES[carte]; haut = Math.round((tete.offsetHeight - SOUS_TETE[carte] * E) * dpr) / dpr;
+    toile.width = Math.max(W, Math.ceil(l / E)); toile.height = Math.max(carte === "ordinateur" && E < 3 ? H + 8 : H, Math.ceil((innerHeight - haut - pied.offsetHeight) / E)); ox = (toile.width - W) >> 1;
+    toile.style.cssText = `width:${toile.width * E}px;height:${toile.height * E}px;top:${haut}px`; ecran.style.height = haut + toile.height * E + "px"; ecran.style.setProperty("--E", E); ecran.dataset.carte = carte;
+    composer(); habiller(); peindre();
+  }
+  ajuster(); addEventListener("resize", ajuster); document.fonts?.ready.then(ajuster); // la police change la hauteur de l'en-tête
+  document.addEventListener("jeux-affiches", () => { composer(); habiller(); peindre(); });
+  return { etat: () => ({ carte, E, ox, haut }) };
+})();

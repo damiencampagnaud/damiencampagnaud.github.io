@@ -17,6 +17,7 @@ function phrase(jeu) {
 
 const liste = document.getElementById("jeux"), fenetre = document.getElementById("fenetre"), saisie = document.getElementById("code"), alerte = document.getElementById("alerte"), annonce = document.getElementById("annonce");
 const caseDe = (id) => liste.querySelector(`[data-jeu="${id}"]`);
+const CADENAS = `<svg class="cadenas" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd23c" d="M3 0h6v1h1v5h2v8H0V6h2V1h1zM4 2v4h4V2z"/><path fill="#101018" d="M5 8h2v4H5z"/></svg>`;
 let demande = null;
 
 /* ne refait que ce qui a changé : le clavier reste où il est */
@@ -25,8 +26,8 @@ function afficher() {
     const e = etat(jeu), p = phrase(jeu); let li = caseDe(jeu.id); if (li && li.dataset.etat === e && li.dataset.phrase === p) continue;
     if (!li) { li = document.createElement("li"); li.className = "jeu"; li.dataset.jeu = jeu.id; liste.append(li); }
     li.dataset.etat = e; li.dataset.phrase = p;
-    const image = jeu.vignette ? `<span class="cadre"><img src="images/${jeu.vignette}" alt="" width="528" height="297">${e === "ferme" ? '<i class="cadenas"></i>' : ""}</span>` : "";
-    const mot = `<span class="mot"><b>${typo(jeu.jeu)}</b> <span class="etat">${typo(p)}</span></span>`;
+    const image = jeu.vignette ? `<span class="cadre"><img src="images/${jeu.vignette}" alt="" width="528" height="297">${e === "ferme" ? CADENAS : ""}</span>` : "";
+    const mot = `<span class="invisible"><b>${typo(jeu.jeu)}</b>, ${typo(p)}</span>`;
     li.innerHTML = e === "ouvert" ? `<a href="${jeu.lien}">${image}${mot}</a>` : e === "ferme" ? `<button type="button" aria-haspopup="dialog">${image}${mot}</button>` : `<div>${image}${mot}</div>`;
     const b = li.querySelector("button"); if (b) b.onclick = () => demander(jeu);
   }

@@ -1,0 +1,133 @@
+/* LES DESSINS DE L'ÎLE, en pixels, façon carte de jeu vidéo des années 1990 : plateaux à falaises ocre, ponts, échelles, contours noirs.
+   Tous dessinés pour ce site, sans aucune image. Validés un par un par Damien (1er janvier 2027) : ne pas les changer sans lui demander.
+   Ce fichier ne sait rien des jeux ouverts : carte.js l'appelle. « carte » vaut "ordinateur" ou "telephone". */
+const DESSINS = (() => {
+  const NOIR = "#101018", TAILLES = { ordinateur: [427, 240], telephone: [130, 484] };
+  let sol, c, W, H, g, griser = false; // sol : la toile ; c : là où l'on dessine en ce moment (la toile, ou un objet à part)
+  const commencer = (ctx) => { sol = c = ctx; W = ctx.canvas.width; H = ctx.canvas.height; };
+  const al = () => (g = (g * 16807) % 2147483647) / 2147483647; // hasard toujours pareil : les mêmes fenêtres restent allumées
+  const px = (x, y, k, l = 1, h = 1) => { c.fillStyle = k; c.fillRect(Math.round(x), Math.round(y), l, h); };
+  const disque = (x, y, r, k) => { for (let j = -r; j <= r; j++) { const l = Math.round(Math.sqrt(r * r + r * .6 - j * j)); px(x - l, y + j, k, l * 2 + 1); } };
+  const image = (x, y, L, P) => L.forEach((r, j) => [...r].forEach((k, i) => P[k] && px(x + i, y + j, P[k])));
+
+  /* ---------- lettres ---------- */
+  const LETTRES = { A: "0E11111F111111", B: "1E11111E11111E", C: "0E11101010110E", D: "1E11111111111E", E: "1F10101E10101F", F: "1F10101E101010", G: "0E11101713110F", H: "1111111F111111", I: "0E04040404040E", J: "0702020202120C", K: "11121418141211", L: "1010101010101F", M: "111B1515111111", N: "11191513111111", O: "0E11111111110E", P: "1E11111E101010", Q: "0E11111115120D", R: "1E11111E141211", S: "0F10100E01011E", T: "1F040404040404", U: "1111111111110E", V: "11111111110A04", W: "11111115151B11", X: "11110A040A1111", Y: "11110A04040404", Z: "1F01020408101F",
+  0: "0E11111111110E", 1: "040C040404040E", 2: "0E11010204081F", 3: "1F02040201110E", 4: "02060A121F0202", 5: "1F101E0101110E", 6: "0608101E11110E", 7: "1F010204080808", 8: "0E11110E11110E", 9: "0E11110F01020C", " ": "00000000000000", "!": "04040404040004", ",": "00000000000408", "'": "04040800000000", "-": "0000000E000000" };
+  const ACC = { "É": ["E", "0204"], "À": ["A", "0804"], "Î": ["I", "040A"], "Ô": ["O", "040A"] };
+  const sait = (m) => m in LETTRES || m in ACC;
+  /* une ligne de texte ; taille : côté d'un pixel de lettre, en pixels de la page */
+  const ecrire = (texte, couleur, taille, bord = "") => {
+    const l = [...texte], n = document.createElement("canvas"); n.width = l.length * 6 + 3; n.height = 13; const q = n.getContext("2d");
+    const trait = (d, x, y0, k) => { q.fillStyle = k; for (let y = 0; y < d.length / 2; y++) { const v = parseInt(d.slice(y * 2, y * 2 + 2), 16); for (let z = 0; z < 5; z++) if (v >> (4 - z) & 1) q.fillRect(x + z, y0 + y, 1, 1); } };
+    const pose = (dx, dy, k) => l.forEach((m, i) => { const [b, a] = ACC[m] || [m]; trait(LETTRES[b], 1 + i * 6 + dx, 4 + dy, k); if (a) trait(a, 1 + i * 6 + dx, 1 + dy, k); });
+    if (bord) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [1, 2], [0, 2], [2, 2], [2, 1]]) pose(a, b, bord);
+    pose(0, 0, couleur); n.style.cssText = `width:${n.width * taille}px;height:${n.height * taille}px;margin-top:${-taille * (l.some((m) => ACC[m]) ? 1 : 3)}px`; return n;
+  };
+
+  /* un objet dessiné à part, puis posé avec son contour */
+  const objet = (f, k = NOIR) => { const t = document.createElement("canvas"); t.width = W; t.height = H; c = t.getContext("2d"); f(); if (griser) { const d = c.getImageData(0, 0, W, H); for (let i = 0; i < d.data.length; i += 4) { const g = 30 + (d.data[i] * .3 + d.data[i + 1] * .59 + d.data[i + 2] * .11) * .82; d.data[i] = g; d.data[i + 1] = g + 3; d.data[i + 2] = g + 12; } c.putImageData(d, 0, 0); } const o = document.createElement("canvas"); o.width = W; o.height = H; const q = o.getContext("2d"); q.drawImage(t, 0, 0); q.globalCompositeOperation = "source-in"; q.fillStyle = k; q.fillRect(0, 0, W, H); c = sol; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) c.drawImage(o, a, b); c.drawImage(t, 0, 0); };
+  const pan = (x, y, l, h, k, d, e = 3) => { px(x, y, k, l, h); px(x + l - e, y, d, e, h); };
+
+  /* ---------- personnages ---------- */
+  const pion = (x, y) => objet(() => image(x - 4, y - 14, ["..bbbbb..", ".bbbbbbb.", ".bbttttt.", ".bbttttt.", ".bbbbbbb.", "..bbbbb..", ".bbbbbbb.", "bbbbbbbbb", "b.bbbbb.b", "..ggggg..", "..bb.bb..", "..gg.gg.."], { b: "#fffaf0", t: "#2fa7b4", g: "#b9b49c" }));
+  const zombie = (x, y) => objet(() => image(x, y, [".vvvv..", "vvvvvv.", "vrvvrv.", "vvvvvv.", ".vnnv..", "vbbbbvv", "..bbb..", "..bbb..", "..mmm..", "..m.m..", ".mm.mm."], { v: "#8fc46a", r: "#d8383a", n: "#33472e", b: "#5d6fa8", m: "#6b4b3a" }));
+  const ruban = (x, y, l) => objet(() => { px(x, y, "#9a6a3c", 2, 8); px(x + l, y, "#9a6a3c", 2, 8); for (let i = 2; i < l; i++) px(x + i, y + 1, (i >> 2) % 2 ? "#20202c" : "#ffd23c", 1, 3); });
+  const barrage = (x, y, l = 26) => objet(() => { for (let i = 0; i < l; i++) px(x + i, y, (i >> 2) % 2 ? "#d8383a" : "#ffffff", 1, 4); px(x + 2, y + 4, "#70747e", 2, 3); px(x + l - 4, y + 4, "#70747e", 2, 3); });
+  const oiseau = (x, y) => objet(() => image(x, y, ["..bb..........bb..", ".bbbbb......bbbbb.", "bbcbbbb.rr.bbbbcbb", "...bbbbbrybbbbb...", ".....bbccccbb.....", ".......cccc.......", "........bb........"], { b: "#a86f3f", c: "#ffe9b8", r: "#d8383a", y: "#ffd23c" }));
+  const dino = (x, y) => objet(() => image(x, y, [".vvv.....................", "vnvvv....................", "vvvvv....................", "...vv....................", "...vvv...................", "...vvv...................", "....vvv..vvvvvv..........", "....vvvvvvvvvvvvv........", ".....vvvvvvvvvvvvvv......", ".....vvvvvvvvvvvvvvvv....", ".....vcccccccccvvv.vvvvv.", "......cccccccccvv.....vvv", "......vv.vv.vv.vv........", "......vv.vv.vv.vv........"], { v: "#3f9c86", c: "#bfe3b0", n: "#20202c" }));
+
+  /* ---------- terrain ---------- */
+  const V = { h: "#62cf4c", o: "#3f9f38", f: "#2b7a2c", t: "#4db840" }, GRIS = { h: "#d8c8a4", o: "#b09a76", f: "#8a7656", t: "#c3b08a" };
+  const plateau = (poly, h, T = V, mer = 1) => { const t = document.createElement("canvas"); t.width = W; t.height = H; const q = t.getContext("2d"); q.beginPath(); poly.forEach(([x, y]) => q.lineTo(x, y)); q.fill(); const d = q.getImageData(0, 0, W, H).data, m = (x, y) => x >= 0 && y >= 0 && x < W && y < H && d[(y * W + x) * 4 + 3] > 127, coins = new Set(poly.map((p) => p[0]));
+  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (m(x, y) && !m(x, y + 1)) { const pente = m(x - 1, y + 1) || m(x + 1, y + 1), bord = !m(x - 1, y) && !m(x - 1, y - 2) || !m(x + 1, y) && !m(x + 1, y - 2);
+    for (let i = 1; i <= h; i++) px(x, y + i, bord || (coins.has(x) || x % 41 === 7) && i > 3 ? NOIR : pente ? "#bf8350" : "#dba067"); px(x, y + h + 1, NOIR); if (mer) { px(x, y + h + 2, "#ffffff"); px(x, y + h + 3, "#8fe0c0"); } }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (m(x, y)) { let e = 9; for (let k = 1; k < 5; k++) if (!m(x - k, y) || !m(x + k, y) || !m(x, y - k) || !m(x, y + k)) { e = k; break; } const s = [0, 1, 1, 1, 0][(x + y) % 5]; px(x, y, e === 1 ? NOIR : e <= 2 + s ? T.f : e === 3 + s ? T.o : T.h); if (e > 6 && x % 17 < 3 && (y + (x / 17 | 0) * 5) % 13 < 2) px(x, y, T.t); }
+    for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (m(x, y) && !m(x, y + 1)) { const s = [0, 2, 3, 3, 2, 0][x % 6]; for (let i = 0; i < s; i++) px(x, y + i, T.f); px(x, y + s, NOIR); } };
+  const chemin = (L) => { for (let i = 1; i < L.length; i++) { const [a, b] = L[i - 1], [x, y] = L[i], n = Math.max(Math.abs(x - a), Math.abs(y - b)); for (let k = 0; k <= n; k++) disque(Math.round(a + (x - a) * k / n), Math.round(b + (y - b) * k / n), 3, "#fbeebc"); } };
+  const pont = (x0, x1, y) => { px(x0, y + 7, "#16306f", x1 - x0, 4); for (let x = x0; x < x1; x += 8) objet(() => { px(x + 1, y - 6, "#b9b29a", 6, 13); px(x, y - 4, "#b9b29a", 8, 9); px(x + 1, y - 5, "#e6dfc4", 5, 3); px(x + 1, y + 4, "#8c856e", 6, 2); }); };
+  const echelle = (x, y, h) => { objet(() => { for (let i = 2; i < h; i += 5) px(x - 4, y + i, "#c98a4e", 9, 2); px(x - 6, y, "#fbeebc", 2, h); px(x + 5, y, "#fbeebc", 2, h); }); };
+  const dome = (x, y, l, h, a, b, d) => objet(() => { for (let i = 0; i < h; i++) { const m = i < l / 2 ? Math.round(Math.sqrt((l / 2) ** 2 - (l / 2 - i - .5) ** 2)) : l / 2 | 0; for (let k = -m; k <= m; k++) px(x + k, y - h + i, k > m * .45 ? b : a); } px(x - l * .25, y - h + 2, d, 2, 2); });
+  const arbre = (x, y) => { objet(() => px(x - 2, y - 4, "#e0a86e", 5, 4)); dome(x, y - 3, 13, 11, "#3f9f38", "#2b7a2c", "#8be06a"); }, buisson = (x, y) => dome(x, y, 7, 6, "#4db840", "#2b7a2c", "#a5ee86");
+  const mont = (x, y, l, h) => objet(() => { for (let i = 0; i < h; i++) { const m = Math.round(2 + (l / 2 - 2) * Math.pow(i / h, .9)); for (let k = -m; k <= m; k++) { const z = i < h * .34 + [0, 2, 3, 2, 0, -1][(k + 60) % 6]; px(x + k, y - h + i, z ? (k > m * .3 ? "#c9d8f0" : "#ffffff") : k > m * .3 ? "#a8693e" : "#dba067"); } } });
+
+  /* ---------- volcan : cône trapu, large cratère où l'on voit le lac de lave, une coulée jusqu'à la mer ---------- */
+  const fumee = (x, y) => { for (const [a, b, L] of [[0, 0, [[0, 0, 3], [4, -2, 3]]], [7, -9, [[0, 0, 4], [6, -1, 4], [3, -4, 4]]]]) objet(() => { for (const [i, j, q] of L) disque(x + a + i, y + b + j, q, "#dfe8ff"); for (const [i, j, q] of L) disque(x + a + i - 1, y + b + j - 1, q - 1, "#ffffff"); }); };
+  const LAVE = "#6a1710", lave = (P) => { const f = (e, k) => { for (let i = 1; i < P.length; i++) { const [a, b, l] = P[i - 1], [d, h, m] = P[i], n = Math.max(1, Math.abs(h - b), Math.abs(d - a)); for (let s = 0; s <= n; s++) { const X = a + (d - a) * s / n, w = Math.max(1, Math.round(l + (m - l) * s / n) - e); px(Math.round(X - w / 2), b + (h - b) * s / n, k, w, 1); } } }; objet(() => f(0, "#f2521b"), LAVE); f(2, "#ff8f24"); f(4, "#ffdf4a"); };
+  const large = (x, y, [a, b, H]) => { const A = 14, l = 58, h = 29; const m = (i) => Math.round(A + (l / 2 - A) * Math.pow(i / h, 1.5) + [0, 1, 1, 0][(i >> 1) % 4]), ell = (b, k, a) => Math.round(b * Math.sqrt(Math.max(0, 1 - (k / a) ** 2)));
+  objet(() => { for (let i = 0; i < h + 3; i++) { const M = m(Math.min(i, h)); for (let k = -M; k <= M; k++) { if (i >= h && Math.abs(k) > M - (i - h + 1) * 4) continue; const z = k / M, q = z < -.45 ? 0 : z < .35 ? 1 : 2, T = ["#c0785a", "#9a5648", "#6e3a3c", "#50282f"], u = ((k + 60 + ((i / 6 | 0) % 2) * 5) % 10 + 10) % 10, e = i > 7 && (i % 6 === 0 && u > 1 && u < 7 || i % 6 === 1 && (u === 1 || u === 7)); px(x + k, y - h + i, T[q + (e ? 1 : 0)]); } }
+    for (let k = -A - 1; k <= A + 1; k++) { const d = ell(5, k, A + 1.5); px(x + k, y - h - d, k < 0 ? "#d8947a" : "#9a5648", 1, d * 2 + 1); } });
+    for (let k = -A + 2; k <= A - 2; k++) { const d = ell(3, k, A - 1.5); px(x + k, y - h - d, "#50282f", 1, d * 2 + 1); px(x + k, y - h - d + 2, "#f2521b", 1, Math.max(0, d * 2 - 1)); } px(x - 7, y - h + 1, "#ffdf4a", 9); px(x + 1, y - h, "#ff8f24", 7);
+    lave([[x - 3, y - h + 2, 8], [x - 4, y - h + 9, 6], [x - 1, y - h + 16, 8], [x - 3, y - 1, 10], [x - 4, y + 2, 11], [a, b - 4, 9], [a, b, 10], [a, b + H, 10]]); lave([[x + 8, y - h + 3, 4], [x + 11, y - h + 13, 5]]); };
+  /* la coulée tombe dans la mer et fait de la vapeur */
+  const volcan = (x, y, [a, b, h]) => { large(x, y, [a, b, h]); objet(() => { for (const [i, j, q] of [[-8, 1, 3], [-3, 0, 3], [3, 0, 4], [8, 1, 3]]) disque(a + i, b + h + j, q, "#ffffff"); }); };
+
+  /* ---------- bâtiments ---------- */
+  const hutte = (x, y, a, b) => objet(() => { pan(x - 7, y - 8, 15, 8, "#fff0cc", "#dcb98a"); for (let i = 0; i < 7; i++) { const m = [4, 7, 8, 9, 10, 10, 10][i]; px(x - m, y - 15 + i, a, m * 2 + 1); px(x + m - 4, y - 15 + i, b, 5); } for (let i = -10; i < 10; i += 5) px(x + i, y - 8, a, 3, 1); px(x - 2, y - 5, NOIR, 4, 5); });
+  const immeuble = (x, y, l, h, k, d, casse) => objet(() => { pan(x, y - h, l, h, k, d); if (casse) for (let i = 0; i < l; i++) c.clearRect(x + i, y - h, 1, [0, 2, 4, 2, 5, 3, 1, 0, 2, 4, 1, 3][i % 12]); for (let j = 7; j < h - 4; j += 6) for (let i = 2; i < l - 4; i += 4) px(x + i, y - h + j, al() > .6 ? "#ffd23c" : NOIR, 2, 3); });
+  /* école des héros : de la même famille que les maisons du village, avec un drapeau étoilé */
+  const academie = (x, y) => objet(() => { const TO = "#f2b21c", TD = "#cf8212"; pan(x - 11, y - 9, 23, 9, "#fff0cc", "#dcb98a"); for (let i = 0; i < 6; i++) { const m = [9, 11, 12, 13, 14, 14][i]; px(x - m, y - 15 + i, TO, m * 2 + 1); px(x + m - 5, y - 15 + i, TD, 6); } for (let i = -14; i < 14; i += 5) px(x + i, y - 9, i > 6 ? TD : TO, 3, 1);
+    pan(x - 4, y - 21, 9, 7, "#fff0cc", "#dcb98a"); for (let i = 0; i < 6; i++) { const m = [1, 3, 5, 6, 6, 7][i]; px(x - m, y - 27 + i, TO, m * 2 + 1); px(x + m - 2, y - 27 + i, TD, 3); } px(x - 1, y - 19, "#3f8cf0", 3, 4);
+    px(x, y - 36, "#b9bcc8", 1, 9); px(x + 1, y - 36, "#2c62b8", 11, 8); image(x + 3, y - 35, ["...e...", "..eee..", "eeeeeee", ".eeeee.", ".ee.ee.", ".e...e."], { e: "#ffdf4a" }); px(x - 2, y - 6, NOIR, 5, 6); px(x - 8, y - 6, "#3f8cf0", 3, 3); px(x + 5, y - 6, "#3f8cf0", 3, 3); });
+  /* l'ADN pousse comme une liane : un brin rouge, un brin vert */
+  const liane = (x, y, h) => { objet(() => { for (let i = 0; i < h; i++) { const q = i * .34 + .5, a = Math.round(Math.cos(q) * 6), dv = Math.sin(q) > 0; if (i % 3 === 1 && Math.abs(a) > 1) px(x - Math.abs(a), y - i, "#fff0cc", Math.abs(a) * 2 + 1);
+    const R = () => px(x + a - 1, y - i, "#e03c3c", 3), G = () => px(x - a - 1, y - i, "#a5ee86", 3); dv ? (G(), R()) : (R(), G()); } }); for (const s of [-5, 3]) dome(x + s, y + 4, 7, 6, "#4db840", "#2b7a2c", "#a5ee86"); };
+
+  /* ---------- les points du chemin : un rond par jeu, symbole centré ; fermé : gris, avec un cadenas ---------- */
+  const point = (quoi, x, y, ouvert) => { disque(x, y, 8, "#fbeebc"); griser = !ouvert; const rond = (a, b) => { disque(x, y, 6, b); disque(x - 1, y - 1, 5, a); };
+    if (quoi === "ball") { objet(() => { rond("#ffffff", "#c3cbe0"); const p = c.getImageData(x - 7, y - 7, 15, 7).data; for (let j = 0; j < 7; j++) for (let k = 0; k < 15; k++) { const n = (j * 15 + k) * 4; if (p[n + 3]) px(x - 7 + k, y - 7 + j, p[n] > 240 ? "#d8383a" : "#a3242e"); } px(x - 6, y, "#20202c", 13, 1); px(x - 1, y - 2, "#20202c", 3, 5); px(x - 2, y - 1, "#20202c", 5, 3); px(x - 1, y - 1, "#ffffff", 3, 3); px(x - 4, y - 4, "#ff9a8c", 2, 2); }); }
+    if (quoi === "heros") objet(() => { rond("#3f8cf0", "#2c62b8"); image(x - 4, y - 4, ["....e....", "...eee...", "...eee...", "eeeeeeeee", ".eeeeeee.", "..eeeee..", ".eee.eee.", ".ee...ee."], { e: "#ffdf4a" }); });
+    /* contour brun : en noir, il se mélange au symbole */
+    if (quoi === "danger") objet(() => { rond("#ffd23c", "#dd9a1c"); image(x - 5, y - 5, ["...b...b...", "..b.....b..", "..bb...bb..", "...bb.bb...", ".bbbbbbbbb.", "b...b.b...b", "b...bbb...b", "b....b....b", "....b.b....", "..bb...bb.."], { b: "#101018" }); }, ouvert ? "#a8650f" : "#6a6c78");
+    if (quoi === "lapin") objet(() => { rond("#9a6fe0", "#7a4fc0"); image(x - 4, y - 5, [".bb...bb.", ".br...rb.", ".br...rb.", ".bb...bb.", ".bbbbbbb.", "bbbbbbbbb", "bbnbbbnbb", "bbbbrbbbb", ".bbbbbbb.", "..bbbbb.."], { b: "#ffffff", r: "#f08fa0", n: "#20202c" }); });
+    if (quoi === "ammonite") objet(() => { rond("#35a3ad", "#24808c"); image(x - 5, y - 5, ["...ococ....", ".cocococo..", ".oosssssoc.", "cosooooosoo", "oosoossosoc", "cososososoo", "oosooososss", "coosssoo...", ".cocooc....", "...oo......"], { o: "#ffd993", c: "#d08c48", s: "#6b3319" }); });
+    griser = false; if (!ouvert) objet(() => { px(x + 5, y + 2, "#ffd23c", 5, 1); px(x + 5, y + 3, "#ffd23c"); px(x + 9, y + 3, "#ffd23c"); px(x + 4, y + 5, "#ffd23c", 7, 4); px(x + 7, y + 6, "#101018", 1, 2); }); };
+
+  /* ---------- les deux cartes ---------- */
+  const FONDS = {
+    ordinateur() {
+      plateau([[74, 126], [84, 108], [236, 108], [262, 134], [262, 158], [244, 176], [96, 176], [74, 160]], 14);
+      plateau([[280, 146], [288, 138], [356, 138], [364, 146], [364, 172], [354, 180], [290, 180], [280, 170]], 12, GRIS);
+      plateau([[78, 54], [88, 44], [204, 44], [214, 54], [214, 84], [204, 94], [90, 94], [78, 84]], 20, V, 0);
+      plateau([[256, 60], [268, 46], [346, 46], [356, 58], [356, 88], [344, 98], [270, 98], [256, 86]], 20, GRIS);
+      for (const [x, y] of [[238, 214], [376, 210], [72, 212], [228, 62]]) plateau([[x - 7, y - 5], [x + 7, y - 5], [x + 9, y], [x + 6, y + 4], [x - 6, y + 4], [x - 9, y]], 7);
+      pont(214, 256, 86); pont(262, 282, 160); echelle(140, 93, 24);
+      chemin([[104, 88], [206, 88]]); chemin([[264, 86], [282, 90]]); chemin([[140, 120], [140, 152], [148, 160], [252, 160]]); chemin([[140, 152], [132, 160], [124, 160]]); chemin([[288, 160], [296, 170]]);
+      mont(156, 74, 26, 24); mont(194, 74, 26, 24); mont(175, 79, 32, 32); academie(103, 79); liane(133, 79, 29); volcan(322, 84, [303, 98, 21]); dino(266, 64);
+      objet(() => { px(162, 124, "#fbeebc", 34, 22); px(159, 128, "#fbeebc", 40, 14); }); px(164, 126, "#3f8cf0", 30, 18); px(161, 129, "#3f8cf0", 36, 12); px(168, 131, "#a9ccff", 6); px(182, 137, "#a9ccff", 6);
+      for (const [x, y] of [[88, 128], [102, 128], [116, 128], [95, 138], [109, 138], [88, 148], [102, 148], [116, 148], [95, 158], [109, 158], [102, 168]]) arbre(x, y);
+      hutte(216, 136, "#e03c3c", "#a82830"); hutte(238, 140, "#3f8cf0", "#2c62b8"); ruban(214, 142, 26);
+      immeuble(300, 166, 12, 36, "#9aa4bc", "#6a748c"); immeuble(314, 164, 13, 46, "#b9c2d4", "#8690a8", 1); immeuble(329, 164, 12, 34, "#8a94ae", "#5e6882"); immeuble(343, 166, 13, 42, "#a8b2c8", "#767f98", 1); barrage(311, 169, 28); zombie(345, 167);
+      for (const [x, y] of [[156, 174], [165, 174], [212, 174], [221, 174], [204, 118], [176, 116]]) buisson(x, y);
+      for (const [x, y, l] of [[372, 34, 26], [392, 39, 30], [226, 32, 24], [4, 204, 30]]) { px(x, y, "#ffffff", l, 5); px(x + 3, y - 2, "#ffffff", l - 8, 2); px(x + 5, y + 5, "#dfe8ff", l - 7, 1); }
+    },
+    /* des terrasses en zigzag, de haut en bas, reliées par des échelles ; la plus basse se dessine d'abord */
+    telephone() {
+      plateau([[4, 376], [78, 376], [78, 392], [72, 400], [72, 446], [64, 454], [10, 454], [2, 446], [2, 384]], 14, GRIS);
+      plateau([[52, 300], [122, 300], [128, 306], [128, 358], [120, 366], [70, 366], [62, 358], [62, 322], [52, 314]], 14, GRIS);
+      plateau([[4, 212], [78, 212], [78, 226], [68, 232], [68, 284], [60, 292], [10, 292], [2, 284], [2, 220]], 14);
+      plateau([[52, 138], [122, 138], [128, 144], [128, 196], [120, 204], [70, 204], [62, 196], [62, 158], [52, 150]], 14);
+      plateau([[8, 62], [60, 62], [67, 69], [67, 122], [60, 130], [10, 130], [2, 122], [2, 69]], 14);
+      plateau([[103, 458], [117, 458], [119, 463], [116, 467], [104, 467], [101, 463]], 6);
+      echelle(58, 129, 18); echelle(71, 203, 18); echelle(58, 291, 18); echelle(71, 365, 18);
+      chemin([[20, 121], [54, 121], [58, 126]]); chemin([[58, 150], [70, 162], [70, 200]]); chemin([[71, 224], [58, 236], [58, 288]]); chemin([[58, 312], [70, 324], [70, 360]]); chemin([[71, 386], [62, 398], [62, 420]]);
+      mont(16, 84, 22, 20); mont(52, 84, 22, 20); mont(34, 86, 26, 27); academie(21, 112); liane(51, 113, 24);
+      for (const [x, y] of [[90, 158], [104, 158], [118, 158], [97, 168], [111, 168], [90, 178], [104, 178], [118, 178], [97, 188], [111, 188]]) arbre(x, y);
+      hutte(16, 240, "#e03c3c", "#a82830"); hutte(39, 236, "#3f8cf0", "#2c62b8"); ruban(12, 247, 30);
+      px(12, 266, "#fbeebc", 34, 20); px(9, 269, "#fbeebc", 40, 14); px(14, 268, "#3f8cf0", 30, 16); px(11, 271, "#3f8cf0", 36, 10); px(17, 272, "#a9ccff", 6); px(30, 277, "#a9ccff", 6);
+      immeuble(79, 344, 11, 26, "#9aa4bc", "#6a748c"); immeuble(91, 342, 12, 36, "#b9c2d4", "#8690a8", 1); immeuble(104, 342, 11, 25, "#8a94ae", "#5e6882"); immeuble(116, 344, 11, 32, "#a8b2c8", "#767f98", 1); barrage(85, 348, 26); zombie(117, 347);
+      volcan(32, 428, [22, 454, 15]); dino(44, 436); buisson(76, 148);
+      for (const [x, y, l] of [[84, 48, 30], [96, 384, 28], [100, 436, 24]]) { px(x, y, "#ffffff", l, 5); px(x + 3, y - 2, "#ffffff", l - 8, 2); px(x + 5, y + 5, "#dfe8ff", l - 7, 1); }
+    },
+  };
+  /* ce qui bouge, à part du décor : fumée du volcan et oiseau de la forêt */
+  const VIE = { ordinateur: { fumee: [324, 45], oiseau: [92, 133] }, telephone: { fumee: [34, 389], oiseau: [95, 164] } };
+  return {
+    TAILLES, LETTRES, sait, ecrire,
+    /* la mer et ses vagues ; ox : place de la carte sur une toile plus large */
+    mer(ctx, ox) { commencer(ctx); px(0, 0, "#2b5fe2", W, H); const d = ox % 14 - 14; for (let y = 26, r = 0; y < H; y += 7, r++) for (let x = d + (r % 2) * 7; x < W; x += 14) { px(x, y + 1, "#6f9dff"); px(x + 1, y, "#6f9dff", 2); px(x + 3, y + 1, "#6f9dff"); } },
+    fond(ctx, carte) { commencer(ctx); g = 5; FONDS[carte](); },
+    point(ctx, quoi, x, y, ouvert) { commencer(ctx); point(quoi, x, y, ouvert); },
+    vie(ctx, carte) { commencer(ctx); fumee(...VIE[carte].fumee); oiseau(...VIE[carte].oiseau); },
+    pion(ctx, x, y) { commencer(ctx); pion(x, y); },
+  };
+})();

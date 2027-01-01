@@ -8,9 +8,11 @@ const TEXTES = {
   sansMemoire: "Ce navigateur n'enregistre rien : le jeu ne peut pas s'ouvrir ici.",
   gagne: "%j : le jeu est ouvert.",
 };
+/* l'état des jeux en lettres pixel, en majuscules : une ligne par élément */
+const ETATS_PIXELS = { ferme: ["TERMINE", "L'ACTIVITÉ"], ouvert: ["OUVERT"], bientot: ["BIENTÔT"], record: ["RECORD %n"], normal: "MODE NORMAL", facile: "MODE FACILE" };
 /* d'où part le petit scientifique */
 const DEPART = { ordinateur: [176, 162], telephone: [70, 172] };
-/* lettres : le nom écrit en pixels, une ligne par élément ; lien : « ?ile » fait apparaître « Retour à l'île » dans le jeu ; score : où le jeu range ses records
+/* lettres : le nom écrit en pixels, une ligne par élément (d'autres lignes possibles sur téléphone) ; lien : « ?ile » fait apparaître « Retour à l'île » dans le jeu ; score : où le jeu range ses records
    vignette : centre de l'image ; point : rond sur le chemin ; de, par : le chemin part du point de ce jeu (ou de « depart ») et passe par ces virages */
 const JEUX = [
   { id: "nouveaux-alleles", jeu: "Le mémory des mutations", lettres: ["LE MÉMORY", "DES MUTATIONS"], activite: "L'apparition de nouveaux allèles", lien: "/nouveaux-alleles/?ile#memory", vignette: "memory.webp", score: "", point: "heros",
@@ -18,7 +20,7 @@ const JEUX = [
   { id: "pokemon-evolution", jeu: "À table, Roucarnage !", lettres: ["À TABLE,", "ROUCARNAGE !"], activite: "Pokémon Évolution", lien: "/pokemon-evolution/?ile#bonus", vignette: "roucarnage.webp", score: "pokemon-evolution-bonus", point: "ball",
     ordinateur: { vignette: [34, 170], point: [128, 160], de: "depart", par: [] }, telephone: { vignette: [31, 183], point: [70, 186], de: "depart", par: [] } },
   { id: "monsieur-lapin", jeu: "Caryotypes, s'il vous plaît", lettres: ["CARYOTYPES,", "S'IL VOUS PLAÎT"], activite: "Qui a tué Monsieur Lapin ?", lien: "/monsieur-lapin/?ile#bonus", vignette: "caryotypes.webp", score: "monsieur-lapin-bonus", point: "lapin",
-    ordinateur: { vignette: [190, 217], point: [228, 160], de: "depart", par: [] }, telephone: { vignette: [98, 262], point: [58, 262], de: "pokemon-evolution", par: [] } },
+    ordinateur: { vignette: [190, 217], point: [228, 160], de: "depart", par: [] }, telephone: { lettres: ["CARYOTYPES,", "S'IL VOUS", "PLAÎT"], vignette: [98, 262], point: [58, 262], de: "pokemon-evolution", par: [] } },
   { id: "apocalypse", jeu: "Sauve ta peau", lettres: ["SAUVE TA PEAU"], activite: "Apocalypse", lien: "/apocalypse/?ile#course", vignette: "sauve-ta-peau.webp", score: "apocalypse-course", point: "danger",
     ordinateur: { vignette: [395, 158], point: [294, 169], de: "monsieur-lapin", par: [] }, telephone: { vignette: [31, 342], point: [70, 350], de: "monsieur-lapin", par: [] } },
   { id: "la-vie-en-mouvement", jeu: "La vie en mouvement", lettres: ["LA VIE EN", "MOUVEMENT"], bientot: true, point: "ammonite",

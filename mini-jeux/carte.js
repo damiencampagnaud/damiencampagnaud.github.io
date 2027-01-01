@@ -78,9 +78,9 @@ const CARTE = (() => {
       li.querySelector(".panneau")?.remove(); li.firstElementChild.append(p);
     }
     /* petite échelle sur ordinateur : la première vignette est tout en haut à gauche, le titre passe au-dessus de l'île */
-    const serre = carte === "ordinateur" && E < 3, dpr = devicePixelRatio || 1;
-    titre.replaceChildren(DESSINS.ecrire("MINI-JEUX", "#ffd23c", serre ? e : Math.round(e * 1.5 * dpr) / dpr, "#101018"));
-    Object.assign(titre.parentElement.style, { left: serre ? (ox + 84) * E + "px" : "18px", top: tete.offsetHeight + (serre ? 8 : 10) + "px" }); ecran.classList.toggle("serre", serre);
+    const serre = carte === "ordinateur" && E < 3, dpr = devicePixelRatio || 1, lettre = serre ? e : Math.round(e * 1.5 * dpr) / dpr;
+    titre.replaceChildren(DESSINS.ecrire("MINI-JEUX", "#ffd23c", lettre, "#101018"));
+    Object.assign(titre.parentElement.style, { left: serre ? (ox + 84) * E + "px" : "18px", top: tete.offsetHeight + (serre ? 8 : 3 + 3 * lettre) + "px" }); ecran.classList.toggle("serre", serre);
   }
   function ajuster() {
     const l = document.documentElement.clientWidth, dpr = devicePixelRatio || 1; carte = choisirCarte(l); E = echelle(l, innerHeight, dpr, carte); e = Math.max(Math.ceil(1.5 * dpr), Math.round(E * 2 / 3 * dpr)) / dpr;

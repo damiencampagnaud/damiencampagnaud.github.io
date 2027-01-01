@@ -18,6 +18,8 @@ const img = (f) => `images/${f}.webp`;
 const CLE = "pokemon-evolution";
 scene.dataset.lot = "RGFtaWVuIENhbXBhZ25hdWQsIHBva2Vtb24tZXZvbHV0aW9uLCAyMDI2";
 const vierge = () => ({ niveau: "", ou: "", page: "", trouves: [], lus: [], accueilli: [], combat: {}, gagnes: [], decouvertes: [], labo: "", choix: "", fini: false, rappels: [], rang: 0, oubli: "", retour: "", ko: "", indice: "" });
+/* ancienne page gardée par le navigateur, sans ile.js : l'activité marche quand même */
+window.ILE ||= { contient: () => false, ajouter() {}, encart: () => "", bouton() {} };
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
 if (partie.page && !NIVEAUX[partie.niveau]) partie.niveau = "2nde"; // parties commencées avant le choix du niveau

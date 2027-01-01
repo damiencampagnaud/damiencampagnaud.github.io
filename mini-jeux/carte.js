@@ -54,9 +54,9 @@ const CARTE = (() => {
     const [a, b] = route[i], [u, v] = route[i + 1], k = longueurs[i] ? Math.min(1, d / longueurs[i]) : 1;
     pion = [Math.round(a + (u - a) * k), Math.round(b + (v - b) * k)]; if (u !== a) sens = Math.sign(u - a); pas = ms === DUREE ? 0 : Math.floor(ms / 70) % 4; montrer();
   }
+  function chemin(id) { const route = trajet(carte, id), longueurs = route.slice(1).map(([a, b], i) => Math.hypot(a - route[i][0], b - route[i][1])); return { route, longueurs, total: longueurs.reduce((a, b) => a + b, 0) }; }
   function marcher(id, lien) {
-    const route = trajet(carte, id), longueurs = route.slice(1).map(([a, b], i) => Math.hypot(a - route[i][0], b - route[i][1]));
-    marche = { route, longueurs, total: longueurs.reduce((a, b) => a + b, 0), debut: performance.now(), fin: setTimeout(() => location.href = lien, DUREE) }; // le jeu s'ouvre même si l'animation s'arrête
+    marche = { id, ...chemin(id), debut: performance.now(), fin: setTimeout(() => location.href = lien, DUREE) }; // le jeu s'ouvre même si l'animation s'arrête
   }
   function arreter() { clearTimeout(marche?.fin); marche = null; }
   function revenir() { arreter(); pas = 0; sens = 1; pion = [...DEPART[carte]]; }
@@ -66,6 +66,8 @@ const CARTE = (() => {
     if (marche || reduites.matches) return arreter();
     ev.preventDefault(); marcher(a.closest(".jeu").dataset.jeu, a.href);
   });
+  /* un clic ailleurs (menu, cadenas) pendant la marche : le jeu ne s'ouvre plus */
+  document.addEventListener("click", (ev) => { if (marche && !ev.target.closest(".jeu a") && ev.target.closest("a,button")) { revenir(); peindre(); } }, true);
   /* le nom et l'état en lettres pixel ; le vrai texte est à côté, pour les lecteurs d'écran */
   function habiller() {
     for (const jeu of JEUX) {
@@ -87,7 +89,8 @@ const CARTE = (() => {
     const [W, H] = DESSINS.TAILLES[carte]; haut = Math.round((tete.offsetHeight - SOUS_TETE[carte] * E) * dpr) / dpr;
     toile.width = Math.max(W, Math.ceil(l / E)); toile.height = Math.max(carte === "ordinateur" && E < 3 ? H + 8 : H, Math.ceil((innerHeight - haut - pied.offsetHeight) / E)); ox = (toile.width - W) >> 1;
     toile.style.cssText = `width:${toile.width * E}px;height:${toile.height * E}px;top:${haut}px`; ecran.style.height = haut + toile.height * E + "px"; ecran.style.setProperty("--E", E); ecran.dataset.carte = carte;
-    [scene.width, scene.height] = [toile.width, toile.height]; revenir(); composer(); habiller(); peindre();
+    [scene.width, scene.height] = [toile.width, toile.height]; if (marche) { Object.assign(marche, chemin(marche.id)); pion = [...DEPART[carte]]; } else revenir(); composer(); // l'écran change pendant la marche : elle continue
+     habiller(); peindre();
   }
   ajuster(); requestAnimationFrame(image); reduites.addEventListener("change", peindre); addEventListener("resize", ajuster); document.fonts?.ready.then(ajuster); // la police change la hauteur de l'en-tête
   document.addEventListener("jeux-affiches", () => { composer(); habiller(); peindre(); });

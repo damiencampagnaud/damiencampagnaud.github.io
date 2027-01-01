@@ -19,6 +19,8 @@ const PARTIES = { p1: ["q-un", "q-paire", "q-nombre", "q-paires"], p2: ["q-sexe"
   i1: ["indice1"], i2: ["indice2"], i3: ["indice3"], i4: ["indice4"] };
 const LABO = /^p\d$/; // les parties du test du laboratoire
 const vierge = () => ({ page: "", suite: {}, attente: false, reprise: "", retour: false, fini: false });
+/* ancienne page gardée par le navigateur, sans ile.js : l'activité marche quand même */
+window.ILE ||= { contient: () => false, ajouter() {}, encart: () => "", bouton() {} };
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
 if (partie.fini) ILE.ajouter(CLE); // activité finie avant la création de l'île des mini-jeux

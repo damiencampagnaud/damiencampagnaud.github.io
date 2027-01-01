@@ -13,6 +13,8 @@ const CLE = "nouveaux-alleles";
 scene.dataset.lot = "RGFtaWVuIENhbXBhZ25hdWQsIG5vdXZlYXV4LWFsbGVsZXMsIDIwMjY=";
 // attente : erreur au test, le minuteur doit aller au bout avant de recommencer ; suite : questions du test réussies d'affilée (une erreur la remet à zéro) ; retour : l'élève est revenu compléter sa fiche ; fini : tout est réussi, le sommaire (page « completer ») reste accessible partout
 const vierge = () => ({ page: "", vues: [], essais: {}, ok: {}, rate: "", suite: 0, attente: false, retour: false, fini: false });
+/* ancienne page gardée par le navigateur, sans ile.js : l'activité marche quand même */
+window.ILE ||= { contient: () => false, ajouter() {}, encart: () => "", bouton() {} };
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
 if (partie.fini) ILE.ajouter(CLE); // activité finie avant la création de l'île des mini-jeux
@@ -455,6 +457,7 @@ function afficherScene() {
   const id = decodeURIComponent(location.hash.slice(1)), s = SCENES[id] || SCENES[DEPART];
   if (QUIZ.includes(id) && partie.attente) { location.replace("#echec"); return; } // pas de retour au test avant la fin du minuteur
   if (id === "memory" && !partie.fini && !ILE.contient(CLE)) { location.replace(partie.page ? "#completer" : "#accueil"); return; } // le mémory s'ouvre une fois l'activité finie
+  if (id === "fin" && !partie.fini && scenePrecedente?.id === "memory" && partie.page !== "fin") { location.replace("#" + (partie.page || "accueil")); return; } // entré par le code : il retrouve sa place, sans passer par « Winner »
   if (QUIZ.indexOf(id) > partie.suite) { location.replace("#q1"); return; } // le test se fait d'une traite, depuis le début
   if (nettoyer) { nettoyer(); nettoyer = null; }
   if (["completer", "accueil"].includes(s.id)) { partie.retour = false; sauver(); }

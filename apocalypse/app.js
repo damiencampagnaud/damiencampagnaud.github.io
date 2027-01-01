@@ -23,6 +23,8 @@ const MORT = ["mort1", "mort2", "ressusciter", ...TESTS.vie], AVANT_SORTIE = "bi
 const LIBRES = ["accueil", "avertissement"]; // pages toujours permises
 const CARREFOURS = ["s0", "recherche", "danger", "compris", "bien-joue", "certitude", "bravo"]; // d'où l'on revient au sommaire quand on complète sa fiche
 const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, ressuscite: false, retour: false, notes: false, coffre: false, soin: false, virus: false, fini: false });
+/* ancienne page gardée par le navigateur, sans ile.js : l'activité marche quand même */
+window.ILE ||= { contient: () => false, ajouter() {}, encart: () => "", bouton() {} };
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
 if (partie.fini) ILE.ajouter(CLE); // activité finie avant la création de l'île des mini-jeux

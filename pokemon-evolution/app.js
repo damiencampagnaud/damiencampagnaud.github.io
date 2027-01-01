@@ -412,21 +412,22 @@ const ACTIONS = {
 
 
   recherche(s) {
-    const z = ZONES[s.zone], parole = q(".parole"); let parti = false, occupe = false;
+    const z = ZONES[s.zone], parole = q(".parole"); let parti = false, occupe = false, etape = 0;
     const dire = (qui, texte, actions = "") => { parole.innerHTML = boite(qui, texte, actions); parler(parole.querySelector("p")); };
     const taire = () => { finirTexte?.(); parole.innerHTML = ""; };
     const manque = () => z.docs.filter((d) => !partie.lus.includes(d));
     const bouton = (t, cls, vers) => `<button type="button" class="bouton ${cls}" ${vers ? `data-vers="${vers}"` : ""}>${t}</button>`;
     const inviter = () => dire(s.qui, s.pret, bouton(s.combattre, "fort", z.combat));
     const accueillir = (i = 0) => {
-      const dernier = i === s.accueil.length - 1;
+      etape = i; const dernier = i === s.accueil.length - 1;
       dire(s.qui, s.accueil[i], bouton(dernier ? "Chercher" : "Suite", "fort ok"));
       parole.querySelector(".ok").onclick = () => { if (!dernier) { accueillir(i + 1); parole.querySelector(".ok").focus({ preventScroll: true }); } else { ajouter("accueilli", s.zone); taire(); scene.focus({ preventScroll: true }); } };
     };
     q(".dresseur").onclick = () => {
       if (occupe) return;
       bouge(q(".dresseur img"), [{ transform: "none" }, { transform: "translateY(-14px)" }, { transform: "none" }], 320);
-      if (!manque().length) inviter();
+      if (!partie.accueilli.includes(s.zone)) accueillir(etape); // un clic pendant sa présentation ne la fait pas disparaître
+      else if (!manque().length) inviter();
       else if (partie.trouves.length) dire(s.qui, s.lire && z.docs.every((d) => partie.trouves.includes(d)) ? s.lire : s.encore, bouton("D'accord", "fort ok")), parole.querySelector(".ok").onclick = taire;
       else accueillir();
     };
@@ -750,7 +751,8 @@ const ACTIONS = {
 /* ---------- navigation ---------- */
 let affichee = false;
 function afficherScene() {
-  const demande = decodeURIComponent(location.hash.slice(1)), id = Object.hasOwn(SCENES, demande) ? demande : "accueil", s = SCENES[id];
+  let demande = ""; try { demande = decodeURIComponent(location.hash.slice(1)); } catch { /* adresse abîmée, comme « #% » : retour à l'accueil */ }
+  const id = Object.hasOwn(SCENES, demande) ? demande : "accueil", s = SCENES[id];
   const ailleurs = detour(id);
   if (ailleurs) { location.replace("#" + ailleurs); return; }
   nettoyer?.(); nettoyer = null; finirTexte?.();
@@ -768,6 +770,7 @@ function afficherScene() {
   const ancienne = document.createElement("div"); ancienne.className = "ancienne " + scene.className; ancienne.inert = true; ancienne.ariaHidden = "true"; ancienne.append(...scene.childNodes);
   scene.className = "type-" + s.type + (s.zone ? " zone-" + s.zone : ""); scene.style.setProperty("--mx", 0); scene.style.setProperty("--my", 0);
   scene.innerHTML = RENDU[s.type](s);
+  for (const f of ["suiv", "prec"]) scene.classList.toggle("avec-" + f, !!scene.querySelector(":scope > .fleche." + f)); // la boîte de dialogue leur laisse la place
   agrandissables(scene);
   ACTIONS[s.type]?.(s);
   if (affichee) { scene.append(ancienne); setTimeout(() => ancienne.remove(), 600); }

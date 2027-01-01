@@ -124,7 +124,8 @@ body.court main{flex:1}
 @media (max-width:1000px){
   .activites{grid-template-columns:repeat(3,minmax(0,1fr))}
   .groupe{grid-template-columns:minmax(0,1fr);gap:var(--e4)}
-  .groupe>h2{position:static}}
+  .groupe>h2{position:static}
+  .avec-logo{grid-template-columns:minmax(0,1fr);gap:var(--e6)}.avec-logo>.logo{order:0;justify-self:start;width:180px}.loges{order:0;justify-self:start;width:220px}}
 @media (max-width:800px){
   .ligne{--h:72px}.ligne.fine{--h:56px}
   .contenu{padding-top:var(--e5);padding-bottom:var(--e7)}
@@ -132,9 +133,12 @@ body.court main{flex:1}
   .fiche{grid-template-columns:minmax(0,1fr);gap:var(--e4)}
   .activites{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5) var(--e4)}
   .activite{display:block;padding:var(--e4)}.activite:not(.repliee)>*+*{margin-top:var(--e3)}
-  .activite h3{padding-right:0}.activite .reduire{top:var(--e5);right:var(--e5);margin:0}
-  .avec-logo{grid-template-columns:minmax(0,1fr);gap:var(--e6)}.avec-logo>.logo{order:0;justify-self:start;width:180px}.loges{order:0;justify-self:start;width:220px}}
+  .activite h3{padding-right:0}.activite .reduire{top:var(--e5);right:var(--e5);margin:0}}
 /* Le menu passe sous le logo seulement quand il ne tient plus à côté */
-@media (max-width:700px){
+@media (max-width:840px){
   .barre{flex-wrap:wrap;gap:var(--e3) 0;padding-block:var(--e3)}.barre nav{flex-basis:100%;margin:0 0 0 -12px}
   .page-tete{padding-top:168px}}
+/* Cinq liens sur une seule ligne, jusqu'aux plus petits téléphones */
+@media (max-width:520px){
+  .barre nav{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;margin:0 -6px}
+  .barre nav .btn{padding-inline:3px;font-size:clamp(12px,3.6vw,16px);white-space:nowrap}}

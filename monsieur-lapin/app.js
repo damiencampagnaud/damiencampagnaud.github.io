@@ -21,6 +21,7 @@ const LABO = /^p\d$/; // les parties du test du laboratoire
 const vierge = () => ({ page: "", suite: {}, attente: false, reprise: "", retour: false, fini: false });
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
+if (partie.fini) ILE.ajouter(CLE); // activité finie avant la création de l'île des mini-jeux
 const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(partie)); } catch { /* idem */ } };
 const partieDe = (id) => Object.keys(PARTIES).find((t) => PARTIES[t].includes(id));
 function repondre(s, bon) {
@@ -30,12 +31,15 @@ function repondre(s, bon) {
   sauver();
   if (!bon) aller(s.faux);
 }
+/* ce qu'il reste à réussir avant d'avoir fini : début de la première partie incomplète ; vide si tout est réussi */
+const manque = () => { const t = Object.keys(PARTIES).find((t) => (partie.suite[t] || 0) < PARTIES[t].length); return !t ? "" : partie.page ? PARTIES[t][0] : DEPART; };
 /* page à afficher à la place de celle demandée, si l'élève essaie de contourner une étape */
 function detour(id) {
   if (["accueil", "avertissement"].includes(id)) return "";
+  if (id === "bonus") return partie.fini || ILE.contient(CLE) ? "" : manque() || "completer"; // avant l'attente : un jeu ouvert le reste
   if (partie.attente) return id === "perdu" ? "" : "perdu";
   if (id === "perdu") return SCENES[partie.reprise] ? partie.reprise : DEPART;
-  if (id === "bonus") return partie.fini ? "" : DEPART; // le bonus s'ouvre une fois l'enquête finie
+  if (id === "completer" && !partie.fini) return manque(); // la fin se mérite : toutes les parties réussies
   const t = partieDe(id);
   return t && PARTIES[t].indexOf(id) > (partie.suite[t] || 0) ? PARTIES[t][0] : "";
 }
@@ -353,8 +357,8 @@ function afficherScene() {
   if (ailleurs) { location.replace("#" + ailleurs); return; }
   if (nettoyer) { nettoyer(); nettoyer = null; }
   if (partie.retour && !(sceneAvant?.id === partie.retour && SCENES.completer.liens.some((l) => l.vers === id))) partie.retour = false; // on ne reste en « retour à la fiche » que sur la page choisie
-  if (id === "completer") partie.fini = true;
-  if (!partie.retour && !["accueil", "avertissement", "perdu"].includes(id)) partie.page = partie.fini ? "completer" : id;
+  if (id === "completer") { partie.fini = true; ILE.ajouter(CLE); }
+  if (!partie.retour && !["accueil", "avertissement", "perdu", "bonus"].includes(id)) partie.page = partie.fini ? "completer" : id;
   sauver();
   document.getElementById("btn-accueil").hidden = id === "accueil";
   document.getElementById("btn-liste").hidden = id === "completer" || !partie.fini;

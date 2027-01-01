@@ -25,6 +25,7 @@ const CARREFOURS = ["s0", "recherche", "danger", "compris", "bien-joue", "certit
 const vierge = () => ({ page: "", vues: [], suite: { un: 0, deux: 0, vie: 0 }, attente: false, mort: false, ressuscite: false, retour: false, notes: false, coffre: false, soin: false, virus: false, fini: false });
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
+if (partie.fini) ILE.ajouter(CLE); // activité finie avant la création de l'île des mini-jeux
 const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(partie)); } catch { /* idem */ } };
 const testDe = (id) => Object.keys(TESTS).find((t) => TESTS[t].includes(id));
 function reprendreAvantSortie() { partie.suite.deux = partie.suite.vie = 0; partie.mort = partie.ressuscite = false; partie.page = AVANT_SORTIE; }
@@ -38,15 +39,19 @@ function noter(id, bon) {
   else reprendreAvantSortie(); // résurrection ratée
   sauver();
 }
+/* ce qu'il reste à réussir avant d'avoir fini : première question du test incomplet ; vide si tout est réussi */
+const manque = () => { const t = ["un", "deux"].find((t) => partie.suite[t] < TESTS[t].length); return !t ? "" : partie.page ? TESTS[t][0] : DEPART; };
 /* page à afficher à la place de celle demandée, si l'élève essaie de contourner une étape */
 function detour(id) {
   if (LIBRES.includes(id)) return "";
+  if (id === "course") return partie.fini || ILE.contient(CLE) ? "" : manque() || "bravo"; // avant les pénalités : un jeu ouvert le reste, même pendant une mort
   if (partie.attente) return id === "boucle" ? "" : "boucle";
   if (partie.mort && !(partie.mort === "fin" ? MORT.slice(0, 2) : MORT).includes(id)) return "mort1";
   if (!partie.mort && MORT.includes(id)) return "accueil";
   if (id === "coffre" && partie.coffre) return "coffre-ouvert";
   if (id === "coffre-ouvert" && !partie.coffre) return "coffre";
   if (id === "soin" && partie.soin) return "soigne";
+  if (["bravo", "completer"].includes(id) && !partie.fini) return manque(); // la fin se mérite : les deux tests réussis
   const t = testDe(id);
   return t && TESTS[t].indexOf(id) > partie.suite[t] ? TESTS[t][0] : "";
 }
@@ -523,7 +528,7 @@ function afficherScene() {
   if (nettoyer) { nettoyer(); nettoyer = null; }
   if (["completer", "accueil", "bravo"].includes(id)) partie.retour = false;
   if (id === "coffre" || id === "completer" || CARREFOURS.includes(id)) partie.notes = false;
-  if (id === "bravo") partie.fini = true;
+  if (id === "bravo") { partie.fini = true; ILE.ajouter(CLE); }
   if (["identifie", AVANT_SORTIE, "danger"].includes(id)) partie.virus = true;
   if (!["accueil", "avertissement", "perdu", "course"].includes(id)) partie.page = partie.fini ? "completer" : id;
   sauver();

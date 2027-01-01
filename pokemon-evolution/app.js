@@ -24,6 +24,7 @@ if (partie.page && !NIVEAUX[partie.niveau]) partie.niveau = "2nde"; // parties c
 if (partie.page && !Object.hasOwn(SCENES, partie.page)) partie.page = "carte";
 const etapes = () => [...NIVEAUX[partie.niveau], "labo"];
 const aFaire = () => etapes().find((e) => !partie.gagnes.includes(e)); // la prochaine étape du voyage
+if (partie.fini) ILE.ajouter(CLE); // activité finie avant la création de l'île des mini-jeux
 const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(partie)); } catch { /* idem */ } };
 const ajouter = (liste, x) => { if (!partie[liste].includes(x)) partie[liste].push(x); sauver(); };
 const toutLu = (zone) => ZONES[zone].docs.every((d) => partie.lus.includes(d));
@@ -37,9 +38,9 @@ const auNiveau = (v) => v && typeof v === "object" ? v[partie.niveau] : v;
 function detour(id) {
   const s = SCENES[id];
   if (s.type === "titre") return "";
+  if (s.type === "bonus") return partie.fini || ILE.contient(CLE) ? "" : partie.niveau ? "carte" : "accueil"; // le bonus s'ouvre une fois l'activité finie, ou avec son code, même sans niveau choisi
   if (!partie.niveau) return "accueil";
   if (s.type === "avertissement") return "";
-  if (s.type === "bonus") return partie.fini ? "" : "carte"; // le bonus s'ouvre une fois l'activité finie
   if (["rappel", "piege"].includes(s.type) && partie.rappels.includes(id)) return s.suivant; // déjà réussi
   const debut = Object.keys(SCENES), dejaParti = partie.rappels.includes("rappel") || partie.trouves.length;
   if (debut.indexOf(id) > debut.indexOf("rappel") && !dejaParti) return "rappel"; // Évoli se mérite
@@ -759,8 +760,8 @@ function afficherScene() {
   if (["recherche", "document"].includes(s.type) && partie.combat[s.zone]) partie.combat[s.zone] = 0; // le combat se fait d'une traite : fuir ou relire un document le fait recommencer
   if (s.type !== "document") partie.retour = "";
   if (AU_LABO.includes(s.type)) partie.labo = id;
-  if (id === "fiche") partie.fini = true;
-  if (!["titre", "avertissement"].includes(s.type)) partie.page = partie.fini ? "fiche" : id;
+  if (id === "fiche") { partie.fini = true; ILE.ajouter(CLE); }
+  if (!["titre", "avertissement", "bonus"].includes(s.type)) partie.page = partie.fini ? "fiche" : id;
   sauver();
   $("btn-accueil").hidden = id === "accueil";
   if (loupe.open) loupe.close();

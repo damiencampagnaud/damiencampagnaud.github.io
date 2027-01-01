@@ -15,6 +15,7 @@ scene.dataset.lot = "RGFtaWVuIENhbXBhZ25hdWQsIG5vdXZlYXV4LWFsbGVsZXMsIDIwMjY=";
 const vierge = () => ({ page: "", vues: [], essais: {}, ok: {}, rate: "", suite: 0, attente: false, retour: false, fini: false });
 let partie = vierge();
 try { partie = { ...partie, ...JSON.parse(localStorage.getItem(CLE)) }; } catch { /* stockage indisponible */ }
+if (partie.fini) ILE.ajouter(CLE); // activité finie avant la création de l'île des mini-jeux
 const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(partie)); } catch { /* idem */ } };
 function noter(id, bon) { // compte les essais jusqu'à la première réussite
   if (!partie.ok[id]) { partie.essais[id] = (partie.essais[id] || 0) + 1; if (bon) partie.ok[id] = true; }
@@ -453,10 +454,11 @@ let scenePrecedente = null;
 function afficherScene() {
   const id = decodeURIComponent(location.hash.slice(1)), s = SCENES[id] || SCENES[DEPART];
   if (QUIZ.includes(id) && partie.attente) { location.replace("#echec"); return; } // pas de retour au test avant la fin du minuteur
+  if (id === "memory" && !partie.fini && !ILE.contient(CLE)) { location.replace(partie.page ? "#completer" : "#accueil"); return; } // le mémory s'ouvre une fois l'activité finie
   if (QUIZ.indexOf(id) > partie.suite) { location.replace("#q1"); return; } // le test se fait d'une traite, depuis le début
   if (nettoyer) { nettoyer(); nettoyer = null; }
   if (["completer", "accueil"].includes(s.id)) { partie.retour = false; sauver(); }
-  if (s.id === "completer" && !partie.fini && Object.values(SCENES).every((x) => !x.notion || partie.ok[x.id])) { partie.fini = true; sauver(); }
+  if (s.id === "completer" && !partie.fini && Object.values(SCENES).every((x) => !x.notion || partie.ok[x.id])) { partie.fini = true; ILE.ajouter(CLE); sauver(); }
   document.getElementById("btn-accueil").hidden = s.id === "accueil";
   document.getElementById("btn-liste").hidden = s.id === "completer" || !(partie.fini || partie.retour);
   if (fenetre.open) fenetre.close();
@@ -470,7 +472,7 @@ function afficherScene() {
   scene.querySelectorAll(".perso").forEach((p) => { p.style.transform = getComputedStyle(p).transform; });
   ancienne.append(...scene.childNodes);
   scenePrecedente = s;
-  if (SCENES[id] && !["accueil", "avertissement", "bonus"].includes(id)) { partie.page = partie.fini || partie.retour ? "completer" : id; sauver(); }
+  if (SCENES[id] && !["accueil", "avertissement", "memory", "bonus"].includes(id)) { partie.page = partie.fini || partie.retour ? "completer" : id; sauver(); }
   scene.className = "type-" + s.type + (avant && s.perso && avant.perso === s.perso ? " meme-perso" : "") + (avant?.type === "tableau" && s.type === "tableau" ? " meme-tableau" : "");
   scene.innerHTML = RENDU[s.type](s);
   ACTIONS[s.type]?.(s);

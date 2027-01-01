@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Damien Campagnaud">
+<meta name="copyright" content="© 2026 Damien Campagnaud. Tous droits réservés.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon Évolution – SVT</title>
+<meta name="description" content="Activité interactive de SVT pour la 3ème et la 2nde : espèce, spéciation, sélection naturelle et dérive génétique, en explorant Kalos avec Évoli. Gratuite, par Damien Campagnaud.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Pokémon Évolution – SVT 3ème et 2nde">
+<meta property="og:description" content="Pokémon et théorie de l'évolution : incompatibles ? Une mission interactive à Kalos, avec Évoli.">
+<meta property="og:url" content="https://damiencampagnaud.github.io/pokemon-evolution/">
+<meta property="og:image" content="https://damiencampagnaud.github.io/pokemon-evolution/images/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pokémon Évolution, SVT 3ème et 2nde : Évoli sur une colline fleurie, devant la région de Kalos">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://damiencampagnaud.github.io/pokemon-evolution/">
+<link rel="icon" href="images/icone-ball.png" type="image/png" sizes="180x180">
+<link rel="icon" href="images/icone-ball.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icone-ball.png">
+<link rel="preload" href="polices/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="ouverture.js" data-logo="ball" data-titre="Pokémon Évolution" data-calme="pokemon-evolution-calme"></script>
+<div id="cadre"><main id="scene" tabindex="-1"></main></div>
+<p id="tourner"><button type="button" id="btn-tourner">Passer en plein écran</button></p>
+<footer>
+  <div class="pied-gauche"><a id="site" href="../" title="Retour à l'accueil du site" aria-label="Damien Campagnaud, retour à l'accueil du site"><img src="images/logo-site.svg" alt="" width="26" height="26"><span>Damien Campagnaud</span></a></div>
+  <button type="button" id="btn-accueil" hidden>Accueil</button>
+  <button type="button" id="btn-credits">Sources et crédits</button>
+  <button type="button" id="btn-son">Son : activé</button>
+  <button type="button" id="btn-anim">Animations : activées</button>
+  <button type="button" id="btn-plein">Plein écran</button>
+</footer>
+<dialog id="fenetre" aria-label="Fenêtre"><button type="button" class="fermer" aria-label="Fermer">×</button><div id="fenetre-contenu"></div></dialog>
+<dialog id="loupe" aria-label="Photo en grand"><button type="button" class="fermer" aria-label="Fermer">×</button><img alt=""><p></p></dialog>
+<noscript>Cette activité a besoin de JavaScript pour fonctionner.</noscript>
+<script src="contenu.js"></script>
+<script src="app.js"></script>
+<script src="plein-ecran.js"></script>
+<script src="modeles/formes.js"></script>
+<script type="module" src="pokemon3d.js"></script>
+</body>
+</html>

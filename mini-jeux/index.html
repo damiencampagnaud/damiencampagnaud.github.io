@@ -35,14 +35,15 @@
 <canvas aria-hidden="true"></canvas>
 <h1><span class="invisible">Mini-jeux</span><i aria-hidden="true"></i></h1>
 <ul class="jeux" id="jeux"></ul>
-<p class="invisible" id="annonce" role="status"></p>
 <noscript><p>Les mini-jeux ont besoin de JavaScript. Les activités : <a href="/nouveaux-alleles/">L'apparition de nouveaux allèles</a>, <a href="/apocalypse/">Apocalypse</a>, <a href="/monsieur-lapin/">Qui a tué Monsieur Lapin ?</a>, <a href="/pokemon-evolution/">Pokémon Évolution</a>.</p></noscript>
 </main>
 <footer>© 2026 Damien Campagnaud, professeur de SVT. Tous droits réservés, hors contenus d'autres auteurs. Images des jeux : sources et crédits dans chaque activité.</footer>
 <dialog class="petit" id="fenetre" aria-labelledby="fenetre-titre"><button type="button" class="fermer" aria-label="Fermer"><i class="ic ic-fermer"></i></button><div class="corps">
-<h2 id="fenetre-titre"></h2><p id="fenetre-aide"></p>
-<form><label for="code">J'ai un code</label><input class="champ" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="alerte"><button class="btn">Ouvrir le jeu</button></form>
-<p id="alerte" role="alert"></p>
+<h2 id="fenetre-titre"></h2>
+<span class="cadre" id="vignette"></span>
+<p id="fenetre-etat" role="status"></p>
+<a class="btn" id="entree" href="/">Entrée</a>
+<form><label for="code">J'ai un code</label><input class="champ" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="alerte"><button class="btn">Ouvrir le jeu</button><p id="alerte" role="alert"></p></form>
 <div class="pied"><a class="btn blanc" id="activite" href="/">Faire l'activité</a></div>
 </div></dialog>
 <script src="ile.js"></script>

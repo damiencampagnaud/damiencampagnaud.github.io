@@ -34,13 +34,41 @@ const DESSINS = (() => {
   /* ---------- personnages ---------- */
   /* pas : 0 immobile, puis 1 à 3 pendant la marche ; sens : -1 vers la gauche */
   const pion = (x, y, pas = 0, sens = 1) => objet(() => image(x - 4, y - 14 - (pas & 1), ["..bbbbb..", ".bbbbbbb.", ".bbttttt.", ".bbttttt.", ".bbbbbbb.", "..bbbbb..", ".bbbbbbb.", "bbbbbbbbb", "b.bbbbb.b", "..ggggg..", "..bb.bb..", ["..gg.gg..", "..gg.....", "..gg.gg..", ".....gg.."][pas]].map((r) => sens < 0 ? [...r].reverse().join("") : r), { b: "#fffaf0", t: "#2fa7b4", g: "#b9b49c" }));
-  const zombie = (x, y) => objet(() => image(x, y, [".vvvv..", "vvvvvv.", "vrvvrv.", "vvvvvv.", ".vnnv..", "vbbbbvv", "..bbb..", "..bbb..", "..mmm..", "..m.m..", ".mm.mm."], { v: "#8fc46a", r: "#d8383a", n: "#33472e", b: "#5d6fa8", m: "#6b4b3a" }));
   const ruban = (x, y, l) => objet(() => { px(x, y, "#9a6a3c", 2, 8); px(x + l, y, "#9a6a3c", 2, 8); for (let i = 2; i < l; i++) px(x + i, y + 1, (i >> 2) % 2 ? "#20202c" : "#ffd23c", 1, 3); });
   const barrage = (x, y, l = 26) => objet(() => { for (let i = 0; i < l; i++) px(x + i, y, (i >> 2) % 2 ? "#d8383a" : "#ffffff", 1, 4); px(x + 2, y + 4, "#70747e", 2, 3); px(x + l - 4, y + 4, "#70747e", 2, 3); });
   /* aile : hauteur des ailes, de 2 (levées) à -2 (baissées) ; leur bout bouge plus que leur base */
   const oiseau = (x, y, aile = 0) => objet(() => ["..bb..........bb..", ".bbbbb......bbbbb.", "bbcbbbb.rr.bbbbcbb", "...bbbbbrybbbbb...", ".....bbccccbb.....", ".......cccc.......", "........bb........"].forEach((r, j) => [...r].forEach((k, i) => { const d = Math.abs(i - 8.5), P = { b: "#a86f3f", c: "#ffe9b8", r: "#d8383a", y: "#ffd23c" }; if (P[k]) px(x + i, y + j - Math.round(aile * Math.max(0, d - 3) / 5.5), P[k]); })));
-  const stego = (x, y) => objet(() => image(x, y, ["......p...p......", ".....ppp.ppp.....", "..p..ppp.ppp..p..", ".ppp.vvvvvvv.ppp.", "..p.vvvvvvvvv.p.v", "..vvvvvvvvvvvv.vv", "vvvvvvvvvvvvvvvv.", "vnvvvccccccvvv...", "vvv.vcccccvvv....", "....vv...vv......", "....vv...vv......"], { v: "#d9622b", p: "#ffd23c", c: "#ffd9a0", n: "#20202c" }));
-  const dino = (x, y) => objet(() => image(x, y, [".vvv.....................", "vnvvv....................", "vvvvv....................", "...vv....................", "...vvv...................", "...vvv...................", "....vvv..vvvvvv..........", "....vvvvvvvvvvvvv........", ".....vvvvvvvvvvvvvv......", ".....vvvvvvvvvvvvvvvv....", ".....vcccccccccvvv.vvvvv.", "......cccccccccvv.....vvv", "......vv.vv.vv.vv........", "......vv.vv.vv.vv........"], { v: "#3f9c86", c: "#bfe3b0", n: "#20202c" }));
+
+  /* ---------- le zombie et les deux dinosaures : ils bougent, donc ils sont dessinés par-dessus le décor ---------- */
+  const COULEURS = { zombie: { v: "#8fc46a", r: "#d8383a", n: "#33472e", b: "#5d6fa8", m: "#6b4b3a" }, stego: { v: "#d9622b", p: "#ffd23c", c: "#ffd9a0", n: "#20202c" }, dino: { v: "#3f9c86", c: "#bfe3b0", n: "#20202c" } };
+  const ZOMBIE = [".vvvv..", "vvvvvv.", "vrvvrv.", "vvvvvv.", ".vnnv..", "vbbbbvv", "..bbb..", "..bbb..", "..mmm..", "..m.m..", ".mm.mm."];
+  const STEGO = ["......p...p......", ".....ppp.ppp.....", "..p..ppp.ppp..p..", ".ppp.vvvvvvv.ppp.", "..p.vvvvvvvvv.p.v", "..vvvvvvvvvvvv.vv", "vvvvvvvvvvvvvvvv.", "vnvvvccccccvvv...", "vvv.vcccccvvv....", "....vv...vv......", "....vv...vv......"];
+  const DINO = [".vvv.....................", "vnvvv....................", "vvvvv....................", "...vv....................", "...vvv...................", "...vvv...................", "....vvv..vvvvvv..........", "....vvvvvvvvvvvvv........", ".....vvvvvvvvvvvvvv......", ".....vvvvvvvvvvvvvvvv....", ".....vcccccccccvvv.vvvvv.", "......cccccccccvv.....vvv", "......vv.vv.vv.vv........", "......vv.vv.vv.vv........"];
+  /* la tête au sol : trois pixels de plus à gauche */
+  const BROUTE = ["", "", "", ".......vvv..................", ".....vvvvvv.................", "....vvvvvvvv................", "...vvv.vvv..vvvvvv..........", ".vvvv..vvvvvvvvvvvvv........", "vnvvv...vvvvvvvvvvvvvv......", "vvvvv...vvvvvvvvvvvvvvvv....", ...DINO.slice(10).map((r) => "..." + r)].map((r) => r.padEnd(28, "."));
+  const changer = (L, n) => L.map((r, j) => n[j] ?? r), fermerOeil = (L) => L.map((r) => r.replace("n", "v"));
+  /* avance, s'arrête, revient : a et b sont les bouts, en pixels ; rend la place, le sens (-1 gauche) et s'il marche */
+  const promenade = (t, a, b, vitesse, repos, sens) => { const P = [[0, a], [a, a], [a, b], [b, b], [b, 0]].map(([u, v]) => [u, v, u === v ? repos : Math.abs(v - u) / vitesse]); t %= P.reduce((s, p) => s + p[2], 0);
+    for (const [u, v, d] of P) { if (u !== v) sens = Math.sign(v - u); if (t < d) return [Math.round(u + (v - u) * t / d), sens, u !== v]; t -= d; } return [0, sens, false]; };
+  /* un dessin gardé en mémoire avec son contour : plus léger que « objet » pour ce qui change souvent de place */
+  const gardes = {}, poser = (L, P, x, y, retourne) => { const l = L[0].length, h = L.length, t = gardes[L.join() + retourne] ||= (() => { const t = document.createElement("canvas"); t.width = l + 2; t.height = h + 2; const q = t.getContext("2d");
+    for (const contour of [1, 0]) L.forEach((r, j) => [...r].forEach((k, i) => { if (!P[k]) return; const X = (retourne ? l - 1 - i : i) + 1, Y = j + 1; q.fillStyle = contour ? NOIR : P[k]; if (contour) { q.fillRect(X - 1, Y, 3, 1); q.fillRect(X, Y - 1, 1, 3); } else q.fillRect(X, Y, 1, 1); })); return t; })(); c.drawImage(t, x - 1, y - 1); };
+  /* t en secondes ; 0 : la pose du dessin validé */
+  const zombie = ([x, y, a, b], t) => { if (!t) return poser(ZOMBIE, COULEURS.zombie, x, y, false); const [d, s, va] = promenade(t, a, b, 2.5, 2.5, 1), boite = Math.floor(t * 3) % 2; let L = ZOMBIE;
+    if (va && boite) L = changer(L, { 0: "..vvvv.", 1: ".vvvvvv", 2: ".vrvvrv", 3: ".vvvvvv", 4: "..vnnv.", 9: "...mm..", 10: "..mmmm." }); // il boite : la tête penche, une jambe traîne
+    if (!va && Math.floor(t * 1.5) % 2) L = changer(L, { 4: ".vnnvvv", 5: "vbbbbv." }); // arrêté, il lève le bras
+    poser(L, COULEURS.zombie, x + d, y, s < 0); };
+  const stego = ([x, y, a, b], t) => { if (!t) return poser(STEGO, COULEURS.stego, x, y, false); const [d, s, va] = promenade(t, a, b, 4, 4, -1); let L = STEGO;
+    if (va && Math.floor(t * 4) % 2) L = changer(L, { 9: "...vv.....vv.....", 10: "...vv.....vv....." });
+    if (Math.floor(t * 2) % 4 === 1) L = changer(L, { 3: ".ppp.vvvvvvv.pppv", 4: "..p.vvvvvvvvv.pvv", 5: "..vvvvvvvvvvvvvv." }); // la queue se lève
+    if (t % 5 < .25) L = fermerOeil(L); poser(L, COULEURS.stego, x + d, y, s > 0); };
+  /* il baisse la tête jusqu'au sol, mâche, puis la relève ; sa queue balance */
+  const dino = ([x, y], t) => { if (!t) return poser(DINO, COULEURS.dino, x, y, false); const p = t % 9, pose = p < 4 ? 0 : p < 4.25 || p > 8.75 ? 1 : p < 4.5 || p > 8.5 ? 2 : 3;
+    if (pose === 3) return poser(Math.floor(p * 2) % 2 ? BROUTE : changer(BROUTE, { 9: ".vvvv" + BROUTE[9].slice(5) }), COULEURS.dino, x - 3, y, false);
+    let L = pose ? DINO.map((r, j) => j < pose ? ".".repeat(25) : j < pose + 3 ? DINO[j - pose] : r) : DINO;
+    if (!pose && Math.floor(t * 1.5) % 3 === 1) L = changer(L, { 9: ".....vvvvvvvvvvvvvvvv.vv.", 10: ".....vcccccccccvvv.vvvvvv", 11: "......cccccccccvv........" });
+    if (t % 3 < .25) L = fermerOeil(L); poser(L, COULEURS.dino, x, y, false); };
+  const nuage = (x, y, l) => { px(x, y, "#ffffff", l, 5); px(x + 3, y - 2, "#ffffff", l - 8, 2); px(x + 5, y + 5, "#dfe8ff", l - 7, 1); };
 
   /* ---------- terrain ---------- */
   const V = { h: "#62cf4c", o: "#3f9f38", f: "#2b7a2c", t: "#4db840" }, GRIS = { h: "#d8c8a4", o: "#b09a76", f: "#8a7656", t: "#c3b08a" };
@@ -97,13 +125,12 @@ const DESSINS = (() => {
       for (const [x, y] of [[238, 214], [376, 210], [72, 212], [228, 62]]) plateau([[x - 7, y - 5], [x + 7, y - 5], [x + 9, y], [x + 6, y + 4], [x - 6, y + 4], [x - 9, y]], 7);
       pont(214, 256, 86); pont(262, 282, 160); echelle(140, 93, 24);
       chemin([[206, 88], [140, 88], [140, 80], [134, 74], [130, 74]]); chemin([[264, 86], [282, 90]]); chemin([[140, 120], [140, 152], [148, 160], [252, 160]]); chemin([[140, 152], [132, 160], [124, 160]]); chemin([[288, 160], [296, 170]]);
-      academie(103, 79); for (const [x, y] of [[152, 64], [166, 73], [190, 64]]) arbre(x, y); for (const [x, y] of [[152, 78], [180, 78], [201, 76]]) buisson(x, y); volcan(322, 84, [303, 98, 21]); stego(279, 51); dino(266, 66);
+      academie(103, 79); for (const [x, y] of [[152, 64], [166, 73], [190, 64]]) arbre(x, y); for (const [x, y] of [[152, 78], [180, 78], [201, 76]]) buisson(x, y); volcan(322, 84, [303, 98, 21]);
       objet(() => { px(162, 124, "#fbeebc", 34, 22); px(159, 128, "#fbeebc", 40, 14); }); px(164, 126, "#3f8cf0", 30, 18); px(161, 129, "#3f8cf0", 36, 12); px(168, 131, "#a9ccff", 6); px(182, 137, "#a9ccff", 6);
       for (const [x, y] of [[88, 128], [102, 128], [116, 128], [95, 138], [109, 138], [88, 148], [102, 148], [116, 148], [95, 158], [109, 158], [102, 168]]) arbre(x, y);
       hutte(216, 136, "#e03c3c", "#a82830"); hutte(238, 140, "#3f8cf0", "#2c62b8"); ruban(214, 142, 26);
-      immeuble(300, 166, 12, 36, "#9aa4bc", "#6a748c"); immeuble(314, 164, 13, 46, "#b9c2d4", "#8690a8", 1); immeuble(329, 164, 12, 34, "#8a94ae", "#5e6882"); immeuble(343, 166, 13, 42, "#a8b2c8", "#767f98", 1); barrage(311, 169, 28); zombie(345, 167);
+      immeuble(300, 166, 12, 36, "#9aa4bc", "#6a748c"); immeuble(314, 164, 13, 46, "#b9c2d4", "#8690a8", 1); immeuble(329, 164, 12, 34, "#8a94ae", "#5e6882"); immeuble(343, 166, 13, 42, "#a8b2c8", "#767f98", 1); barrage(311, 169, 28);
       for (const [x, y] of [[156, 174], [165, 174], [212, 174], [221, 174], [204, 118], [176, 116]]) buisson(x, y);
-      for (const [x, y, l] of [[372, 34, 26], [392, 39, 30], [226, 32, 24], [4, 204, 30]]) { px(x, y, "#ffffff", l, 5); px(x + 3, y - 2, "#ffffff", l - 8, 2); px(x + 5, y + 5, "#dfe8ff", l - 7, 1); }
     },
     /* des terrasses en zigzag, de haut en bas, reliées par des échelles ; la plus basse se dessine d'abord */
     telephone() {
@@ -119,13 +146,13 @@ const DESSINS = (() => {
       for (const [x, y] of [[90, 158], [104, 158], [118, 158], [97, 168], [111, 168], [90, 178], [104, 178], [118, 178], [97, 188], [111, 188]]) arbre(x, y);
       hutte(16, 240, "#e03c3c", "#a82830"); hutte(39, 236, "#3f8cf0", "#2c62b8"); ruban(12, 247, 30);
       px(12, 266, "#fbeebc", 34, 20); px(9, 269, "#fbeebc", 40, 14); px(14, 268, "#3f8cf0", 30, 16); px(11, 271, "#3f8cf0", 36, 10); px(17, 272, "#a9ccff", 6); px(30, 277, "#a9ccff", 6);
-      immeuble(79, 344, 11, 26, "#9aa4bc", "#6a748c"); immeuble(91, 342, 12, 36, "#b9c2d4", "#8690a8", 1); immeuble(104, 342, 11, 25, "#8a94ae", "#5e6882"); immeuble(116, 344, 11, 32, "#a8b2c8", "#767f98", 1); barrage(85, 348, 26); zombie(117, 347);
-      volcan(32, 428, [22, 454, 15]); dino(34, 435); stego(53, 438); buisson(76, 148);
-      for (const [x, y, l] of [[84, 48, 30], [96, 384, 28], [100, 436, 24]]) { px(x, y, "#ffffff", l, 5); px(x + 3, y - 2, "#ffffff", l - 8, 2); px(x + 5, y + 5, "#dfe8ff", l - 7, 1); }
+      immeuble(79, 344, 11, 26, "#9aa4bc", "#6a748c"); immeuble(91, 342, 12, 36, "#b9c2d4", "#8690a8", 1); immeuble(104, 342, 11, 25, "#8a94ae", "#5e6882"); immeuble(116, 344, 11, 32, "#a8b2c8", "#767f98", 1); barrage(85, 348, 26);
+      volcan(32, 428, [22, 454, 15]); buisson(76, 148);
     },
   };
-  /* ce qui bouge, à part du décor : fumée du volcan et oiseau de la forêt */
-  const VIE = { ordinateur: { fumee: [324, 45], oiseau: [92, 133], lave: [284, 50, 346, 116], mer: [303, 119] }, telephone: { fumee: [34, 389], oiseau: [95, 164], lave: [3, 394, 61, 466], mer: [22, 469] } };
+  /* ce qui bouge, à part du décor. stego, zombie : place, puis jusqu'où ils se promènent à gauche et à droite.
+     nuages : place, largeur, vitesse en pixels par seconde, puis, s'il ne traverse pas tout l'écran, de combien il va et vient : aucun ne doit cacher un point */
+  const VIE = { ordinateur: { fumee: [324, 45], oiseau: [92, 133], lave: [284, 50, 346, 116], mer: [303, 119], dino: [266, 66], stego: [279, 51, -9, 5], zombie: [345, 167, -3, 4], nuages: [[372, 34, 26, 4], [392, 39, 30, 5.5], [226, 32, 24, 4.5], [4, 204, 30, 3.5], [30, 106, 26, 3], [330, 222, 24, 5]] }, telephone: { fumee: [34, 389], oiseau: [95, 164], lave: [3, 394, 61, 466], mer: [22, 469], dino: [34, 435], stego: [53, 440, -14, 0], zombie: [117, 347, -3, 2], nuages: [[84, 48, 30, 4], [96, 384, 28, 2, 9], [100, 436, 24, 2.5, 8], [10, 172, 26, 2, 9], [88, 250, 28, 2.5, 9]] } };
   /* des bandes claires descendent dans la lave : on ne repeint que ses pixels, relevés une fois dans le décor */
   const laves = {}, COULEE = { "#f2521b": "#ff8f24", "#ff8f24": "#ffdf4a", "#ffdf4a": "#fff6b0" };
   const couler = (v, t) => {
@@ -137,16 +164,21 @@ const DESSINS = (() => {
   const vapeur = ({ mer: [x, y] }, t) => objet(() => { for (let i = 0; i < 3; i++) { const p = (t / 2 + i / 3) % 1; if (p < .8) disque(x + [-7, 1, 7][i], y - Math.round(p * 7), Math.round(3 - p * 2.5), "#ffffff"); } });
   /* la fumée monte vers la droite : chaque bouffée grossit, puis s'efface */
   const bouffees = (x, y, t) => { for (let i = 0; i < 3; i++) { const p = (t / 6 + i / 3) % 1, r = Math.round(1 + Math.sin(Math.PI * Math.min(1, p * 1.1)) * 4), X = x + Math.round(p * 15), Y = y + 1 - Math.round(p * 20); if (r > 1) objet(() => { disque(X, Y, r, "#dfe8ff"); disque(X + r, Y - 1, r - 1, "#dfe8ff"); disque(X - 1, Y - 1, r - 1, "#ffffff"); disque(X + r - 1, Y - 2, Math.max(1, r - 2), "#ffffff"); }); } };
+  /* ox : mer visible de chaque côté de la carte ; un nuage sort d'un bord et revient par l'autre */
+  const nuages = (carte, t, ox) => { const W = TAILLES[carte][0]; for (const [x, y, l, v, va] of VIE[carte].nuages) { const debut = -ox - l, tour = W + 2 * ox + l; nuage(Math.round(va ? x + va * Math.sin(t * v / va) : debut + (x - debut + t * v) % tour), y, l); } };
   return {
     TAILLES, LETTRES, sait, ecrire,
     /* la mer et ses vagues ; ox : place de la carte sur une toile plus large */
     mer(ctx, ox, t = 0) { commencer(ctx); px(0, 0, "#2b5fe2", W, H); const d = ox % 14 - 14; for (let y = 26, r = 0; y < H; y += 7, r++) for (let x = d + (r % 2) * 7 + [0, 1, 2, 1][(Math.floor(t * 2) + r) % 4] * (t ? 1 : 0); x < W; x += 14) { px(x, y + 1, "#6f9dff"); px(x + 1, y, "#6f9dff", 2); px(x + 3, y + 1, "#6f9dff"); } },
     fond(ctx, carte) { commencer(ctx); g = 5; FONDS[carte](); },
-    point(ctx, quoi, x, y, ouvert) { commencer(ctx); point(quoi, x, y, ouvert); },
+    /* eclaire : sous la souris, un anneau jaune */
+    point(ctx, quoi, x, y, ouvert, eclaire) { commencer(ctx); if (eclaire) { disque(x, y, 11, NOIR); disque(x, y, 10, "#ffdf4a"); } point(quoi, x, y, ouvert); },
+    nuages(ctx, carte, t, ox = 0) { commencer(ctx); nuages(carte, t, ox); },
     /* ce qui bouge ; t en secondes, 0 : image fixe (animations réduites) */
-    vie(ctx, carte, t = 0) {
+    vie(ctx, carte, t = 0, ox = 0) {
       commencer(ctx); const v = VIE[carte];
       if (t) { couler(v, t); vapeur(v, t); bouffees(...v.fumee, t); } else fumee(...v.fumee);
+      dino(v.dino, t); stego(v.stego, t); zombie(v.zombie, t); nuages(carte, t, ox);
       oiseau(...v.oiseau, t && [0, 2, 0, -2][Math.floor(t * 4) % 4]);
     },
     pion(ctx, x, y, pas, sens) { commencer(ctx); pion(x, y, pas, sens); },

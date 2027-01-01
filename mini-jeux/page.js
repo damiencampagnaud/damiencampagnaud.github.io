@@ -1,7 +1,7 @@
 /*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
     Copie, modification ou republication interdites sans son autorisation écrite.
     Original : https://damiencampagnaud.github.io/mini-jeux/ */
-/* LA PAGE DE L'ÎLE : quels jeux sont ouverts, leurs liens, leurs records et la fenêtre du code. Textes et jeux : reglages.js. Codes : ile.js.
+/* LA PAGE DE L'ÎLE : quels jeux sont ouverts, leurs records, et la fenêtre d'un jeu (vignette, entrée, code). Textes et jeux : reglages.js. Codes : ile.js.
    Essais : node outils/mini-jeux/essai-page.mjs */
 const lireMemoire = (cle) => { try { return JSON.parse(localStorage.getItem(cle)); } catch { return null; } };
 const typo = (t) => t.replace(/ ([?!:»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
@@ -18,40 +18,48 @@ function phrase(jeu) {
   return r ? TEXTES.record.replace("%n", r.score) + (r.mode && TEXTES.mode.replace("%m", r.mode)) : TEXTES[e];
 }
 
-const liste = document.getElementById("jeux"), fenetre = document.getElementById("fenetre"), saisie = document.getElementById("code"), alerte = document.getElementById("alerte"), annonce = document.getElementById("annonce");
+const liste = document.getElementById("jeux"), fenetre = document.getElementById("fenetre"), [titreJeu, vignette, etatJeu, entree, saisie, alerte, activite] = ["fenetre-titre", "vignette", "fenetre-etat", "entree", "code", "alerte", "activite"].map((id) => document.getElementById(id)), formulaire = fenetre.querySelector("form");
 const caseDe = (id) => liste.querySelector(`[data-jeu="${id}"]`);
 const CADENAS = `<svg class="cadenas" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd23c" d="M3 0h6v1h1v5h2v8H0V6h2V1h1zM4 2v4h4V2z"/><path fill="#101018" d="M5 8h2v4H5z"/></svg>`;
 let demande = null;
 
-/* ne refait que ce qui a changé : le clavier reste où il est */
+/* un bouton invisible sur chaque point de la carte ; le clic est suivi dans carte.js : le personnage marche, puis la fenêtre s'ouvre */
 function afficher() {
   for (const jeu of JEUX) {
-    const e = etat(jeu), p = phrase(jeu); let li = caseDe(jeu.id); if (li && li.dataset.etat === e && li.dataset.phrase === p) continue;
-    if (!li) { li = document.createElement("li"); li.className = "jeu"; li.dataset.jeu = jeu.id; liste.append(li); }
-    li.dataset.etat = e; li.dataset.phrase = p;
-    const image = jeu.vignette ? `<span class="cadre"><img src="images/${jeu.vignette}" alt="" width="528" height="297">${e === "ferme" ? CADENAS : ""}</span>` : "";
-    const mot = `<span class="invisible"><b>${typo(jeu.jeu)}</b>, ${typo(p)}</span>`;
-    li.innerHTML = e === "ouvert" ? `<a href="${jeu.lien}">${image}${mot}</a>` : e === "ferme" ? `<button type="button" aria-haspopup="dialog">${image}${mot}</button>` : `<div>${image}${mot}</div>`;
-    const b = li.querySelector("button"); if (b) b.onclick = () => demander(jeu);
+    let li = caseDe(jeu.id); if (!li) { li = document.createElement("li"); li.className = "jeu"; li.dataset.jeu = jeu.id; li.innerHTML = `<button type="button" aria-haspopup="dialog"><span class="invisible"></span></button>`; liste.append(li); }
+    li.dataset.etat = etat(jeu); li.querySelector("span").textContent = typo(`${jeu.jeu}, ${phrase(jeu)}`);
   }
   document.dispatchEvent(new Event("jeux-affiches"));
 }
 
-function demander(jeu) {
-  demande = jeu; saisie.value = alerte.textContent = "";
-  document.getElementById("fenetre-titre").textContent = typo(jeu.jeu); document.getElementById("fenetre-aide").textContent = typo(TEXTES.aide.replace("%a", jeu.activite));
-  document.getElementById("activite").href = `/${jeu.id}/`; fenetre.showModal(); saisie.focus();
+/* la fenêtre d'un jeu : ouvert, « Entrée » ; fermé, le code ; bientôt, seulement l'activité */
+function remplir(jeu, mot) {
+  const e = etat(jeu); demande = jeu; saisie.value = alerte.textContent = "";
+  const nom = document.createElement("span"); nom.className = "invisible"; nom.textContent = typo(jeu.jeu);
+  const dpr = devicePixelRatio || 1, place = Math.min(560, innerWidth) - 120, plusLong = Math.max(...jeu.lettres.map((t) => t.length)) * 6 + 3, taille = Math.floor(Math.min(4, place / plusLong) * dpr) / dpr; // pixels entiers : lettres nettes
+  titreJeu.replaceChildren(nom, ...jeu.lettres.map((t) => { const l = DESSINS.ecrire(t, "#ffd23c", taille, "#101018"); l.ariaHidden = "true"; return l; }));
+  vignette.hidden = !jeu.vignette; vignette.dataset.etat = e; vignette.innerHTML = jeu.vignette ? `<img src="images/${jeu.vignette}" alt="" width="528" height="297">${e === "ferme" ? CADENAS : ""}` : "";
+  etatJeu.textContent = typo(mot || (e === "ferme" ? TEXTES.aide.replace("%a", jeu.activite) : e === "bientot" ? TEXTES.arrive : record(jeu.score) ? phrase(jeu) : ""));
+  entree.hidden = e !== "ouvert"; if (jeu.lien) entree.href = jeu.lien; formulaire.hidden = e !== "ferme"; activite.parentElement.hidden = e === "ouvert"; activite.href = `/${jeu.id}/`;
 }
-fenetre.querySelector("form").onsubmit = (e) => {
+function demander(jeu) {
+  if (fenetre.open) return; remplir(jeu); fenetre.showModal();
+  if (!entree.hidden) entree.focus(); else if (!formulaire.hidden && matchMedia("(hover:hover)").matches) saisie.focus(); // au doigt, le clavier de l'écran cacherait la vignette
+}
+formulaire.onsubmit = (e) => {
   e.preventDefault(); const jeu = demande, refus = (t) => { alerte.textContent = typo(t); saisie.focus(); saisie.select(); };
   if (!saisie.value.trim()) return refus(TEXTES.vide);
   if (!ILE.juste(jeu.id, saisie.value)) return refus(TEXTES.faux);
   if (!ILE.ajouter(jeu.id)) return refus(TEXTES.sansMemoire);
-  fenetre.close(); afficher(); caseDe(jeu.id).querySelector("a").focus({ preventScroll: true });
-  annonce.textContent = typo(TEXTES.gagne.replace("%j", jeu.jeu)); document.dispatchEvent(new CustomEvent("mini-jeu-ouvert", { detail: jeu.id }));
+  afficher(); remplir(jeu, TEXTES.gagne); entree.focus();
+  /* le cadenas saute et la couleur revient */
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  vignette.classList.add("gagne"); vignette.insertAdjacentHTML("beforeend", CADENAS);
+  vignette.lastElementChild.onanimationend = (f) => { f.target.remove(); vignette.classList.remove("gagne"); };
 };
 fenetre.querySelector(".fermer").onclick = () => fenetre.close();
 fenetre.onclick = (e) => { if (e.target === fenetre) fenetre.close(); }; // clic à côté de la fenêtre
+for (const jeu of JEUX) if (jeu.vignette) new Image().src = "images/" + jeu.vignette; // prêtes quand la fenêtre s'ouvre
 afficher();
-addEventListener("pageshow", (e) => { if (e.persisted) afficher(); }); // retour depuis un jeu : records à jour
+addEventListener("pageshow", (e) => { if (e.persisted) { fenetre.close(); afficher(); } }); // retour depuis un jeu : records à jour
 addEventListener("storage", afficher); // activité finie dans un autre onglet

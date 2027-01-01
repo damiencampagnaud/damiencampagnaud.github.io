@@ -9,31 +9,30 @@ body{display:flex;flex-direction:column}
 .ecran{flex:none;position:relative;overflow:hidden;background:#2b5fe2}
 .ecran>canvas{position:absolute;left:0;image-rendering:pixelated}
 .ecran h1{position:absolute;margin:0;line-height:0}
-.ecran h1 canvas,.panneau canvas{display:block;image-rendering:pixelated}
+.ecran h1 canvas,#fenetre h2 canvas{display:block;image-rendering:pixelated}
 .jeux{list-style:none;margin:0;padding:0}
+/* un bouton transparent posé sur chaque point, 44 px au moins ; le point lui-même s'éclaire sur la carte */
 .jeu{position:absolute;transform:translate(-50%,-50%)}
-.jeu:is(:hover,:focus-within){z-index:2}
-.jeu>*{display:grid;justify-items:center;gap:calc(var(--E)*6px);padding:calc(var(--E)*4px) calc(var(--E)*1px);border:0;background:none;color:inherit;font:inherit;text-decoration:none}
-.jeu.couche>*{grid-auto-flow:column;align-items:center}
-.jeu :is(a,button){cursor:pointer}
-.cadre{position:relative;display:block;width:calc(var(--E)*44px);aspect-ratio:16/9;background:#101018;box-shadow:0 0 0 calc(var(--E)*1px) #101018,0 0 0 calc(var(--E)*3px) #fbeebc,0 0 0 calc(var(--E)*4px) #101018;transition:transform var(--vite) var(--courbe)}
+.jeu button{display:block;width:max(44px,calc(var(--E)*21px));aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;touch-action:manipulation}
+.jeu button:focus-visible{outline:4px solid var(--foyer);outline-offset:1px}
+.cadre{position:relative;display:block;width:min(100% - 16px,69dvh);aspect-ratio:16/9;margin:var(--e5) auto var(--e4);background:#101018;box-shadow:0 0 0 calc(var(--E)*1px) #101018,0 0 0 calc(var(--E)*3px) #fbeebc,0 0 0 calc(var(--E)*4px) #101018}
 .cadre img{display:block;width:100%;height:100%;transition:filter var(--lent) var(--courbe)}
-/* la vignette grandit vers l'intérieur de l'écran, sans passer sous le nom du jeu */
-.jeu[data-cote=gauche] .cadre{transform-origin:0 63%}.jeu[data-cote=droite] .cadre{transform-origin:100% 63%}.jeu[data-cote=milieu] .cadre{transform-origin:82% 100%}
-.jeu[data-etat=ferme] img{filter:grayscale(1) brightness(.38)}
+.cadre[data-etat=ferme]{width:min(100% - 16px,38dvh)}
+.cadre[data-etat=ferme] img{filter:grayscale(1) brightness(.38)}
 .cadenas{position:absolute;inset:0;margin:auto;width:calc(var(--E)*12px);height:calc(var(--E)*14px)}
 .gagne img{animation:couleur .7s linear}
 .gagne .cadenas{animation:saute .7s cubic-bezier(.3,.1,.6,1) forwards}
 @keyframes couleur{from{filter:grayscale(1) brightness(.38)}}
 @keyframes saute{20%{translate:0 0;rotate:-10deg}35%{translate:0 calc(var(--E)*-12px);rotate:12deg;opacity:1}to{translate:calc(var(--E)*12px) calc(var(--E)*26px);rotate:80deg;opacity:0}}
-.panneau{position:relative;display:grid;justify-items:center;gap:6px;padding:8px 6px;background:#fff;box-shadow:0 0 0 3px #101018}
-.serre .panneau{gap:3px;padding:5px 6px}
-.jeu :is(a,button):focus-visible{outline:0}.jeu :is(a,button):focus-visible .panneau{outline:4px solid var(--foyer);outline-offset:3px}
-@media (hover:hover){.jeu :is(a,button):hover .cadre{transform:scale(1.6)}}
-.jeu :is(a,button):focus-visible .cadre{transform:scale(1.6)}
 .ecran noscript{position:relative;display:block;padding:140px var(--marge) var(--e7)}
-/* fenêtre du code */
-#fenetre form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--e2) var(--e3);margin-top:var(--e5)}
+/* fenêtre d'un jeu : même cadre noir et crème que les panneaux de la carte */
+#fenetre{--E:2.5;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:0;box-shadow:0 0 0 3px #101018,0 0 0 9px #fbeebc,0 0 0 12px #101018}
+#fenetre [hidden]{display:none}
+#fenetre .corps{padding-top:28px}
+#fenetre h2{display:grid;gap:6px;min-height:36px;line-height:0}
+#fenetre-etat:empty{display:none}
+#entree{display:flex;justify-content:center;margin-top:var(--e4);font-size:var(--t3)}
+#fenetre form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--e2) var(--e3);margin-top:var(--e4)}
 #fenetre label{grid-column:1/-1;font-weight:600}
 #fenetre .champ{text-transform:uppercase;letter-spacing:.12em}
-#alerte{min-height:1.5em;margin:var(--e2) 0 0;color:var(--alerte)}
+#alerte{grid-column:1/-1;min-height:1.5em;margin:0;color:var(--alerte)}

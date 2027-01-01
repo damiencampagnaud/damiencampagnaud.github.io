@@ -29,11 +29,13 @@ const DESSINS = (() => {
   const pan = (x, y, l, h, k, d, e = 3) => { px(x, y, k, l, h); px(x + l - e, y, d, e, h); };
 
   /* ---------- personnages ---------- */
-  const pion = (x, y) => objet(() => image(x - 4, y - 14, ["..bbbbb..", ".bbbbbbb.", ".bbttttt.", ".bbttttt.", ".bbbbbbb.", "..bbbbb..", ".bbbbbbb.", "bbbbbbbbb", "b.bbbbb.b", "..ggggg..", "..bb.bb..", "..gg.gg.."], { b: "#fffaf0", t: "#2fa7b4", g: "#b9b49c" }));
+  /* pas : 0 immobile, puis 1 à 3 pendant la marche ; sens : -1 vers la gauche */
+  const pion = (x, y, pas = 0, sens = 1) => objet(() => image(x - 4, y - 14 - (pas & 1), ["..bbbbb..", ".bbbbbbb.", ".bbttttt.", ".bbttttt.", ".bbbbbbb.", "..bbbbb..", ".bbbbbbb.", "bbbbbbbbb", "b.bbbbb.b", "..ggggg..", "..bb.bb..", ["..gg.gg..", "..gg.....", "..gg.gg..", ".....gg.."][pas]].map((r) => sens < 0 ? [...r].reverse().join("") : r), { b: "#fffaf0", t: "#2fa7b4", g: "#b9b49c" }));
   const zombie = (x, y) => objet(() => image(x, y, [".vvvv..", "vvvvvv.", "vrvvrv.", "vvvvvv.", ".vnnv..", "vbbbbvv", "..bbb..", "..bbb..", "..mmm..", "..m.m..", ".mm.mm."], { v: "#8fc46a", r: "#d8383a", n: "#33472e", b: "#5d6fa8", m: "#6b4b3a" }));
   const ruban = (x, y, l) => objet(() => { px(x, y, "#9a6a3c", 2, 8); px(x + l, y, "#9a6a3c", 2, 8); for (let i = 2; i < l; i++) px(x + i, y + 1, (i >> 2) % 2 ? "#20202c" : "#ffd23c", 1, 3); });
   const barrage = (x, y, l = 26) => objet(() => { for (let i = 0; i < l; i++) px(x + i, y, (i >> 2) % 2 ? "#d8383a" : "#ffffff", 1, 4); px(x + 2, y + 4, "#70747e", 2, 3); px(x + l - 4, y + 4, "#70747e", 2, 3); });
-  const oiseau = (x, y) => objet(() => image(x, y, ["..bb..........bb..", ".bbbbb......bbbbb.", "bbcbbbb.rr.bbbbcbb", "...bbbbbrybbbbb...", ".....bbccccbb.....", ".......cccc.......", "........bb........"], { b: "#a86f3f", c: "#ffe9b8", r: "#d8383a", y: "#ffd23c" }));
+  /* aile : hauteur des ailes, de 2 (levées) à -2 (baissées) ; leur bout bouge plus que leur base */
+  const oiseau = (x, y, aile = 0) => objet(() => ["..bb..........bb..", ".bbbbb......bbbbb.", "bbcbbbb.rr.bbbbcbb", "...bbbbbrybbbbb...", ".....bbccccbb.....", ".......cccc.......", "........bb........"].forEach((r, j) => [...r].forEach((k, i) => { const d = Math.abs(i - 8.5), P = { b: "#a86f3f", c: "#ffe9b8", r: "#d8383a", y: "#ffd23c" }; if (P[k]) px(x + i, y + j - Math.round(aile * Math.max(0, d - 3) / 5.5), P[k]); })));
   const dino = (x, y) => objet(() => image(x, y, [".vvv.....................", "vnvvv....................", "vvvvv....................", "...vv....................", "...vvv...................", "...vvv...................", "....vvv..vvvvvv..........", "....vvvvvvvvvvvvv........", ".....vvvvvvvvvvvvvv......", ".....vvvvvvvvvvvvvvvv....", ".....vcccccccccvvv.vvvvv.", "......cccccccccvv.....vvv", "......vv.vv.vv.vv........", "......vv.vv.vv.vv........"], { v: "#3f9c86", c: "#bfe3b0", n: "#20202c" }));
 
   /* ---------- terrain ---------- */
@@ -120,14 +122,30 @@ const DESSINS = (() => {
     },
   };
   /* ce qui bouge, à part du décor : fumée du volcan et oiseau de la forêt */
-  const VIE = { ordinateur: { fumee: [324, 45], oiseau: [92, 133] }, telephone: { fumee: [34, 389], oiseau: [95, 164] } };
+  const VIE = { ordinateur: { fumee: [324, 45], oiseau: [92, 133], lave: [284, 50, 346, 116], mer: [303, 119] }, telephone: { fumee: [34, 389], oiseau: [95, 164], lave: [3, 394, 61, 466], mer: [22, 469] } };
+  /* des bandes claires descendent dans la lave : on ne repeint que ses pixels, relevés une fois dans le décor */
+  const laves = {}, COULEE = { "#f2521b": "#ff8f24", "#ff8f24": "#ffdf4a", "#ffdf4a": "#fff6b0" };
+  const couler = (v, t) => {
+    const [x0, y0, x1, y1] = v.lave, l = laves[v.lave] ||= (() => { const f = document.createElement("canvas"); f.width = W; f.height = H; const q = f.getContext("2d"), s = [sol, W, H]; commencer(q); g = 5; FONDS[v === VIE.telephone ? "telephone" : "ordinateur"](); commencer(s[0]);
+      const d = q.getImageData(0, 0, W, H).data, r = []; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = (y * W + x) * 4, k = COULEE["#" + [0, 1, 2].map((n) => d[i + n].toString(16).padStart(2, "0")).join("")]; if (k) r.push([x, y, k]); } return r; })();
+    for (const [x, y, k] of l) if (((y + [0, 1, 1, 2, 1][x % 5] - Math.floor(t * 8)) % 17 + 17) % 17 < 4) px(x, y, k);
+  };
+  /* la lave tombe dans la mer : des bouffées de vapeur montent et rétrécissent */
+  const vapeur = ({ mer: [x, y] }, t) => objet(() => { for (let i = 0; i < 3; i++) { const p = (t / 2 + i / 3) % 1; if (p < .8) disque(x + [-7, 1, 7][i], y - Math.round(p * 7), Math.round(3 - p * 2.5), "#ffffff"); } });
+  /* la fumée monte vers la droite : chaque bouffée grossit, puis s'efface */
+  const bouffees = (x, y, t) => { for (let i = 0; i < 3; i++) { const p = (t / 6 + i / 3) % 1, r = Math.round(1 + Math.sin(Math.PI * Math.min(1, p * 1.1)) * 4), X = x + Math.round(p * 15), Y = y + 1 - Math.round(p * 20); if (r > 1) objet(() => { disque(X, Y, r, "#dfe8ff"); disque(X + r, Y - 1, r - 1, "#dfe8ff"); disque(X - 1, Y - 1, r - 1, "#ffffff"); disque(X + r - 1, Y - 2, Math.max(1, r - 2), "#ffffff"); }); } };
   return {
     TAILLES, LETTRES, sait, ecrire,
     /* la mer et ses vagues ; ox : place de la carte sur une toile plus large */
-    mer(ctx, ox) { commencer(ctx); px(0, 0, "#2b5fe2", W, H); const d = ox % 14 - 14; for (let y = 26, r = 0; y < H; y += 7, r++) for (let x = d + (r % 2) * 7; x < W; x += 14) { px(x, y + 1, "#6f9dff"); px(x + 1, y, "#6f9dff", 2); px(x + 3, y + 1, "#6f9dff"); } },
+    mer(ctx, ox, t = 0) { commencer(ctx); px(0, 0, "#2b5fe2", W, H); const d = ox % 14 - 14; for (let y = 26, r = 0; y < H; y += 7, r++) for (let x = d + (r % 2) * 7 + [0, 1, 2, 1][(Math.floor(t * 2) + r) % 4] * (t ? 1 : 0); x < W; x += 14) { px(x, y + 1, "#6f9dff"); px(x + 1, y, "#6f9dff", 2); px(x + 3, y + 1, "#6f9dff"); } },
     fond(ctx, carte) { commencer(ctx); g = 5; FONDS[carte](); },
     point(ctx, quoi, x, y, ouvert) { commencer(ctx); point(quoi, x, y, ouvert); },
-    vie(ctx, carte) { commencer(ctx); fumee(...VIE[carte].fumee); oiseau(...VIE[carte].oiseau); },
-    pion(ctx, x, y) { commencer(ctx); pion(x, y); },
+    /* ce qui bouge ; t en secondes, 0 : image fixe (animations réduites) */
+    vie(ctx, carte, t = 0) {
+      commencer(ctx); const v = VIE[carte];
+      if (t) { couler(v, t); vapeur(v, t); bouffees(...v.fumee, t); } else fumee(...v.fumee);
+      oiseau(...v.oiseau, t && [0, 2, 0, -2][Math.floor(t * 4) % 4]);
+    },
+    pion(ctx, x, y, pas, sens) { commencer(ctx); pion(x, y, pas, sens); },
   };
 })();

@@ -19,6 +19,10 @@ body{display:flex;flex-direction:column}
 .jeu[data-cote=gauche] .cadre{transform-origin:left}.jeu[data-cote=droite] .cadre{transform-origin:right}.jeu[data-cote=milieu] .cadre{transform-origin:bottom}
 .jeu[data-etat=ferme] img{filter:grayscale(1) brightness(.38)}
 .cadenas{position:absolute;inset:0;margin:auto;width:calc(var(--E)*12px);height:calc(var(--E)*14px)}
+.gagne img{animation:couleur .7s linear}
+.gagne .cadenas{animation:saute .7s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes couleur{from{filter:grayscale(1) brightness(.38)}}
+@keyframes saute{20%{translate:0 0;rotate:-10deg}35%{translate:0 calc(var(--E)*-12px);rotate:12deg;opacity:1}to{translate:calc(var(--E)*12px) calc(var(--E)*26px);rotate:80deg;opacity:0}}
 .panneau{position:relative;display:grid;justify-items:center;gap:6px;padding:8px 6px;background:#fff;box-shadow:0 0 0 3px #101018}
 .serre .panneau{gap:3px;padding:5px 6px}
 .jeu :is(a,button):focus-visible{outline:0}.jeu :is(a,button):focus-visible .panneau{outline:4px solid var(--foyer);outline-offset:3px}

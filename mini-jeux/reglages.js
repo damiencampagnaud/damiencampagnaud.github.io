@@ -16,13 +16,13 @@ const DEPART = { ordinateur: [176, 162], telephone: [70, 172] };
    vignette : centre de l'image ; point : rond sur le chemin ; de, par : le chemin part du point de ce jeu (ou de « depart ») et passe par ces virages */
 const JEUX = [
   { id: "nouveaux-alleles", jeu: "Le mémory des mutations", lettres: ["LE MÉMORY", "DES MUTATIONS"], activite: "L'apparition de nouveaux allèles", lien: "/nouveaux-alleles/?ile#memory", vignette: "memory.webp", score: "", point: "heros",
-    ordinateur: { vignette: [34, 80], point: [112, 88], de: "depart", par: [] }, telephone: { vignette: [98, 96], point: [27, 121], de: "depart", par: [] } },
+    ordinateur: { vignette: [34, 80], point: [112, 88], de: "depart", par: [[148, 160], [140, 152], [140, 88]] }, telephone: { vignette: [98, 96], point: [27, 121], de: "depart", par: [[70, 162], [58, 150], [58, 126], [54, 121]] } },
   { id: "pokemon-evolution", jeu: "À table, Roucarnage !", lettres: ["À TABLE,", "ROUCARNAGE !"], activite: "Pokémon Évolution", lien: "/pokemon-evolution/?ile#bonus", vignette: "roucarnage.webp", score: "pokemon-evolution-bonus", point: "ball",
-    ordinateur: { vignette: [34, 170], point: [128, 160], de: "depart", par: [] }, telephone: { vignette: [31, 183], point: [70, 186], de: "depart", par: [] } },
+    ordinateur: { vignette: [34, 170], point: [128, 160], de: "depart", par: [[148, 160], [140, 152], [132, 160]] }, telephone: { vignette: [31, 183], point: [70, 186], de: "depart", par: [] } },
   { id: "monsieur-lapin", jeu: "Caryotypes, s'il vous plaît", lettres: ["CARYOTYPES,", "S'IL VOUS PLAÎT"], activite: "Qui a tué Monsieur Lapin ?", lien: "/monsieur-lapin/?ile#bonus", vignette: "caryotypes.webp", score: "monsieur-lapin-bonus", point: "lapin",
-    ordinateur: { vignette: [190, 217], point: [228, 160], de: "depart", par: [] }, telephone: { lettres: ["CARYOTYPES,", "S'IL VOUS", "PLAÎT"], vignette: [98, 262], point: [58, 262], de: "pokemon-evolution", par: [] } },
+    ordinateur: { vignette: [190, 217], point: [228, 160], de: "depart", par: [] }, telephone: { lettres: ["CARYOTYPES,", "S'IL VOUS", "PLAÎT"], vignette: [98, 262], point: [58, 262], de: "pokemon-evolution", par: [[70, 200], [71, 224], [58, 236]] } },
   { id: "apocalypse", jeu: "Sauve ta peau", lettres: ["SAUVE TA PEAU"], activite: "Apocalypse", lien: "/apocalypse/?ile#course", vignette: "sauve-ta-peau.webp", score: "apocalypse-course", point: "danger",
-    ordinateur: { vignette: [395, 158], point: [294, 169], de: "monsieur-lapin", par: [] }, telephone: { vignette: [31, 342], point: [70, 350], de: "monsieur-lapin", par: [] } },
+    ordinateur: { vignette: [395, 158], point: [294, 169], de: "monsieur-lapin", par: [[252, 160], [288, 160]] }, telephone: { vignette: [31, 342], point: [70, 350], de: "monsieur-lapin", par: [[58, 312], [70, 324]] } },
   { id: "la-vie-en-mouvement", jeu: "La vie en mouvement", lettres: ["LA VIE EN", "MOUVEMENT"], bientot: true, point: "ammonite",
     ordinateur: { vignette: [394, 74], point: [283, 89] }, telephone: { vignette: [102, 410], point: [66, 404] } },
 ];

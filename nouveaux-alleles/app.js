@@ -207,7 +207,7 @@ const RENDU = {
     return fond("fond-ua.jpg", "flou") + `<div class="quiz resultats">${etiquette(s.titre)}<div class="colonnes"><table><tbody>${b.lignes.map((l) => `<tr class="${l.etat}"><th scope="row">${l.notion}</th><td>${l.texte}</td></tr>`).join("")}</tbody></table>
       <div class="synthese"><p class="score"><strong>${b.score}</strong> sur ${b.lignes.length}<br>du premier coup</p><h3>À revoir</h3>${b.revoir.length ? `<ul>${b.revoir.map((r) => `<li>${r}</li>`).join("")}</ul>` : "<p>Rien, bravo !</p>"}
       <label class="prenom">Prénom et classe<input id="prenom" maxlength="40" autocomplete="off"></label><button type="button" class="bouton imprimer">Imprimer mon bilan</button></div></div></div>${precedent(s)}${suivant(s)}`; },
-  completer: (s) => fond("fond-ua.jpg", "flou") + `<div class="quiz completer">${etiquette(s.titre)}<p>${s.texte}</p><div class="liens">${s.liens.map((l) => `<button type="button" class="reponse lien" data-fiche="${l.avant && !partie.ok[l.avant] ? l.avant : l.vers}"><strong>${l.nom}</strong>${l.detail}<small>${l.fiche}</small></button>`).join("")}</div></div>${precedent(s)}${suivant(s)}`,
+  completer: (s) => fond("fond-ua.jpg", "flou") + `<div class="quiz completer">${etiquette(s.titre)}<p>${s.texte}</p><div class="liens">${s.liens.map((l) => `<button type="button" class="reponse lien" data-fiche="${l.avant && !partie.ok[l.avant] ? l.avant : l.vers}"><strong>${l.nom}</strong>${l.detail}<small>${l.fiche}</small></button>`).join("")}</div>${partie.fini ? ILE.encart(CLE) : ""}</div>${precedent(s)}${suivant(s)}`,
   bilan: (s) => fond("fond-ua.jpg", "flou") + `<div class="quiz bilan">${etiquette("Bilan de la journée")}${s.texte}</div>${suivant(s)}`,
 };
 
@@ -459,7 +459,7 @@ function afficherScene() {
   if (nettoyer) { nettoyer(); nettoyer = null; }
   if (["completer", "accueil"].includes(s.id)) { partie.retour = false; sauver(); }
   if (s.id === "completer" && !partie.fini && Object.values(SCENES).every((x) => !x.notion || partie.ok[x.id])) { partie.fini = true; ILE.ajouter(CLE); sauver(); }
-  document.getElementById("btn-accueil").hidden = s.id === "accueil";
+  document.getElementById("btn-accueil").hidden = s.id === "accueil"; ILE.bouton(s.id === "memory");
   document.getElementById("btn-liste").hidden = s.id === "completer" || !(partie.fini || partie.retour);
   if (fenetre.open) fenetre.close();
   finirTexte?.();

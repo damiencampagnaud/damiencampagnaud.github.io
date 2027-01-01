@@ -7,7 +7,7 @@ window.ILE = (() => {
     "nouveaux-alleles": "SE1RNjM=",
     "apocalypse": "Tk5YMzQ=",
     "monsieur-lapin": "WFpXNDI=",
-    "pokemon-evolution": "Tk5YNTU=",
+    "pokemon-evolution": "VldTMjY=",
   };
   const code = (id) => Object.hasOwn(CODES, id) ? atob(CODES[id]) : "";
   /* majuscules, accents, espaces et tirets n'ont pas d'importance */
@@ -21,5 +21,9 @@ window.ILE = (() => {
     ajouter(id) { if (!contient(id)) try { localStorage.setItem(CLE, JSON.stringify([...ouverts(), id])); } catch { /* mémoire indisponible */ } return contient(id); },
     /* vrai si le jeu a été lancé depuis l'île */
     depuis: new URLSearchParams(location.search).has("ile"),
+    /* en fin d'activité : le code et le chemin de l'île */
+    encart: (id) => `<p class="ile"><span>Ton code pour l'île des mini-jeux : <strong>${code(id)}</strong></span> <a class="bouton" href="../mini-jeux/">Aller sur l'île</a></p>`,
+    /* « Retour à l'île », dans la barre du bas, seulement pendant un jeu lancé depuis l'île */
+    bouton(visible) { const b = document.getElementById("btn-ile"); b.hidden = !(visible && this.depuis); b.onclick = () => { location.href = "../mini-jeux/"; }; },
   };
 })();

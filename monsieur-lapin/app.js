@@ -148,7 +148,7 @@ const RENDU = {
     papier(`<div class="paroles"><p>${s.texte}</p>${s.consigne ? `<p>${s.consigne}</p>` : ""}<p class="message" role="status"></p></div>` + (s.image ? `<div class="piece ${s.loupe ? "entiere" : ""}"><img src="${img(s.image[0])}" alt="${s.image[1]}">${s.noms ? `<p>${s.noms.map((n) => `<b>${n}</b>`).join("")}</p>` : ""}${s.loupe ? loupe(...s.image) : ""}</div>` : ""), "indice " + (s.coupable ? "final" : "")) + fleches(s),
   prison: (s) => { const p = SUSPECTS[s.qui]; return `<div class="cellule"><img src="${img(p.photo)}" alt="${p.alt}, derrière les barreaux"><img class="grille" src="${img("barreaux.webp")}" alt=""></div><img class="pancarte" src="${img("pancarte.webp")}" alt="${s.tampon}">` + fleches(s); },
   minuteur: (s) => { const t = LABO.test(partieDe(partie.reprise)) ? s.labo : s.enquete; return papier(`<h1>${t.titre}</h1><p class="dit ${t === s.labo ? "faux" : ""}">${t.texte}</p><strong role="timer">00:${String(s.secondes).padStart(2, "0")}</strong><i class="barre"><em></em></i>`, "note chrono") + `<button type="button" class="fleche suiv" data-vers="${partie.reprise}" aria-label="Recommencer" hidden>${FLECHE}</button>`; },
-  completer: (s) => papier(`<h1>${s.titre}</h1><p>${s.texte}</p>${liens()}<button type="button" class="bouton fort vers-bonus" data-vers="bonus">${SCENES.bonus.bouton}</button>`, "completer"),
+  completer: (s) => papier(`<h1>${s.titre}</h1><p>${s.texte}</p>${liens()}<button type="button" class="bouton fort vers-bonus" data-vers="bonus">${SCENES.bonus.bouton}</button>${ILE.encart(CLE)}`, "completer"),
   bonus: (s) => `<h1 class="cache">${s.titre}</h1><div class="bonus" aria-live="off"></div>`,
 };
 
@@ -360,7 +360,7 @@ function afficherScene() {
   if (id === "completer") { partie.fini = true; ILE.ajouter(CLE); }
   if (!partie.retour && !["accueil", "avertissement", "perdu", "bonus"].includes(id)) partie.page = partie.fini ? "completer" : id;
   sauver();
-  document.getElementById("btn-accueil").hidden = id === "accueil";
+  document.getElementById("btn-accueil").hidden = id === "accueil"; ILE.bouton(id === "bonus");
   document.getElementById("btn-liste").hidden = id === "completer" || !partie.fini;
   if (fenetre.open) fenetre.close();
   finirTexte?.();

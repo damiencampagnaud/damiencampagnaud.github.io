@@ -256,3 +256,5 @@ dialog::backdrop{background:#000b}dialog h2{margin:0 0 14px;text-align:center}di
 
 @media(prefers-reduced-motion:reduce){.ancienne{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
 .calme .ancienne{display:none}.calme *,.calme *::before,.calme *::after{animation:none!important;transition:none!important}
+/* code de fin et « Aller sur l'île » (ile.js) */
+.completer .vers-bonus{display:inline-block;vertical-align:middle;margin:20px 0 0;font-size:20px;padding:12px 22px}.completer .ile{display:inline-flex;align-items:center;gap:16px;margin:20px 0 0 26px;font-size:21px;vertical-align:middle}.ile strong{letter-spacing:2px;color:var(--rouge);font-size:25px}.ile .bouton{padding:12px 20px;font-size:20px;text-decoration:none}

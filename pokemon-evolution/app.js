@@ -335,7 +335,7 @@ const RENDU = {
 
   fiche: (s) => `<div class="fond flou"><img class="fond" src="${img("labo-fond")}" alt=""></div><header class="entete"><h1>${s.titre}</h1><p>${s.texte}</p></header>
     <div class="relire">${NIVEAUX[partie.niveau].flatMap((z) => ZONES[z].docs).map((d) => `<button type="button" class="bouton" data-relire="${d}"><img src="${img(d)}" alt=""><span><b>Document ${SCENES[d].numero}</b>${s.themes[d]}</span></button>`).join("")}</div>
-    <p class="merci"><img src="${img(PIERRES[partie.choix] ? partie.choix : "evoli")}" alt="">${s.merci}<button type="button" class="bouton fort" data-vers="bonus">${SCENES.bonus.bouton}</button></p>${precedent(s.precedent)}`,
+    <p class="merci"><img src="${img(PIERRES[partie.choix] ? partie.choix : "evoli")}" alt="">${s.merci}<button type="button" class="bouton fort" data-vers="bonus">${SCENES.bonus.bouton}</button></p>${ILE.encart(CLE)}${precedent(s.precedent)}`,
   bonus: () => `<div class="bonus"></div>`,
 
   soin: (s) => `<img class="fond" src="${img(s.image)}" alt="L'infirmière Joëlle, au comptoir du centre Pokémon"><div class="chrono"><img src="${img("evoli")}" alt=""><strong role="timer">00:${String(s.secondes).padStart(2, "0")}</strong><div class="jauge"><i style="width:0"></i></div></div>${boite(s.qui, s.attente, "", "bas")}`,
@@ -763,7 +763,7 @@ function afficherScene() {
   if (id === "fiche") { partie.fini = true; ILE.ajouter(CLE); }
   if (!["titre", "avertissement", "bonus"].includes(s.type)) partie.page = partie.fini ? "fiche" : id;
   sauver();
-  $("btn-accueil").hidden = id === "accueil";
+  $("btn-accueil").hidden = id === "accueil"; ILE.bouton(s.type === "bonus");
   if (loupe.open) loupe.close();
   if (fenetre.open) fenetre.close();
   // l'ancienne page reste un instant par-dessus et s'efface en fondu

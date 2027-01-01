@@ -122,7 +122,7 @@ const RENDU = {
   masque: (s) => fond(s, "flou") + `<div class="page panneau masque">${masqueVideo}<p>${s.texte}</p></div>${suivant(s)}`,
   document: (s) => fond(s, "flou") + `<div class="page panneau document"><h1>${s.titre}</h1><div class="colonnes ${s.film ? "avec-film" : ""}"><div class="${s.gauche ? "" : "illustre"}">${s.gauche || `<img src="${img(s.image)}" alt="${s.alt}"><div class="legende">${s.legende}</div>`}</div><div>${s.film ? filmInfection(s.film) : ""}${s.texte}</div></div>
     <button type="button" class="fermer-doc" data-vers="${retourListe(s.suivant)}" aria-label="Fermer le document">×</button></div>`,
-  annonce: (s) => fond(s, "flou") + `<div class="page panneau annonce"><h1>${s.titre}</h1><p>${s.texte}</p>${boutons(partie.mort === "fin" && s.boutonsFin || s.boutons)}</div>`,
+  annonce: (s) => fond(s, "flou") + `<div class="page panneau annonce"><h1>${s.titre}</h1><p>${s.texte}</p>${boutons(partie.mort === "fin" && s.boutonsFin || s.boutons)}${s.id === "bravo" ? ILE.encart(CLE) : ""}</div>`,
   tableau: (s) => { const t = SCENES.tableau, cartes = s.fini ? [] : melanger(t.lignes.flatMap((l) => l.slice(1)));
     const carte = (c) => `<button type="button" class="carte" aria-pressed="false">${c}</button>`;
     return fond(s, "flou") + (s.fini ? "" : `<div class="reserve g">${cartes.slice(0, 6).map(carte).join("")}</div><div class="reserve d">${cartes.slice(6).map(carte).join("")}</div>`) +
@@ -158,7 +158,7 @@ const RENDU = {
       <ul class="fioles">${s.fioles.map(([, nom]) => `<li>${nom}</li>`).join("")}</ul>
       <button type="button" class="bouton fort lancer">${s.bouton}</button><p class="aide-course">${s.aide}</p></div>
       <div class="records"><h2>${s.records}</h2><ol></ol><p class="pseudo"></p><button type="button" class="changer">${s.changer}</button></div></div>${precedent(s)}`,
-  completer: (s) => fond(s, "flou") + `<div class="page panneau completer"><h1>${s.titre}</h1><p>${s.texte}</p><div class="liens">${s.liens.map((l) => `<button type="button" class="reponse lien" data-fiche="${l.vers}"><strong>${l.nom}</strong>${l.detail}<small>${l.fiche}</small></button>`).join("")}</div></div>${precedent(s)}`,
+  completer: (s) => fond(s, "flou") + `<div class="page panneau completer"><h1>${s.titre}</h1><p>${s.texte}</p><div class="liens">${s.liens.map((l) => `<button type="button" class="reponse lien" data-fiche="${l.vers}"><strong>${l.nom}</strong>${l.detail}<small>${l.fiche}</small></button>`).join("")}</div>${ILE.encart(CLE)}</div>${precedent(s)}`,
 };
 
 /* ---------- sons et réglages ---------- */
@@ -532,7 +532,7 @@ function afficherScene() {
   if (["identifie", AVANT_SORTIE, "danger"].includes(id)) partie.virus = true;
   if (!["accueil", "avertissement", "perdu", "course"].includes(id)) partie.page = partie.fini ? "completer" : id;
   sauver();
-  document.getElementById("btn-accueil").hidden = id === "accueil";
+  document.getElementById("btn-accueil").hidden = id === "accueil"; ILE.bouton(id === "course");
   document.getElementById("btn-liste").hidden = id === "completer" || !partie.fini;
   if (fenetre.open) fenetre.close();
   finirTexte?.();

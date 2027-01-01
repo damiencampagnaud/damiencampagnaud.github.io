@@ -68,6 +68,11 @@ $("parametres").onclick = () => {
   fenetre(`<h2>Paramètres</h2><fieldset class="modes" aria-label="Mode de jeu">${Object.entries(MODES).map(([k, m]) => `<label><input type="radio" name="mode" value="${k}"${(etat.mode === "exploration") === (k === "exploration") ? " checked" : ""}><span><strong>${m.nom}</strong><span>${m.texte}</span></span></label>`).join("")}</fieldset>${prof() ? "<p>Le mode classe est allumé (bouton « Aide ») : pour l'instant, tout est ouvert.</p>" : ""}<div class="pied"><button class="btn" id="fin">Retour à l'accueil</button></div>`, true);
   corps.querySelectorAll("[name=mode]").forEach(r => r.onchange = () => { etat.mode = r.value; garde(); }); $("fin").onclick = () => dlg.close();
 };
+/* Plein écran. L'iPhone ne le permet pas : les boutons y restent cachés */
+const pleins = document.querySelectorAll(".plein");
+const majPlein = () => pleins.forEach(b => { const oui = !!document.fullscreenElement; b.hidden = !document.fullscreenEnabled; b.firstElementChild.className = "ic ic-" + (oui ? "reduire" : "plein"); b.lastElementChild.textContent = oui ? "Quitter le plein écran" : "Plein écran"; });
+pleins.forEach(b => b.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: "hide" })).catch(() => {}));
+document.addEventListener("fullscreenchange", majPlein); majPlein();
 const majClasse = () => { document.body.classList.toggle("classe", prof()); noms(); };
 function accueil() {
   quitteCrise();

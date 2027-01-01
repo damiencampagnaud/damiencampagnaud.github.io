@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/mini-jeux/ */
 /* LES DESSINS DE L'ÎLE, en pixels, façon carte de jeu vidéo des années 1990 : plateaux à falaises ocre, ponts, échelles, contours noirs.
    Tous dessinés pour ce site, sans aucune image. Validés un par un par Damien (1er janvier 2027) : ne pas les changer sans lui demander.
    Ce fichier ne sait rien des jeux ouverts : carte.js l'appelle. « carte » vaut "ordinateur" ou "telephone". */

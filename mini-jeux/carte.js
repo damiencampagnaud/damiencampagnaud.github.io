@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/mini-jeux/ */
 /* LA CARTE : échelle, décor, points et habillage des jeux. Dessins : dessins.js. Places : reglages.js. État des jeux : page.js.
    Essais : node outils/mini-jeux/essai-carte.mjs */
 /* sous 960 px, les étiquettes de la grande carte seraient coupées : on prend celle du téléphone */
@@ -77,7 +80,7 @@ const CARTE = (() => {
     /* petite échelle sur ordinateur : la première vignette est tout en haut à gauche, le titre passe au-dessus de l'île */
     const serre = carte === "ordinateur" && E < 3, dpr = devicePixelRatio || 1;
     titre.replaceChildren(DESSINS.ecrire("MINI-JEUX", "#ffd23c", serre ? e : Math.round(e * 1.5 * dpr) / dpr, "#101018"));
-    Object.assign(titre.parentElement.style, { left: serre ? (ox + 84) * E + "px" : "18px", top: tete.offsetHeight + (serre ? 8 : 20) + "px" }); ecran.classList.toggle("serre", serre);
+    Object.assign(titre.parentElement.style, { left: serre ? (ox + 84) * E + "px" : "18px", top: tete.offsetHeight + (serre ? 8 : 10) + "px" }); ecran.classList.toggle("serre", serre);
   }
   function ajuster() {
     const l = document.documentElement.clientWidth, dpr = devicePixelRatio || 1; carte = choisirCarte(l); E = echelle(l, innerHeight, dpr, carte); e = Math.max(Math.ceil(1.5 * dpr), Math.round(E * 2 / 3 * dpr)) / dpr;

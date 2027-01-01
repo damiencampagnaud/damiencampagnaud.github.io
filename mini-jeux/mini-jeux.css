@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/mini-jeux/ */
 /* ÎLE DES MINI-JEUX. À charger après les feuilles des autres pages. Les couleurs de la carte sont dans dessins.js. */
 .invisible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .barre{background:var(--fond)}

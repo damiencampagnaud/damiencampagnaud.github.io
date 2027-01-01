@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/ */
 /* L'île des mini-jeux (section « Mini-jeux » du site) : les codes donnés en fin d'activité et la liste des jeux ouverts sur cet ordinateur.
    Même fichier dans les quatre activités et dans site-principal/mini-jeux/ : corriger tout ensemble.
    Rien n'est envoyé : la liste reste dans le navigateur (clé « mini-jeux »). « Nouvelle partie » n'y touche pas.

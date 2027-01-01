@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/mini-jeux/ */
 /* LA PAGE DE L'ÎLE : quels jeux sont ouverts, leurs liens, leurs records et la fenêtre du code. Textes et jeux : reglages.js. Codes : ile.js.
    Essais : node outils/mini-jeux/essai-page.mjs */
 const lireMemoire = (cle) => { try { return JSON.parse(localStorage.getItem(cle)); } catch { return null; } };

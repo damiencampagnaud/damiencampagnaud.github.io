@@ -1,3 +1,6 @@
+/*! © 2026 Damien Campagnaud. Tous droits réservés, hors contenus d'autres auteurs cités dans les crédits.
+    Copie, modification ou republication interdites sans son autorisation écrite.
+    Original : https://damiencampagnaud.github.io/mini-jeux/ */
 /* RÉGLAGES DE L'ÎLE : textes, jeux et places sur les deux cartes. C'est le seul fichier à modifier pour ajouter un jeu (avec son code dans ile.js).
    Les places sont en pixels de la carte : 427 × 240 sur ordinateur, 130 × 484 sur téléphone. */
 const TEXTES = {

@@ -249,6 +249,33 @@ const SCENES = {
     merci: "Merci d'avoir joué !",
   },
 
+  /* ---------- le bonus : la chasse aux Chenipan (règles et réglages dans bonus.js) ----------
+     {n}, {faim}... : remplacés par les nombres de la partie ; deux mots entre crochets : singulier, puis pluriel. */
+  bonus: {
+    type: "bonus", precedent: "fiche", titre: "À table, Roucarnage !", bouton: "Bonus : À table, Roucarnage !",
+    regle: "Roucarnage a faim : attrape <b>12</b> Chenipan avant la fin du temps.<br>La chasse dure <b>10</b> générations, avec de moins en moins de temps.<br>Un clic dans le vide te fait perdre 2 secondes.<br>Trois repas manqués et la partie est finie.",
+    boutons: { normal: "Normal", facile: "Facile" }, modes: { normal: "mode normal", facile: "mode facile" }, lancer: "À table !", retour: "Retour",
+    image: "Des Chenipan verts et bruns posés dans le feuillage", panne: "Le jeu n'a pas pu se charger. Recharge la page pour réessayer.",
+    // pendant la partie
+    generation: "Génération", manges: "Mangés :", score: "Score :",
+    manque: "Repas manqué : {n} sur {faim}.", ponte: "Les survivants deviennent des Papilusion,<br>puis ils pondent.",
+    secheresse: "Des années de sécheresse : la forêt brunit.", pluie: "Des années de pluie : la forêt reverdit.", tempete: "Une tempête ! Elle emporte des Chenipan au hasard.",
+    repu: "Roucarnage n'a plus faim !", dernierManque: "Dernier repas manqué :<br>la chasse est finie.", perdue: "Roucarnage a trop faim :<br>il part chasser ailleurs.",
+    pause: "Pause", attend: "Le temps est arrêté.", reprendre: "Reprendre", quitter: "Quitter le bonus",
+    // à la fin
+    chasseFinie: "La chasse est finie !", arretee: "Fin de la chasse à la génération {n}", points: "points", niveauAtteint: "niveau", secondes: ["seconde d'avance", "secondes d'avance"], coeurs: ["cœur", "cœurs"],
+    prochain: "Niveau {rang} à partir de {n} points.", nouveau: "Nouveau record !",
+    foretVerte: "forêt verte", foretBrune: "forêt brune", orage: "tempête", verts: "verts", bruns: "bruns", vertsN: ["vert", "verts"], brunsN: ["brun", "bruns"],
+    legende: "Nombre de Chenipan verts et bruns à chaque génération", bulle: "Génération {n} : {verts}, {bruns}",
+    cles: "Plein : survivant. Barré : mangé par Roucarnage.", clesOrage: "Vide : emporté par la tempête.", bulleManges: "Génération {n} : mangés, {mv} sur {v} et {mb} sur {b}",
+    lecon: "Aucun Chenipan n'a changé de couleur : c'est la population qui a évolué.",
+    mutation: "À chaque génération, un petit naît d'une autre couleur que son parent : c'est une mutation, due au hasard.",
+    derive: "La tempête, elle, n'a pas choisi : c'est la dérive génétique.", essaie: "Tu peux aussi essayer le mode facile.",
+    rejouer: "Rejouer", voirManges: "Qui a été mangé ?", voirCourbe: "Voir la courbe", debut: "Changer de mode",
+    records: "Records de cet ordinateur", aucun: "Aucun record pour l'instant.", pseudo: "Ton pseudo :", changer: "Changer",
+    pseudos: ["Plume", "Serre", "Griffe", "Fougère", "Chrysalide", "Cocon", "Antenne", "Brindille", "Mousse", "Nectar", "Pollen", "Ramage"],
+  },
+
   /* ---------- zone 1 : la forêt ---------- */
   foret: {
     type: "recherche", zone: "foret", qui: "Red", image: "red",
@@ -524,6 +551,8 @@ const INATURALIST = (n, auteur, licence) => `${auteur}, ${licence}, <a href="htt
 const CREDITS = [
   { quoi: "Pokémon (images des jeux et cris)", source: "© Nintendo, The Pokémon Company, Game Freak, Creatures, via PokeAPI et Pokémon Showdown" },
   { quoi: "Pokémon en 3D (modèles, mouvements ajoutés pour l'activité)", source: "modèle 3D © Nintendo, The Pokémon Company, Game Freak, Creatures, via <a href='https://github.com/Pokemon-3D-api/assets' target='_blank' rel='noopener'>Pokemon 3D API</a>" },
+  { quoi: "Chenipan, Papilusion et Roucarnage du bonus (images de Pokémon Émeraude ; le Chenipan brun est recoloré pour l'activité)", source: "© Nintendo, The Pokémon Company, Game Freak, Creatures, via PokeAPI" },
+  { quoi: "Bonus « À table, Roucarnage ! » : modèle simplifié (deux couleurs, un seul parent, des mutations bien plus fréquentes que dans la nature)", source: "Vue « Qui a été mangé ? » inspirée d'<a href='https://evoluscope.fr/inselect/' target='_blank' rel='noopener'>InSelect</a> (Evoluscope)" },
   { quoi: "Affichage de la 3D", source: "<a href='https://threejs.org/' target='_blank' rel='noopener'>three.js</a>, bibliothèque libre (licence MIT)" },
   { quoi: "Carte de Kalos (agrandie)", source: "© Nintendo, The Pokémon Company, Game Freak, Creatures (Pokémon X et Y), via Poképédia" },
   { quoi: "Red, Blue, Green et le professeur Chen (images animées pour l'activité)", source: "© Nintendo, The Pokémon Company, Game Freak, Creatures (Pokémon Let's Go), via Poképédia" },

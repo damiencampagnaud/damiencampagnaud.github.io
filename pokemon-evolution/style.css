@@ -330,7 +330,7 @@ figcaption{font:600 18px/1.3 var(--texte);margin-top:4px}
 .croquis .courbes path{fill:none;stroke-width:4;vector-effect:non-scaling-stroke}.croquis .legende{margin:0;display:flex;gap:18px;font:700 16px/1.2 var(--texte)}.legende .petite{color:var(--mot)}.legende .grande{color:var(--bleu)}.bas-vers{transform:rotate(135deg);margin:-8px 0 2px;width:15px;height:15px}
 .note-evoli{left:166px;right:166px;bottom:30px;height:122px;background:var(--papier);color:var(--encre);border:5px solid var(--bord);border-radius:20px;box-shadow:0 8px 22px #0006;display:flex;align-items:center;gap:24px;padding:8px 30px;animation:monte var(--d) .3s ease-out both}.note-evoli img{height:98px}.note-evoli p{margin:0;font:500 24px/1.35 var(--texte)}
 .relire{left:90px;right:90px;top:158px;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}.relire .bouton{display:flex;align-items:center;gap:20px;text-align:left;padding:7px 22px;height:90px}.relire img{width:84px;height:72px;object-fit:contain;flex:none}.relire span{font:500 22px/1.3 var(--texte)}.relire b{display:block;font:700 18px/1.3 var(--texte);color:var(--mot)}
-.merci{left:0;right:0;bottom:22px;margin:0;display:flex;justify-content:center;align-items:center;gap:18px;color:#fff;font:800 28px/1.2 var(--titre);text-shadow:0 2px 5px #0d2b33}.merci img{height:92px}
+.merci{left:0;right:0;bottom:22px;margin:0;display:flex;justify-content:center;align-items:center;gap:18px;color:#fff;font:800 28px/1.2 var(--titre);text-shadow:0 2px 5px #0d2b33}.merci img{height:92px}.merci .bouton{margin-left:26px}
 .signature{z-index:3;right:36px;bottom:26px;text-align:right;font-size:18px;line-height:1.4;text-shadow:0 0 3px #04140a,0 0 6px #04140a,0 1px 10px #04140a}
 .annonce{left:330px;top:110px;width:620px;background:var(--papier);color:var(--encre);border:5px solid var(--bord);border-radius:24px;padding:26px 40px 36px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}.annonce img{height:180px}.annonce h1{margin:0;font:800 38px/1.1 var(--titre)}.annonce p{margin:0 0 8px;font-size:25px}
 
@@ -363,3 +363,22 @@ dialog:has(.film),.pivote dialog:not(.agrandi):has(.film){padding:16px 24px 20px
 /* personnages en 3D (pokemon3d.js) : la toile se pose sur l'image d'origine et recopie ses mouvements */
 .vif3d{position:absolute;margin:0;pointer-events:none;max-width:none;animation:none!important}
 .poke.mewtwo img{position:relative;left:19%} /* sa longue queue décale l'image : c'est son corps qui doit être au centre du halo */
+
+/* ---------- bonus « À table, Roucarnage ! » (bonus.js) ; tout est préfixé « b- » pour ne rien changer au reste ---------- */
+.bonus{inset:0;color:#f4f1e6;font-family:var(--texte)}.bonus>*{position:absolute}
+.bonus canvas{inset:0;width:1280px;height:720px;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+.b-barre{left:0;top:0;width:1280px;height:114px;padding:0 34px;display:flex;justify-content:space-between;align-items:center;background:#14181c;font-size:31px;font-weight:700;font-variant-numeric:tabular-nums}
+.b-barre .bouton{padding:12px 22px;font-size:22px}.b-temps{min-width:64px;text-align:right}.b-coeurs{color:#ff6a5a;letter-spacing:.2em}
+.b-jauge{position:absolute;left:0;bottom:0;width:100%;height:8px;background:#ffd34d;transform-origin:left}.b-jauge.urgent{background:#ff6a5a}
+.b-annonce{left:50%;bottom:48px;transform:translateX(-50%);width:max-content;max-width:1080px;margin:0;padding:22px 38px;background:var(--papier);color:var(--encre);border:5px solid var(--bord);border-radius:20px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #b9c7cd,0 8px 22px #0006;font-size:33px;line-height:1.35;text-align:center;pointer-events:none}
+.b-menu{inset:0;padding:22px 44px;background:#14181ceb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;font-size:26px;line-height:1.5;text-align:center}
+.b-menu.double{display:grid;grid-template-columns:1fr 310px;gap:36px}.b-menu>div{display:flex;flex-direction:column;align-items:center;gap:24px}
+.b-menu.b-pause{background:#14181c} /* opaque : on ne cherche pas les Chenipan pendant la pause */
+.b-menu h1{margin:0;font:800 42px/1.15 var(--titre)}.b-menu p{margin:0}
+.b-rang{display:flex;gap:16px;align-items:center;justify-content:center}.b-menu .bouton[aria-pressed=true]{background:var(--jaune)}.b-menu .b-grand{padding:15px 44px;font-size:27px}
+.b-records{padding:22px 24px;background:var(--papier);color:var(--encre);border:5px solid var(--bord);border-radius:20px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #b9c7cd;font-size:19px;line-height:1.4;text-align:left}
+.b-records h2{margin:0 0 12px;font:700 20px/1.25 var(--texte)}.b-mode{display:inline-block;margin:0 6px;padding:3px 14px;border-radius:20px;background:var(--rouge);color:#fff;font:700 20px/1.35 var(--texte);vertical-align:4px}.b-mode.facile{background:#2b6cb0}.b-records .b-mode{display:table;margin:8px 0 0;font-size:16px}
+.b-records ol{margin:0;padding-left:24px}.b-records li{margin:6px 0}.b-records li span{display:inline-block;width:160px}.b-records .moi{color:var(--mot);font-weight:700}
+.b-records .b-pseudo{margin-top:16px;padding-top:12px;border-top:2px solid #c9d2d6}.b-pseudo b{display:block;font-size:21px}.b-pseudo button{padding:4px 0;border:0;background:none;color:inherit;font-size:17px;text-decoration:underline}
+.b-menu.b-bilan>div{gap:8px}.b-bilan{font-size:21px;line-height:1.35}.b-bilan h1{font-size:33px}.b-total{font-size:27px}.b-total b{font-size:38px;color:#ffd34d}.b-compte{font-size:19px;color:#cfd3d0}.b-compte b{color:#ffd34d}
+.b-courbe{width:846px}.b-courbe svg{display:block;width:100%}.b-bulle,.b-mutation{font-size:18px;color:#cfd3d0}.b-lecon{font-size:24px;font-weight:700}.b-plus{font-weight:500;color:#ffd34d}.b-bilan .b-rang{margin-top:8px}

@@ -39,6 +39,7 @@ function detour(id) {
   if (s.type === "titre") return "";
   if (!partie.niveau) return "accueil";
   if (s.type === "avertissement") return "";
+  if (s.type === "bonus") return partie.fini ? "" : "carte"; // le bonus s'ouvre une fois l'activité finie
   if (["rappel", "piege"].includes(s.type) && partie.rappels.includes(id)) return s.suivant; // déjà réussi
   const debut = Object.keys(SCENES), dejaParti = partie.rappels.includes("rappel") || partie.trouves.length;
   if (debut.indexOf(id) > debut.indexOf("rappel") && !dejaParti) return "rappel"; // Évoli se mérite
@@ -116,6 +117,8 @@ const SONS = {
   essor: () => { for (let i = 0; i < 9; i++) notes([[262 * 2 ** (i / 6), i * .4, .3]], "sine", .1); },
   faux: () => notes([[220, 0, .16], [185, .14, .3]], "triangle", .12),
   lu: () => notes([[784, 0, .12], [1175, .1, .3]], "sine", .09),
+  aile: () => souffle(.12, 750, .4),
+  vide: () => notes([[220, 0, .09], [185, .08, .16]], "triangle", .07),
 };
 
 /* ---------- animations ---------- */
@@ -331,7 +334,8 @@ const RENDU = {
 
   fiche: (s) => `<div class="fond flou"><img class="fond" src="${img("labo-fond")}" alt=""></div><header class="entete"><h1>${s.titre}</h1><p>${s.texte}</p></header>
     <div class="relire">${NIVEAUX[partie.niveau].flatMap((z) => ZONES[z].docs).map((d) => `<button type="button" class="bouton" data-relire="${d}"><img src="${img(d)}" alt=""><span><b>Document ${SCENES[d].numero}</b>${s.themes[d]}</span></button>`).join("")}</div>
-    <p class="merci"><img src="${img(PIERRES[partie.choix] ? partie.choix : "evoli")}" alt="">${s.merci}</p>${precedent(s.precedent)}`,
+    <p class="merci"><img src="${img(PIERRES[partie.choix] ? partie.choix : "evoli")}" alt="">${s.merci}<button type="button" class="bouton fort" data-vers="bonus">${SCENES.bonus.bouton}</button></p>${precedent(s.precedent)}`,
+  bonus: () => `<div class="bonus"></div>`,
 
   soin: (s) => `<img class="fond" src="${img(s.image)}" alt="L'infirmière Joëlle, au comptoir du centre Pokémon"><div class="chrono"><img src="${img("evoli")}" alt=""><strong role="timer">00:${String(s.secondes).padStart(2, "0")}</strong><div class="jauge"><i style="width:0"></i></div></div>${boite(s.qui, s.attente, "", "bas")}`,
 
@@ -721,6 +725,13 @@ const ACTIONS = {
   },
 
   fiche() { tous("[data-relire]").forEach((b) => b.onclick = () => { partie.retour = "fiche"; sauver(); aller(b.dataset.relire); }); },
+
+  bonus(s) {
+    const sons = { depart: () => cri("roucarnage", .3), prise: SONS.aile, vide: SONS.vide, repas: SONS.lu, manque: SONS.chute, foret: SONS.feuille, tempete: SONS.vent, fin: SONS.gagne };
+    const jeu = BONUS.ouvrir(q(".bonus"), s, { orages: partie.niveau === "2nde", calme, son: (nom) => sons[nom]() }), credits = $("btn-credits");
+    credits.addEventListener("click", jeu.pause);
+    nettoyer = () => { jeu.arreter(); credits.removeEventListener("click", jeu.pause); };
+  },
 
   soin(s) {
     const t = q("strong"), jauge = q(".chrono i"), b = q(".boite"), fin = performance.now() + s.secondes * 1000; parler(b.querySelector("p"));

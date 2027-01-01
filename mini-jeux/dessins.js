@@ -39,14 +39,15 @@ const DESSINS = (() => {
   const barrage = (x, y, l = 26) => objet(() => { for (let i = 0; i < l; i++) px(x + i, y, (i >> 2) % 2 ? "#d8383a" : "#ffffff", 1, 4); px(x + 2, y + 4, "#70747e", 2, 3); px(x + l - 4, y + 4, "#70747e", 2, 3); });
   /* aile : hauteur des ailes, de 2 (levées) à -2 (baissées) ; leur bout bouge plus que leur base */
   const oiseau = (x, y, aile = 0) => objet(() => ["..bb..........bb..", ".bbbbb......bbbbb.", "bbcbbbb.rr.bbbbcbb", "...bbbbbrybbbbb...", ".....bbccccbb.....", ".......cccc.......", "........bb........"].forEach((r, j) => [...r].forEach((k, i) => { const d = Math.abs(i - 8.5), P = { b: "#a86f3f", c: "#ffe9b8", r: "#d8383a", y: "#ffd23c" }; if (P[k]) px(x + i, y + j - Math.round(aile * Math.max(0, d - 3) / 5.5), P[k]); })));
+  const stego = (x, y) => objet(() => image(x, y, ["......p...p......", ".....ppp.ppp.....", "..p..ppp.ppp..p..", ".ppp.vvvvvvv.ppp.", "..p.vvvvvvvvv.p.v", "..vvvvvvvvvvvv.vv", "vvvvvvvvvvvvvvvv.", "vnvvvccccccvvv...", "vvv.vcccccvvv....", "....vv...vv......", "....vv...vv......"], { v: "#d9622b", p: "#ffd23c", c: "#ffd9a0", n: "#20202c" }));
   const dino = (x, y) => objet(() => image(x, y, [".vvv.....................", "vnvvv....................", "vvvvv....................", "...vv....................", "...vvv...................", "...vvv...................", "....vvv..vvvvvv..........", "....vvvvvvvvvvvvv........", ".....vvvvvvvvvvvvvv......", ".....vvvvvvvvvvvvvvvv....", ".....vcccccccccvvv.vvvvv.", "......cccccccccvv.....vvv", "......vv.vv.vv.vv........", "......vv.vv.vv.vv........"], { v: "#3f9c86", c: "#bfe3b0", n: "#20202c" }));
 
   /* ---------- terrain ---------- */
   const V = { h: "#62cf4c", o: "#3f9f38", f: "#2b7a2c", t: "#4db840" }, GRIS = { h: "#d8c8a4", o: "#b09a76", f: "#8a7656", t: "#c3b08a" };
   const plateau = (poly, h, T = V, mer = 1) => { const t = document.createElement("canvas"); t.width = W; t.height = H; const q = t.getContext("2d"); q.beginPath(); poly.forEach(([x, y]) => q.lineTo(x, y)); q.fill(); const d = q.getImageData(0, 0, W, H).data, m = (x, y) => x >= 0 && y >= 0 && x < W && y < H && d[(y * W + x) * 4 + 3] > 127, bas = (x) => { for (let y = H; y--;) if (m(x, y)) return y; return -1; }, colonne = (x) => bas(x) >= 0;
   /* falaise : un angle se voit au changement d'ocre, jamais à un trait noir ; seul le contour de l'île est noir (demande de Damien) */
-  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (m(x, y) && !m(x, y + 1)) { const K = [1, 2, 3, 4, 5], pente = K.some((k) => m(x - k, y + 1) || m(x + k, y + 1)), plat = K.every((k) => m(x - k, y) && m(x + k, y)) && !pente, bout = [-1, 1].some((k) => !colonne(x + k));
-    for (let i = 1; i <= h; i++) px(x, y + i, bout || plat && x % 41 === 7 && i > 3 ? NOIR : pente ? "#bf8350" : "#dba067");
+  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (m(x, y) && !m(x, y + 1)) { const K = [1, 2, 3, 4, 5], pente = K.some((k) => m(x - k, y + 1) || m(x + k, y + 1)), bout = [-1, 1].some((k) => !colonne(x + k));
+    for (let i = 1; i <= h; i++) px(x, y + i, bout ? NOIR : pente ? "#bf8350" : "#dba067");
     for (const k of [-1, 1]) for (let j = y + h; j > y && colonne(x + k) && j > bas(x + k) + h; j--) px(x, j, NOIR);
     px(x, y + h + 1, NOIR); if (mer) { px(x, y + h + 2, "#ffffff"); px(x, y + h + 3, "#8fe0c0"); } }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (m(x, y)) { let e = 9; for (let k = 1; k < 5; k++) if (!m(x - k, y) || !m(x + k, y) || !m(x, y - k) || !m(x, y + k)) { e = k; break; } const s = [0, 1, 1, 1, 0][(x + y) % 5]; px(x, y, e === 1 ? NOIR : e <= 2 + s ? T.f : e === 3 + s ? T.o : T.h); if (e > 6 && x % 17 < 3 && (y + (x / 17 | 0) * 5) % 13 < 2) px(x, y, T.t); }
@@ -95,8 +96,8 @@ const DESSINS = (() => {
       plateau([[256, 60], [268, 46], [346, 46], [356, 58], [356, 88], [344, 98], [270, 98], [256, 86]], 20, GRIS);
       for (const [x, y] of [[238, 214], [376, 210], [72, 212], [228, 62]]) plateau([[x - 7, y - 5], [x + 7, y - 5], [x + 9, y], [x + 6, y + 4], [x - 6, y + 4], [x - 9, y]], 7);
       pont(214, 256, 86); pont(262, 282, 160); echelle(140, 93, 24);
-      chemin([[104, 88], [206, 88]]); chemin([[264, 86], [282, 90]]); chemin([[140, 120], [140, 152], [148, 160], [252, 160]]); chemin([[140, 152], [132, 160], [124, 160]]); chemin([[288, 160], [296, 170]]);
-      academie(103, 79); volcan(322, 84, [303, 98, 21]); dino(266, 64);
+      chemin([[206, 88], [140, 88], [140, 80], [134, 74], [130, 74]]); chemin([[264, 86], [282, 90]]); chemin([[140, 120], [140, 152], [148, 160], [252, 160]]); chemin([[140, 152], [132, 160], [124, 160]]); chemin([[288, 160], [296, 170]]);
+      academie(103, 79); for (const [x, y] of [[152, 64], [166, 73], [190, 64]]) arbre(x, y); for (const [x, y] of [[152, 78], [180, 78], [201, 76]]) buisson(x, y); volcan(322, 84, [303, 98, 21]); stego(279, 51); dino(266, 66);
       objet(() => { px(162, 124, "#fbeebc", 34, 22); px(159, 128, "#fbeebc", 40, 14); }); px(164, 126, "#3f8cf0", 30, 18); px(161, 129, "#3f8cf0", 36, 12); px(168, 131, "#a9ccff", 6); px(182, 137, "#a9ccff", 6);
       for (const [x, y] of [[88, 128], [102, 128], [116, 128], [95, 138], [109, 138], [88, 148], [102, 148], [116, 148], [95, 158], [109, 158], [102, 168]]) arbre(x, y);
       hutte(216, 136, "#e03c3c", "#a82830"); hutte(238, 140, "#3f8cf0", "#2c62b8"); ruban(214, 142, 26);
@@ -113,13 +114,13 @@ const DESSINS = (() => {
       plateau([[8, 62], [60, 62], [67, 69], [67, 122], [60, 130], [10, 130], [2, 122], [2, 69]], 14);
       plateau([[103, 458], [117, 458], [119, 463], [116, 467], [104, 467], [101, 463]], 6);
       echelle(58, 129, 18); echelle(71, 203, 18); echelle(58, 291, 18); echelle(71, 365, 18);
-      chemin([[20, 121], [54, 121], [58, 126]]); chemin([[58, 150], [70, 162], [70, 200]]); chemin([[71, 224], [58, 236], [58, 288]]); chemin([[58, 312], [70, 324], [70, 360]]); chemin([[71, 386], [62, 398], [62, 420]]);
-      academie(21, 112);
+      chemin([[58, 126], [58, 112], [52, 106], [48, 106]]); chemin([[58, 150], [70, 162], [70, 200]]); chemin([[71, 224], [58, 236], [58, 288]]); chemin([[58, 312], [70, 324], [70, 360]]); chemin([[71, 386], [62, 398], [62, 420]]);
+      academie(21, 112); arbre(44, 78); arbre(55, 87); buisson(12, 74); buisson(42, 88);
       for (const [x, y] of [[90, 158], [104, 158], [118, 158], [97, 168], [111, 168], [90, 178], [104, 178], [118, 178], [97, 188], [111, 188]]) arbre(x, y);
       hutte(16, 240, "#e03c3c", "#a82830"); hutte(39, 236, "#3f8cf0", "#2c62b8"); ruban(12, 247, 30);
       px(12, 266, "#fbeebc", 34, 20); px(9, 269, "#fbeebc", 40, 14); px(14, 268, "#3f8cf0", 30, 16); px(11, 271, "#3f8cf0", 36, 10); px(17, 272, "#a9ccff", 6); px(30, 277, "#a9ccff", 6);
       immeuble(79, 344, 11, 26, "#9aa4bc", "#6a748c"); immeuble(91, 342, 12, 36, "#b9c2d4", "#8690a8", 1); immeuble(104, 342, 11, 25, "#8a94ae", "#5e6882"); immeuble(116, 344, 11, 32, "#a8b2c8", "#767f98", 1); barrage(85, 348, 26); zombie(117, 347);
-      volcan(32, 428, [22, 454, 15]); dino(44, 436); buisson(76, 148);
+      volcan(32, 428, [22, 454, 15]); dino(34, 435); stego(53, 438); buisson(76, 148);
       for (const [x, y, l] of [[84, 48, 30], [96, 384, 28], [100, 436, 24]]) { px(x, y, "#ffffff", l, 5); px(x + 3, y - 2, "#ffffff", l - 8, 2); px(x + 5, y + 5, "#dfe8ff", l - 7, 1); }
     },
   };

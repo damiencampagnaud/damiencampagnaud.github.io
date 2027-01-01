@@ -19,7 +19,7 @@ const DEPART = { ordinateur: [176, 162], telephone: [70, 172] };
    vignette : centre de l'image ; point : rond sur le chemin ; de, par : le chemin part du point de ce jeu (ou de « depart ») et passe par ces virages */
 const JEUX = [
   { id: "nouveaux-alleles", jeu: "Le mémory des mutations", lettres: ["LE MÉMORY", "DES MUTATIONS"], activite: "L'apparition de nouveaux allèles", lien: "/nouveaux-alleles/?ile#memory", vignette: "memory.webp", score: "", point: "heros",
-    ordinateur: { vignette: [34, 80], point: [112, 88], de: "depart", par: [[148, 160], [140, 152], [140, 88]] }, telephone: { vignette: [98, 96], point: [27, 121], de: "depart", par: [[70, 162], [58, 150], [58, 126], [54, 121]] } },
+    ordinateur: { vignette: [34, 80], point: [130, 74], de: "depart", par: [[148, 160], [140, 152], [140, 80], [134, 74]] }, telephone: { vignette: [98, 96], point: [48, 106], de: "depart", par: [[70, 162], [58, 150], [58, 112], [52, 106]] } },
   { id: "pokemon-evolution", jeu: "À table, Roucarnage !", lettres: ["À TABLE,", "ROUCARNAGE !"], activite: "Pokémon Évolution", lien: "/pokemon-evolution/?ile#bonus", vignette: "roucarnage.webp", score: "pokemon-evolution-bonus", point: "ball",
     ordinateur: { vignette: [34, 170], point: [128, 160], de: "depart", par: [[148, 160], [140, 152], [132, 160]] }, telephone: { vignette: [31, 183], point: [70, 186], de: "depart", par: [] } },
   { id: "monsieur-lapin", jeu: "Caryotypes, s'il vous plaît", lettres: ["CARYOTYPES,", "S'IL VOUS PLAÎT"], activite: "Qui a tué Monsieur Lapin ?", lien: "/monsieur-lapin/?ile#bonus", vignette: "caryotypes.webp", score: "monsieur-lapin-bonus", point: "lapin",

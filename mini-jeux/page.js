@@ -36,9 +36,9 @@ function afficher() {
 function remplir(jeu, mot) {
   const e = etat(jeu); demande = jeu; saisie.value = alerte.textContent = "";
   const nom = document.createElement("span"); nom.className = "invisible"; nom.textContent = typo(jeu.jeu);
-  const dpr = devicePixelRatio || 1, place = Math.min(560, innerWidth) - 120, plusLong = Math.max(...jeu.lettres.map((t) => t.length)) * 6 + 3, taille = Math.floor(Math.min(4, place / plusLong) * dpr) / dpr; // pixels entiers : lettres nettes
-  titreJeu.replaceChildren(nom, ...jeu.lettres.map((t) => { const l = DESSINS.ecrire(t, "#ffd23c", taille, "#101018"); l.ariaHidden = "true"; return l; }));
-  vignette.hidden = !jeu.vignette; vignette.dataset.etat = e; vignette.innerHTML = jeu.vignette ? `<img src="images/${jeu.vignette}" alt="" width="528" height="297">${e === "ferme" ? CADENAS : ""}` : "";
+  const lettres = jeu.lettres || [], dpr = devicePixelRatio || 1, place = Math.min(560, innerWidth) - 120, plusLong = Math.max(1, ...lettres.map((t) => t.length)) * 6 + 3, taille = Math.floor(Math.min(4, place / plusLong) * dpr) / dpr; // pixels entiers : lettres nettes
+  titreJeu.replaceChildren(nom, ...lettres.map((t) => { const l = DESSINS.ecrire(t, "#ffd23c", taille, "#101018"); l.ariaHidden = "true"; return l; }));
+  vignette.hidden = !jeu.vignette; vignette.dataset.etat = e; vignette.innerHTML = jeu.vignette ? `<img src="images/${jeu.vignette}" alt="" width="1280" height="720">${e === "ferme" ? CADENAS : ""}` : "";
   etatJeu.textContent = typo(mot || (e === "ferme" ? TEXTES.aide.replace("%a", jeu.activite) : e === "bientot" ? TEXTES.arrive : record(jeu.score) ? phrase(jeu) : ""));
   entree.hidden = e !== "ouvert"; if (jeu.lien) entree.href = jeu.lien; formulaire.hidden = e !== "ferme"; activite.parentElement.hidden = e === "ouvert"; activite.href = `/${jeu.id}/`;
 }

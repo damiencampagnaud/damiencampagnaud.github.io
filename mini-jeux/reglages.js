@@ -14,12 +14,14 @@ const TEXTES = {
 };
 /* d'où part le petit scientifique */
 const DEPART = { ordinateur: [176, 162], telephone: [70, 172] };
-/* vignette : 1280 × 720, elle porte le titre du jeu (outils/mini-jeux/vignettes.html) ; lettres : sans vignette, le nom en pixels dans la fenêtre, une ligne par élément ; lien : « ?ile » fait apparaître « Retour à l'île » dans le jeu ; score : où le jeu range ses records
+/* vignette : 1280 × 720, elle porte le titre du jeu (outils/mini-jeux/vignettes.html) ; lettres : sans vignette, le nom en pixels dans la fenêtre, une ligne par élément ; lien : « ?ile » fait apparaître « Retour à l'île » dans le jeu ; score : où le jeu range ses records ; modes : le nom de chaque tableau de records, s'il y en a plusieurs
    point : rond sur le chemin ; de, par : le chemin part du point de ce jeu (ou de « depart ») et passe par ces virages. Deux chemins qui se séparent ont leur virage commun écrit dans les deux. */
 const JEUX = [
-  { id: "nouveaux-alleles", jeu: "Le mémory des mutations", activite: "L'apparition de nouveaux allèles", lien: "/nouveaux-alleles/?ile#memory", vignette: "memory.webp", score: "", point: "heros",
+  { id: "nouveaux-alleles", jeu: "Copie conforme", activite: "L'apparition de nouveaux allèles", lien: "/nouveaux-alleles/?ile#copie", vignette: "copie.webp", score: "nouveaux-alleles-copie",
+    modes: { "classique-facile": "classique, facile", "classique-normal": "classique, normal", "classique-difficile": "classique, difficile", "rythme-facile": "en rythme, facile", "rythme-normal": "en rythme, normal", "rythme-difficile": "en rythme, difficile" },
+    point: "heros",
     ordinateur: { point: [130, 74], de: "depart", par: [[148, 160], [140, 152], [140, 88], [140, 80], [134, 74]] }, telephone: { point: [48, 106], de: "depart", par: [[70, 162], [58, 150], [58, 112], [52, 106]] } },
-  { id: "pokemon-evolution", jeu: "À table, Roucarnage !", activite: "Pokémon Évolution", lien: "/pokemon-evolution/?ile#bonus", vignette: "roucarnage.webp", score: "pokemon-evolution-bonus", point: "ball",
+  { id: "pokemon-evolution", jeu: "À table, Roucarnage !", activite: "Pokémon Évolution", lien: "/pokemon-evolution/?ile#bonus", vignette: "roucarnage.webp", score: "pokemon-evolution-bonus", modes: { normal: "normal", facile: "facile" }, point: "ball",
     ordinateur: { point: [128, 160], de: "depart", par: [[148, 160], [140, 152], [132, 160]] }, telephone: { point: [70, 186], de: "depart", par: [] } },
   { id: "monsieur-lapin", jeu: "Caryotypes, s'il vous plaît", activite: "Qui a tué Monsieur Lapin ?", lien: "/monsieur-lapin/?ile#bonus", vignette: "caryotypes.webp", score: "monsieur-lapin-bonus", point: "lapin",
     ordinateur: { point: [228, 160], de: "depart", par: [] }, telephone: { point: [58, 262], de: "pokemon-evolution", par: [[70, 200], [71, 224], [58, 236]] } },

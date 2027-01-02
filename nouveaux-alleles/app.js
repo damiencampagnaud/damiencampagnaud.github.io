@@ -129,7 +129,7 @@ const duoTitre = (s) => `<div class="ecran-titre ${s.fin ? "fin" : ""}">
     <div class="ecusson"><div><h1>${s.titre}</h1></div></div>
     ${s.fin ? vivant("izuku-hero.png", "t-hero", "Izuku en costume de héros") : `<p class="t-haut">${s.haut}</p><p class="t-bas">${s.bas}</p>`}
   </div>
-  ${!s.fin && partie.page ? `<div class="bas-titre reprise"><p>${partie.fini ? "Tu as déjà tout terminé !" : "Une partie est déjà commencée"}</p><button type="button" class="bouton" data-vers="${partie.page}">Reprendre</button><button type="button" class="bouton neuve">Nouvelle partie</button></div>` : `<div class="bas-titre">${precedent(s)}<p>${s.slogan}${s.signature ? `<small>${s.signature}</small>` : ""}</p>${suivant(s)}</div>`}</div>`;
+  ${!s.fin && partie.page ? `<div class="bas-titre reprise"><p>${partie.fini ? "Tu as déjà tout terminé !" : "Une partie est déjà commencée"}</p><button type="button" class="bouton" data-vers="${partie.page}">Reprendre</button><button type="button" class="bouton neuve">Nouvelle partie</button></div>` : `<div class="bas-titre">${precedent(s)}<p>${s.slogan}${s.signature ? `<small>${s.signature}</small>` : ""}</p>${s.bonus ? `<button type="button" class="bouton dore" data-vers="${s.bonus.vers}">${s.bonus.texte}</button>` : ""}${suivant(s)}</div>`}</div>`;
 
 const immeubles = () => { // silhouette de ville derrière la problématique
   let d = "M0 330"; const h = [120, 60, 150, 95, 180, 70, 130, 40, 165, 90, 140, 55, 175, 100, 60, 150];
@@ -451,18 +451,26 @@ const ACTIONS = {
   },
 };
 
+/* ---------- bonus « Copie conforme » : tout est dans bonus.js ---------- */
+RENDU.copie = () => `<div class="copie"></div>`;
+ACTIONS.copie = (s) => {
+  const jeu = COPIE.ouvrir(scene.querySelector(".copie"), JSON.parse(typo(JSON.stringify(s))), { immobile: calme, muet: () => muet }), credits = document.getElementById("btn-credits");
+  credits.addEventListener("click", jeu.pause); nettoyer = () => { credits.removeEventListener("click", jeu.pause); jeu.arreter(); };
+};
+const JEUX = ["memory", "copie"]; // facultatifs, ouverts une fois l'activité finie ou avec le code de l'île
+
 /* ---------- navigation ---------- */
 let scenePrecedente = null;
 function afficherScene() {
   const id = decodeURIComponent(location.hash.slice(1)), s = SCENES[id] || SCENES[DEPART];
   if (QUIZ.includes(id) && partie.attente) { location.replace("#echec"); return; } // pas de retour au test avant la fin du minuteur
-  if (id === "memory" && !partie.fini && !ILE.contient(CLE)) { location.replace(partie.page ? "#completer" : "#accueil"); return; } // le mémory s'ouvre une fois l'activité finie
-  if (id === "fin" && !partie.fini && scenePrecedente?.id === "memory" && partie.page !== "fin") { location.replace("#" + (partie.page || "accueil")); return; } // entré par le code : il retrouve sa place, sans passer par « Winner »
+  if (JEUX.includes(id) && !partie.fini && !ILE.contient(CLE)) { location.replace(partie.page ? "#completer" : "#accueil"); return; }
+  if (id === "fin" && !partie.fini && JEUX.includes(scenePrecedente?.id) && partie.page !== "fin") { location.replace("#" + (partie.page || "accueil")); return; } // entré par le code : il retrouve sa place, sans passer par « Winner »
   if (QUIZ.indexOf(id) > partie.suite) { location.replace("#q1"); return; } // le test se fait d'une traite, depuis le début
   if (nettoyer) { nettoyer(); nettoyer = null; }
   if (["completer", "accueil"].includes(s.id)) { partie.retour = false; sauver(); }
   if (s.id === "completer" && !partie.fini && Object.values(SCENES).every((x) => !x.notion || partie.ok[x.id])) { partie.fini = true; ILE.ajouter(CLE); sauver(); }
-  document.getElementById("btn-accueil").hidden = s.id === "accueil"; ILE.bouton(s.id === "memory");
+  document.getElementById("btn-accueil").hidden = s.id === "accueil"; ILE.bouton(JEUX.includes(s.id));
   document.getElementById("btn-liste").hidden = s.id === "completer" || !(partie.fini || partie.retour);
   if (fenetre.open) fenetre.close();
   finirTexte?.();
@@ -475,7 +483,7 @@ function afficherScene() {
   scene.querySelectorAll(".perso").forEach((p) => { p.style.transform = getComputedStyle(p).transform; });
   ancienne.append(...scene.childNodes);
   scenePrecedente = s;
-  if (SCENES[id] && !["accueil", "avertissement", "memory", "bonus"].includes(id)) { partie.page = partie.fini || partie.retour ? "completer" : id; sauver(); }
+  if (SCENES[id] && !["accueil", "avertissement", "bonus", ...JEUX].includes(id)) { partie.page = partie.fini || partie.retour ? "completer" : id; sauver(); }
   scene.className = "type-" + s.type + (avant && s.perso && avant.perso === s.perso ? " meme-perso" : "") + (avant?.type === "tableau" && s.type === "tableau" ? " meme-tableau" : "");
   scene.innerHTML = RENDU[s.type](s);
   ACTIONS[s.type]?.(s);

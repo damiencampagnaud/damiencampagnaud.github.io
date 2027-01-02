@@ -22,6 +22,7 @@ const CREDITS = [
   { quoi: "Photographies des yeux", source: "LeuschteLampe, <a href='https://commons.wikimedia.org/wiki/File:Farbverlauf_Augenfarben.jpg' target='_blank' rel='noopener'>Wikimedia Commons</a>, domaine public" },
   { quoi: "Photographies des cheveux", source: "Montage de Jujutacular, <a href='https://commons.wikimedia.org/wiki/File:Hair_colors.jpg' target='_blank' rel='noopener'>Wikimedia Commons</a>, licence <a href='https://creativecommons.org/licenses/by-sa/3.0/deed.fr' target='_blank' rel='noopener'>CC BY-SA 3.0</a>, image recomposée" },
   { quoi: "Vidéo bonus", source: "My Hero Academia, saison 1, épisode 1, chaîne YouTube Crunchyroll / Kazé." },
+  { quoi: "Bonus « Copie conforme »", source: "Jeu, dessins et musique faits pour cette activité. Il simplifie la réalité : les deux brins de l'ADN sont complémentaires et sont copiés tous les deux, et une cellule se trompe beaucoup moins souvent qu'un joueur." },
 ];
 
 const AVERTISSEMENT = `
@@ -148,7 +149,37 @@ const SCENES = {
       { nom: "Le savais-tu ?", detail: "Tous mutants !", fiche: "Pour aller plus loin", vers: "savais-tu" },
       { nom: "Bilan", detail: "Répondre à la problématique", fiche: "Question 8", vers: "bilan" },
     ], precedent: "resultats", suivant: "fin" },
-  fin: { type: "titre", fin: true, titre: "Winner", slogan: "Merci d'avoir joué !", signature: "Campagnaud Damien – Collège Jean Jaurès – Cenon", precedent: "completer", suivant: "memory" },
+  fin: { type: "titre", fin: true, titre: "Winner", slogan: "Merci d'avoir joué !", signature: "Campagnaud Damien – Collège Jean Jaurès – Cenon", precedent: "completer", suivant: "memory", bonus: { texte: "Bonus : Copie conforme", vers: "copie" } },
+  /* Bonus « Copie conforme » (bonus.js). {mot} est remplacé par un nombre ou un nom ; les listes de deux mots sont [singulier, pluriel]. */
+  copie: { type: "copie", titre: "Copie conforme", precedent: "fin", image: "L'intérieur d'une cellule : un ADN défile et se copie, bande par bande.",
+    regle: "Tu es la cellule : avant de te diviser, recopie ton ADN sans te tromper.<br>Chaque erreur est une mutation. Trop d'erreurs, et la cellule s'autodétruit.",
+    modes: {
+      classique: { nom: "Classique", aide: "Copie la bande entourée.<br>Tu peux prendre un peu d'avance.", depart: "Prends ton temps, le ruban t'attend" },
+      rythme: { nom: "En rythme", aide: "Appuie sur le temps de la musique.<br>Les bandes grises se copient toutes seules.", depart: "Appuie quand la bande arrive dans le cadre, en rythme" },
+    },
+    niveaux: {
+      facile: { nom: "Facile", aide: "Plus lent. Les couleurs changent." },
+      normal: { nom: "Normal", aide: "Les couleurs changent, des bandes se cachent." },
+      difficile: { nom: "Difficile", aide: "Et parfois, plus de flèches !" },
+    },
+    effets: {
+      soleil: { nom: "Coup de soleil !", aide: "Les bandes sont cachées jusqu'au dernier moment" },
+      fumee: { nom: "Fumée de tabac !", aide: "Plus de flèches : fie-toi aux couleurs" },
+      rayons: { nom: "Rayons X !", aide: "Les couleurs mentent : fie-toi aux flèches" },
+    },
+    clavier: "Clavier : Z Q S D ou les flèches. Sinon, la souris ou le doigt.", sansSon: "Active le son pour entendre la musique.", directions: ["Gauche", "Haut", "Bas", "Droite"],
+    lancer: "C'est parti !", retour: "Retour", pause: "Pause", reprendre: "Reprendre", changerMode: "Changer de mode", quitter: "Quitter le bonus", rejouer: "Rejouer",
+    etat: "État de la cellule", original: "ADN d'origine", copie: "Ta copie", divisionSur: "Division {n} sur {total}", serie: "Série", points: ["point", "points"], cellules: ["cellule", "cellules"], bandes: ["bande copiée", "bandes copiées"], mutations: ["mutation", "mutations"], heritent: ["en a hérité", "en ont hérité"],
+    echauffement: "Échauffement", division: "Division", essai: "Essai raté, ça ne compte pas", mutation: "Mutation !", serieDe: "Série de {n} !", deux: "{avant} → {apres}", detruite: "La cellule s'autodétruit…",
+    terminee: "Copie terminée !", perdue: "Cellule détruite", nouveau: "nouveau record !", compte: "{quoi} : {bandes}, <r>{mutations}</r>, meilleure série : {serie}.",
+    toi: "Toi : 1 erreur sur {n}.", toiParfait: "Toi : aucune erreur sur {n} bandes.", taCellule: "Ta cellule : une chance sur un milliard.",
+    lecons: {
+      mutations: "Ta première mutation date de la division {division} : <r>{touchees} sur {total}</r> {heritent}.<br>Plus une mutation arrive tôt, plus elle est transmise.",
+      parfaite: "Tes {total} cellules ont toutes le même ADN.",
+      perdue: "Quand son ADN est trop abîmé, une cellule peut s'autodétruire :<br>cela protège le reste du corps.",
+    },
+    hasard: "Les mutations arrivent par hasard. Les UV du soleil, la fumée du tabac<br>et les rayons X à forte dose les rendent plus fréquentes.<br>La plupart n'ont aucun effet visible.",
+    records: "Records", aucun: "Aucun record pour l'instant.", pseudo: "Ton pseudo :", changer: "Changer de pseudo", pseudos: ["Hélice", "Noyau", "Gène", "Allèle", "Chromosome", "Ruban", "Membrane", "Jumelle", "Bobine", "Spirale", "Copie", "Clone"] },
   /* Mémory facultatif : « dessin » est le nom d'un dessin de DESSINS (app.js), « mot » s'affiche quand la paire est trouvée. */
   memory: { type: "memory", titre: "Le mémory des mutations", texte: "Associe chaque super-pouvoir au caractère réel qui lui ressemble.",
     paires: [

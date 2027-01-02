@@ -169,8 +169,9 @@ const SCENES = {
     },
     clavier: "Clavier : Z Q S D ou les flèches. Sinon, la souris ou le doigt.", sansSon: "Active le son pour entendre la musique.", directions: ["Gauche", "Haut", "Bas", "Droite"],
     lancer: "C'est parti !", retour: "Retour", pause: "Pause", reprendre: "Reprendre", changerMode: "Changer de mode", quitter: "Quitter le bonus", rejouer: "Rejouer",
-    etat: "État de la cellule", original: "ADN d'origine", copie: "Ta copie", divisionSur: "Division {n} sur {total}", serie: "Série", points: ["point", "points"], cellules: ["cellule", "cellules"], bandes: ["bande copiée", "bandes copiées"], mutations: ["mutation", "mutations"], heritent: ["en a hérité", "en ont hérité"],
+    etat: "État de la cellule", original: "ADN d'origine", copie: "Ta copie", divisionSur: "Division {n} sur {total}", divisionSansFin: "Division {n}, sans fin", serie: "Série", points: ["point", "points"], cellules: ["cellule", "cellules"], bandes: ["bande copiée", "bandes copiées"], mutations: ["mutation", "mutations"], heritent: ["en a hérité", "en ont hérité"],
     echauffement: "Échauffement", division: "Division", essai: "Essai raté, ça ne compte pas", mutation: "Mutation !", serieDe: "Série de {n} !", deux: "{avant} → {apres}", detruite: "La cellule s'autodétruit…",
+    continuer: "Continuer sans fin", invitation: "Sans faute ! Continue si tu veux : la copie accélère à chaque division.", sansFin: "Sans fin", sansFinAide: "De plus en plus vite : jusqu'où iras-tu ?", atteinte: "Division {n} atteinte !",
     terminee: "Copie terminée !", perdue: "Cellule détruite", nouveau: "nouveau record !", compte: "{quoi} : {bandes}, <r>{mutations}</r>, meilleure série : {serie}.",
     toi: "Toi : 1 erreur sur {n}.", toiParfait: "Toi : aucune erreur sur {n} bandes.", taCellule: "Ta cellule : une chance sur un milliard.",
     lecons: {

@@ -10,6 +10,7 @@ const REGLES = {
   divisions: 8, bandes: 24,
   vitesses: [1.3, 1.55, 1.8, 2, 2.1, 2.2, 2.3, 2.4], facile: .72, // bandes par seconde ; au-delà de 2,5 un adulte ne suit plus
   tempos: [92, 96, 100, 104, 107, 110, 113, 116], tempoFacile: .8, mesures: 6, // mode en rythme : 1 mesure pour se préparer, 6 à jouer, 1 pendant la division
+  sansFin: { vitesse: .1, tempo: 4 }, // après un sans-faute, ce que chaque division ajoute aux dernières valeurs, sans limite
   blessure: 20, soin: 2.5, repit: 1, // état de la cellule, sur 100 ; après une erreur, une seconde sans nouveau dégât
   ruban: { avance: 2.2, retard: .5 }, // en bandes : avance possible, retard permis
   rythme: { avance: .23, retard: .17, parfait: .07 }, // en secondes
@@ -20,18 +21,20 @@ const REGLES = {
 const MOTIFS = [["x.x.x.x."], ["x.x.x.x.", "x.x.xxx."], ["x.x.xxx.", "x.xxx.x."], ["x.xxx.x.", "xxx.x.x."], ["x.xxx.x.", "xxx.x.x.", "x.x.xxx."], ["xxx.x.x.", "x.xx.xx."], ["x.xx.xx.", "x.xxx.x."], ["x.xx.xx.", "xxx.x.x.", "x.xxx.x."]];
 /* les flèches ne disparaissent (fumée) qu'en difficile : choix de Damien */
 const EFFETS = { facile: ["rayons"], normal: ["soleil", "rayons"], difficile: ["soleil", "rayons", "fumee"] }, MODES = ["classique", "rythme"], NIVEAUX = Object.keys(EFFETS);
-const hasard = (n) => Math.floor(Math.random() * n), demiTemps = (n, niveau) => 30 / (REGLES.tempos[n - 1] * (niveau === "facile" ? REGLES.tempoFacile : 1)), GRIS = 4;
+const hasard = (n) => Math.floor(Math.random() * n), GRIS = 4;
+const allure = (liste, n, plus) => liste[n - 1] ?? liste.at(-1) + (n - liste.length) * plus; // au-delà de la huitième division : mode sans fin
+const demiTemps = (n, niveau) => 30 / (allure(REGLES.tempos, n, REGLES.sansFin.tempo) * (niveau === "facile" ? REGLES.tempoFacile : 1));
 
 /* dire(quoi, détail) prévient l'écran : division, juste, essai, mutation, effet, copiee, detruite, fin. Couleurs et touches : 0 gauche, 1 haut, 2 bas, 3 droite */
 function creerPartie(mode, niveau, dire = () => {}) {
-  const p = { mode, niveau, rythme: mode === "rythme", etat: 100, score: 0, serie: 0, mieux: 0, erreurs: [], faites: 0, parfaits: 0, division: 0, phase: "", t: 0, duree: 0, repit: 0, cellules: [0], moi: 0 };
+  const p = { mode, niveau, rythme: mode === "rythme", etat: 100, score: 0, serie: 0, mieux: 0, erreurs: [], faites: 0, parfaits: 0, division: 0, sansFin: false, phase: "", t: 0, duree: 0, repit: 0, cellules: [0], moi: 0 };
   const multiple = () => Math.min(REGLES.multiple, 1 + Math.floor(p.serie / 10)), fenetre = () => p.rythme ? [REGLES.rythme.avance, REGLES.rythme.retard] : [REGLES.ruban.avance / p.v, REGLES.ruban.retard / p.v];
   const attendue = () => p.bandes.find((b) => b.lu === null), echauffe = (b) => p.division === 1 && p.bandes.indexOf(b) < REGLES.echauffement;
   function diviser() {
-    const n = ++p.division, b = [], gris = []; let v;
+    const n = ++p.division, b = [], gris = [], motifs = MOTIFS[Math.min(n, MOTIFS.length) - 1]; let v;
     const bande = (t) => { const i = b.length; let c = hasard(4); if (i > 1 && c === b[i - 1].c && c === b[i - 2].c) c = (c + 1 + hasard(3)) % 4; b.push({ c, t, lu: null }); }; // jamais trois fois la même de suite
-    if (p.rythme) { const e = p.e = demiTemps(n, niveau); v = 1 / e; for (let m = 1; m <= REGLES.mesures; m++) [...MOTIFS[n - 1][hasard(MOTIFS[n - 1].length)]].forEach((s, k) => { const t = (m * 8 + k) * e; s === "x" ? bande(t) : gris.push({ c: GRIS, t, lu: null }); }); }
-    else { v = REGLES.vitesses[n - 1] * (niveau === "facile" ? REGLES.facile : 1); for (let i = 0; i < REGLES.bandes; i++) bande(2.4 + i / v); }
+    if (p.rythme) { const e = p.e = demiTemps(n, niveau); v = 1 / e; for (let m = 1; m <= REGLES.mesures; m++) [...motifs[hasard(motifs.length)]].forEach((s, k) => { const t = (m * 8 + k) * e; s === "x" ? bande(t) : gris.push({ c: GRIS, t, lu: null }); }); }
+    else { v = allure(REGLES.vitesses, n, REGLES.sansFin.vitesse) * (niveau === "facile" ? REGLES.facile : 1); for (let i = 0; i < REGLES.bandes; i++) bande(2.4 + i / v); }
     /* perturbations : aucune au début, une nouvelle par division, puis une au hasard, puis deux */
     const noms = EFFETS[niveau], liste = n === 1 ? [] : noms[n - 2] ? [noms[n - 2]] : [...noms].sort(() => Math.random() - .5).slice(0, n < 7 ? 1 : 2), deux = liste.length > 1;
     const effets = liste.map((nom, k) => { const i = deux ? 3 + k * 11 : 6 + hasard(5), g = b.slice(i, i + (deux ? 7 : 8)), E = { nom, debut: g[0].t - 2.2, fin: g.at(-1).t, dit: false }; for (const x of g) { x.effet = E; x.teinte = (x.c + 1 + hasard(3)) % 4; } return E; });
@@ -60,14 +63,15 @@ function creerPartie(mode, niveau, dire = () => {}) {
       for (const E of p.effets) if (!E.dit && p.t > E.debut && p.phase === "copie") { E.dit = true; dire("effet", E.nom); }
       if (p.phase === "copie" && !attendue() && p.t > p.bandes.at(-1).t + .5) {
         /* chaque cellule en donne deux ; la copie, avec ses mutations, va dans une seule des deux */
+        if (p.sansFin) { p.cellules = p.cellules.slice(-128); p.moi = 127; } // l'image garde 256 cellules : la moitié où se trouve celle de l'élève (toujours la dernière), qui se divise
         const mutations = p.erreurs.filter((e) => e.division === p.division).length; p.cellules = p.cellules.flatMap((m, i) => [m, m + (i === p.moi ? mutations : 0)]); p.moi = p.moi * 2 + 1;
-        p.phase = "division"; p.duree = 0; dire("copiee", p.cellules.length);
+        p.phase = "division"; p.duree = 0; dire("copiee", 2 ** p.division);
       }
-    } else if (p.phase === "division" && (p.rythme ? p.t >= 64 * p.e : p.duree > 2.2)) { if (p.division < REGLES.divisions) diviser(); else { p.phase = "finie"; dire("fin", true); } }
+    } else if (p.phase === "division" && (p.rythme ? p.t >= 64 * p.e : p.duree > 2.2)) { if (p.division < REGLES.divisions || p.sansFin) diviser(); else { p.phase = "finie"; dire("fin", true); } }
     else if (p.phase === "detruite" && p.duree > 2.4) { p.phase = "perdue"; dire("fin", false); }
   }
   const aPortee = (b) => b.t - p.t < fenetre()[0];
-  return Object.assign(p, { avancer, multiple, attendue, aPortee, commencer: diviser, jouer(c) { const b = p.phase === "copie" && attendue(); if (b && aPortee(b)) copier(b, c); } }); // trop tôt : rien
+  return Object.assign(p, { avancer, multiple, attendue, aPortee, commencer: diviser, continuer() { if (p.phase === "finie" && !p.erreurs.length) { p.sansFin = true; diviser(); } }, jouer(c) { const b = p.phase === "copie" && attendue(); if (b && aPortee(b)) copier(b, c); } }); // trop tôt : rien
 }
 
 /* ========== 2. LES SONS, composés ici : aucun fichier ========== */
@@ -178,7 +182,7 @@ const RECORDS = {
   tout() { try { const t = JSON.parse(localStorage.getItem(this.cle)); return t && typeof t === "object" ? t : {}; } catch { return {}; } },
   lire(quoi) { const l = this.tout()[quoi]; return Array.isArray(l) ? l.filter((r) => typeof r?.nom === "string" && Number.isFinite(r.score)).slice(0, 5) : []; },
   ecrire(quoi, l) { try { localStorage.setItem(this.cle, JSON.stringify({ ...this.tout(), [quoi]: l })); } catch { /* stockage indisponible */ } },
-  ajouter(quoi, nom, score) { if (!score) return; const l = this.lire(quoi), deja = l.find((r) => r.nom === nom); if (deja) deja.score = Math.max(deja.score, score); else l.push({ nom, score }); this.ecrire(quoi, l.sort((a, b) => b.score - a.score).slice(0, 5)); },
+  ajouter(quoi, nom, score, division) { if (!score) return; const l = this.lire(quoi), deja = l.find((r) => r.nom === nom); if (!deja) l.push({ nom, score, division }); else if (score > deja.score) Object.assign(deja, { score, division }); this.ecrire(quoi, l.sort((a, b) => b.score - a.score).slice(0, 5)); },
   renommer(avant, apres) { for (const m of MODES) for (const n of NIVEAUX) { const l = this.lire(m + "-" + n), r = l.find((k) => k.nom === avant); if (r) { r.nom = apres; this.ecrire(m + "-" + n, l); } } },
 };
 /* place de la touche sur le clavier : Z Q S D en français, W A S D sur un clavier anglais */
@@ -209,7 +213,7 @@ function ouvrir(boite, s, { immobile, muet }) {
   const quand = {
     division(n) {
       if (partie.rythme && audio) { morceau = suite || preparer(n, audio.currentTime + .15); suite = null; sourd = 0; }
-      if (n === 1) annoncer(s.echauffement, 3, "#fff", s.modes[mode].depart); else annoncer(`${s.division} ${n}`);
+      if (n === 1) annoncer(s.echauffement, 3, "#fff", s.modes[mode].depart); else if (n === REGLES.divisions + 1) annoncer(s.sansFin, 2.4, "#f0c468", s.sansFinAide); else annoncer(`${s.division} ${n}`);
     },
     juste(c) { son(NOTES[c], .16); if (partie.serie % 10 === 0) { son(NOTES[c] * 2, .25, .1, .06); annoncer(remplir(s.serieDe, { n: partie.serie }), .9, "#f0c468"); } },
     essai() { son(160, .12, .1); annoncer(s.essai, .9); },
@@ -217,16 +221,15 @@ function ouvrir(boite, s, { immobile, muet }) {
     effet(nom) { annoncer(s.effets[nom].nom, 2, TEINTES[nom], s.effets[nom].aide); },
     copiee(n) {
       if (!partie.rythme) [523, 659, 784].forEach((f, i) => son(f, .22, .12, i * .1));
-      else if (audio && partie.division < REGLES.divisions) suite = preparer(partie.division + 1, (morceau?.debut ?? audio.currentTime) + 64 * partie.e);
+      else if (audio && (partie.division < REGLES.divisions || partie.sansFin)) suite = preparer(partie.division + 1, (morceau?.debut ?? audio.currentTime) + 64 * partie.e);
       prioritaire = 0; annoncer(remplir(s.deux, { avant: pluriel(n / 2, s.cellules), apres: pluriel(n, s.cellules) }), 1.8);
     },
     detruite() { silence(); prioritaire = 0; annoncer(s.detruite, 2.4, "#ff8a8a"); [330, 262, 196, 131].forEach((f, i) => son(f, .3, .12, i * .18)); },
     fin: (reussi) => bilan(reussi),
   };
-  function commencer() {
-    ouvrirSon(); silence(); enPause = false; secousse = finAnnonce = prioritaire = 0; partie = p = creerPartie(mode, niveau, (quoi, detail) => quand[quoi](detail));
-    page.hidden = true; jeu.hidden = false; boite.focus({ preventScroll: true }); p.commencer();
-  }
+  function entrer() { ouvrirSon(); silence(); enPause = false; secousse = finAnnonce = prioritaire = 0; page.hidden = true; jeu.hidden = false; boite.focus({ preventScroll: true }); }
+  function commencer() { entrer(); partie = p = creerPartie(mode, niveau, (quoi, detail) => quand[quoi](detail)); p.commencer(); }
+  function continuer() { entrer(); p.continuer(); } // après un sans-faute : même partie, même score
   function avancer(dt) {
     let ecart = 0; if (partie.rythme && morceau && audio) { // c'est la musique qui donne l'heure ; si elle ne démarre pas, l'horloge de l'ordinateur continue seule
       if (audio.state === "running") { sourd = 0; ecart = audio.currentTime - (audio.outputLatency || audio.baseLatency || 0) - morceau.debut - partie.t - dt; if (Math.abs(ecart) < .1) ecart *= .1; }
@@ -238,7 +241,7 @@ function ouvrir(boite, s, { immobile, muet }) {
     x.setTransform(4, 0, 0, 4, 0, 0); if (secousse) x.translate(pas(Math.sin(t * 70) * 1.2), 0); decor(t); if (!p || jeu.hidden) return;
     let actif = ""; if (p.phase === "copie") { actif = ambiance(t); ruban(); colonie(272, 152, 80, 46, 1, t); } else grandes(t);
     q(".c-legende").hidden = !(p.phase === "copie" && p.division === 1); const e = q(".c-effet"); e.hidden = !actif; if (actif) { ecrire(".c-effet b", s.effets[actif].nom); ecrire(".c-effet span", s.effets[actif].aide); e.style.color = TEINTES[actif]; }
-    ecrire(".c-division", remplir(s.divisionSur, { n: p.division, total: REGLES.divisions })); ecrire(".c-score", pluriel(p.score, s.points)); ecrire(".c-serie", p.serie > 2 ? `${s.serie} ${p.serie}${p.multiple() > 1 ? ` ×${p.multiple()}` : ""}` : "");
+    ecrire(".c-division", remplir(p.sansFin ? s.divisionSansFin : s.divisionSur, { n: p.division, total: REGLES.divisions })); ecrire(".c-score", pluriel(p.score, s.points)); ecrire(".c-serie", p.serie > 2 ? `${s.serie} ${p.serie}${p.multiple() > 1 ? ` ×${p.multiple()}` : ""}` : "");
     const j = q(".c-etat b"); j.style.width = Math.max(0, p.etat) + "%"; j.style.background = p.etat > 50 ? "#7cc454" : p.etat > 25 ? "#f0c468" : "#ff5d5d"; if (horloge > finAnnonce) { ecrire(".c-annonce b", ""); ecrire(".c-annonce small", ""); }
   }
   function boucle(ms) {
@@ -250,7 +253,7 @@ function ouvrir(boite, s, { immobile, muet }) {
   const bouton = (quoi, t, cls = "") => `<button type="button" class="c-bouton ${cls}" data-c="${quoi}">${t}</button>`, retour = (t) => `<button type="button" class="c-bouton" data-vers="${s.precedent}">${t}</button>`;
   function panneau(html, cls = "") { jeu.hidden = true; page.className = "c-page " + cls; page.innerHTML = html; page.hidden = false; page.querySelector(".fort").focus({ preventScroll: true }); }
   function tableau() { // les pseudos sont écrits comme du texte, jamais comme du code
-    const l = RECORDS.lire(mode + "-" + niveau); q(".c-records").innerHTML = `<h2>${s.records}<span>${nomme()}</span></h2>${l.length ? "<ol>" + l.map((r) => `<li${r.nom === pseudo ? ' class="moi"' : ""}><span></span><b>${r.score}</b></li>`).join("") + "</ol>" : `<p>${s.aucun}</p>`}<p class="c-pseudo">${s.pseudo} <b></b><button type="button" data-c="pseudo">${s.changer}</button></p>`;
+    const l = RECORDS.lire(mode + "-" + niveau); q(".c-records").innerHTML = `<h2>${s.records}<span>${nomme()}</span></h2>${l.length ? "<ol>" + l.map((r) => `<li${r.nom === pseudo ? ' class="moi"' : ""}><span></span><b>${r.score}</b>${r.division > REGLES.divisions ? `<small>${s.division.toLowerCase()} ${+r.division}</small>` : ""}</li>`).join("") + "</ol>" : `<p>${s.aucun}</p>`}<p class="c-pseudo">${s.pseudo} <b></b><button type="button" data-c="pseudo">${s.changer}</button></p>`;
     boite.querySelectorAll(".c-records li span").forEach((e, i) => { e.textContent = l[i].nom; }); q(".c-pseudo b").textContent = pseudo;
   }
   function choisir() { // le mode et le niveau choisis, leur aide et leurs records
@@ -269,11 +272,12 @@ function ouvrir(boite, s, { immobile, muet }) {
   }
   function reprendre() { audio?.resume().catch(() => {}); enPause = false; page.hidden = true; jeu.hidden = false; boite.focus({ preventScroll: true }); }
   function bilan(reussi) {
-    silence(); const n = p.erreurs.length, total = p.cellules.length, touchees = p.cellules.filter(Boolean).length, cle = mode + "-" + niveau, ancien = RECORDS.lire(cle)[0]?.score || 0; RECORDS.ajouter(cle, pseudo, p.score);
+    silence(); const n = p.erreurs.length, total = p.cellules.length, touchees = p.cellules.filter(Boolean).length, cle = mode + "-" + niveau, ancien = RECORDS.lire(cle)[0]?.score || 0; RECORDS.ajouter(cle, pseudo, p.score, p.sansFin ? p.division : undefined);
+    const suite = reussi && !n; // un sans-faute ouvre le mode sans fin
     const lecon = !reussi ? s.lecons.perdue : n ? remplir(s.lecons.mutations, { division: p.erreurs[0].division, touchees: pluriel(touchees, s.cellules), total, heritent: s.heritent[+(touchees > 1)] }) : remplir(s.lecons.parfaite, { total });
-    panneau(`<div><h1>${reussi ? s.terminee : s.perdue}</h1><p class="c-grand">${pluriel(p.score, s.points)}${ancien && p.score > ancien ? ` – ${s.nouveau}` : ""}</p><p>${remplir(s.compte, { quoi: nomme(), bandes: pluriel(p.faites, s.bandes), mutations: pluriel(n, s.mutations), serie: p.mieux })}</p>
-      <p class="c-grand">${n ? remplir(s.toi, { n: Math.round(p.faites / n) }) : remplir(s.toiParfait, { n: p.faites })}<br>${s.taCellule}</p><p>${lecon}</p><p class="c-petit">${s.hasard}</p>
-      <div class="c-rang">${bouton("commencer", s.rejouer, "fort")}${bouton("menu", s.changerMode)}${retour(s.retour)}</div></div><aside class="c-records"></aside>`, "double c-bilan"); tableau();
+    panneau(`<div><h1>${p.sansFin ? remplir(s.atteinte, { n: p.division }) : reussi ? s.terminee : s.perdue}</h1><p class="c-grand">${pluriel(p.score, s.points)}${ancien && p.score > ancien ? ` – ${s.nouveau}` : ""}</p><p>${remplir(s.compte, { quoi: nomme(), bandes: pluriel(p.faites, s.bandes), mutations: pluriel(n, s.mutations), serie: p.mieux })}</p>
+      <p class="c-grand">${n ? remplir(s.toi, { n: Math.round(p.faites / n) }) : remplir(s.toiParfait, { n: p.faites })}<br>${s.taCellule}</p><p>${lecon}</p><p class="c-petit">${s.hasard}</p>${suite ? `<p><b>${s.invitation}</b></p>` : ""}
+      <div class="c-rang">${suite ? bouton("continuer", s.continuer, "fort") : ""}${bouton("commencer", s.rejouer, suite ? "" : "fort")}${bouton("menu", s.changerMode)}${retour(s.retour)}</div></div><aside class="c-records"></aside>`, "double c-bilan"); tableau();
   }
 
   /* ---------- commandes ---------- */
@@ -281,7 +285,7 @@ function ouvrir(boite, s, { immobile, muet }) {
   const cliquer = (e) => {
     const b = e.target.closest("button"); if (!b) return; const quoi = b.dataset.c;
     if (b.dataset.mode) { mode = b.dataset.mode; choisir(); } if (b.dataset.niveau) { niveau = b.dataset.niveau; choisir(); }
-    if (quoi === "pseudo") { const ancien = pseudo; tirerPseudo(); if (p) RECORDS.renommer(ancien, pseudo); tableau(); q("[data-c=pseudo]").focus(); } else ({ commencer, menu, pause, reprendre })[quoi]?.();
+    if (quoi === "pseudo") { const ancien = pseudo; tirerPseudo(); if (p) RECORDS.renommer(ancien, pseudo); tableau(); q("[data-c=pseudo]").focus(); } else ({ commencer, continuer, menu, pause, reprendre })[quoi]?.();
   };
   const toucher = (e) => { const b = e.target.closest("[data-touche]"); if (b) { e.preventDefault(); enfoncer(+b.dataset.touche); } };
   const clavier = (e) => {

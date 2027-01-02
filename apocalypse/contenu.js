@@ -249,7 +249,7 @@ const SCENES = {
     fioles: [["sang", "Sang du patient zéro : 10 points"], ["rare", "Échantillon de virus : 50 points"]],
     bouton: "Jouer", aide: "Pour sauter : Espace, flèche du haut, clic ou doigt.<br>Appuie longtemps pour sauter plus haut.",
     records: "Records de cet ordinateur", vide: "Aucun record pour l'instant", pseudo: "Ton pseudo :", changer: "En tirer un autre",
-    fin: "Contaminé !", mordu: "Un zombie t'a mordu<br>après", nouveau: "Nouveau record !", rejouer: "Rejouer", pause: "Pause", reprendre: "Reprendre",
+    fin: "Contaminé !", mordu: "Un zombie t'a mordu<br>après", attrape: "Un zombie t'a attrapé en plein saut<br>après", perdu: "Perdu !", chute: "Chute dans une crevasse<br>après", choc: "Décharge électrique<br>après", nouveau: "Nouveau record !", rejouer: "Rejouer", pause: "Pause", reprendre: "Reprendre",
     description: "Jeu de course : un scientifique en combinaison court la nuit et saute par-dessus des zombies.", precedent: "bravo" },
   memory: { type: "memory", titre: "Match to win", texte: "Associe chaque image à son mot !", paires: 10, precedent: "bravo", suivant: "bravo" },
 

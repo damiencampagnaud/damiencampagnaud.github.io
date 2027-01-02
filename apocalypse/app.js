@@ -487,7 +487,7 @@ const ACTIONS = {
         const n = course.score(), mieux = n > record, f = course.j.sang + course.j.rares; RECORDS.ajouter(pseudo, n);
         lancer.disabled = true; // un appui de trop ne doit pas relancer la course tout de suite
         attente = setTimeout(() => {
-          q(".fioles").hidden = true; q("h1").textContent = s.fin; q(".message").innerHTML = `${s.mordu} <r>${course.metres()}\u00a0mètres</r>.<br>${f} fiole${f > 1 ? "s" : ""} ramassée${f > 1 ? "s" : ""}. Score : <j>${n}</j>${mieux ? `<br><v>${s.nouveau}</v>` : ""}`;
+          q(".fioles").hidden = true; const o = course.j.touche; q("h1").textContent = o?.trou || o?.cable ? s.perdu : s.fin; q(".message").innerHTML = `${o?.trou ? s.chute : o?.cable ? s.choc : o?.plonge ? s.attrape : s.mordu} <r>${course.metres()}\u00a0mètres</r>.<br>${f} fiole${f > 1 ? "s" : ""} ramassée${f > 1 ? "s" : ""}. Score : <j>${n}</j>${mieux ? `<br><v>${s.nouveau}</v>` : ""}`;
           lancer.textContent = s.rejouer; montrer(true);
           attente = setTimeout(() => { lancer.disabled = false; lancer.focus({ preventScroll: true }); }, 450);
         }, 650);
